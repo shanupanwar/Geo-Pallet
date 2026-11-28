@@ -100,25 +100,30 @@ excluded from the sitemap.
 
 ## About page (in progress, section by section) — `app/about/page.tsx`
 
-- Order: hero → Logo (+video) → Our Story → Team → Key Benefits → Testimonials → Quality Policy →
-  Associations. Owner wants lots of breathing space: every section uses `.block` (80–130px padding).
-- Hero: split — left: "About Geo Pallet" label, big "About Us" H1, tagline, short gold line; right: one
-  tall rounded photo (Langley facility). No numbers, no button, no photo tiles.
-  Rejected: side-fading photo banner with numbers; photo growing on scroll ("tacky"); homepage-style
-  wide photo + black/charcoal bands; Services/Products-style title + photo tiles ("mixed up, no breathing space").
-- Logo: centred heading, the video large in the middle, three meanings (line icons) in three columns
-  underneath, "Read the full logo story →" link. No "You've heard our story" intro, no Watch Video button.
+- **Lesson:** after many rejected redesigns, the owner picked these directions from previews
+  (2026-11-29). For further About-page design changes, show options with previews first.
+  Owner wants it to look like a professional **B2B wooden pallet company**, dark + gold theme kept.
+- Order: hero → Our Story (timeline) → Logo → Team → Key Benefits → Testimonials → Quality Policy →
+  Associations. Lots of breathing space: every section uses `.block` (80–130px padding).
+- Hero (owner's pick): full-width warehouse pallet-stacks photo, darkened from the left (evenly on
+  phones), with "About Geo Pallet" label, "About Us" H1, tagline, short gold line. No numbers/buttons.
+  Rejected: side-fading photo + numbers; photo growing on scroll; homepage-style wide photo with
+  charcoal bands; Services-style title + photo tiles; split text-left/rounded-photo-right.
+- Our Story (owner's pick): timeline — thin gold line down the middle, milestone labels on it
+  (The Need, 2007, Growth, Today, Our Answer), photo and text alternate sides; on phones the line
+  runs down the left. Each photo matches its text; for "Inheritance" use a work photo, **not** the
+  illustrated picture of the two men. (Old sticky StoryScroller was removed.)
+- Logo (owner's pick): the real full-colour logo large on a light cream plate on the left; right:
+  heading + three numbered parts (Maple Leaf, Upward Graph, Three Sisters Mountains) + "Read the full
+  logo story →"; the YouTube video is a smaller "Watch the story" card underneath.
 - Team: photo + text (no numbers), then Mission / Vision / Goal in three columns with thin dividers.
 - Key Benefits: heading left, four numbered benefits in a 2 × 2 list on the right (thin lines, no icons).
 - Testimonials unchanged (owner likes them). Quality Policy: statement + "Talk to Us" left, four
   commitments with gold checks right, framed by thin gold lines (old grey box removed).
 - Associations: `<Members title="Industry Association Memberships" centered />`, same as homepage.
-- Our Story (`components/StoryScroller.tsx`): smaller 4:3.4 photo that stays in place and
-  changes with the text (no progress bars under it — owner said scrolling makes it clear), tighter spacing. Each photo matches its text; for "Inheritance" the owner
-  wants a work photo, **not** the illustrated picture of the two men.
 - Photos from the Google profiles: most are social posts with text/logos, so only three clean ones
   were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.
-- Waiting for owner feedback on the full redesign (2026-11-29).
+- Waiting for owner feedback on hero / timeline / logo (2026-11-29).
 
 ## Forms
 

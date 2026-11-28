@@ -8,33 +8,51 @@
   text-align: center;
 }
 
-/* Hero: text on the left, one photo on the right */
+/* Hero: full-width photo, darkened from the left so the text reads */
 .hero {
-  padding-block: clamp(48px, 7vw, 100px) clamp(40px, 5vw, 70px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(420px, 68vh, 640px);
+  overflow: hidden;
 }
 
-.heroGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(40px, 7vw, 110px);
-  align-items: center;
+.heroBg {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(2, 2, 5, 0.92) 0%, rgba(2, 2, 5, 0.78) 38%, rgba(2, 2, 5, 0.25) 75%, rgba(2, 2, 5, 0.1) 100%),
+    linear-gradient(180deg, rgba(2, 2, 5, 0) 70%, var(--bg) 100%);
+}
+
+.heroText {
+  padding-block: 80px;
 }
 
 .heroTitle {
   color: #fff;
   font-weight: 800;
-  font-size: clamp(52px, 7.2vw, 100px);
-  line-height: 1;
+  font-size: clamp(48px, 6.4vw, 88px);
+  line-height: 1.02;
   letter-spacing: -0.03em;
-  margin: 0 0 28px;
+  margin: 0 0 22px;
 }
 
 .heroLead {
-  max-width: 470px;
+  max-width: 500px;
   margin: 0;
-  font-size: clamp(17px, 1.5vw, 20px);
+  font-size: clamp(17px, 1.5vw, 19px);
   line-height: 1.65;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .heroText::after {
@@ -42,35 +60,159 @@
   display: block;
   width: 64px;
   height: 2px;
-  margin-top: 40px;
+  margin-top: 36px;
   background: var(--gold);
 }
 
-.heroImg {
+/* Our story timeline: thin gold line in the middle, milestones alternate sides */
+.timeline {
   position: relative;
-  aspect-ratio: 4 / 4.6;
-  max-height: 640px;
-  border-radius: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(56px, 7vw, 96px);
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(210, 181, 130, 0.5) 6%, rgba(210, 181, 130, 0.5) 94%, transparent);
+}
+
+.milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(64px, 9vw, 140px);
+  align-items: center;
+}
+
+.mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  padding: 7px 14px;
+  border: 1px solid rgba(210, 181, 130, 0.55);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.msPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
   overflow: hidden;
   background: var(--bg-card);
 }
 
-.heroImg img {
+.msPhoto img {
   object-fit: cover;
-  object-position: 45% 50%;
 }
 
-/* Logo: the video large and centred, meanings underneath */
-.video {
-  max-width: 980px;
-  margin: 0 auto;
-  border-radius: 16px;
-  overflow: hidden;
+/* every second milestone: text on the left, photo on the right */
+.milestone:nth-child(even) .msPhoto {
+  order: 2;
+}
+
+.msLead {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.msTitle {
+  margin: 0 0 14px;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.25;
+  color: #fff;
+}
+
+.msText p,
+.msText li {
+  color: var(--muted);
+}
+
+.msText ul {
+  margin: 10px 0 0;
+  padding-left: 1.2em;
+}
+
+.msText li + li {
+  margin-top: 4px;
+}
+
+.msText li::marker {
+  color: var(--gold);
+}
+
+/* Logo: the real logo on a light plate, its parts numbered beside it */
+.logoGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 7vw, 110px);
+  align-items: center;
+}
+
+.logoPlate {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 4;
+  padding: 12%;
+  border-radius: 18px;
+  background: #f6f1e7;
+}
+
+.logoPlate img {
+  width: 100%;
+  height: auto;
 }
 
 .logoParts {
-  margin-top: 64px;
-  margin-bottom: 48px;
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logoParts li {
+  display: flex;
+  gap: 20px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logoParts .no {
+  margin: 0;
+}
+
+.videoCard {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  margin-top: clamp(56px, 6vw, 80px);
+}
+
+.video {
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 /* Key benefits: heading left, 2 x 2 list right */
@@ -158,79 +300,6 @@
 }
 
 
-/* Our Story: smaller photo that stays in place while the text scrolls */
-.story {
-  display: grid;
-  grid-template-columns: minmax(0, 480px) minmax(0, 520px);
-  justify-content: space-between;
-  gap: 64px;
-}
-
-.storyMedia {
-  position: sticky;
-  top: calc(var(--header-h) + 40px);
-  align-self: start;
-}
-
-.storyPhotos {
-  position: relative;
-  aspect-ratio: 4 / 3.4;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--bg-card);
-}
-
-.storyPhoto {
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-.storyPhoto.on {
-  opacity: 1;
-}
-
-.storyText {
-  display: grid;
-  gap: 56px;
-  padding-block: 40px 20px;
-}
-
-.storyText > :first-child {
-  padding-top: 0;
-}
-
-.storyPart ul {
-  padding-left: 1.2em;
-}
-
-.storyIcon {
-  display: inline-grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-  border: 1px solid rgba(210, 181, 130, 0.4);
-  color: var(--gold-light);
-  font-size: 20px;
-  margin-bottom: 16px;
-}
-
-.storyTitle {
-  font-size: 26px;
-  margin-bottom: 10px;
-}
-
-.storyLead {
-  color: #fff;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.storyPhotoMobile {
-  display: none;
-}
-
 /* Team: photo + text, then mission / vision / goal */
 .teamGrid {
   display: grid;
@@ -317,32 +386,34 @@
 }
 
 @media (max-width: 1024px) {
-  .story {
+  .hero::before {
+    background:
+      linear-gradient(180deg, rgba(2, 2, 5, 0.55) 0%, rgba(2, 2, 5, 0.78) 60%, var(--bg) 100%);
+  }
+
+  .timeline::before {
+    left: 0;
+  }
+
+  .milestone {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    gap: 22px;
+    padding-left: 28px;
   }
 
-  .storyMedia {
+  .milestone:nth-child(even) .msPhoto {
+    order: 0;
+  }
+
+  .mark {
     position: static;
+    transform: none;
+    justify-self: start;
+    margin-left: -28px;
   }
 
-  .storyPhotos {
-    display: none;
-  }
-
-  .storyText {
-    padding-block: 10px 0;
-    gap: 60px;
-  }
-
-  .storyPhotoMobile {
-    display: block;
-    width: 100%;
-    border-radius: var(--radius);
-    margin-bottom: 24px;
-  }
-
-  .heroGrid,
+  .logoGrid,
+  .videoCard,
   .benefitsGrid,
   .teamGrid,
   .policy {
@@ -355,9 +426,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .heroImg {
-    aspect-ratio: 4 / 3;
-  }
 
   .columns > li {
     padding: 26px 0;

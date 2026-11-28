@@ -1,5 +1,5 @@
 import {
-  Eye, Flag, Leaf, Mountain, Target, TrendingUp, type LucideIcon,
+  Eye, Flag, Target, type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,7 +8,6 @@ import { LineIcon } from "@/components/HomeCards";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import LiteYouTube from "@/components/LiteYouTube";
-import StoryScroller, { type StoryItem } from "@/components/StoryScroller";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS, absoluteUrl } from "@/lib/site";
 import styles from "./about.module.css";
@@ -22,8 +21,11 @@ export const metadata = pageMetadata({
   imageAlt: "Geo Pallet Ltd. team",
 });
 
-const STORY: StoryItem[] = [
+type Milestone = { mark: string; icon: string; title: string; lead: string; body: React.ReactNode; image: string; imageAlt: string };
+
+const STORY: Milestone[] = [
   {
+    mark: "The Need",
     icon: "clipboardCheck",
     title: "Why Geo Pallet Began",
     lead: "Built to Meet a Need in B.C.",
@@ -37,6 +39,7 @@ const STORY: StoryItem[] = [
     ),
   },
   {
+    mark: "2007",
     icon: "peopleCarry",
     title: "Founding of Geo Pallet Ltd. (2007)",
     lead: "Founded by Industry Leaders",
@@ -50,12 +53,13 @@ const STORY: StoryItem[] = [
         </p>
         <p>
           <strong>Mr. Latif</strong> previously owned a well-known pallet making company in British Columbia. Together they built Geo
-          Pallet with a focus on quality, dependability, and long term customer trust
+          Pallet with a focus on quality, dependability, and long-term customer trust.
         </p>
       </>
     ),
   },
   {
+    mark: "Growth",
     icon: "warehouse",
     title: "Building the Foundation",
     lead: "How We Built Trust and Strengthened Operations",
@@ -73,6 +77,7 @@ const STORY: StoryItem[] = [
     ),
   },
   {
+    mark: "Today",
     icon: "peopleArrows",
     title: "Inheritance and Active Involvement",
     lead: "Continuing the Legacy Leading Today",
@@ -93,6 +98,7 @@ const STORY: StoryItem[] = [
     ),
   },
   {
+    mark: "Our Answer",
     icon: "sortUp",
     title: "The Gaps We Solved",
     lead: "From Industry Gaps to Engineered Solutions",
@@ -116,10 +122,10 @@ const STORY: StoryItem[] = [
   },
 ];
 
-const LOGO_PARTS: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Leaf, title: "The Maple Leaf", text: "Our Canadian roots and the care we put into our work." },
-  { icon: TrendingUp, title: "The Upward Graph", text: "The steady growth of our company and our customers." },
-  { icon: Mountain, title: "The Three Sisters Mountains", text: "The values we stand by: trust, kindness, and confidence." },
+const LOGO_PARTS = [
+  { title: "The Maple Leaf", text: "Our Canadian roots and the care we put into our work." },
+  { title: "The Upward Graph", text: "The steady growth of our company and our customers." },
+  { title: "The Three Sisters Mountains", text: "The values we stand by: trust, kindness, and confidence." },
 ];
 
 const MVG: { icon: LucideIcon; title: string; text: string }[] = [
@@ -146,59 +152,91 @@ export default function AboutPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "About", path: "/about/" }];
   return (
     <>
-      {/* 1. Hero: text on the left, one strong photo on the right */}
+      {/* 1. Hero: full-width yard photo, darkened on the left, text on top */}
       <section className={styles.hero} aria-labelledby="about-title">
-        <div className={`container ${styles.heroGrid}`}>
-          <div className={styles.heroText}>
-            <Eyebrow>About Geo Pallet</Eyebrow>
-            <h1 id="about-title" className={styles.heroTitle}>About Us</h1>
-            <p className={styles.heroLead}>
-              We are committed to understanding each client’s vision and consistently delivering beyond expectations through trust &amp;
-              clarity.
-            </p>
-          </div>
-          <div className={styles.heroImg}>
-            <Image
-              src="/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg"
-              alt="Geo Pallet Ltd. facility in Langley, BC, with new wooden pallets in front"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 560px"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Logo: centred heading, the video large in the middle, the three meanings underneath */}
-      <section className={styles.block} id="logo" aria-labelledby="logo-title">
-        <div className="container">
-          <header className={`${styles.header} reveal`}>
-            <Eyebrow>Our Logo</Eyebrow>
-            <h2 id="logo-title" className={styles.h2}>The Story Behind Our Logo</h2>
-            <p className={styles.sub}>It might look like a simple mark on a leaf, but every part of it stands for something we believe in.</p>
-          </header>
-          <LiteYouTube id="dc6iyPsnslM" title="The story behind the Geo Pallet logo" className={styles.video} />
-          <ul className={`${styles.columns} ${styles.logoParts}`}>
-            {LOGO_PARTS.map((l) => (
-              <li key={l.title} className="reveal">
-                <LineIcon icon={l.icon} size="sm" />
-                <h3 className={styles.itemTitle}>{l.title}</h3>
-                <p className={styles.itemText}>{l.text}</p>
-              </li>
-            ))}
-          </ul>
-          <p className={styles.center}>
-            <Link href="/geo-pallet-logo/" className={styles.textLink}>
-              Read the full logo story <Icon name="arrowRight" />
-            </Link>
+        <Image
+          src="/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg"
+          alt="Tall stacks of new wooden pallets inside the Geo Pallet warehouse"
+          fill
+          priority
+          sizes="100vw"
+          className={styles.heroBg}
+        />
+        <div className={`container ${styles.heroText}`}>
+          <Eyebrow>About Geo Pallet</Eyebrow>
+          <h1 id="about-title" className={styles.heroTitle}>About Us</h1>
+          <p className={styles.heroLead}>
+            We are committed to understanding each client’s vision and consistently delivering beyond expectations through trust &amp;
+            clarity.
           </p>
         </div>
       </section>
 
-      {/* 3. Our story */}
-      <section className={styles.block} id="story" aria-label="Our story">
+      {/* 2. Our story as a timeline: gold line down the middle, photo and text alternate sides */}
+      <section className={styles.block} id="story" aria-labelledby="story-title">
         <div className="container">
-          <StoryScroller items={STORY} />
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Our Story</Eyebrow>
+            <h2 id="story-title" className={styles.h2}>Built in British Columbia Since 2007</h2>
+            <p className={styles.sub}>How Geo Pallet started, grew, and is led today.</p>
+          </header>
+          <ol className={styles.timeline}>
+            {STORY.map((m) => (
+              <li key={m.title} className={styles.milestone}>
+                <span className={styles.mark}>{m.mark}</span>
+                <div className={`${styles.msPhoto} reveal`}>
+                  <Image src={m.image} alt={m.imageAlt} fill sizes="(max-width: 1024px) 100vw, 520px" />
+                </div>
+                <div className={`${styles.msText} reveal`}>
+                  <p className={styles.msLead}>{m.lead}</p>
+                  <h3 className={styles.msTitle}>{m.title}</h3>
+                  {m.body}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 3. Logo: the real logo large on a light plate, its three parts explained, video card underneath */}
+      <section className={styles.block} id="logo" aria-labelledby="logo-title">
+        <div className={`container ${styles.logoGrid}`}>
+          <div className={`${styles.logoPlate} reveal`}>
+            <Image
+              src="/wp-content/uploads/2024/03/Full-logo-colour@4x.png"
+              alt="Geo Pallet Ltd. logo: maple leaf with an upward graph and mountains"
+              width={1872}
+              height={928}
+              sizes="(max-width: 1024px) 90vw, 520px"
+            />
+          </div>
+          <div className="reveal">
+            <Eyebrow>Our Logo</Eyebrow>
+            <h2 id="logo-title" className={styles.h2}>The Story Behind Our Logo</h2>
+            <p className={styles.sub}>It might look like a simple mark on a leaf, but every part of it stands for something we believe in.</p>
+            <ol className={styles.logoParts}>
+              {LOGO_PARTS.map((l, i) => (
+                <li key={l.title}>
+                  <span className={styles.no} aria-hidden="true">0{i + 1}</span>
+                  <div>
+                    <h3 className={styles.itemTitle}>{l.title}</h3>
+                    <p className={styles.itemText}>{l.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <Link href="/geo-pallet-logo/" className={styles.textLink}>
+              Read the full logo story <Icon name="arrowRight" />
+            </Link>
+          </div>
+        </div>
+        <div className={`container ${styles.videoCard} reveal`}>
+          <LiteYouTube id="dc6iyPsnslM" title="The story behind the Geo Pallet logo" className={styles.video} />
+          <div>
+            <p className={styles.msLead}>Watch the story</p>
+            <h3 className={styles.itemTitle}>How the Geo Pallet logo came together</h3>
+            <p className={styles.itemText}>A short video on the ideas behind each part of the logo.</p>
+          </div>
         </div>
       </section>
 
