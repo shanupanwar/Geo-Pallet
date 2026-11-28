@@ -138,8 +138,8 @@ export default function AboutPage() {
       {/* 1. Hero: full-width yard photo, darkened on the left, text on top */}
       <section className={styles.hero} aria-labelledby="about-title">
         <Image
-          src="/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg"
-          alt="Tall stacks of new wooden pallets inside the Geo Pallet warehouse"
+          src="/wp-content/uploads/2026/11/pallet-lumber-stack-langley-yard.jpeg"
+          alt="Stacks of pallet lumber in the Geo Pallet yard in Langley, BC"
           fill
           priority
           sizes="100vw"
@@ -192,33 +192,34 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Team, with mission / vision / goal as three short lines */}
+      {/* 4. Team: centred heading, wide photo, mission / vision / goal cards resting on the photo's lower edge */}
       <section className={styles.block} id="team" aria-labelledby="team-title">
-        <div className={`container ${styles.teamGrid}`}>
-          <Image
-            src="/wp-content/uploads/2026/05/Updated-team-boss.jpg"
-            alt="Geo Pallet Ltd. team"
-            width={1512}
-            height={921}
-            sizes="(max-width: 1024px) 100vw, 600px"
-            className={styles.teamImg}
-          />
-          <div className="reveal">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
             <Eyebrow>Our Team</Eyebrow>
             <h2 id="team-title" className={styles.h2}>A Company Built on Teamwork</h2>
             <p className={styles.sub}>
               The people at Geo Pallet are reliable, easy to work with, and take real pride in what they do. Everyone works together with a
               positive attitude, which makes Geo Pallet a place built on trust, teamwork, and good work every day.
             </p>
-            <dl className={styles.mvg}>
-              {MVG.map((m) => (
-                <div key={m.title}>
-                  <dt>{m.title}</dt>
-                  <dd>{m.text}</dd>
-                </div>
-              ))}
-            </dl>
+          </header>
+          <div className={styles.teamPhoto}>
+            <Image
+              src="/wp-content/uploads/2026/05/Updated-team-boss.jpg"
+              alt="Geo Pallet Ltd. team"
+              fill
+              sizes="(max-width: 1280px) 100vw, 1240px"
+            />
           </div>
+          <ul className={styles.mvgCards}>
+            {MVG.map((m, i) => (
+              <li key={m.title} className="reveal">
+                <span className={styles.no}>0{i + 1}</span>
+                <h3 className={styles.itemTitle}>Our {m.title}</h3>
+                <p className={styles.itemText}>{m.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

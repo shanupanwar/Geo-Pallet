@@ -106,17 +106,20 @@ excluded from the sitemap.
 - Owner wants it **short and clean** (2026-11-29). Removed as repeats of other pages: Key Benefits,
   Testimonials. Order: hero → Our Story → Logo + video → Team → Quality Policy → Associations.
   Sections use `.block` (64–100px padding).
-- Hero (owner's pick): full-width warehouse pallet-stacks photo, darkened from the left (evenly on
-  phones), "About Geo Pallet" label, "About Us" H1, tagline, short gold line. No numbers/buttons.
+- Hero (owner's pick): full-width photo — now the warm, colourful Langley lumber stack
+  (`2026/11/pallet-lumber-stack-langley-yard.jpeg`; the warehouse photo looked "colourless"),
+  darkened only on the left third (evenly on phones), "About Geo Pallet" label, "About Us" H1, tagline, short gold line. No numbers/buttons.
   Rejected: side-fading photo + numbers; photo growing on scroll; homepage-style wide photo with
   charcoal bands; Services-style title + photo tiles; split text-left/rounded-photo-right.
-- Our Story (`components/StoryTabs.tsx`): one compact block — milestone buttons (The Need, 2007,
-  Growth, Today, Our Answer) with a gold underline; one photo + text that switch. All text stays in
+- Our Story (`components/StoryTabs.tsx`): one compact block — numbered milestone buttons (01 The
+  Need … 05 Our Answer); plays by itself every 7 s (gold bar fills under the current one, photo fades
+  and slowly zooms, text slides up); pauses on hover/focus/off-screen; still for reduced motion. All text stays in
   the page for Google. Rejected: tall timeline, sticky scrolling photo.
   For "Inheritance" use a work photo, **not** the illustrated picture of the two men.
-- Logo: **one section** with the video on the left and heading + three numbered parts + "Read the full
-  logo story →" on the right. Owner said logo and video are the same thing: never split them.
-- Team: photo + text; Mission / Vision / Goal as three short labelled lines under the text.
+- Logo: **one section** with the video on the left (wide: ~1.75 : 1 columns) and a compact heading +
+  three numbered parts + "Read the full logo story →" on the right. Owner said logo and video are the same thing: never split them.
+- Team: centred heading + text, wide rounded photo, then three Mission / Vision / Goal cards (gold top
+  line) overlapping the photo's lower edge; stacked under the photo on phones.
 - Quality Policy: statement + "Get a Quote" button (the page's one action) left, four commitments
   with gold checks right, framed by thin gold lines. Then `<Members ... centered />` as on homepage.
 - Photos from the Google profiles: most are social posts with text/logos, so only three clean ones
