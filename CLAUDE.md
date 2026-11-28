@@ -103,27 +103,25 @@ excluded from the sitemap.
 - **Lesson:** after many rejected redesigns, the owner picked these directions from previews
   (2026-11-29). For further About-page design changes, show options with previews first.
   Owner wants it to look like a professional **B2B wooden pallet company**, dark + gold theme kept.
-- Order: hero → Our Story (timeline) → Logo → Team → Key Benefits → Testimonials → Quality Policy →
-  Associations. Lots of breathing space: every section uses `.block` (80–130px padding).
+- Owner wants it **short and clean** (2026-11-29). Removed as repeats of other pages: Key Benefits,
+  Testimonials. Order: hero → Our Story → Logo + video → Team → Quality Policy → Associations.
+  Sections use `.block` (64–100px padding).
 - Hero (owner's pick): full-width warehouse pallet-stacks photo, darkened from the left (evenly on
-  phones), with "About Geo Pallet" label, "About Us" H1, tagline, short gold line. No numbers/buttons.
+  phones), "About Geo Pallet" label, "About Us" H1, tagline, short gold line. No numbers/buttons.
   Rejected: side-fading photo + numbers; photo growing on scroll; homepage-style wide photo with
   charcoal bands; Services-style title + photo tiles; split text-left/rounded-photo-right.
-- Our Story (owner's pick): timeline — thin gold line down the middle, milestone labels on it
-  (The Need, 2007, Growth, Today, Our Answer), photo and text alternate sides; on phones the line
-  runs down the left. Each photo matches its text; for "Inheritance" use a work photo, **not** the
-  illustrated picture of the two men. (Old sticky StoryScroller was removed.)
-- Logo (owner's pick): the real full-colour logo large on a light cream plate on the left; right:
-  heading + three numbered parts (Maple Leaf, Upward Graph, Three Sisters Mountains) + "Read the full
-  logo story →"; the YouTube video is a smaller "Watch the story" card underneath.
-- Team: photo + text (no numbers), then Mission / Vision / Goal in three columns with thin dividers.
-- Key Benefits: heading left, four numbered benefits in a 2 × 2 list on the right (thin lines, no icons).
-- Testimonials unchanged (owner likes them). Quality Policy: statement + "Talk to Us" left, four
-  commitments with gold checks right, framed by thin gold lines (old grey box removed).
-- Associations: `<Members title="Industry Association Memberships" centered />`, same as homepage.
+- Our Story (`components/StoryTabs.tsx`): one compact block — milestone buttons (The Need, 2007,
+  Growth, Today, Our Answer) with a gold underline; one photo + text that switch. All text stays in
+  the page for Google. Rejected: tall timeline, sticky scrolling photo.
+  For "Inheritance" use a work photo, **not** the illustrated picture of the two men.
+- Logo: **one section** with the video on the left and heading + three numbered parts + "Read the full
+  logo story →" on the right. Owner said logo and video are the same thing: never split them.
+- Team: photo + text; Mission / Vision / Goal as three short labelled lines under the text.
+- Quality Policy: statement + "Get a Quote" button (the page's one action) left, four commitments
+  with gold checks right, framed by thin gold lines. Then `<Members ... centered />` as on homepage.
 - Photos from the Google profiles: most are social posts with text/logos, so only three clean ones
   were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.
-- Waiting for owner feedback on hero / timeline / logo (2026-11-29).
+- Waiting for owner feedback on the shorter page (2026-11-29).
 
 ## Forms
 

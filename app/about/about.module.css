@@ -1,6 +1,6 @@
 /* Generous, even spacing between every section of the page */
 .block {
-  padding-block: clamp(80px, 9vw, 130px);
+  padding-block: clamp(64px, 7vw, 100px);
 }
 
 .center {
@@ -64,53 +64,85 @@
   background: var(--gold);
 }
 
-/* Our story timeline: thin gold line in the middle, milestones alternate sides */
-.timeline {
-  position: relative;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: clamp(56px, 7vw, 96px);
+/* Our story: milestone buttons on top, one photo + text below */
+.headerLeft {
+  margin-bottom: 28px;
 }
 
-.timeline::before {
+.headerLeft .h2 {
+  margin: 0;
+}
+
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-bottom: 36px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab {
+  position: relative;
+  padding: 14px 22px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.tab:first-child {
+  padding-left: 0;
+}
+
+.tab::after {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(210, 181, 130, 0.5) 6%, rgba(210, 181, 130, 0.5) 94%, transparent);
+  left: 22px;
+  right: 22px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
 }
 
-.milestone {
-  position: relative;
+.tab:first-child::after {
+  left: 0;
+}
+
+.tab:hover,
+.tab[aria-selected="true"] {
+  color: #fff;
+}
+
+.tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(64px, 9vw, 140px);
+  gap: clamp(40px, 6vw, 90px);
   align-items: center;
+  animation: fadeIn 0.35s ease;
 }
 
-.mark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 1;
-  padding: 7px 14px;
-  border: 1px solid rgba(210, 181, 130, 0.55);
-  border-radius: 6px;
-  background: var(--bg);
-  color: var(--gold-light);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  white-space: nowrap;
+.panel[hidden] {
+  display: none;
 }
 
-.msPhoto {
+.panelPhoto {
   position: relative;
   aspect-ratio: 4 / 3;
   border-radius: 14px;
@@ -118,13 +150,23 @@
   background: var(--bg-card);
 }
 
-.msPhoto img {
+.panelPhoto img {
   object-fit: cover;
 }
 
-/* every second milestone: text on the left, photo on the right */
-.milestone:nth-child(even) .msPhoto {
-  order: 2;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
 }
 
 .msLead {
@@ -143,44 +185,30 @@
   color: #fff;
 }
 
-.msText p,
-.msText li {
+.panelText p,
+.panelText li {
   color: var(--muted);
 }
 
-.msText ul {
-  margin: 10px 0 0;
+.panelText ul {
+  margin: 10px 0 14px;
   padding-left: 1.2em;
 }
 
-.msText li + li {
+.panelText li + li {
   margin-top: 4px;
 }
 
-.msText li::marker {
+.panelText li::marker {
   color: var(--gold);
 }
 
 /* Logo: the real logo on a light plate, its parts numbered beside it */
 .logoGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: clamp(48px, 7vw, 110px);
   align-items: center;
-}
-
-.logoPlate {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 5 / 4;
-  padding: 12%;
-  border-radius: 18px;
-  background: #f6f1e7;
-}
-
-.logoPlate img {
-  width: 100%;
-  height: auto;
 }
 
 .logoParts {
@@ -202,39 +230,9 @@
   margin: 0;
 }
 
-.videoCard {
-  display: grid;
-  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-  gap: 32px;
-  align-items: center;
-  margin-top: clamp(56px, 6vw, 80px);
-}
-
 .video {
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-}
-
-/* Key benefits: heading left, 2 x 2 list right */
-.benefitsGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(40px, 7vw, 110px);
-  align-items: start;
-}
-
-.benefits {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 56px;
-}
-
-.benefits li {
-  padding: 32px 0 36px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Shared: same heading sizes, icons and thin dividers as the homepage */
@@ -306,7 +304,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 64px;
   align-items: center;
-  margin-bottom: 72px;
 }
 
 .teamImg {
@@ -315,42 +312,41 @@
   border-radius: 14px;
 }
 
-/* Rows of columns with thin dividers (mission/vision/goal and key benefits) */
-.columns {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-block: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.columns > li {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 36px 34px;
-}
-
-.columns > li:first-child {
-  padding-left: 0;
-}
-
-.columns > li:last-child {
-  padding-right: 0;
-}
-
-.columns > li + li {
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-}
-
 .no {
-  display: block;
-  margin-bottom: 14px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1px;
   color: var(--gold);
+}
+
+/* Mission / vision / goal as three short lines under the team text */
+.mvg {
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mvg > div {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mvg dt {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-top: 2px;
+}
+
+.mvg dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 /* Quality policy: statement left, commitments right, framed by thin gold lines */
@@ -391,49 +387,33 @@
       linear-gradient(180deg, rgba(2, 2, 5, 0.55) 0%, rgba(2, 2, 5, 0.78) 60%, var(--bg) 100%);
   }
 
-  .timeline::before {
-    left: 0;
-  }
-
-  .milestone {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-    padding-left: 28px;
-  }
-
-  .milestone:nth-child(even) .msPhoto {
-    order: 0;
-  }
-
-  .mark {
-    position: static;
-    transform: none;
-    justify-self: start;
-    margin-left: -28px;
-  }
-
+  .panel,
   .logoGrid,
-  .videoCard,
-  .benefitsGrid,
   .teamGrid,
   .policy {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    gap: 32px;
   }
 
-  .columns,
-  .benefits {
+  .tabList {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    flex: none;
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .tab::after {
+    left: 16px;
+    right: 16px;
+  }
+
+  .mvg > div {
     grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
   }
-
-
-  .columns > li {
-    padding: 26px 0;
-  }
-
-  .columns > li + li {
-    border-left: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
 }
