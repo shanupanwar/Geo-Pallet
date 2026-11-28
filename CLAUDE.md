@@ -100,10 +100,12 @@ excluded from the sitemap.
 
 ## About page (in progress, section by section) — `app/about/page.tsx`
 
-- Top (owner rejected the side-photo banner and the numbers): centred "About Geo Pallet" label, big
-  "About Us" H1 and the one-line tagline only; below it a wide photo of the Langley facility that
-  starts as a rounded card and grows to full width on scroll (`components/ExpandOnScroll.tsx`).
-  No numbers/facts and no button in the top section.
+- Top: built **exactly like the homepage hero** (owner wants the same theme everywhere): wide photo
+  at the top where the homepage video is (warehouse pallet stacks, same size/ratio), then centred gold
+  "About Geo Pallet" label, "About Us" H1 and the one-line tagline. No numbers, no button.
+  Rejected earlier: photo fading in from the side with numbers; photo that grows on scroll ("tacky").
+- Sections alternate black / charcoal band (#0b0c11, hairline borders) like the homepage; Our Story
+  is the first charcoal band. Apply the same to later sections when they're redone.
 - Our Story (`components/StoryScroller.tsx`): smaller 4:3.4 photo that stays in place and
   changes with the text (no progress bars under it — owner said scrolling makes it clear), tighter spacing. Each photo matches its text; for "Inheritance" the owner
   wants a work photo, **not** the illustrated picture of the two men.

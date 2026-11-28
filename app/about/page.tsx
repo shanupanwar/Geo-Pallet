@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow, Members, Stat, Testimonials } from "@/components/Blocks";
-import ExpandOnScroll from "@/components/ExpandOnScroll";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import LiteYouTube from "@/components/LiteYouTube";
@@ -131,26 +130,26 @@ export default function AboutPage() {
   return (
     <>
       <section className={styles.hero} aria-labelledby="about-title">
+        <div className={styles.heroMedia}>
+          <Image
+            src="/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg"
+            alt="Tall stacks of new wooden pallets inside the Geo Pallet warehouse"
+            fill
+            priority
+            sizes="(max-width: 1600px) 100vw, 1600px"
+          />
+        </div>
         <div className={`container ${styles.heroText}`}>
-          <Eyebrow>About Geo Pallet</Eyebrow>
+          <p className={styles.pre}>About Geo Pallet</p>
           <h1 id="about-title" className={styles.heroTitle}>About Us</h1>
           <p className={styles.heroLead}>
             We are committed to understanding each client’s vision and consistently delivering beyond expectations through trust &amp;
             clarity.
           </p>
         </div>
-        <ExpandOnScroll className={styles.heroPhoto}>
-          <Image
-            src="/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg"
-            alt="Geo Pallet Ltd. facility in Langley, BC, with new wooden pallets in front"
-            fill
-            priority
-            sizes="100vw"
-          />
-        </ExpandOnScroll>
       </section>
 
-      <section className="section" aria-label="Our story">
+      <section className={`section ${styles.storyBand}`} aria-label="Our story">
         <div className="container">
           <StoryScroller items={STORY} />
         </div>

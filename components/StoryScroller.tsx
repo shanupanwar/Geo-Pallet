@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import Eyebrow from "./Eyebrow";
 import Icon from "./Icon";
 import styles from "@/app/about/about.module.css";
 
@@ -25,7 +26,7 @@ export default function StoryScroller({ items }: { items: StoryItem[] }) {
   return (
     <div className={styles.story}>
       <div className={styles.storyMedia}>
-        <p className="eyebrow">Our Story</p>
+        <Eyebrow>Our Story</Eyebrow>
         <div className={styles.storyPhotos}>
           {items.map((it, i) => (
             <Image
