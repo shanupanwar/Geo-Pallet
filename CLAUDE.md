@@ -106,8 +106,12 @@ excluded from the sitemap.
 - Owner wants it **short and clean** (2026-11-29). Removed as repeats of other pages: Key Benefits,
   Testimonials. Order: hero → Our Story → Logo + video → Team → Quality Policy → Associations.
   Sections use `.block` (64–100px padding).
-- Hero (owner's pick): full-width photo — now the warm, colourful Langley lumber stack
-  (`2026/11/pallet-lumber-stack-langley-yard.jpeg`; the warehouse photo looked "colourless"),
+- Hero (owner's pick): full-width photo — the yellow Geo Pallet delivery truck loaded with pallets
+  (`2026/11/geo-pallet-truck-loaded-with-pallets.jpeg`, 1122 px, from the owner's Google Business
+  photos via the link the owner sent; on phones the crop shifts to the yellow cab). Earlier tries:
+  warehouse stacks ("colourless"), Langley lumber stack.
+  Many owner photos on Google are stock/AI warehouse images or social posts with text — use only
+  real Geo Pallet photos without printed text.
   darkened only on the left third (evenly on phones), "About Geo Pallet" label, "About Us" H1, tagline, short gold line. No numbers/buttons.
   Rejected: side-fading photo + numbers; photo growing on scroll; homepage-style wide photo with
   charcoal bands; Services-style title + photo tiles; split text-left/rounded-photo-right.
@@ -128,7 +132,7 @@ excluded from the sitemap.
   with gold checks right (no frame lines). Then `<Members ... centered />` as on homepage.
 - Photos from the Google profiles: most are social posts with text/logos, so only three clean ones
   were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.
-- Waiting: owner will send a link with better photos for the top of the page (2026-11-29).
+- Waiting for owner feedback on the truck photo at the top (2026-11-29).
 
 ## Forms
 

@@ -31,7 +31,7 @@
   z-index: -1;
   background:
     linear-gradient(90deg, rgba(2, 2, 5, 0.86) 0%, rgba(2, 2, 5, 0.6) 34%, rgba(2, 2, 5, 0) 62%),
-    linear-gradient(180deg, rgba(2, 2, 5, 0) 78%, var(--bg) 100%);
+    linear-gradient(180deg, rgba(2, 2, 5, 0) 55%, var(--bg) 100%);
 }
 
 .heroText {
@@ -411,7 +411,11 @@
 @media (max-width: 1024px) {
   .hero::before {
     background:
-      linear-gradient(180deg, rgba(2, 2, 5, 0.55) 0%, rgba(2, 2, 5, 0.78) 60%, var(--bg) 100%);
+      linear-gradient(180deg, rgba(2, 2, 5, 0.35) 0%, rgba(2, 2, 5, 0.7) 55%, var(--bg) 100%);
+  }
+
+  .heroBg {
+    object-position: 80% 40%;
   }
 
   .logoGrid,
