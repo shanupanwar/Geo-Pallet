@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
-import AnchorTiles from "@/components/AnchorTiles";
-import { Eyebrow, PageHero } from "@/components/Blocks";
+import { Eyebrow } from "@/components/Blocks";
+import PalletStory from "@/components/PalletStory";
+import ProductTabs from "@/components/ProductTabs";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
@@ -17,21 +17,10 @@ export const metadata = pageMetadata({
 });
 
 const U = "/wp-content/uploads";
-const TILES = [
-  { href: "#twoway", src: `${U}/2025/12/2-IE-Way.jpg`, alt: "2-way pallet" },
-  { href: "#4way", src: `${U}/2025/12/4-Way-1.jpg`, alt: "4-way pallet" },
-  { href: "#skid", src: `${U}/2025/12/Skid-2.jpg`, alt: "Skid pallet" },
-  { href: "#wing", src: `${U}/2025/12/Wing-1.jpg`, alt: "Wing pallet" },
-  { href: "#block", src: `${U}/2025/12/Blockh.jpg`, alt: "Block pallet" },
-  { href: "#custom", src: `${U}/2025/12/Custom-1.jpg`, alt: "Custom pallet" },
-  { href: "#Crates", src: `${U}/2025/12/Crate-1.jpg`, alt: "Wooden crate" },
-  { href: "#crib", src: `${U}/2025/12/Cribing-1.jpg`, alt: "Wood cribbing" },
-  { href: "#grade1", src: `${U}/2025/12/Grade-A-1.jpg`, alt: "Grade A recycled pallet" },
-  { href: "#grade2", src: `${U}/2025/12/Grade-B-1.jpg`, alt: "Grade B recycled pallet" },
-];
 
 type Product = {
   id: string;
+  short: string;
   title: string;
   level?: 2 | 3;
   body: React.ReactNode;
@@ -47,6 +36,7 @@ const ORDER = (v: string) => `/pallet-inquiry-forms/?selected=${v}`;
 const PRODUCTS: Product[] = [
   {
     id: "custom",
+    short: "Custom pallets",
     title: "1. Custom Pallets for Every Industry",
     summary: "Custom wooden pallets in any size, from 1’ x 2’ up to 8’ x 30’, including heat treated ISPM 15 export pallets.",
     image: { src: `${U}/2026/02/custom-pallet-1.png`, alt: "Custom wooden pallet", w: 2560, h: 1280 },
@@ -69,6 +59,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "stringer",
+    short: "Stringer pallets",
     title: "2. Stringer Wooden Pallets",
     summary: "Stringer pallets with parallel stringers supporting the deck boards, in 2-way and 4-way entry styles.",
     image: { src: `${U}/2024/04/Screenshot-2024-04-30-at-11.04.20-AM-1024x765.png`, alt: "Two Way Pallet side view", w: 1024, h: 765 },
@@ -89,6 +80,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "twoway",
+    short: "2-way pallet",
     title: "Two-Way Stringer Wooden Pallet",
     summary: "Two-way stringer pallets with forklift entry from the front and back, also available as reversible pallets.",
     image: { src: `${U}/2025/02/2-Way-Pallet-1024x512.png`, alt: "Two-way stringer pallet", w: 1024, h: 512 },
@@ -109,6 +101,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "4way",
+    short: "4-way pallet",
     title: "Four-Way Stringer Wooden Pallet",
     summary: "Four-way stringer pallets with notched stringers for forklift entry from all four sides.",
     image: { src: `${U}/2025/02/4-Way-Pallet-1024x512.png`, alt: "Four-way stringer pallet", w: 1024, h: 512 },
@@ -129,6 +122,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "block",
+    short: "Block pallet",
     title: "3-Block Wooden Pallets",
     summary: "Heavy-duty block pallets with solid blocks between the decks and four-way forklift access.",
     image: { src: `${U}/2025/02/Block-Pallet.png`, alt: "Heavy-duty block pallet with four-way forklift access for industrial use.", w: 1920, h: 1080 },
@@ -146,6 +140,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "wing",
+    short: "Wing pallet",
     title: "4-Wing Wooden Pallets",
     summary: "Single-wing and double-wing pallets with extended deck boards for wider or uneven loads.",
     image: { src: `${U}/2025/02/Wing-Pallet.png`, alt: "Single-wing and double-wing pallets with extended deck boards for load stability.", w: 1920, h: 1080 },
@@ -163,6 +158,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "skid",
+    short: "Wooden skids",
     title: "5-Wooden Skids",
     summary: "Wooden skids without bottom deck boards for heavy machinery and equipment.",
     image: { src: `${U}/2025/02/Skid-PAllet.png`, alt: "Wooden skid without bottom deck boards for heavy machinery transport.", w: 1920, h: 1080 },
@@ -179,6 +175,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "crib",
+    short: "Wood cribbing",
     title: "6-Wood Cribbing",
     summary: "Wood cribbing for equipment lifting, rigging, machinery support and emergency response.",
     image: { src: `${U}/2025/12/crib.png`, alt: "Wood cribbing", w: 2182, h: 1908 },
@@ -196,6 +193,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "Crates",
+    short: "Crates & boxes",
     title: "7. Wooden Crates & Boxes",
     summary: "Heat-treated ISPM-15 wooden crates and boxes for bulky, fragile or high-value shipments.",
     image: { src: `${U}/2025/02/Crate-PAllet.png`, alt: "Wooden Crates", w: 2000, h: 1000 },
@@ -213,6 +211,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "recycle",
+    short: "Recycled pallets",
     title: "8-Recycled Wooden Pallets",
     summary: "Inspected and repaired recycled pallets, including heat-treated export-ready options.",
     image: { src: `${U}/2024/05/Recycle.webp`, alt: "Recycled wooden pallets", w: 1024, h: 1024 },
@@ -233,6 +232,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "grade1",
+    short: "Grade A recycled",
     title: "Grade A Recycled Wooden Pallet (#1)",
     level: 3,
     summary: "Grade A recycled pallets restored to near-new condition for food, pharmaceutical and retail use.",
@@ -248,6 +248,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "grade2",
+    short: "Grade B recycled",
     title: "Grade B Recycled Wooden Pallet (#2)",
     level: 3,
     summary: "Grade B recycled pallets repaired for strength: a cost-effective choice when appearance matters less.",
@@ -263,69 +264,149 @@ const PRODUCTS: Product[] = [
   },
 ];
 
+const COMPARE = {
+  cols: ["2-way", "4-way", "Block", "Wing", "Skid"],
+  rows: [
+    { label: "Forklift entry", cells: ["Front and back", "All four sides", "All four sides", "Front and back, or four sides when notched", "Front and back"] },
+    { label: "Bottom deck", cells: ["Yes", "Yes", "Yes", "Yes (double-wing extends top and bottom)", "No"] },
+    { label: "Best for", cells: ["Products moving in one direction", "Busy warehouses, fast handling", "Heavier loads and racking", "Wide or uneven loads", "Heavy machinery and equipment"] },
+    { label: "Heat treated (ISPM-15)", cells: ["On request", "On request", "On request", "On request", "On request"] },
+  ],
+};
+
+const GOOD_TO_KNOW = [
+  {
+    title: "Export ready (ISPM-15)",
+    text: "We build with pre-heat-treated lumber from certified mills and apply the HT stamp after assembly, so pallets, skids and crates are ready for international shipping.",
+    href: "/pallet-supplier-british-columbia/#heat",
+    link: "How heat treatment works",
+  },
+  {
+    title: "Recycled to save money",
+    text: "Every recycled pallet is inspected and repaired before reuse. Grade A looks close to new; Grade B is a lower-cost choice when appearance matters less.",
+    href: "/recycled-wooden-pallets/",
+    link: "About recycled pallets",
+  },
+  {
+    title: "Any size you need",
+    text: "Common sizes include 48″ × 40″, 42″ × 42″ and 36″ × 36″. We build small pallets from 1′ × 2′ and large ones up to 8′ × 30′.",
+    href: "/custom-pallets-made-to-your-load/",
+    link: "Custom pallets made to your load",
+  },
+];
+
 export default function ProductsPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Products", path: "/custom-pallets-british-columbia/" }];
   return (
     <>
-      <PageHero as="p" title="Our Products" intro={<p>Your Trusted Choice for Custom Pallets in British Columbia</p>} />
-      <AnchorTiles tiles={TILES} label="Product types on this page" />
+      <PalletStory
+        title="Our Products"
+        withLoad
+        stat={{ from: 0.7, label: "Sizes we build", value: "1′ × 2′ → 8′ × 30′" }}
+        steps={[
+          {
+            from: 0,
+            to: 0.26,
+            left: (
+              <>
+                <h1>Custom Pallets in British Columbia</h1>
+                <p>Strong, reliable pallets for shipping, storage and handling, built in Surrey and Langley.</p>
+              </>
+            ),
+            right: <p>Pallets · Skids · Crates · Cribbing · Recycled pallets</p>,
+          },
+          {
+            from: 0.3,
+            to: 0.6,
+            left: <h2>More than a few boards.</h2>,
+            right: <p>A pallet looks simple. Behind it are the right lumber, the right size and careful assembly. 48″ × 40″ is just where it starts.</p>,
+          },
+          {
+            from: 0.64,
+            to: 1,
+            left: (
+              <>
+                <h2>Built for your load.</h2>
+                <p>We adjust the lumber, spacing, size and strength to match your products and the way you ship them.</p>
+              </>
+            ),
+          },
+        ]}
+      />
 
-      <section className="section" id="new">
-        <div className="container narrow center reveal">
-          <Eyebrow>Explore our Products</Eyebrow>
-          <h1 className="h-lg">Custom Pallets in British Columbia</h1>
-          <p className="lead">
-            We build strong and reliable custom pallets for businesses that need practical shipping, storage, and handling solutions. Our
-            pallets are made for everyday use in busy logistics environments. Whether your business is moving products locally or preparing
-            shipments for export, we focus on strength, consistency, and dependable performance. We proudly serve businesses in Surrey,
-            Vancouver, Langley, Richmond, and Coquitlam, along with other areas across British Columbia.
-          </p>
+      <section className={`section ${styles.block}`} id="products" aria-labelledby="choose-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Explore our Products</Eyebrow>
+            <h2 id="choose-title" className={styles.h2}>Choose your pallet</h2>
+            <p className={styles.sub}>
+              Whether you move products locally or prepare shipments for export, we focus on strength, consistency and dependable
+              performance. We serve businesses in Surrey, Vancouver, Langley, Richmond, Coquitlam and across British Columbia.
+            </p>
+          </header>
+          <ProductTabs items={PRODUCTS} />
         </div>
       </section>
 
-      {PRODUCTS.map((p, i) => {
-        const H = `h${p.level || 2}` as "h2" | "h3";
-        return (
-          <section key={p.id} id={p.id} className={styles.product} aria-labelledby={`${p.id}-title`}>
-            <div className={`container split ${i % 2 ? styles.flip : ""}`}>
-              <div className="reveal">
-                <H id={`${p.id}-title`} className={styles.title}>{p.title}</H>
-                <div className={styles.body}>{p.body}</div>
-                {p.readMore || p.order ? (
-                  <div className="btn-row">
-                    {p.readMore ? (
-                      <Link href={p.readMore} className="btn">
-                        Read More<span className="sr-only"> about {p.title.replace(/^[\d.\- ]+/, "")}</span>
-                      </Link>
-                    ) : null}
-                    {p.order ? (
-                      <Link href={p.order} className="btn btn-ghost">
-                        Order Now<span className="sr-only">: {p.title.replace(/^[\d.\- ]+/, "")}</span>
-                      </Link>
-                    ) : null}
-                  </div>
-                ) : null}
-              </div>
-              {p.image ? (
-                <Image
-                  src={p.image.src}
-                  alt={p.image.alt}
-                  width={p.image.w}
-                  height={p.image.h}
-                  sizes="(max-width: 1024px) 100vw, 600px"
-                  className={styles.image}
-                />
-              ) : null}
-            </div>
-          </section>
-        );
-      })}
+      <section className={`section ${styles.block}`} aria-labelledby="compare-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>At a glance</Eyebrow>
+            <h2 id="compare-title" className={styles.h2}>Which pallet fits your job?</h2>
+          </header>
+          <div className={styles.tableWrap} tabIndex={0} aria-label="Pallet comparison table (scroll sideways on small screens)">
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <td />
+                  {COMPARE.cols.map((c) => (
+                    <th key={c} scope="col">{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARE.rows.map((r) => (
+                  <tr key={r.label}>
+                    <th scope="row">{r.label}</th>
+                    {r.cells.map((c, i) => (
+                      <td key={i}>{c}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-      <section className="section">
-        <div className="container center reveal">
-          <h2 className="h-sm">Your satisfaction is extremely important to us!</h2>
-          <p className={styles.support}>Our Contact Support is available 24/7</p>
-          <Link href="/contact-geo-pallet/" className="btn">Talk to us</Link>
+      <section className={`section ${styles.block}`} aria-labelledby="know-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Good to know</Eyebrow>
+            <h2 id="know-title" className={styles.h2}>Before you order</h2>
+          </header>
+          <ul className={styles.know}>
+            {GOOD_TO_KNOW.map((g, i) => (
+              <li key={g.title} className="reveal">
+                <span className={styles.no}>0{i + 1}</span>
+                <h3>{g.title}</h3>
+                <p>{g.text}</p>
+                <Link href={g.href} className={styles.more}>{g.link} →</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={styles.cta} aria-labelledby="cta-title">
+        <div className="container">
+          <h2 id="cta-title" className={styles.ctaTitle}>
+            You have the load.
+            <br />
+            We have the pallet.
+          </h2>
+          <p className={styles.ctaSub}>Tell us the size, quantity and use, and we&apos;ll get back to you with a quote.</p>
+          <Link href="/#form" className="btn">Get a Quote</Link>
         </div>
       </section>
 

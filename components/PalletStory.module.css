@@ -1,0 +1,171 @@
+/* Tall section; the stage inside stays pinned while it scrolls past */
+.story {
+  position: relative;
+  height: 340vh;
+  background:
+    radial-gradient(60% 55% at 50% 55%, rgba(210, 181, 130, 0.1), transparent 70%),
+    var(--bg);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Very large title across the top, fades away as the story starts */
+.bigTitle {
+  position: absolute;
+  top: calc(var(--header-h) + 8px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(56px, 12.5vw, 200px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #f3ece0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Text steps: left block and right block, vertically centred */
+.step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: calc(var(--header-h) + 20px) var(--gutter) 60px;
+  max-width: 1440px;
+  margin: 0 auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.left,
+.right {
+  max-width: 360px;
+  pointer-events: auto;
+  transition: transform 0.1s linear;
+}
+
+.left :global(h1),
+.left :global(h2) {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.left p,
+.right p {
+  margin: 0;
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.right {
+  text-align: left;
+}
+
+/* Measurement labels that follow the pallet edges */
+.dim {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  background: rgba(2, 2, 5, 0.6);
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+/* Large number in the bottom-right corner near the end */
+.stat {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 48px;
+  z-index: 2;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  text-align: right;
+}
+
+.stat span {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat strong {
+  font-size: clamp(30px, 4vw, 56px);
+  line-height: 1;
+  color: var(--gold-light);
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  z-index: 2;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 1024px) {
+  .story {
+    height: 280vh;
+  }
+
+  .bigTitle {
+    font-size: 11.5vw;
+    white-space: nowrap;
+  }
+
+  .step {
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: calc(var(--header-h) + 13vw + 28px);
+    padding-bottom: 90px;
+  }
+
+  .left,
+  .right {
+    max-width: 100%;
+  }
+
+  .right {
+    align-self: flex-end;
+    max-width: 85%;
+  }
+
+  .stat {
+    bottom: 56px;
+  }
+}
