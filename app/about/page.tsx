@@ -138,8 +138,8 @@ export default function AboutPage() {
       {/* 1. Hero: full-width yard photo, darkened on the left, text on top */}
       <section className={styles.hero} aria-labelledby="about-title">
         <Image
-          src="/wp-content/uploads/2026/11/geo-pallet-truck-loaded-with-pallets.jpeg"
-          alt="Geo Pallet Ltd. delivery truck loaded with wooden pallets"
+          src="/wp-content/uploads/2026/11/geo-pallet-forklift-lumber-yard.jpeg"
+          alt="Geo Pallet forklift moving pallet lumber in the yard on a sunny day"
           fill
           priority
           sizes="100vw"
