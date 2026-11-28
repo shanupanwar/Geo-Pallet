@@ -1,0 +1,143 @@
+/* Homepage free-guide band: follows the homepage's alternating section shades (no extra lines or boxes) */
+
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+  max-width: 1080px;
+}
+
+/* the little "paper" cover of the guide (pure HTML, always sharp) */
+.cover {
+  display: grid;
+  place-items: center;
+}
+
+.paper {
+  width: 260px;
+  aspect-ratio: 8.5 / 11;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: rotate(-3deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(210, 181, 130, 0.35);
+  transition: transform 0.4s ease;
+}
+
+.cover:hover .paper {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.paperTop {
+  background: #0b0b0f;
+  border-bottom: 3px solid #c9a86a;
+  padding: 18px 18px 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.paperTop img {
+  width: 64px;
+  height: auto;
+  margin-bottom: 6px;
+}
+
+.paperTop span {
+  color: #d2b582;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.paperTop b {
+  color: #fff;
+  font-size: 19px;
+  line-height: 1.15;
+}
+
+.paperList {
+  margin: 0;
+  padding: 16px 18px 0 34px;
+  color: #23242b;
+  font-size: 11px;
+  font-weight: 600;
+  display: grid;
+  gap: 9px;
+}
+
+.paperList li::marker {
+  color: #b8924f;
+  font-weight: 800;
+}
+
+.paperFoot {
+  margin-top: auto;
+  padding: 12px 18px;
+  font-size: 9px;
+  color: #6a6b75;
+  border-top: 1px solid #eee;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.lead {
+  margin: 0 0 26px;
+  font-size: 16px;
+  max-width: 600px;
+}
+
+.privacy {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .paper {
+    width: 200px;
+  }
+
+  .paperTop {
+    padding: 14px 14px 12px;
+  }
+
+  .paperTop b {
+    font-size: 16px;
+  }
+
+  .paperList {
+    padding: 12px 14px 0 30px;
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .paperFoot {
+    padding: 8px 14px;
+  }
+
+  .body {
+    text-align: left;
+  }
+}

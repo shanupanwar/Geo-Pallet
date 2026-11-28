@@ -1,0 +1,48 @@
+{
+  "slug": "guide",
+  "label": "Guide download",
+  "submit": "Get the free guide",
+  "success": "Thank you! Your guide is ready to download.",
+  "fields": [
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Full name",
+      "required": true,
+      "width": "half",
+      "autocomplete": "name",
+      "validate": "fullName"
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "Work email",
+      "required": true,
+      "width": "half",
+      "autocomplete": "email"
+    },
+    {
+      "id": "company",
+      "type": "text",
+      "label": "Company name",
+      "required": true,
+      "width": "half",
+      "autocomplete": "organization"
+    },
+    {
+      "id": "role",
+      "type": "select",
+      "label": "Your role",
+      "required": true,
+      "width": "half",
+      "placeholder": "Select your role",
+      "choices": [
+        "Procurement / Purchasing",
+        "Warehouse / Operations",
+        "Logistics / Shipping",
+        "Owner / General manager",
+        "Other"
+      ]
+    }
+  ]
+}

@@ -91,3 +91,6 @@ Paste the new code → Save → **Deploy → Manage deployments** → ✏️ edi
 - Uploads: up to 5 files, 20 MB each, 30 MB together. Files under 10 MB in total are also attached to
   the email; all files are saved in the private Drive folder **Geo Pallet – Website uploads**.
 - To pause the customer confirmation email: Script property `AUTO_REPLY` = `off`.
+- Free guide: people who download the Pallet Buyer's Checklist get an email with a link to it. The link
+  points to the test site's copy; at go-live add Script property `GUIDE_URL` =
+  `https://geopalletltd.com/guides/geo-pallet-pallet-buyers-checklist.pdf`.

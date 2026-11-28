@@ -1,0 +1,156 @@
+<!doctype html>
+<!--
+  Source of the free "Pallet Buyer's Checklist" PDF offered on the homepage.
+  Edit this file, then rebuild the PDF with:  node scripts/build-guide-pdf.mjs
+  (output: public/guides/geo-pallet-pallet-buyers-checklist.pdf)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pallet Buyer's Checklist | Geo Pallet Ltd.</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: Manrope, Arial, sans-serif; color: #23242b; font-size: 10.6pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 8.5in; height: 11in; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  .band { background: #0b0b0f; color: #fff; padding: 0.42in 0.6in 0.38in; border-bottom: 3px solid #c9a86a; }
+  .band img { width: 120px; display: block; margin-bottom: 18px; }
+  .kicker { color: #d2b582; font-size: 8.5pt; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; margin: 0 0 6px; }
+  h1 { font-size: 27pt; line-height: 1.1; margin: 0 0 8px; font-weight: 800; }
+  .lead { color: #c9c9d1; margin: 0; max-width: 6.2in; font-size: 11pt; }
+  .slim { padding: 0.24in 0.6in; display: flex; justify-content: space-between; align-items: center; }
+  .slim img { width: 92px; margin: 0; }
+  .slim span { color: #d2b582; font-size: 8.5pt; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  main { padding: 0.32in 0.6in 0; flex: 1; }
+  h2 { font-size: 13.5pt; margin: 0 0 7px; display: flex; align-items: center; gap: 10px; font-weight: 800; color: #0b0b0f; }
+  h2 b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #c9a86a; color: #0b0b0f; font-size: 10pt; flex: none; }
+  section { margin-bottom: 0.2in; }
+  p { margin: 0 0 6px; }
+  .types { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 18px; margin-top: 6px; }
+  .types div { border-left: 2px solid #c9a86a; padding: 2px 0 2px 10px; }
+  .types strong, li strong { color: #0b0b0f; }
+  ul { margin: 4px 0 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  .note { font-size: 8.8pt; color: #6a6b75; margin-top: 6px; }
+  .check { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 22px; margin-top: 8px; }
+  .check li { display: flex; gap: 10px; align-items: flex-start; margin: 0; }
+  .check li::before { content: ""; flex: none; width: 13px; height: 13px; border: 1.6px solid #c9a86a; border-radius: 3px; margin-top: 3px; }
+  .tip { background: #f6f1e7; border-left: 3px solid #c9a86a; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 4px; }
+  .tip p:last-child { margin: 0; }
+  .cta { background: #0b0b0f; color: #c9c9d1; padding: 0.3in 0.6in; display: flex; justify-content: space-between; gap: 24px; align-items: center; border-top: 3px solid #c9a86a; font-size: 9.6pt; }
+  .cta h3 { color: #fff; font-size: 14pt; margin: 0 0 4px; }
+  .cta p { margin: 0; }
+  .cta .contact { text-align: right; line-height: 1.7; }
+  .cta .contact strong { color: #d2b582; font-size: 12.5pt; }
+  .foot { padding: 0.16in 0.6in 0.22in; font-size: 8.4pt; color: #6a6b75; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <header class="band">
+    <img src="../../public/wp-content/uploads/2024/04/GP-logo-without-tagline-removebg-preview.png" alt="Geo Pallet">
+    <p class="kicker">Free guide for procurement, warehouse &amp; logistics managers</p>
+    <h1>Pallet Buyer's Checklist</h1>
+    <p class="lead">Five questions to answer before you order wooden pallets in British Columbia, so you get the right pallet, at the right price, the first time.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2><b>1</b> Which pallet style fits your operation?</h2>
+      <div class="types">
+        <div><strong>2-way stringer.</strong> Forks enter from two sides. Solid stringers make it strong and economical. Good for one-way shipping and floor storage.</div>
+        <div><strong>4-way (notched stringer).</strong> Forklifts enter from all four sides. More flexible handling, but the notches make it slightly less strong than a 2-way.</div>
+        <div><strong>Block pallet.</strong> Wood blocks instead of stringers, for true 4-way entry. Best for heavy loads, racking and automation. Overkill for light one-way loads.</div>
+        <div><strong>Skid.</strong> No bottom deck, so it sits low and stable. Used for machinery and heavy industrial loads that won't be stacked.</div>
+        <div><strong>Wing pallet.</strong> Deck boards extend past the stringers (single or double wing) to support wider or oversized loads.</div>
+        <div><strong>Custom, crates &amp; cribbing.</strong> Built to your product's size and weight when a standard pallet doesn't fit.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2><b>2</b> What size, and how will the loaded pallet be used?</h2>
+      <ul>
+        <li><strong>Size:</strong> 48″ × 40″ is the most common size in North America. Odd-shaped or oversized products usually need a custom size.</li>
+        <li><strong>Weight:</strong> know the weight of one loaded pallet, and whether it's spread evenly or concentrated (for example, on a machine's feet).</li>
+        <li><strong>Where it sits:</strong> flat on the floor, stacked, or spanning rack beams? A pallet that is fine on the floor may not be strong enough on racking.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><b>3</b> New or recycled?</h2>
+      <ul>
+        <li><strong>New:</strong> consistent quality and any size you need, with a clean look.</li>
+        <li><strong>Recycled Grade A:</strong> repaired to near-new condition with a uniform look. Suits racking and automated systems, at a lower cost than new.</li>
+        <li><strong>Recycled Grade B:</strong> inspected and repaired for safe use, with visible repairs. The lowest cost, ideal for one-way shipping.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="foot"><span>Geo Pallet Ltd. · Surrey &amp; Langley, BC</span><span>geopalletltd.com · Page 1 of 2</span></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <header class="band slim">
+    <img src="../../public/wp-content/uploads/2024/04/GP-logo-without-tagline-removebg-preview.png" alt="Geo Pallet">
+    <span>Pallet Buyer's Checklist</span>
+  </header>
+
+  <main>
+    <section>
+      <h2><b>4</b> Where are the pallets going?</h2>
+      <ul>
+        <li><strong>Staying in Canada:</strong> a heat-treatment stamp is not normally needed.</li>
+        <li><strong>To the continental U.S.:</strong> an exemption covers qualifying Canadian or U.S. wood, but it comes with conditions and paperwork. Heat-treated pallets with the ISPM-15 (HT) stamp avoid questions at the border.</li>
+        <li><strong>Overseas:</strong> pallets must be ISPM-15 heat-treated and stamped.</li>
+        <li>Heat-treated pallets are available new and recycled (Grade A and Grade B).</li>
+      </ul>
+      <p class="note">Rules can change. Confirm current requirements with your customs broker or the Canadian Food Inspection Agency (CFIA).</p>
+    </section>
+
+    <section>
+      <h2><b>5</b> Have these details ready when you ask for a quote</h2>
+      <ul class="check">
+        <li>Pallet style and size</li>
+        <li>Weight of one loaded pallet</li>
+        <li>Floor, stacked or racking storage</li>
+        <li>New, Grade A or Grade B</li>
+        <li>Heat-treated needed? (Yes / No)</li>
+        <li>Quantity, and how often you need them</li>
+        <li>Delivery address and unloading details</li>
+        <li>Date you need them by</li>
+        <li>Drawings or photos (for custom sizes)</li>
+        <li>Who to contact for questions</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><b>+</b> Tip: the cheapest pallet is not always the cheapest</h2>
+      <div class="tip">
+        <p>A low price per pallet can cost more later through broken pallets rejected at receiving, damaged loads, slow handling and last-minute shortages.</p>
+        <p>Compare the <strong>total cost</strong>: price, how long the pallet lasts, and how reliably your supplier delivers. And review your pallet specification every few years. Products and loads change, and you may be paying for more pallet than you need.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="cta">
+    <div>
+      <h3>Get a free pallet quote</h3>
+      <p>New, custom, heat-treated and recycled pallets. Delivery across the Lower Mainland and U.S. border areas.</p>
+    </div>
+    <div class="contact">
+      <strong>604 584 4368</strong><br>
+      sales@geopalletltd.com<br>
+      geopalletltd.com
+    </div>
+  </div>
+  <div class="foot"><span>Surrey: 11180 120 Street · Langley: 8910 256 Street, Unit #1</span><span>Page 2 of 2</span></div>
+</div>
+
+</body>
+</html>

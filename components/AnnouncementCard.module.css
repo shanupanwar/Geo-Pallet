@@ -1,0 +1,152 @@
+/* Announcement corner card: small dark card, thin gold edge, one line of news, one link */
+.card {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 80; /* below the header (and its phone menu) and the phone Call/Quote bar */
+  width: min(340px, calc(100vw - 24px));
+  padding: 18px 46px 18px 20px;
+  border-radius: 12px;
+  background: rgba(14, 14, 19, 0.96);
+  border: 1px solid rgba(210, 181, 130, 0.35);
+  border-left: 3px solid var(--gold);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.card[hidden] {
+  display: none;
+}
+
+.in {
+  opacity: 1;
+  transform: none;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(210, 181, 130, 0.18);
+}
+
+.title {
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.text {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-light);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.link svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.25s ease;
+}
+
+.link:hover svg {
+  transform: translateX(4px);
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.close svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* phones/tablets: sit just above the Call / Get a Quote bar */
+@media (max-width: 1024px) {
+  .card {
+    left: 12px;
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+}
+
+/* phones: a compact card (title + link only) so it doesn't cover the page */
+@media (max-width: 600px) {
+  .card {
+    right: 12px;
+    width: auto;
+    padding: 12px 44px 12px 14px;
+  }
+
+  .label {
+    margin-bottom: 4px;
+    font-size: 10px;
+  }
+
+  .title {
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .text {
+    display: none;
+  }
+
+  .link {
+    font-size: 13px;
+  }
+
+  .close {
+    top: 6px;
+    right: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
