@@ -2,7 +2,7 @@
  * Geo Pallet – website forms receiver (Google Apps Script)
  * =======================================================
  * Receives every form from the website (quote, pallet inquiry forms with drawings, contact,
- * newsletter, free guide download), then:
+ * newsletter), then:
  *   1. checks it again on the server (bots can skip the website's own checks),
  *   2. emails it to you (Reply goes straight to the customer),
  *   3. saves uploaded files to a private Google Drive folder,
@@ -14,8 +14,6 @@
  *   NOTIFY_CC         (optional) extra people to copy, comma-separated
  *   TURNSTILE_SECRET  (optional for testing, required before go-live) Cloudflare Turnstile secret key
  *   AUTO_REPLY        (optional) "off" to stop the customer confirmation email (default: on)
- *   GUIDE_URL         (optional) link to the free guide PDF sent to people who download it
- *                     (default: the test site's copy; set it to the geopalletltd.com address at go-live)
  *
  * One-time setup: see docs/FORMS-SETUP.md. In short: paste this file, add NOTIFY_EMAIL,
  * run "setup" once (approve the permissions), then Deploy → Web app → Execute as: Me,
@@ -38,10 +36,8 @@ const MAX_TOTAL_FILE_MB = 30; // all files together
 const ATTACH_IF_UNDER_MB = 10; // smaller uploads are also attached to the email
 const MAX_PER_EMAIL_PER_HOUR = 3; // same customer email
 const MAX_TOTAL_PER_10_MIN = 40; // whole website, protects your daily Gmail limit
-const DEFAULT_GUIDE_URL = "https://shanupanwar.github.io/Geo-Pallet/guides/geo-pallet-pallet-buyers-checklist.pdf";
 const ALLOWED_FORMS = [
   "Quote request",
-  "Guide download",
   "Contact page",
   "Contact form page",
   "Newsletter sign-up",
@@ -288,11 +284,8 @@ function notifyOwner_(props, form, fields, files, flags, page, email) {
   const name = customerName_(fields) || email;
   const pallet = findValue_(fields, /type of pallets/i);
   const qty = findValue_(fields, /quantity/i);
-  const guide = form === "Guide download";
-  const detail = guide
-    ? [findValue_(fields, /company/i), findValue_(fields, /role/i)].filter(String).join(", ")
-    : [pallet, qty ? "(" + qty + ")" : ""].filter(String).join(" ");
-  const what = /request|sign-up|download/i.test(form) ? form.toLowerCase() : /contact/i.test(form) ? "contact message" : form + " inquiry";
+  const detail = [pallet, qty ? "(" + qty + ")" : ""].filter(String).join(" ");
+  const what = /request|sign-up/i.test(form) ? form.toLowerCase() : /contact/i.test(form) ? "contact message" : form + " inquiry";
   const subject = (flags.length ? "[Check] " : "") + "New " + what + " – " + name + (detail ? " – " + detail : "");
 
   let rows = fields
@@ -344,20 +337,11 @@ function confirmCustomer_(form, fields, email) {
   if (MailApp.getRemainingDailyQuota() < 10) return; // keep the last emails for your own notifications
   const first = (customerName_(fields).split(/\s+/)[0] || "").replace(/[^\p{L}'-]/gu, "");
   const newsletter = form === "Newsletter sign-up";
-  const guide = form === "Guide download";
-  const guideUrl = PropertiesService.getScriptProperties().getProperty("GUIDE_URL") || DEFAULT_GUIDE_URL;
-  const subject = guide
-    ? "Your Pallet Buyer's Checklist from " + BUSINESS_NAME
-    : newsletter ? "You're subscribed to Geo Pallet updates" : "We received your request – " + BUSINESS_NAME;
-  const intro = guide
-    ? "Thanks for downloading our Pallet Buyer's Checklist. Here's your copy to keep. If you have a pallet order coming up, reply to this email or call us and we'll help you pick the right pallet."
-    : newsletter
+  const subject = newsletter ? "You're subscribed to Geo Pallet updates" : "We received your request – " + BUSINESS_NAME;
+  const intro = newsletter
     ? "Thanks for subscribing. We'll send you occasional news and updates from " + BUSINESS_NAME + "."
     : "Thanks for contacting " + BUSINESS_NAME + ". We've received your request and our team will contact you shortly with details.";
-  const button = guide
-    ? '<p><a href="' + esc_(guideUrl) + '" style="display:inline-block;background:#c9a86a;color:#111;padding:12px 20px;border-radius:8px;font-weight:bold;text-decoration:none">Download the checklist (PDF)</a></p>'
-    : "";
-  const summary = newsletter || guide
+  const summary = newsletter
     ? ""
     : '<table style="border-collapse:collapse;margin-top:12px">' +
       fields
@@ -371,7 +355,7 @@ function confirmCustomer_(form, fields, email) {
     subject: subject,
     htmlBody:
       '<div style="font-family:Arial,sans-serif;font-size:14px;max-width:600px;color:#111">' +
-      "<p>Hi" + (first ? " " + esc_(first) : "") + ",</p><p>" + esc_(intro) + "</p>" + button +
+      "<p>Hi" + (first ? " " + esc_(first) : "") + ",</p><p>" + esc_(intro) + "</p>" +
       (summary ? "<p style=\"margin-bottom:0\">Here's a copy of what you sent:</p>" + summary : "") +
       "<p>Need it sooner? Call us at <b>" + BUSINESS_PHONE + "</b>.</p>" +
       "<p>— The " + BUSINESS_NAME + " team</p></div>",

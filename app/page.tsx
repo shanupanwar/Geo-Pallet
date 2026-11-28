@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Eyebrow, Members, QuoteSection, Testimonials } from "@/components/Blocks";
 import AnnouncementCard from "@/components/AnnouncementCard";
-import GuideDownload from "@/components/GuideDownload";
 import HeroVideo from "@/components/HeroVideo";
 import { ReasonCards, ServiceCards, TrustStrip } from "@/components/HomeCards";
 import Icon from "@/components/Icon";
@@ -120,9 +119,6 @@ export default function HomePage() {
 
       {/* 9. Memberships */}
       <Members title="Industry Association Memberships" centered />
-
-      {/* 10. Free guide download (testing): managers leave their details, then download the PDF */}
-      <GuideDownload />
 
       {/* Announcement corner card (testing): slides in once per visitor */}
       <AnnouncementCard />
