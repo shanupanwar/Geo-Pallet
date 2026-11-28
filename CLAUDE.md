@@ -100,11 +100,12 @@ excluded from the sitemap.
 
 ## About page (in progress, section by section) — `app/about/page.tsx`
 
-- Top banner (approved option A): real photo of the Langley facility on the right, fading into the dark
-  page on the left; "About Us" H1, intro line, three facts (2007 / 1,000+ / 2 locations). No button
-  (the header already has Get a Quote).
-- Our Story (`components/StoryScroller.tsx`): smaller 4:3.4 photo that stays in place, thin gold
-  progress bars under it, tighter spacing. Each photo matches its text; for "Inheritance" the owner
+- Top (owner rejected the side-photo banner and the numbers): centred "About Geo Pallet" label, big
+  "About Us" H1 and the one-line tagline only; below it a wide photo of the Langley facility that
+  starts as a rounded card and grows to full width on scroll (`components/ExpandOnScroll.tsx`).
+  No numbers/facts and no button in the top section.
+- Our Story (`components/StoryScroller.tsx`): smaller 4:3.4 photo that stays in place and
+  changes with the text (no progress bars under it — owner said scrolling makes it clear), tighter spacing. Each photo matches its text; for "Inheritance" the owner
   wants a work photo, **not** the illustrated picture of the two men.
 - Photos from the Google profiles: most are social posts with text/logos, so only three clean ones
   were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.

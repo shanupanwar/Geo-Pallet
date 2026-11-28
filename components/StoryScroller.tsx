@@ -38,11 +38,6 @@ export default function StoryScroller({ items }: { items: StoryItem[] }) {
             />
           ))}
         </div>
-        <ol className={styles.storySteps} aria-hidden="true">
-          {items.map((it, i) => (
-            <li key={it.title} className={i === active ? styles.on : ""} />
-          ))}
-        </ol>
       </div>
       <div className={styles.storyText}>
         {items.map((it, i) => (

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow, Members, Stat, Testimonials } from "@/components/Blocks";
+import ExpandOnScroll from "@/components/ExpandOnScroll";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import LiteYouTube from "@/components/LiteYouTube";
@@ -112,12 +113,6 @@ const STORY: StoryItem[] = [
   },
 ];
 
-const HERO_FACTS = [
-  { value: "2007", label: "Founded in BC" },
-  { value: "1,000+", label: "Happy clients" },
-  { value: "2", label: "Locations: Surrey & Langley" },
-];
-
 const BENEFITS = [
   { icon: "/wp-content/uploads/2026/03/icons8-pricing-48.png", title: "Competitive Pricing", text: "We provide reliable pallet solutions that offer long-term value while keeping quality and durability a top priority." },
   { icon: "/wp-content/uploads/2026/03/icons8-example-50-1.png", title: "Tailor-made Strategies", text: "We create custom pallet solutions based on your business needs, instead of offering the same option to everyone." },
@@ -136,15 +131,6 @@ export default function AboutPage() {
   return (
     <>
       <section className={styles.hero} aria-labelledby="about-title">
-        <div className={styles.heroPhoto}>
-          <Image
-            src="/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg"
-            alt="Geo Pallet Ltd. facility in Langley, BC, with new wooden pallets in front"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 62vw"
-          />
-        </div>
         <div className={`container ${styles.heroText}`}>
           <Eyebrow>About Geo Pallet</Eyebrow>
           <h1 id="about-title" className={styles.heroTitle}>About Us</h1>
@@ -152,15 +138,16 @@ export default function AboutPage() {
             We are committed to understanding each client’s vision and consistently delivering beyond expectations through trust &amp;
             clarity.
           </p>
-          <ul className={styles.heroFacts}>
-            {HERO_FACTS.map((f) => (
-              <li key={f.label}>
-                <strong>{f.value}</strong>
-                <span>{f.label}</span>
-              </li>
-            ))}
-          </ul>
         </div>
+        <ExpandOnScroll className={styles.heroPhoto}>
+          <Image
+            src="/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg"
+            alt="Geo Pallet Ltd. facility in Langley, BC, with new wooden pallets in front"
+            fill
+            priority
+            sizes="100vw"
+          />
+        </ExpandOnScroll>
       </section>
 
       <section className="section" aria-label="Our story">
