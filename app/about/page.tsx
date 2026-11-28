@@ -1,6 +1,11 @@
+import {
+  Award, BadgeDollarSign, Eye, Flag, HeartHandshake, Leaf, Mountain, PencilRuler, Target, TrendingUp, type LucideIcon,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Eyebrow, Members, Stat, Testimonials } from "@/components/Blocks";
+import AnchorTiles from "@/components/AnchorTiles";
+import { Eyebrow, Members, PageHero, Testimonials } from "@/components/Blocks";
+import { LineIcon } from "@/components/HomeCards";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import LiteYouTube from "@/components/LiteYouTube";
@@ -112,152 +117,185 @@ const STORY: StoryItem[] = [
   },
 ];
 
-const BENEFITS = [
-  { icon: "/wp-content/uploads/2026/03/icons8-pricing-48.png", title: "Competitive Pricing", text: "We provide reliable pallet solutions that offer long-term value while keeping quality and durability a top priority." },
-  { icon: "/wp-content/uploads/2026/03/icons8-example-50-1.png", title: "Tailor-made Strategies", text: "We create custom pallet solutions based on your business needs, instead of offering the same option to everyone." },
-  { icon: "/wp-content/uploads/2026/03/icons8-good-quality-50-1.png", title: "Highest Quality Production", text: "We build every wooden pallet with care and maintain strict quality checks throughout each step of the production process." },
-  { icon: "/wp-content/uploads/2026/03/icons8-goal-oriented-focus-50-1.png", title: "Customer-centric Focus", text: "We take the time to understand each customer’s needs and work hard to deliver results they can rely on for the long run." },
+const TILES = [
+  { href: "#story", src: "/wp-content/uploads/2026/03/geo-pallet-facility-british-columbia.jpeg", alt: "Geo Pallet Ltd. building in British Columbia", title: "Our Story" },
+  { href: "#logo", src: "/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg", alt: "Geo Pallet sign with maple leaves at the Langley facility", title: "Our Logo" },
+  { href: "#team", src: "/wp-content/uploads/2026/04/geo-pallet-team-measuring-lumber.jpeg", alt: "Geo Pallet team measuring lumber", title: "Our Team" },
+  { href: "#benefits", src: "/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg", alt: "Stacks of new wooden pallets in the Geo Pallet warehouse", title: "Key Benefits" },
+  { href: "#quality", src: "/wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg", alt: "Heat-treatment stamp being printed on a pallet", title: "Quality Policy" },
 ];
 
-const MVG = [
-  { title: "Our Mission", text: "Making shipping easier, more efficient, and cost-effective for every business." },
-  { title: "Our Vision", text: "To be leading wooden pallet provider across North America, recognized for quality and innovation." },
-  { title: "Our Goal", text: "Consistently supplying the best wooden pallets at the greatest value, ensuring customer satisfaction and success." },
+const LOGO_PARTS: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: Leaf, title: "The Maple Leaf", text: "Our Canadian roots and the care we put into our work." },
+  { icon: TrendingUp, title: "The Upward Graph", text: "The steady growth of our company and our customers." },
+  { icon: Mountain, title: "The Three Sisters Mountains", text: "The values we stand by: trust, kindness, and confidence." },
+];
+
+const TEAM_STATS = [
+  { value: "1,000+", label: "Happy clients" },
+  { value: "20+", label: "Years of experience" },
+  { value: "99%", label: "Positive reviews" },
+];
+
+const MVG: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: Target, title: "Our Mission", text: "Making shipping easier, more efficient, and cost-effective for every business." },
+  { icon: Eye, title: "Our Vision", text: "To be the leading wooden pallet provider across North America, recognized for quality and innovation." },
+  { icon: Flag, title: "Our Goal", text: "Consistently supplying the best wooden pallets at the greatest value, ensuring customer satisfaction and success." },
+];
+
+const BENEFITS: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: BadgeDollarSign, title: "Competitive Pricing", text: "Reliable pallet solutions that offer long-term value, with quality and durability as a top priority." },
+  { icon: PencilRuler, title: "Tailor-made Solutions", text: "Custom pallets designed around your business needs, instead of the same option for everyone." },
+  { icon: Award, title: "Highest Quality Production", text: "Every wooden pallet is built with care and checked carefully at each step of production." },
+  { icon: HeartHandshake, title: "Customer-centric Focus", text: "We take the time to understand your needs and deliver results you can rely on for the long run." },
+];
+
+const POLICY = [
+  { title: "Customers come first", text: "Every order is built to meet the standards our customers expect." },
+  { title: "Regular training", text: "Our team keeps learning so the work keeps getting better." },
+  { title: "Careful checks", text: "Pallets are inspected throughout production, not just at the end." },
+  { title: "Always improving", text: "We learn from experience and review our process regularly." },
 ];
 
 export default function AboutPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "About", path: "/about/" }];
   return (
     <>
-      <section className={styles.hero} aria-labelledby="about-title">
-        <div className={styles.heroMedia}>
-          <Image
-            src="/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg"
-            alt="Tall stacks of new wooden pallets inside the Geo Pallet warehouse"
-            fill
-            priority
-            sizes="(max-width: 1600px) 100vw, 1600px"
-          />
-        </div>
-        <div className={`container ${styles.heroText}`}>
-          <p className={styles.pre}>About Geo Pallet</p>
-          <h1 id="about-title" className={styles.heroTitle}>About Us</h1>
-          <p className={styles.heroLead}>
-            We are committed to understanding each client’s vision and consistently delivering beyond expectations through trust &amp;
-            clarity.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="About Us"
+        intro={<p>We are committed to understanding each client’s vision and consistently delivering beyond expectations through trust &amp; clarity.</p>}
+      />
+      <AnchorTiles tiles={TILES} label="Sections on this page" />
 
-      <section className={`section ${styles.storyBand}`} aria-label="Our story">
+      <section className="section" id="story" aria-label="Our story">
         <div className="container">
           <StoryScroller items={STORY} />
         </div>
       </section>
 
-      <section className="section" aria-labelledby="logo-title">
-        <div className="container narrow center reveal">
-          <Eyebrow>You&apos;ve heard our story</Eyebrow>
-          <h2 id="logo-title" className={styles.logoTitle}>Now lets talk about our logo</h2>
-          <p>It might look like a mark on a leaf, but it represents something much deeper</p>
-        </div>
-        <div className={`container split ${styles.logo}`}>
+      {/* Logo: what each part of the logo means, with the video beside it */}
+      <section className="section" id="logo" aria-labelledby="logo-title">
+        <div className={`container ${styles.logoGrid}`}>
           <div className="reveal">
-            <Eyebrow>A Symbol of Canada&apos;s Identity, Growth, &amp; Natural Beauty</Eyebrow>
-            <h3 className={styles.h3}>Logo Rationale</h3>
-            <p>
-              Our logo started with the Maple Leaf to represent our Canadian roots and the care we put into our work. As we grew, we added
-              more elements to tell our story. The upward graph represents growth, while the Three Sisters Mountains reflect the values we
-              stand by: trust, kindness, and confidence. Together, these details show our journey, our progress, and the kind of impact we
-              want to make.
-            </p>
-            <div className="btn-row">
-              <Link href="/geo-pallet-logo/" className="btn">Read More</Link>
-              <a href="https://youtu.be/dc6iyPsnslM" target="_blank" rel="noopener" className="btn btn-ghost">
-                <Icon name="play" /> Watch Video
-              </a>
-            </div>
+            <Eyebrow>Our Logo</Eyebrow>
+            <h2 id="logo-title" className={styles.h2}>The Story Behind Our Logo</h2>
+            <p className={styles.sub}>It might look like a simple mark on a leaf, but every part of it stands for something we believe in.</p>
+            <ul className={styles.logoParts}>
+              {LOGO_PARTS.map((l) => (
+                <li key={l.title}>
+                  <LineIcon icon={l.icon} size="sm" />
+                  <div>
+                    <h3 className={styles.itemTitle}>{l.title}</h3>
+                    <p className={styles.itemText}>{l.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <Link href="/geo-pallet-logo/" className={styles.textLink}>
+              Read the full logo story <Icon name="arrowRight" />
+            </Link>
           </div>
           <LiteYouTube id="dc6iyPsnslM" title="The story behind the Geo Pallet logo" className={styles.video} />
         </div>
       </section>
 
-      <section className="section" aria-labelledby="team-title">
-        <div className={`container ${styles.team}`}>
-          <div className={styles.teamLeft}>
-            <Image
-              src="/wp-content/uploads/2026/05/Updated-team-boss.jpg"
-              alt="Geo Pallet Ltd. team"
-              width={1512}
-              height={921}
-              sizes="(max-width: 1024px) 100vw, 640px"
-              className={styles.teamImg}
-            />
-            <div className={styles.teamStat}>
-              <Stat value="1,000+" label="Happy Clients" />
-            </div>
-          </div>
-          <div className={styles.teamRight}>
-            <div className={`card ${styles.teamCard}`}>
-              <h2 id="team-title" className="h-md">A Company Built on Teamwork</h2>
-              <p>
-                Geo Pallet has a great team culture. The people here are reliable, easy to work with, and take real pride in what they do.
-                Everyone works together with a positive attitude, which makes Geo Pallet a place built on trust, teamwork, and good work every
-                day.
-              </p>
-            </div>
-            <div className={styles.mvg} tabIndex={0} aria-label="Our mission, vision and goal (scroll sideways)">
-              {MVG.map((m) => (
-                <figure key={m.title} className={styles.mvgItem}>
-                  <blockquote>{m.text}</blockquote>
-                  <figcaption>{m.title}</figcaption>
-                </figure>
+      {/* Team: photo + text, then mission / vision / goal in one row */}
+      <section className="section" id="team" aria-labelledby="team-title">
+        <div className={`container ${styles.teamGrid}`}>
+          <Image
+            src="/wp-content/uploads/2026/05/Updated-team-boss.jpg"
+            alt="Geo Pallet Ltd. team"
+            width={1512}
+            height={921}
+            sizes="(max-width: 1024px) 100vw, 600px"
+            className={styles.teamImg}
+          />
+          <div className="reveal">
+            <Eyebrow>Our Team</Eyebrow>
+            <h2 id="team-title" className={styles.h2}>A Company Built on Teamwork</h2>
+            <p className={styles.sub}>
+              Geo Pallet has a great team culture. The people here are reliable, easy to work with, and take real pride in what they do.
+              Everyone works together with a positive attitude, which makes Geo Pallet a place built on trust, teamwork, and good work every
+              day.
+            </p>
+            <ul className={styles.stats}>
+              {TEAM_STATS.map((t) => (
+                <li key={t.label}>
+                  <strong>{t.value}</strong>
+                  <span>{t.label}</span>
+                </li>
               ))}
-            </div>
-            <div className="grid grid-2">
-              <Stat value="20+" label="Years of Experience" />
-              <Stat value="99%" label="Positive Reviews" />
-            </div>
+            </ul>
           </div>
+        </div>
+        <div className="container">
+          <ul className={styles.columns}>
+            {MVG.map((m) => (
+              <li key={m.title} className="reveal">
+                <LineIcon icon={m.icon} size="sm" />
+                <h3 className={styles.itemTitle}>{m.title}</h3>
+                <p className={styles.itemText}>{m.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="benefits-title">
-        <div className="container narrow center reveal">
-          <Eyebrow>Driven by Innovation</Eyebrow>
-          <h2 id="benefits-title" className="h-md">Key Benefits</h2>
-          <p>
-            Businesses move quickly, and having the right pallet solution makes a real difference. At Geo Pallet, we build custom wooden
-            pallets that fit what each customer needs. We focus on quality, practical ideas, and service people can count on. When you work
-            with us, you get more than pallets. You get a team that wants to help your business run smoothly and grow.
-          </p>
+      {/* Key benefits: centred heading, four numbered columns */}
+      <section className="section" id="benefits" aria-labelledby="benefits-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Driven by Innovation</Eyebrow>
+            <h2 id="benefits-title" className={styles.h2}>Key Benefits</h2>
+            <p className={styles.sub}>
+              Businesses move quickly, and the right pallet makes a real difference. When you work with us, you get more than pallets: you
+              get a team that helps your business run smoothly and grow.
+            </p>
+          </header>
+          <ol className={`${styles.columns} ${styles.four}`}>
+            {BENEFITS.map((b, i) => (
+              <li key={b.title} className="reveal">
+                <div className={styles.colHead}>
+                  <LineIcon icon={b.icon} size="sm" />
+                  <span className={styles.no} aria-hidden="true">0{i + 1}</span>
+                </div>
+                <h3 className={styles.itemTitle}>{b.title}</h3>
+                <p className={styles.itemText}>{b.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ol className={`container ${styles.benefits}`}>
-          {BENEFITS.map((b, i) => (
-            <li key={b.title} className={`card card-dashed reveal ${styles.benefit}`}>
-              <Image src={b.icon} alt="" width={50} height={50} />
-              <h3>{b.title}</h3>
-              <p>{b.text}</p>
-              {i < BENEFITS.length - 1 ? <Icon name="arrowRight" className={styles.benefitArrow} /> : null}
-            </li>
-          ))}
-        </ol>
       </section>
 
       <Testimonials intro="Our customers push us to keep getting better. We regularly review our process to make sure we’re doing things properly and giving customers the quality products and service they need." />
-      <Members />
 
-      <section className={styles.policy} aria-labelledby="policy-title">
-        <div className="container reveal">
-          <h2 id="policy-title" className={styles.policyTitle}>Business Quality Policy</h2>
-          <p>
-            Our customers are at the center of everything we do. We care about delivering quality work and making sure every order meets the
-            standards our customers expect. Our team works hard to keep improving through regular training, careful checks, and learning
-            from experience so we can continue providing reliable products and service people can trust.
-          </p>
-          <Link href="/contact-geo-pallet/" className="btn">Talk to us</Link>
+      {/* Quality policy: statement and button on the left, four commitments on the right */}
+      <section className="section" id="quality" aria-labelledby="policy-title">
+        <div className={`container ${styles.policy}`}>
+          <div className="reveal">
+            <Eyebrow>Our Commitment</Eyebrow>
+            <h2 id="policy-title" className={styles.h2}>Business Quality Policy</h2>
+            <p className={styles.sub}>
+              Our customers are at the center of everything we do. We care about delivering quality work and making sure every order meets
+              the standards our customers expect.
+            </p>
+            <Link href="/contact-geo-pallet/" className="btn">Talk to Us</Link>
+          </div>
+          <ul className={styles.policyList}>
+            {POLICY.map((p) => (
+              <li key={p.title} className="reveal">
+                <Icon name="circleCheck" className={styles.check} />
+                <div>
+                  <h3 className={styles.itemTitle}>{p.title}</h3>
+                  <p className={styles.itemText}>{p.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
+
+      <Members title="Industry Association Memberships" centered />
 
       <JsonLd
         data={[

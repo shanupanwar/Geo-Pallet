@@ -100,18 +100,23 @@ excluded from the sitemap.
 
 ## About page (in progress, section by section) — `app/about/page.tsx`
 
-- Top: built **exactly like the homepage hero** (owner wants the same theme everywhere): wide photo
-  at the top where the homepage video is (warehouse pallet stacks, same size/ratio), then centred gold
-  "About Geo Pallet" label, "About Us" H1 and the one-line tagline. No numbers, no button.
-  Rejected earlier: photo fading in from the side with numbers; photo that grows on scroll ("tacky").
-- Sections alternate black / charcoal band (#0b0c11, hairline borders) like the homepage; Our Story
-  is the first charcoal band. Apply the same to later sections when they're redone.
+- Top: **same as the Services and Products pages** — `PageHero` ("About Us" + tagline) and a row of
+  `AnchorTiles` photo tiles jumping to #story, #logo, #team, #benefits, #quality. No numbers, no button.
+  Rejected earlier: side-fading photo banner with numbers; photo growing on scroll ("tacky"); homepage-
+  style wide photo with centred text and black/charcoal bands ("not working").
+- Logo: text left (three meanings with line icons and thin dividers, "Read the full logo story →"
+  link), video right. Removed the "You've heard our story" intro and the duplicate Watch Video button.
+- Team: photo + text with 3 gold numbers, then Mission / Vision / Goal in three columns with thin dividers.
+- Key Benefits: centred heading, four numbered columns with line icons (like homepage "Why choose us").
+- Testimonials unchanged (owner likes them). Quality Policy: statement + "Talk to Us" left, four
+  commitments with gold checks right, framed by thin gold lines (old grey box removed).
+- Associations: `<Members title="Industry Association Memberships" centered />`, same as homepage.
 - Our Story (`components/StoryScroller.tsx`): smaller 4:3.4 photo that stays in place and
   changes with the text (no progress bars under it — owner said scrolling makes it clear), tighter spacing. Each photo matches its text; for "Inheritance" the owner
   wants a work photo, **not** the illustrated picture of the two men.
 - Photos from the Google profiles: most are social posts with text/logos, so only three clean ones
   were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.
-- Next: the remaining sections (logo, team, benefits, policy), one at a time.
+- Waiting for owner feedback on the full redesign (2026-11-29).
 
 ## Forms
 
