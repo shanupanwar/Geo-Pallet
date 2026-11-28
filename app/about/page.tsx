@@ -166,28 +166,32 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Logo and its video together in one section */}
+      {/* 3. Logo: heading on top; below it the video and the three parts side by side, same height */}
       <section className={styles.block} id="logo" aria-labelledby="logo-title">
-        <div className={`container ${styles.logoGrid}`}>
-          <LiteYouTube id="dc6iyPsnslM" title="The story behind the Geo Pallet logo" className={styles.video} />
-          <div className="reveal">
+        <div className="container">
+          <header className={`${styles.headerLeft} reveal`}>
             <Eyebrow>Our Logo</Eyebrow>
             <h2 id="logo-title" className={styles.h2}>The Story Behind Our Logo</h2>
             <p className={styles.sub}>It might look like a simple mark on a leaf, but every part of it stands for something we believe in.</p>
-            <ol className={styles.logoParts}>
-              {LOGO_PARTS.map((l, i) => (
-                <li key={l.title}>
-                  <span className={styles.no} aria-hidden="true">0{i + 1}</span>
-                  <div>
-                    <h3 className={styles.itemTitle}>{l.title}</h3>
-                    <p className={styles.itemText}>{l.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <Link href="/geo-pallet-logo/" className={styles.textLink}>
-              Read the full logo story <Icon name="arrowRight" />
-            </Link>
+          </header>
+          <div className={styles.logoGrid}>
+            <LiteYouTube id="dc6iyPsnslM" title="The story behind the Geo Pallet logo" className={styles.video} />
+            <div className={styles.logoSide}>
+              <ol className={styles.logoParts}>
+                {LOGO_PARTS.map((l, i) => (
+                  <li key={l.title}>
+                    <span className={styles.no} aria-hidden="true">0{i + 1}</span>
+                    <div>
+                      <h3 className={styles.itemTitle}>{l.title}</h3>
+                      <p className={styles.itemText}>{l.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <Link href="/geo-pallet-logo/" className={styles.textLink}>
+                Read the full logo story <Icon name="arrowRight" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

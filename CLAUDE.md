@@ -111,20 +111,24 @@ excluded from the sitemap.
   darkened only on the left third (evenly on phones), "About Geo Pallet" label, "About Us" H1, tagline, short gold line. No numbers/buttons.
   Rejected: side-fading photo + numbers; photo growing on scroll; homepage-style wide photo with
   charcoal bands; Services-style title + photo tiles; split text-left/rounded-photo-right.
-- Our Story (`components/StoryTabs.tsx`): one compact block — numbered milestone buttons (01 The
-  Need … 05 Our Answer); plays by itself every 7 s (gold bar fills under the current one, photo fades
-  and slowly zooms, text slides up); pauses on hover/focus/off-screen; still for reduced motion. All text stays in
-  the page for Google. Rejected: tall timeline, sticky scrolling photo.
+- Our Story (`components/StoryTabs.tsx`): sliding carousel — each slide is photo + text and the
+  **whole slide moves sideways** every 7 s (owner: no zoom/fade on the photo alone). Numbered
+  milestone buttons (01 The Need … 05 Our Answer, current one has a soft gold-tint background) and
+  ← → arrow buttons; pauses on hover/focus/off-screen; no auto-play for reduced motion.
+  Rejected: tall timeline, sticky scrolling photo, photo-only fade/zoom.
   For "Inheritance" use a work photo, **not** the illustrated picture of the two men.
-- Logo: **one section** with the video on the left (wide: ~1.75 : 1 columns) and a compact heading +
-  three numbered parts + "Read the full logo story →" on the right. Owner said logo and video are the same thing: never split them.
-- Team: centred heading + text, wide rounded photo, then three Mission / Vision / Goal cards (gold top
-  line) overlapping the photo's lower edge; stacked under the photo on phones.
+- Logo: **one section** — heading + one-line intro on top; below, video (left, ~1.7 : 1) and the three
+  numbered parts + "Read the full logo story →" (right) stretched to exactly the video's height. Owner said logo and video are the same thing: never split them.
+- Team: centred heading + text, wide rounded photo, then three Mission / Vision / Goal cards (thin
+  neutral border) overlapping the photo's lower edge; stacked under the photo on phones.
+  The stray word "Text" on the owners' illustration (blue shirt sleeve) was painted out (2026-11-29).
+- **No gold lines on the About page** except the Associations divider and the line above the footer
+  (owner, 2026-11-29). Gold is fine for text, numbers and buttons.
 - Quality Policy: statement + "Get a Quote" button (the page's one action) left, four commitments
-  with gold checks right, framed by thin gold lines. Then `<Members ... centered />` as on homepage.
+  with gold checks right (no frame lines). Then `<Members ... centered />` as on homepage.
 - Photos from the Google profiles: most are social posts with text/logos, so only three clean ones
   were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.
-- Waiting for owner feedback on the shorter page (2026-11-29).
+- Waiting: owner will send a link with better photos for the top of the page (2026-11-29).
 
 ## Forms
 
