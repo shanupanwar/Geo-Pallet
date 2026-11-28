@@ -192,7 +192,7 @@ export function QuoteSection({ title = "Let’s Get Moving" }: { title?: string 
           </span>
         </p>
         <div className={styles.quoteForm}>
-          <QuoteForm />
+          <QuoteForm freeGuide />
         </div>
       </div>
     </section>

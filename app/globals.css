@@ -520,6 +520,24 @@ p {
   max-width: 460px;
 }
 
+/* homepage quote form: small "free checklist" thank-you link under the main button (a link, not a second button) */
+.quote-next .quote-gift {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.quote-gift a {
+  color: var(--gold-light);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(210, 181, 130, 0.4);
+  text-underline-offset: 4px;
+}
+
+.quote-gift a:hover {
+  text-decoration-color: currentColor;
+}
+
 /* Pages with the phone Call / Get a Quote bar: keep the footer's last line clear of it */
 @media (max-width: 1024px) {
   body:has(nav[aria-label="Quick contact"]) footer {
