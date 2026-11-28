@@ -98,6 +98,18 @@ Footer: three aligned columns (brand + social, contact info, newsletter); bottom
 "Announcements & Updates" and "Site Map". `/announcements/` is a placeholder page, noindex and
 excluded from the sitemap.
 
+## About page (in progress, section by section) — `app/about/page.tsx`
+
+- Top banner (approved option A): real photo of the Langley facility on the right, fading into the dark
+  page on the left; "About Us" H1, intro line, three facts (2007 / 1,000+ / 2 locations). No button
+  (the header already has Get a Quote).
+- Our Story (`components/StoryScroller.tsx`): smaller 4:3.4 photo that stays in place, thin gold
+  progress bars under it, tighter spacing. Each photo matches its text; for "Inheritance" the owner
+  wants a work photo, **not** the illustrated picture of the two men.
+- Photos from the Google profiles: most are social posts with text/logos, so only three clean ones
+  were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.
+- Next: the remaining sections (logo, team, benefits, policy), one at a time.
+
 ## Forms
 
 - `components/SchemaForm.tsx` renders forms from JSON in `content/forms/*.json` (show/hide rules,

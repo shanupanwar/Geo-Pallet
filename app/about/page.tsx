@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Eyebrow, Members, PageHero, Stat, Testimonials } from "@/components/Blocks";
+import { Eyebrow, Members, Stat, Testimonials } from "@/components/Blocks";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import LiteYouTube from "@/components/LiteYouTube";
@@ -24,6 +24,7 @@ const STORY: StoryItem[] = [
     title: "Why Geo Pallet Began",
     lead: "Built to Meet a Need in B.C.",
     image: "/wp-content/uploads/2026/03/geo-pallet-facility-british-columbia.jpeg",
+    imageAlt: "Geo Pallet Ltd. building with its maple leaf sign in British Columbia",
     body: (
       <p>
         Geo Pallet Ltd. was created to solve a common challenge across British Columbia: businesses needed strong, reliable, custom
@@ -36,6 +37,7 @@ const STORY: StoryItem[] = [
     title: "Founding of Geo Pallet Ltd. (2007)",
     lead: "Founded by Industry Leaders",
     image: "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun.jpeg",
+    imageAlt: "Geo Pallet worker building a wooden pallet with a nail gun",
     body: (
       <>
         <p>
@@ -53,7 +55,8 @@ const STORY: StoryItem[] = [
     icon: "warehouse",
     title: "Building the Foundation",
     lead: "How We Built Trust and Strengthened Operations",
-    image: "/wp-content/uploads/2026/04/geo-pallet-lumber-yard.jpeg",
+    image: "/wp-content/uploads/2026/11/pallet-lumber-stack-langley-yard.jpeg",
+    imageAlt: "Stacks of pallet lumber in the Geo Pallet yard in Langley",
     body: (
       <>
         <p>With years of experience behind them, the founders grew Geo Pallet through:</p>
@@ -70,6 +73,7 @@ const STORY: StoryItem[] = [
     title: "Inheritance and Active Involvement",
     lead: "Continuing the Legacy Leading Today",
     image: "/wp-content/uploads/2026/04/geo-pallet-team-measuring-lumber.jpeg",
+    imageAlt: "Geo Pallet team measuring lumber in the shop",
     body: (
       <>
         <p>
@@ -88,7 +92,8 @@ const STORY: StoryItem[] = [
     icon: "sortUp",
     title: "The Gaps We Solved",
     lead: "From Industry Gaps to Engineered Solutions",
-    image: "/wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg",
+    image: "/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg",
+    imageAlt: "Stack of custom-size wooden pallets marked with their sizes at Geo Pallet in Surrey",
     body: (
       <>
         <p>Geo Pallet was built to address real, everyday challenges businesses faced:</p>
@@ -105,6 +110,12 @@ const STORY: StoryItem[] = [
       </>
     ),
   },
+];
+
+const HERO_FACTS = [
+  { value: "2007", label: "Founded in BC" },
+  { value: "1,000+", label: "Happy clients" },
+  { value: "2", label: "Locations: Surrey & Langley" },
 ];
 
 const BENEFITS = [
@@ -124,10 +135,33 @@ export default function AboutPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "About", path: "/about/" }];
   return (
     <>
-      <PageHero
-        title="About Us"
-        intro={<p>We are committed to understanding each client’s vision and consistently delivering beyond expectations through trust &amp; clarity.</p>}
-      />
+      <section className={styles.hero} aria-labelledby="about-title">
+        <div className={styles.heroPhoto}>
+          <Image
+            src="/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg"
+            alt="Geo Pallet Ltd. facility in Langley, BC, with new wooden pallets in front"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 62vw"
+          />
+        </div>
+        <div className={`container ${styles.heroText}`}>
+          <Eyebrow>About Geo Pallet</Eyebrow>
+          <h1 id="about-title" className={styles.heroTitle}>About Us</h1>
+          <p className={styles.heroLead}>
+            We are committed to understanding each client’s vision and consistently delivering beyond expectations through trust &amp;
+            clarity.
+          </p>
+          <ul className={styles.heroFacts}>
+            {HERO_FACTS.map((f) => (
+              <li key={f.label}>
+                <strong>{f.value}</strong>
+                <span>{f.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="section" aria-label="Our story">
         <div className="container">
