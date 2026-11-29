@@ -192,9 +192,10 @@ information only** (no invented specs such as load capacities). About page work 
 - **Products page order (owner, 2026-11-30):** cards → **Our wood** → "You have the load" CTA.
   **At a glance was removed** (owner: it repeated the quick facts card in each opened product); its data
   (`GLANCE` in the page) now only feeds those cards. **Good to know was removed** too (it repeated the Contact
-  FAQs); its best answers + "What wood do you build with?" live in `content/data/faq.ts`. **Our wood** (slim,
-  owner's pick A) = one row of 4 woods (SPF, Hem-Fir, Douglas fir, hardwood) with real wood-grain swatches
-  (pallet-wood texture tinted per wood) + one "Lumber" line (Mill Run · Standard graded · Heat-treated).
+  FAQs); its best answers + "What wood do you build with?" live in `content/data/faq.ts`. **Our wood** (Products page
+  only; owner's pick A "wood sample boards") = 4 boards of real grain (pallet-wood texture tinted per wood)
+  with the name printed on the wood, a short use and a gold 4-bar duty scale (SPF light → hardwood heaviest),
+  lift on hover; 2 per row on phones; then one "Lumber" line (Mill Run · Standard graded · Heat-treated).
 - **Opened product box (owner's pick A, 2026-11-30), every product:** title + close button in one row; below,
   text (+ custom note) left and a **quick facts card** right (Size, Forklift entry, Best for, Heat treated —
   from `GLANCE` via `facts`) with a full-width Order Now under the facts. Card stacks under text ≤900px.

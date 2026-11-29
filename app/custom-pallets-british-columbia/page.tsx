@@ -376,13 +376,13 @@ const GLANCE: { group: string; rows: FactRow[] }[] = [
 const FACTS = new Map(GLANCE.flatMap((g) => g.rows).map((r) => [r.id, { size: r.size, entry: r.entry, best: r.best, export: r.export }]));
 const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id) }));
 
-/** "Our wood": the wood types and lumber quality we build with (owner's answers, 2026-11-30). `tint` colours
- *  the wood-grain swatch so each wood shows its own natural shade. */
+/** "Our wood": the wood types and lumber quality we build with (owner's answers, 2026-11-30). Each shows as a
+ *  wood sample: `tint` colours the real grain, `ink` is the name colour on it, `duty` = 1 (light) to 4 (heaviest). */
 const WOODS = [
-  { name: "SPF", full: "Spruce-pine-fir", use: "Light and strong, for everyday pallets", tint: "#f0c48c" },
-  { name: "Hem-Fir", full: "Hemlock-fir", use: "Stiffer, for heavier loads", tint: "#e2ad72" },
-  { name: "Douglas fir", full: "BC softwood", use: "Very strong, for heavy-duty pallets, skids and cribbing", tint: "#cf8f55" },
-  { name: "Hardwood", full: "Oak, maple and similar", use: "Dense, for the heaviest loads and cribbing", tint: "#a96c3d" },
+  { name: "SPF", full: "Spruce-pine-fir", use: "Light and strong, for everyday pallets", tint: "#f0c48c", ink: "#3a240d", duty: 1 },
+  { name: "Hem-Fir", full: "Hemlock-fir", use: "Stiffer, for heavier loads", tint: "#e2ad72", ink: "#3a240d", duty: 2 },
+  { name: "Douglas fir", full: "BC softwood", use: "Very strong, for heavy-duty pallets, skids and cribbing", tint: "#cf8f55", ink: "#2e1a08", duty: 3 },
+  { name: "Hardwood", full: "Oak, maple and similar", use: "Dense, for the heaviest loads and cribbing", tint: "#a96c3d", ink: "#fff4e3", duty: 4 },
 ];
 const LUMBER = ["Mill Run", "Standard graded lumber", "Heat-treated for export (ISPM 15)"];
 const GRAIN = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/pallet-wood` + ".jpg";
@@ -414,12 +414,20 @@ export default function ProductsPage() {
           <ul className={styles.woods}>
             {WOODS.map((w) => (
               <li key={w.name} className="reveal">
-                <span className={styles.swatch} style={{ backgroundColor: w.tint, backgroundImage: `url(${GRAIN})` }} aria-hidden="true" />
-                <span>
+                <div className={styles.sample} style={{ backgroundColor: w.tint, backgroundImage: `url(${GRAIN})`, color: w.ink }}>
                   <strong>{w.name}</strong>
-                  <span className={styles.woodFull}>{w.full}</span>
-                  <span className={styles.woodUse}>{w.use}</span>
-                </span>
+                  <span>{w.full}</span>
+                </div>
+                <p className={styles.woodUse}>{w.use}</p>
+                <p className={styles.duty}>
+                  <span className={styles.bars} aria-hidden="true">
+                    {[1, 2, 3, 4].map((n) => (
+                      <i key={n} className={n <= w.duty ? styles.barOn : undefined} />
+                    ))}
+                  </span>
+                  <span className="sr-only">Duty: {w.duty} of 4, from light to heaviest</span>
+                  <span aria-hidden="true">{["Light duty", "Medium duty", "Heavy duty", "Heaviest duty"][w.duty - 1]}</span>
+                </p>
               </li>
             ))}
           </ul>
