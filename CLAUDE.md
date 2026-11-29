@@ -158,11 +158,52 @@ information only** (no invented specs such as load capacities). About page work 
   notes, size lines drawn, pallet breaks into 24 pieces that scatter inside the frame and reassemble
   with nails, 5 pallets drop on a stack, zoom in while the HT stamp slams down, scanner sweep + checks +
   blue QC sheet "Approved". ~6 s per step.
+- **Owner changes (2026-11-30):** header Products menu grouped into **Pallets / Cribbing / Crates** (also
+  in the phone menu). Product row: still slides by itself, plus ← → arrows on the right and mouse/touch
+  drag (a drag never opens a card). Opened product shows only "Order Now" (**no "Read more"**). 3D steps:
+  pallet **straight / square to the screen** (no tilt), drawn smaller; size labels plain text in words
+  ("48 in", "Length: 2 ft to 30 ft"), no box, set off their lines; **real slim nails** (`components/nail.ts`,
+  shared with the homepage; pallet nails always vertical); Storage = 3 copies settle exactly on the pallet
+  (stack of 4 on the floor, 2 for crate/cribbing), then lift away; stamp ~10% of pallet length on the
+  biggest **outside side board** (right side or front), camera swings round to it.
+  Export script now straightens tilt on all axes, splits joined meshes into boards ("separate by loose
+  parts") and takes a texture size argument (all models exported at 2048 for sharper wood):
+  `Blender -b file.blend --python scripts/blender/export-pallet-glb.py -- out.glb 2048`. MODEL_VERSION "2026-11-30d".
+  **Wood look:** `components/wood.ts` (`dressWood`, used by both 3D scenes) replaces the model's one stretched
+  picture with real pine grain per board — `public/textures/pallet-wood.jpg` (owner's Pexels pine photo
+  `pexels-fwstudio-33348-172277.jpg`, made grain-only and light with sharp), grain along each board, own
+  pine shade per board; recycled Grade A/B keep their own model texture. Size lines sit well off the pallet
+  (front line +24 %, side line +20 %) so "40 in" never touches the wood.
+  **Step 5 is "Heat Treatment & Certification"** (owner's pick from 4 options, 2026-11-30; was "Customization",
+  then "ISPM 15 Marking" which the owner found not professional enough).
+  Official name: ISPM 15 mark (informally "wheat stamp"; CFIA Heat Treated Wood program). Step-5 text follows
+  the site's own process: pre-heat-treated lumber from certified mills, mark applied after assembly. The mark
+  graphic reads HT · GEO PALLET · ISPM 15 (a real mark also has the IPPC symbol and CA + CFIA facility number —
+  only add if the owner gives their number). Mark must be fully visible (raycast check) and the close-up is
+  sized to the mark. Nails are never longer than the wood they go into (no points poking out, e.g. crates).
+  Nail heads sit **on** the board face, true to size (~0.3 % of pallet length, galvanised grey, nearly flush;
+  owner found bigger white heads unprofessional) so nails show after
+  manufacturing too (storage stack copies include them; owner asked, 2026-11-30). Mark close-up looks from
+  24° above on pallets (nail heads visible next to the mark), straight-on (12°) for crates/cribbing.
+  Crate + cribbing show Length, Width **and Height** (`sizes.c`; upright line at the front-left corner).
+  Models whose long side runs front-to-back are turned so it faces the viewer. Storage: **crates and cribbing
+  are never stacked** (owner) — a second one is set down beside the first on the floor; pallets stack 4 high.
+  If no side face fits the mark (cribbing), it goes on the widest top piece and the camera looks down.
+- **At a glance + Good to know (owner's picks, 2026-11-30):** At a glance = spec table, one row per product
+  grouped Pallets / Cribbing / Crates (same as the menu), columns Common size · Forklift entry · Best for ·
+  Heat treated (ISPM 15); product names jump to that product; rows turn into small cards on phones. Only facts
+  the site already states (no load ratings). Good to know = 4 open Q&As with full answers, no blog links
+  (ISPM 15 incl. Canada–U.S. exemption, new vs Grade A/B, sizes, what we need for a quote + delivery area),
+  also FAQPage JSON-LD. Thin dividers, no boxes.
+- **Custom Crate** added (menu Crates → Wooden Crate, Custom Crate; card row, table, site map, own text +
+  six steps, id `customcrate`). Owner will send its own picture / Blender file: **until then it uses the
+  wooden crate's card picture and 3D model** — swap `card`/`model` in the page when the files arrive.
+- Owner dropped the idea of showing only pallet cards first (2026-11-30): all cards stay in the row.
 - **Six steps are now a real scroll-driven 3D sequence (2026-11-30)**, like the reference (which loads
   one `palette.glb`). Owner's Blender files: `~/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`
   (.blend1 = backups). Blender 5.3.0 installed in `~/Applications/Blender.app` (owner asked).
   Export with `scripts/blender/export-pallet-glb.py` (removes ground planes/hidden objects/stray nails,
-  straightens crooked pallets, shrinks textures to 1024 JPEG) → `public/models/*.glb` (0.1–3.2 MB each):
+  straightens crooked pallets, splits joined boards, shrinks textures to the given size as JPEG) → `public/models/*.glb` (0.1–3.2 MB each):
   2 way → two-way-pallet, 4 way → four-way-pallet, skid → wooden-skid, wing pallet → wing-pallet,
   Regular Standard block pallet → block-pallet, Custom Pallet → custom-pallet, Crate → wooden-crate,
   Cribbing → wood-cribbing, Grade A/B Pallet → grade-a/grade-b-recycled-pallet. Bump `MODEL_VERSION`

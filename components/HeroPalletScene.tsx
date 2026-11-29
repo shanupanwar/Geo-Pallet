@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { nailGeometry, steelMaterial } from "./nail";
+import { dressWood } from "./wood";
 
 /**
  * Homepage hero pallet (three.js), driven by `p` (0 → 1 while the hero scrolls past):
@@ -22,14 +23,6 @@ export type LayerPoints = Partial<Record<LayerKey, Pt>> & {
   dims: { a: Pt; b: Pt; show: number };
 };
 const ORDER: LayerKey[] = ["bottom", "blocks", "stringers", "cross", "deck", "nails"];
-
-/** A real-looking nail along +Y: flat head on top, round shank, sharp point. Length 1. */
-function nailGeometry() {
-  const head = new THREE.CylinderGeometry(0.055, 0.055, 0.02, 16).translate(0, 0.99, 0);
-  const shank = new THREE.CylinderGeometry(0.018, 0.018, 0.88, 8).translate(0, 0.54, 0);
-  const point = new THREE.ConeGeometry(0.018, 0.1, 8).rotateX(Math.PI).translate(0, 0.05, 0);
-  return mergeGeometries([head.toNonIndexed(), shank.toNonIndexed(), point.toNonIndexed()])!;
-}
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (v: number) => {
@@ -190,6 +183,11 @@ export default function HeroPalletScene({ model, p, className, onLayers }: { mod
       });
       meshes.forEach((m) => pallet.attach(m));
       pallet.updateMatrixWorld(true);
+      dressWood(
+        meshes.filter((m) => !/^cylinder/i.test(m.name)),
+        renderer,
+        () => alive && render(latest.current),
+      );
       box.setFromObject(pallet);
       box.getSize(size);
       radius = Math.sqrt(size.x * size.x + size.z * size.z) / 2 + size.y * 0.3;
@@ -230,7 +228,7 @@ export default function HeroPalletScene({ model, p, className, onLayers }: { mod
       liftTop = (lift.nails ?? lift.deck ?? H) + H;
 
       const nailGeo = nailGeometry();
-      const steel = new THREE.MeshStandardMaterial({ color: 0xdfe2e6, metalness: 0.35, roughness: 0.38 });
+      const steel = steelMaterial();
       const sums: Partial<Record<LayerKey, { y: number; n: number }>> = {};
       info.forEach((i, n) => {
         const layer = layerOf(i);

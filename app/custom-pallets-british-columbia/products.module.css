@@ -47,8 +47,6 @@
 /* Comparison table */
 .tableWrap {
   overflow-x: auto;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
 }
 
 .table {
@@ -94,6 +92,181 @@
 
 .table tbody td {
   color: var(--muted);
+}
+
+/* At a glance: spec table (one row per product, grouped like the Products menu) */
+.spec {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.spec th,
+.spec td {
+  padding: 16px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.spec thead th {
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(210, 181, 130, 0.35);
+}
+
+.spec tbody th {
+  width: 22%;
+  font-weight: 700;
+}
+
+.spec tbody th a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.spec tbody th a:hover {
+  color: var(--gold-light);
+}
+
+.spec td {
+  color: var(--muted);
+}
+
+.spec .specGroup th {
+  padding: 26px 18px 10px;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.spec tbody tr:not(.specGroup):hover th,
+.spec tbody tr:not(.specGroup):hover td {
+  background: rgba(210, 181, 130, 0.05);
+}
+
+/* Good to know: question on the left, full answer on the right, thin lines between */
+.faq {
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.faqRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  gap: 32px;
+  padding: 30px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.faqRow dt {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.faqRow dd {
+  margin: 0;
+}
+
+.faqRow ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.faqRow li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.faqRow li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 8px;
+  height: 1px;
+  background: var(--gold);
+}
+
+@media (max-width: 760px) {
+  /* each product becomes a small card: name on top, facts as label / value lines */
+  .spec thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .spec,
+  .spec tbody,
+  .spec tr,
+  .spec th,
+  .spec td {
+    display: block;
+    width: 100%;
+  }
+
+  .spec tbody tr:not(.specGroup) {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .spec tbody th,
+  .spec td {
+    padding: 4px 0;
+    border: 0;
+  }
+
+  .spec tbody th {
+    width: 100%;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .spec td {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .spec td::before {
+    content: attr(data-label);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    letter-spacing: 0.4px;
+  }
+
+  .spec .specGroup th {
+    padding: 22px 0 6px;
+  }
+
+  .faqRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 24px 0;
+  }
+
+  .faqRow dt {
+    font-size: 18px;
+  }
 }
 
 /* Good to know: three numbered notes */

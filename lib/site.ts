@@ -90,7 +90,7 @@ export const NAV: NavItem[] = [
     href: P,
     children: [
       {
-        label: "Pallet Types",
+        label: "Pallets",
         items: [
           { label: "2-way Pallet", href: `${P}#twoway` },
           { label: "4-way Pallet", href: `${P}#4way` },
@@ -98,12 +98,18 @@ export const NAV: NavItem[] = [
           { label: "Wing Pallet", href: `${P}#wing` },
           { label: "Block Pallet", href: `${P}#block` },
           { label: "Custom Pallet", href: `${P}#custom` },
-          { label: "Wood Cribbing", href: `${P}#crib` },
           { label: "Grade-A Pallet", href: `${P}#grade1` },
           { label: "Grade-B Pallet", href: `${P}#grade2` },
         ],
       },
-      { label: "Crate Types", items: [{ label: "Wooden Crate", href: `${P}#Crates` }] },
+      { label: "Cribbing", items: [{ label: "Wood Cribbing", href: `${P}#crib` }] },
+      {
+        label: "Crates",
+        items: [
+          { label: "Wooden Crate", href: `${P}#Crates` },
+          { label: "Custom Crate", href: `${P}#customcrate` },
+        ],
+      },
     ],
   },
   { label: "Services", href: "/pallet-supplier-british-columbia/" },

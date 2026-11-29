@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { nailGeometry, steelMaterial } from "./nail";
+import { dressWood } from "./wood";
 
 /**
  * The six steps for one product as a real 3D sequence, driven by `t` (0 → 6 while the visitor
@@ -11,13 +13,13 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
  *  0–1 Consulting      the pallet floats apart as white outlines
  *  1–2 Planning        measurement lines on the floor (labels are placed by the parent)
  *  2–3 Manufacturing   the outlines turn into wood, the pieces close together, nails drop in
- *  3–4 Storage         a stack of the same pallet builds up behind it
- *  4–5 Customization   the camera moves in on the side of the pallet as the HT stamp is burned in
+ *  3–4 Storage         three more of the same pallet settle onto it (a stack of four on the floor);
+ *                      crates and cribbing get a second one set down beside it instead
+ *  4–5 Heat Treatment & Certification  the camera moves to a side board as the ISPM 15 mark is burned in
  *  5–6 Quality control a blue sheet and outline appear under the pallet, a scan passes over it
  * The scene only redraws when `t` changes.
  */
 
-type Labels = { a: { x: number; y: number }; b: { x: number; y: number }; show: number };
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (v: number) => {
@@ -26,7 +28,7 @@ const smooth = (v: number) => {
 };
 const range = (t: number, from: number, to: number) => smooth((t - from) / (to - from));
 
-/** Burned-in HT stamp, drawn once. */
+/** Burned-in ISPM 15 mark (HT = heat treated), drawn once. */
 function stampTexture() {
   const c = document.createElement("canvas");
   c.width = 512;
@@ -47,7 +49,7 @@ function stampTexture() {
   g.fillText("HT", 102, 134);
   g.font = "800 50px Arial, sans-serif";
   g.fillText("GEO PALLET", 345, 88);
-  g.fillText("ISPM-15", 345, 172);
+  g.fillText("ISPM 15", 345, 172);
   // scorch texture so it reads as burned into the wood
   for (let i = 0; i < 2600; i++) {
     g.fillStyle = `rgba(255, 255, 255, ${Math.random() * 0.5})`;
@@ -62,8 +64,23 @@ function stampTexture() {
 }
 
 type Part = { mesh: THREE.Mesh; home: THREE.Vector3; apart: THREE.Vector3; nail: boolean; lines?: THREE.LineSegments };
+/** Points the parent puts the size labels next to: the middle of the front line and of the side line. */
+export type DimPoints = { a: { x: number; y: number }; b: { x: number; y: number }; c: { x: number; y: number }; show: number };
 
-export default function ProcessScene({ model, t, className, onLabels }: { model: string; t: number; className?: string; onLabels?: (l: Labels) => void }) {
+export default function ProcessScene({
+  model,
+  t,
+  className,
+  onLabels,
+  height = false,
+}: {
+  model: string;
+  t: number;
+  className?: string;
+  onLabels?: (l: DimPoints) => void;
+  /** also draw a height line (crates, cribbing) */
+  height?: boolean;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const draw = useRef<((t: number) => void) | null>(null);
   const latest = useRef(t);
@@ -123,6 +140,13 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
     const stackItems: { obj: THREE.Object3D; y: number }[] = [];
     let decal: THREE.Mesh | null = null;
     const decalPoint = new THREE.Vector3();
+    let stampAz = 90; // which side the stamp is on: 90 = right side, 0 = front
+    let stampSize = 0.24;
+    let stampEl = 24; // camera height angle for the mark close-up (looks down when the mark is on top)
+    let beside = false; // storage shows a second crate / cribbing next to the first instead of on top
+    const dimA = new THREE.Vector3();
+    const dimB = new THREE.Vector3();
+    const dimC = new THREE.Vector3();
     const box = new THREE.Box3();
     const apartBox = new THREE.Box3();
     const size = new THREE.Vector3();
@@ -163,16 +187,22 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
     const center = new THREE.Vector3();
     const shot = (k: number) => {
       const H = size.y;
+      // straight on (square to the screen) for every step except the stamp close-up on the side
       const shots = [
-        { az: 38, el: 30, d: apartFit, at: apartBox.getCenter(new THREE.Vector3()) },
-        { az: 30, el: 40, d: apartFit * 0.98, at: apartBox.getCenter(new THREE.Vector3()).setY(apartBox.getCenter(new THREE.Vector3()).y * 0.7) },
-        { az: 42, el: 28, d: 1.05, at: new THREE.Vector3(0, H * 0.8, 0) },
-        { az: 26, el: 22, d: 1.55, at: new THREE.Vector3(0, H * 1.2, -size.z * 0.55) },
-        { az: 24, el: 58, d: 0.36, at: decalPoint.clone() },
-        { az: 36, el: 34, d: 1.15, at: new THREE.Vector3(0, H * 0.5, 0) },
+        { az: 0, el: 28, d: apartFit * 1.3, at: apartBox.getCenter(new THREE.Vector3()) },
+        { az: 0, el: 40, d: apartFit * 1.25, at: apartBox.getCenter(new THREE.Vector3()).setY(apartBox.getCenter(new THREE.Vector3()).y * 0.7) },
+        { az: 0, el: 26, d: 1.4, at: new THREE.Vector3(0, H * 0.6, 0) },
+        beside
+          ? { az: 0, el: 30, d: 1.75, at: new THREE.Vector3(size.x * 0.55, H * 0.5, 0) }
+          : { az: 0, el: 30, d: 1.5, at: new THREE.Vector3(0, H * (stackItems.length + 1) * 0.5, 0) },
+        // close enough that the mark fills about a fifth of the screen width, whatever the product's size
+        { az: stampAz, el: stampEl, d: (stampSize * 6.5) / fitDist(), at: decalPoint.clone() },
+        { az: 0, el: 34, d: 1.45, at: new THREE.Vector3(0, H * 0.5, 0) },
       ];
       return shots[k];
     };
+    // distance that fits a sphere of `radius` in view, widened on narrow screens
+    const fitDist = () => radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.min(1, camera.aspect * 0.9);
     const camAt = (t: number) => {
       // each step's shot is held around its middle and blends into the next near the boundary
       const k = clamp(Math.floor(t), 0, 5);
@@ -183,7 +213,7 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
       const az = THREE.MathUtils.degToRad(THREE.MathUtils.lerp(a.az, b.az, m));
       const elv = THREE.MathUtils.degToRad(THREE.MathUtils.lerp(a.el, b.el, m));
       // distance that fits a sphere of `radius` in view, widened on narrow screens
-      const fit = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.min(1, camera.aspect * 0.9);
+      const fit = fitDist();
       const d = THREE.MathUtils.lerp(a.d, b.d, m) * fit;
       const at = a.at.clone().lerp(b.at, m);
       const azFinal = az;
@@ -226,11 +256,13 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
       // planning: measurement lines on the floor
       dimMat.opacity = range(t, 1.0, 1.25) * (1 - range(t, 2.1, 2.35));
 
-      // storage: pallets drop onto a stack behind
-      stack.visible = t > 2.95;
+      // storage: three more pallets settle one by one onto it (resting flat, no gaps), or for crates and
+      // cribbing a second one is set down beside it; then they lift away before the mark close-up
+      stack.visible = t > 2.95 && t < 4.02;
+      const away = range(t, 3.8, 4.0);
       stackItems.forEach((s, i) => {
-        const k = range(t, 3.05 + i * 0.16, 3.25 + i * 0.16);
-        s.obj.position.y = s.y + (1 - k) * size.y * 8;
+        const k = range(t, 3.02 + i * 0.12, 3.2 + i * 0.12);
+        s.obj.position.y = s.y + (1 - k) * size.y * 6 + away * size.y * (8 + i * 2);
         s.obj.visible = k > 0.001;
       });
 
@@ -254,11 +286,7 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
 
       const cb = labelCb.current;
       if (cb) {
-        cb({
-          a: project(new THREE.Vector3(0, 0, box.max.z + size.z * 0.22)),
-          b: project(new THREE.Vector3(box.max.x + size.x * 0.12, 0, 0)),
-          show: dimMat.opacity,
-        });
+        cb({ a: project(dimA), b: project(dimB), c: project(dimC), show: dimMat.opacity });
       }
     };
 
@@ -267,6 +295,13 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
       root.updateMatrixWorld(true);
       box.setFromObject(root);
       box.getSize(size);
+      // long side facing the viewer (crates and some pallets are modelled the other way round)
+      if (size.z > size.x * 1.1) {
+        root.rotation.y += Math.PI / 2;
+        root.updateMatrixWorld(true);
+        box.setFromObject(root);
+        box.getSize(size);
+      }
       const s = 2.4 / Math.max(size.x, size.z);
       root.scale.multiplyScalar(s);
       root.updateMatrixWorld(true);
@@ -291,20 +326,106 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
       const H = Math.max(size.y, 0.05);
       const spread = clamp(1.6 / H, 1.2, 7); // how far layers float apart
       const tmp = new THREE.Vector3();
-      meshes.forEach((m) => {
-        const nail = /^cylinder/i.test(m.name);
+
+      // the model's nails are round dots: swap each for a real nail (head where the dot was, shank
+      // going into the board it sits on), sized like a ~2½-inch pallet nail
+      const isDot = (m: THREE.Mesh) => /^cylinder/i.test(m.name);
+      const woodMeshes = meshes.filter((m) => !isDot(m));
+      const woodBoxes = woodMeshes.map((m) => new THREE.Box3().setFromObject(m));
+      const nailLen = Math.max(size.x, size.z) * 0.05;
+      const nailGeo = nailGeometry();
+      const headGeo = new THREE.CylinderGeometry(1, 1, 1, 20);
+      // real proportions: a pallet nail head is about 9/32 in across, i.e. ~0.3 % of a 48-in pallet's length;
+      // galvanised grey, set almost flush like a driven nail, so it reads as a neat dot on the wood
+      const headR = Math.max(size.x, size.z) * 0.0032;
+      const headT = headR * 0.18;
+      const headMat = new THREE.MeshStandardMaterial({ color: 0x7e848b, metalness: 0.55, roughness: 0.45, transparent: true });
+      nailMats.add(headMat);
+      const steel = steelMaterial();
+      steel.transparent = true;
+      nailMats.add(steel);
+      const nailNormal = new Map<THREE.Mesh, THREE.Vector3>();
+      // how far wood continues from a point in a straight (axis) direction, through touching boards
+      const woodDepth = (from: THREE.Vector3, dir: THREE.Vector3) => {
+        const ax = Math.abs(dir.x) > 0.5 ? "x" : Math.abs(dir.y) > 0.5 ? "y" : "z";
+        const sgn = dir[ax] > 0 ? 1 : -1;
+        const pt = from.clone();
+        let total = 0;
+        for (let step = 0; step < 4; step++) {
+          const b = woodBoxes.find((bx) => bx.containsPoint(pt));
+          if (!b) break;
+          const exit = sgn > 0 ? b.max[ax] - pt[ax] : pt[ax] - b.min[ax];
+          total += exit;
+          pt[ax] += sgn * (exit + 0.0015);
+          total += 0.0015;
+        }
+        return total;
+      };
+      const nailMeshes = meshes.filter(isDot).map((d) => {
+        const c = new THREE.Box3().setFromObject(d).getCenter(new THREE.Vector3());
+        let bi = -1;
+        let bd = Infinity;
+        woodBoxes.forEach((b, i) => {
+          const dd = b.distanceToPoint(c);
+          if (dd < bd) {
+            bd = dd;
+            bi = i;
+          }
+        });
+        const normal = new THREE.Vector3(0, 1, 0);
+        const surface = c.clone(); // where the head sits: on the board's face
+        if (bi >= 0) {
+          // the board's thinnest direction is the face the nail goes in through
+          const b = woodBoxes[bi];
+          const bs = b.getSize(new THREE.Vector3());
+          const bc = b.getCenter(new THREE.Vector3());
+          // nails near the top or bottom of the pallet go straight down / up through the boards
+          const nearFace = c.y > box.max.y - H * 0.2 || c.y < box.min.y + H * 0.2;
+          const axis = nearFace || (bs.y <= bs.x && bs.y <= bs.z) ? "y" : bs.x <= bs.z ? "x" : "z";
+          normal.set(0, 0, 0);
+          normal[axis] = Math.sign(c[axis] - bc[axis]) || 1;
+          surface[axis] = normal[axis] > 0 ? b.max[axis] : b.min[axis];
+        }
+        // never longer than the wood it goes into, so no point ever comes out the other side
+        const depth = woodDepth(surface.clone().addScaledVector(normal, -0.002), normal.clone().negate());
+        const len = depth > 0 ? Math.min(nailLen, depth * 0.88) : nailLen * 0.25;
+        const m = new THREE.Mesh(nailGeo, steel);
+        m.name = d.name;
+        m.scale.setScalar(len);
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
+        m.position.copy(surface).addScaledVector(normal, -len);
+        // a proper, visible head resting on the board (same size on every nail, like a real ~½-inch head)
+        const head = new THREE.Mesh(headGeo, headMat);
+        head.scale.set(headR / len, headT / len, headR / len);
+        head.position.y = 1 + headT / 2 / len;
+        head.castShadow = false;
+        m.add(head);
+        pallet.remove(d);
+        pallet.add(m);
+        nailNormal.set(m, normal);
+        return m;
+      });
+
+      // real pine grain on every board (recycled grades keep their own worn look from the model)
+      if (!/recycled/i.test(model)) dressWood(woodMeshes, renderer, () => alive && render(latest.current));
+
+      [...woodMeshes, ...nailMeshes].forEach((m) => {
+        const nail = nailNormal.has(m);
         m.castShadow = true;
         m.receiveShadow = true;
-        const mats = Array.isArray(m.material) ? m.material : [m.material];
-        mats.forEach((mat) => {
-          if (mat instanceof THREE.MeshStandardMaterial) (nail ? nailMats : woodMats).add(mat);
-        });
+        if (!nail) {
+          const mats = Array.isArray(m.material) ? m.material : [m.material];
+          mats.forEach((mat) => {
+            if (mat instanceof THREE.MeshStandardMaterial) woodMats.add(mat);
+          });
+        }
         new THREE.Box3().setFromObject(m).getCenter(tmp);
         const home = m.position.clone();
         const lift = (tmp.y - box.min.y) * (spread - 1);
         const out = new THREE.Vector3(tmp.x, 0, tmp.z).multiplyScalar(0.12);
         const apart = home.clone().add(new THREE.Vector3(out.x, lift, out.z));
-        if (nail) apart.y += H * 0.9;
+        // nails start pulled out along their own direction and drive in during manufacturing
+        if (nail) apart.addScaledVector(nailNormal.get(m)!, Math.max(H * 0.9, nailLen * 3));
         let lines: THREE.LineSegments | undefined;
         if (!nail) {
           lines = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), lineMat);
@@ -326,8 +447,9 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
       // measurement lines (length in front, width on the right), with end ticks
       const L = size.x / 2;
       const W = size.z / 2;
-      const zf = box.max.z + size.z * 0.18;
-      const xr = box.max.x + size.x * 0.08;
+      // set well clear of the pallet so the lines and their labels never touch the wood
+      const zf = box.max.z + size.z * 0.24;
+      const xr = box.max.x + size.x * 0.2;
       const tk = size.z * 0.05;
       const pts = [
         [-L, zf, L, zf],
@@ -339,13 +461,27 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
         [xr - tk, -W, xr + tk, -W],
         [xr - tk, W, xr + tk, W],
       ].flatMap(([x1, z1, x2, z2]) => [x1, 0.003, z1, x2, 0.003, z2]);
-      dims.geometry.setAttribute("position", new THREE.Float32BufferAttribute([...pts, ...pts2], 3));
+      // height: an upright line beside the front-left corner (crates and cribbing)
+      const xl = box.min.x - size.x * 0.12;
+      const zc = box.max.z;
+      const pts3 = height
+        ? [
+            [xl, 0, zc, xl, box.max.y, zc],
+            [xl - tk, 0, zc, xl + tk, 0, zc],
+            [xl - tk, box.max.y, zc, xl + tk, box.max.y, zc],
+          ].flat()
+        : [];
+      dims.geometry.setAttribute("position", new THREE.Float32BufferAttribute([...pts, ...pts2, ...pts3], 3));
+      dimA.set(0, 0, zf);
+      dimB.set(xr, 0, 0);
+      dimC.set(xl, box.max.y / 2, zc);
 
-      // stack behind: copies of the assembled pallet (no outlines)
+      // storage: copies of the assembled pallet that settle on top of it (no outlines)
       const copyOf = () => {
         const g = new THREE.Group();
         parts.forEach((p) => {
-          const c = new THREE.Mesh(p.mesh.geometry, p.mesh.material);
+          // nails are copied with their heads; boards without their white outlines
+          const c = p.nail ? p.mesh.clone(true) : new THREE.Mesh(p.mesh.geometry, p.mesh.material);
           c.position.copy(p.home);
           c.quaternion.copy(p.mesh.quaternion);
           c.scale.copy(p.mesh.scale);
@@ -355,51 +491,120 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
         });
         return g;
       };
-      const tall = size.y > size.x * 0.5; // crates and cribbing: fewer copies
-      const n = tall ? 2 : 5;
+      // pallets: a stack of four; crates and cribbing are never stacked: a second one sits beside it on the floor
+      beside = size.y > size.x * 0.5 || /crate|crib/i.test(model);
+      const n = beside ? 1 : 3;
       for (let i = 0; i < n; i++) {
         const c = copyOf();
-        const y = i * size.y;
-        c.position.set(size.x * 0.15, y, -size.z * 1.35);
+        const y = beside ? 0 : (i + 1) * size.y; // exactly on top of the one below
+        c.position.set(beside ? size.x * 1.1 : 0, y, 0);
         stack.add(c);
         stackItems.push({ obj: c, y });
       }
 
-      // where the stamp goes: on top of the front-most top piece (deck board, lid or timber),
-      // looking down from above, so it reads clearly on every model
+      // where the stamp goes: on an outside side board (right side or front), the way pallets are
+      // marked in real life; the biggest flat outer face that fits a stamp about 4–5 inches wide
       const ray = new THREE.Raycaster();
       const wood = parts.filter((p) => !p.nail).map((p) => p.mesh);
+      const maxW = Math.max(size.x, size.z) * 0.1;
       let best = 0;
-      let stampW = size.x * 0.2;
-      let alongZ = false;
-      for (let iz = 0; iz <= 10; iz++) {
-        for (let ix = 0; ix <= 10; ix++) {
-          const x = box.min.x + (size.x * (ix + 0.5)) / 11;
-          const z = box.min.z + (size.z * (iz + 0.5)) / 11;
-          ray.set(new THREE.Vector3(x, box.max.y + 5, z), new THREE.Vector3(0, -1, 0));
-          const hit = ray.intersectObjects(wood, false)[0];
-          if (!hit || hit.point.y < box.max.y - H * 0.15) continue; // only the top surface
-          const hs = new THREE.Box3().setFromObject(hit.object).getSize(new THREE.Vector3());
-          const long = Math.max(hs.x, hs.z);
-          const short = Math.min(hs.x, hs.z);
-          const w = Math.min(long * 0.6, short * 0.82 * 2, size.x * 0.22);
-          const score = w + (z - box.min.z) / size.z * w * 0.6; // prefer pieces toward the front
-          if (score > best) {
-            best = score;
-            stampW = w;
-            alongZ = hs.z > hs.x;
-            const hc = new THREE.Box3().setFromObject(hit.object).getCenter(new THREE.Vector3());
-            decalPoint.set(alongZ ? hc.x : x, hit.point.y, alongZ ? z : hc.z);
+      let stampW = maxW;
+      let side: "x" | "z" = "x";
+      // pallets: look a little from above so the nail heads on top show next to the mark; crates and
+      // cribbing: straight on, so the mark isn't shaded by the rail above it
+      stampEl = beside ? 12 : 24;
+      // the whole stamp must be in plain view from the close-up camera (not behind a post or brace)
+      const seen = (c: THREE.Vector3, w: number, ax: "x" | "z", obj: THREE.Object3D) => {
+        const out = ax === "x" ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
+        const along = ax === "x" ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+        const elr = THREE.MathUtils.degToRad(stampEl);
+        const toCam = out.clone().multiplyScalar(Math.cos(elr)).add(new THREE.Vector3(0, Math.sin(elr), 0)).normalize();
+        const r = new THREE.Raycaster();
+        for (const [du, dv] of [[0, 0], [-0.5, -0.25], [0.5, -0.25], [-0.5, 0.25], [0.5, 0.25]]) {
+          const p = c.clone().addScaledVector(along, du * w).add(new THREE.Vector3(0, dv * w, 0)).addScaledVector(out, 0.002);
+          r.set(p.clone().addScaledVector(toCam, 6), toCam.clone().negate());
+          const h = r.intersectObjects(wood, false)[0];
+          if (!h || h.object !== obj || h.distance < 6 - 0.01) return false;
+        }
+        return true;
+      };
+      (["x", "z"] as const).forEach((ax) => {
+        const dir = ax === "x" ? new THREE.Vector3(-1, 0, 0) : new THREE.Vector3(0, 0, -1);
+        const out = ax === "x" ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
+        for (let iu = 0; iu <= 14; iu++) {
+          for (let iv = 0; iv <= 8; iv++) {
+            const u = ax === "x" ? box.min.z + (size.z * (iu + 0.5)) / 15 : box.min.x + (size.x * (iu + 0.5)) / 15;
+            const y = box.min.y + (size.y * (iv + 0.5)) / 9;
+            const origin = ax === "x" ? new THREE.Vector3(box.max.x + 5, y, u) : new THREE.Vector3(u, y, box.max.z + 5);
+            ray.set(origin, dir);
+            const hit = ray.intersectObjects(wood, false)[0];
+            if (!hit?.face) continue;
+            const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+            if (n.dot(out) < 0.9) continue; // only faces looking straight out
+            if (hit.point[ax] < box.max[ax] - size[ax] * 0.12) continue; // only the outer boards
+            const hb = new THREE.Box3().setFromObject(hit.object);
+            const hs = hb.getSize(new THREE.Vector3());
+            const faceH = hs.y;
+            const faceL = ax === "x" ? hs.z : hs.x;
+            const w = Math.min(maxW, faceH * 0.72 * 2, faceL * 0.45);
+            const score = w + (ax === "x" ? 0.001 : 0); // a little preference for the long side
+            const hc0 = hb.getCenter(new THREE.Vector3());
+            const centre = new THREE.Vector3(ax === "x" ? hit.point.x : hc0.x, hc0.y, ax === "x" ? hc0.z : hit.point.z);
+            if (score > best && seen(centre, w, ax, hit.object)) {
+              best = score;
+              stampW = w;
+              side = ax;
+              const hc = hb.getCenter(new THREE.Vector3());
+              decalPoint.set(ax === "x" ? hit.point.x : hc.x, hc.y, ax === "x" ? hc.z : hit.point.z);
+            }
           }
         }
+      });
+      // nothing suitable on the sides: on the top face of the widest top piece (never over a gap)
+      let topAlongZ = false;
+      if (best === 0) {
+        let bestTop = 0;
+        const down = new THREE.Vector3(0, -1, 0);
+        for (let iz = 0; iz <= 8; iz++) {
+          for (let ix = 0; ix <= 8; ix++) {
+            const x = box.min.x + (size.x * (ix + 0.5)) / 9;
+            const z = box.min.z + (size.z * (iz + 0.5)) / 9;
+            ray.set(new THREE.Vector3(x, box.max.y + 5, z), down);
+            const hit = ray.intersectObjects(wood, false)[0];
+            if (!hit || hit.point.y < box.max.y - size.y * 0.05) continue;
+            const hb = new THREE.Box3().setFromObject(hit.object);
+            const hs = hb.getSize(new THREE.Vector3());
+            const w = Math.min(maxW * 1.4, Math.max(hs.x, hs.z) * 0.45, Math.min(hs.x, hs.z) * 0.8 * 2);
+            const score = w - Math.hypot(x, z) * 0.01; // biggest, then nearest the middle
+            if (score > bestTop) {
+              bestTop = score;
+              stampW = w;
+              topAlongZ = hs.z > hs.x;
+              const hc = hb.getCenter(new THREE.Vector3());
+              decalPoint.set(hc.x, hit.point.y, hc.z);
+            }
+          }
+        }
+        if (bestTop === 0) decalPoint.set(0, box.max.y, 0);
       }
-      if (best === 0) decalPoint.set(0, box.max.y, 0);
       decal = new THREE.Mesh(
         new THREE.PlaneGeometry(stampW, stampW / 2),
         new THREE.MeshBasicMaterial({ map: stampTexture(), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4 }),
       );
-      decal.rotation.set(-Math.PI / 2, 0, alongZ ? Math.PI / 2 : 0);
-      decal.position.copy(decalPoint).setY(decalPoint.y + 0.003);
+      if (best === 0) {
+        decal.rotation.set(-Math.PI / 2, 0, topAlongZ ? Math.PI / 2 : 0);
+        decal.position.copy(decalPoint).setY(decalPoint.y + 0.003);
+        stampAz = 0;
+        stampEl = 62;
+      } else if (side === "x") {
+        decal.rotation.set(0, Math.PI / 2, 0);
+        decal.position.copy(decalPoint).setX(decalPoint.x + 0.003);
+        stampAz = 90;
+      } else {
+        decal.position.copy(decalPoint).setZ(decalPoint.z + 0.003);
+        stampAz = 0;
+      }
+      stampSize = stampW;
       scene.add(decal);
 
       // quality control sheet and outline, sized to the pallet
@@ -451,7 +656,7 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [model]);
+  }, [model, height]);
 
   useEffect(() => {
     latest.current = t;

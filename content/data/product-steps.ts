@@ -2,10 +2,12 @@
  * "From consulting to quality control" for each product on the Products page.
  * Six steps per product, written from what the site already says (no invented specs or promises).
  * Storage = Geo Pallet keeps stock in its Surrey and Langley yards and delivers when needed (owner, 2026-11-29).
+ * Step 5 = Heat Treatment & Certification (owner's pick): the ISPM 15 mark (also called the "wheat stamp"); we build
+ * from pre-heat-treated lumber from certified mills and apply the mark after assembly (as on the Services page).
  * Edit freely: each line shows under that product's 3D model.
  */
 
-export const STEP_NAMES = ["Consulting", "Planning", "Manufacturing", "Storage", "Customization", "Quality control"] as const;
+export const STEP_NAMES = ["Consulting", "Planning", "Manufacturing", "Storage", "Heat Treatment & Certification", "Quality control"] as const;
 
 export type Steps = [string, string, string, string, string, string];
 
@@ -16,7 +18,7 @@ export const PRODUCT_STEPS = {
     "We agree the size, lumber, board spacing and strength, from small 1′ × 2′ pallets up to large 8′ × 30′ builds.",
     "Your pallets are built at our Surrey and Langley yards to the agreed specification.",
     "We can keep your pallets in stock at our yard and deliver them when you need them.",
-    "Any size, heat-treated ISPM-15 lumber for export, and the right build for your industry.",
+    "For export, we build from pre-heat-treated lumber from certified mills and apply the ISPM 15 mark after assembly, on any size we build.",
     "Every pallet is checked against the agreed size and build before it leaves the yard.",
   ],
   stringer: [
@@ -24,7 +26,7 @@ export const PRODUCT_STEPS = {
     "We set the size, lumber, stringer spacing and strength to match your products and shipping process.",
     "Deck boards are fastened across parallel stringers for a solid structure for regular handling.",
     "We keep stringer pallets in stock at our yard and deliver when you need them.",
-    "Different sizes and load capacities, 2-way or notched 4-way stringers, and heat treatment for export.",
+    "For export, we build from pre-heat-treated lumber from certified mills and apply the ISPM 15 mark after assembly, on the side of the stringer.",
     "Each pallet is checked for solid stringers, secure deck boards and the right size.",
   ],
   twoway: [
@@ -32,7 +34,7 @@ export const PRODUCT_STEPS = {
     "We plan the size and decide on a single deck or reversible build with deck boards on both sides.",
     "Built with stringers that allow forklift entry from the front and back.",
     "We keep two-way pallets in stock at our yard and deliver when you need them.",
-    "Reversible double-deck builds for extra support when stacking heavier loads, and heat treatment on request.",
+    "For export, we build from pre-heat-treated lumber from certified mills and apply the ISPM 15 mark after assembly, on the outside stringer where it is easy to see.",
     "Each pallet is checked for straight stringers, secure boards and clean forklift entry.",
   ],
   "4way": [
@@ -40,7 +42,7 @@ export const PRODUCT_STEPS = {
     "We plan the size, stringer notches and deck layout around your forklifts and loads.",
     "Stringers are notched so forklifts can enter from all four sides, then the decks are assembled.",
     "We keep four-way pallets in stock at our yard and deliver when you need them.",
-    "Sizes and strength to suit your loads, and heat treatment for export on request.",
+    "For export, we build from pre-heat-treated lumber from certified mills and apply the ISPM 15 mark after assembly, on the outside stringer where it is easy to see.",
     "Each pallet is checked for clean notches, secure deck boards and smooth forklift access.",
   ],
   block: [
@@ -48,7 +50,7 @@ export const PRODUCT_STEPS = {
     "We plan the block layout and deck boards for strong weight distribution and four-way access.",
     "Solid blocks are fixed between the top and bottom deck boards.",
     "We keep block pallets in stock at our yard and deliver when you need them.",
-    "Heavy-duty builds for racking and industrial shipping, and heat treatment on request.",
+    "For export, we build from pre-heat-treated lumber from certified mills and apply the ISPM 15 mark after assembly, on the side where it is easy to see.",
     "Each pallet is checked for firm blocks, secure decks and stability under load.",
   ],
   wing: [
@@ -56,7 +58,7 @@ export const PRODUCT_STEPS = {
     "We choose single-wing or double-wing and how far the deck boards extend past the stringers.",
     "Deck boards are fastened so they extend beyond the stringers for a wider support surface.",
     "We keep wing pallets in stock at our yard and deliver when you need them.",
-    "Single or double wing, notched stringers for better forklift access, and heat treatment on request.",
+    "For export, we build from pre-heat-treated lumber from certified mills and apply the ISPM 15 mark after assembly, on the outside stringer where it is easy to see.",
     "Each pallet is checked for even overhangs, secure boards and solid stringers.",
   ],
   skid: [
@@ -64,7 +66,7 @@ export const PRODUCT_STEPS = {
     "We plan the stringers and top deck for stable ground support under heavy items.",
     "Built with parallel stringers and top deck boards, without bottom boards.",
     "We keep wooden skids in stock at our yard and deliver when you need them.",
-    "Sizes and stringer strength to suit your equipment, and heat-treated export skids.",
+    "For export skids, we build from pre-heat-treated lumber from certified mills and apply the ISPM 15 mark after assembly, on the outside stringer.",
     "Each skid is checked for strong stringers and a secure, level top deck.",
   ],
   crib: [
@@ -72,7 +74,7 @@ export const PRODUCT_STEPS = {
     "We plan the timber sizes and quantities you need for safe, stable support.",
     "Cribbing is cut from solid timber for clean, secure support.",
     "We keep wood cribbing in stock at our yard and deliver when you need it.",
-    "Lengths and quantities to suit your job and equipment.",
+    "When cribbing travels with export cargo, it can be made from heat-treated timber and carry the ISPM 15 mark.",
     "Each piece is checked to be solid, clean and free of defects that affect safety.",
   ],
   Crates: [
@@ -80,15 +82,23 @@ export const PRODUCT_STEPS = {
     "We plan the crate or box around your product so it fits well and makes good use of container space.",
     "Crates and boxes are built from heat-treated, ISPM-15 compliant wood.",
     "We can keep crates at our yard and deliver them when you need them.",
-    "Made to fit your product, stackable, and ready for international shipping.",
+    "Crates are built from pre-heat-treated, ISPM 15 compliant wood and carry the ISPM 15 mark for international shipping.",
     "Each crate is checked for strength, a good fit and protection from moisture and rough handling.",
+  ],
+  customcrate: [
+    "We talk through the machine or equipment you are shipping, its weight, how it will be lifted and where it is going.",
+    "We measure your product's length, width and height and plan the base, walls and bracing around it.",
+    "The crate is built to those measurements, with a base and bracing sized for the load.",
+    "We can keep your crates at our yard and deliver them when you need them.",
+    "Custom crates are built from pre-heat-treated, ISPM 15 compliant wood and carry the ISPM 15 mark for international shipping.",
+    "Each crate is checked against your product's measurements and for strength before it leaves the yard.",
   ],
   recycle: [
     "We talk through your needs to see if recycled pallets fit your budget and use.",
     "We plan quantities and the grade you need, and heat treatment if you export.",
     "Used pallets are inspected, broken parts are removed and replaced with strong lumber.",
     "We keep recycled pallets in stock at our yard, so they are often available faster.",
-    "Grade A or Grade B, and heat-treated recycled pallets for export.",
+    "Recycled pallets for export can be heat-treated and carry the ISPM 15 mark on request.",
     "Every recycled pallet is inspected and repaired before it is reused.",
   ],
   grade1: [
@@ -96,7 +106,7 @@ export const PRODUCT_STEPS = {
     "We plan quantities and confirm Grade A suits your use.",
     "Pallets are restored to near-new condition, with damaged parts replaced.",
     "We keep Grade A pallets in stock at our yard and deliver when you need them.",
-    "Heat treatment for export on request.",
+    "Recycled pallets for export can be heat-treated and carry the ISPM 15 mark on request.",
     "Each pallet is checked for clean boards, few marks and strength before it is sold.",
   ],
   grade2: [
@@ -104,7 +114,7 @@ export const PRODUCT_STEPS = {
     "We plan quantities for a cost-effective supply.",
     "Pallets are repaired for strength and usability.",
     "We keep Grade B pallets in stock at our yard and deliver when you need them.",
-    "Heat treatment for export on request.",
+    "Recycled pallets for export can be heat-treated and carry the ISPM 15 mark on request.",
     "Each pallet is checked for strength and safe use; some visible wear is normal.",
   ],
 } satisfies Record<string, Steps>;

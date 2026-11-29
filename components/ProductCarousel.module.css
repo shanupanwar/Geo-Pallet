@@ -5,6 +5,9 @@
 /* Self-scrolling row of product cards */
 .viewport {
   overflow: hidden;
+  touch-action: pan-y; /* sideways drags move the row, up/down still scrolls the page */
+  cursor: grab;
+  user-select: none;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
@@ -16,19 +19,60 @@
   display: flex;
   gap: 18px;
   width: max-content;
-  animation: slide 60s linear infinite;
+  will-change: transform;
 }
 
-.viewport:hover .track,
-.viewport:focus-within .track {
-  animation-play-state: paused;
+.viewport:active {
+  cursor: grabbing;
 }
 
-@keyframes slide {
-  to {
-    /* the list is shown twice, so moving by half loops seamlessly */
-    transform: translateX(calc(-50% - 9px));
-  }
+/* hint in the middle, arrows on the right */
+.controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 10px;
+  padding: 0 var(--gutter);
+}
+
+.arrows {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(210, 181, 130, 0.45);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--gold-light);
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.arrow:hover {
+  background: rgba(210, 181, 130, 0.12);
+  border-color: var(--gold);
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.arrow svg {
+  width: 20px;
+  height: 20px;
 }
 
 .card {
@@ -93,7 +137,7 @@
 
 .hint {
   min-height: 1.4em;
-  margin: 14px 0 0;
+  margin: 0;
   text-align: center;
   font-size: 13px;
   letter-spacing: 1px;
@@ -176,15 +220,6 @@
   margin-top: 24px;
 }
 
-.more {
-  color: var(--gold-light);
-  font-weight: 600;
-}
-
-.more:hover {
-  color: var(--gold-soft);
-}
-
 @keyframes open {
   from {
     opacity: 0;
@@ -197,16 +232,26 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
-  }
-
-  .viewport {
-    overflow-x: auto;
-  }
-
   .panel {
     animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  /* phones: hint on the left, arrows on the right, side by side */
+  .controls {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .hint {
+    text-align: left;
+    font-size: 11px;
+  }
+
+  .arrows {
+    position: static;
+    transform: none;
   }
 }
 

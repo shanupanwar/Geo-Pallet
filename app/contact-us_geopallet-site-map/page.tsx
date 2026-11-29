@@ -34,10 +34,18 @@ export default function SiteMapPage() {
           children: [
             { label: "Custom Pallets", href: "/custom-pallets-british-columbia/#custom" },
             { label: "Heat Treated Pallets", href: "/pallet-supplier-british-columbia/#heat" },
-            { label: "Recycled Pallets", href: "/custom-pallets-british-columbia/#recycle" },
+            { label: "Recycled Pallets", href: "/custom-pallets-british-columbia/#grade1" },
           ],
         },
-        { label: "Other Products", href: "/custom-pallets-british-columbia/#Crates" },
+        { label: "Wood Cribbing", href: "/custom-pallets-british-columbia/#crib" },
+        {
+          label: "Crates",
+          href: "/custom-pallets-british-columbia/#Crates",
+          children: [
+            { label: "Wooden Crate", href: "/custom-pallets-british-columbia/#Crates" },
+            { label: "Custom Crate", href: "/custom-pallets-british-columbia/#customcrate" },
+          ],
+        },
       ],
     },
     {

@@ -132,15 +132,22 @@
 .dim {
   position: absolute;
   z-index: 2;
-  transform: translate(-50%, -50%);
-  padding: 4px 10px;
-  border: 1px solid rgba(232, 242, 255, 0.7);
-  border-radius: 6px;
-  background: rgba(8, 9, 13, 0.75);
+  transform: translate(-50%, 0);
   color: #e8f2ff;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
   pointer-events: none;
+}
+
+.dimSide {
+  transform: translate(0, -50%);
+}
+
+/* height label sits to the left of its upright line */
+.dimLeft {
+  transform: translate(-100%, -50%);
 }
 
 .hint {
