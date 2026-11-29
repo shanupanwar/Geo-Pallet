@@ -82,9 +82,13 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
 
 1. 3D hero pallet (was the hero video until 2026-11-30), like the rüpal.de #produkte animation, pallet only
    (no tree shadows, coloured lines or bubbles): `components/HeroPallet.tsx` + `HeroPalletScene.tsx`, pinned
-   ~4 screens. The owner's block pallet (`public/models/block-pallet.glb`) comes apart layer by layer with
-   the nails lifting out, heading "17 boards. 9 blocks. 111 nails." + labels per layer (counted from the
-   model: 9 deck, 3 cross, 5 bottom boards, 9 blocks, 111 nails), turns, then reassembles; then the headline text below
+   ~4 screens. **Owner's custom pallet** (`public/models/custom-pallet.glb`; block pallet rejected, 2026-11-30).
+   Starts square to the screen (not tilted) with floor measurement lines "Length 2′ – 30′" / "Width 1′ – 8′"
+   and intro "Custom pallets · Built to your size. From 1′ × 2′ up to 8′ × 30′…"; on scroll it comes apart,
+   real nail shapes (head + shank + point, replacing the model's dot nails) lift out, heading
+   "26 boards. 130 nails." + labels counted from the model (130 nails, 10 deck boards, 10 stringers,
+   6 bottom boards; this model has no blocks). Label lines are fixed on screen (owner: must not follow
+   the pallet). One full turn, reassembles, ends square again with the intro; then the headline text below
 2. Trust numbers strip (`TrustStrip`)
 3. About ("Our Story" button)
 4. Products (`ProductTiles`, shadow/spotlight only on hover)

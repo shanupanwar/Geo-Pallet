@@ -40,6 +40,61 @@
   transition: opacity 0.25s ease;
 }
 
+/* custom pallet intro at the start and end */
+.intro {
+  position: absolute;
+  top: calc(var(--header-h) + 18px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 0 var(--gutter);
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(30px, 4.6vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #f3ece0;
+}
+
+.sub {
+  margin: 10px auto 0;
+  max-width: 560px;
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* size labels on the measurement lines */
+.dim {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  padding: 4px 10px;
+  border: 1px solid rgba(243, 236, 224, 0.6);
+  border-radius: 6px;
+  background: rgba(8, 9, 13, 0.75);
+  color: #f3ece0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* thin lines from each layer to its label */
 .lines {
   position: absolute;
@@ -114,5 +169,10 @@
     position: static;
     transform: none;
     font-size: 11px;
+  }
+
+  .dim {
+    font-size: 11px;
+    padding: 3px 8px;
   }
 }
