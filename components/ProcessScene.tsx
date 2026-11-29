@@ -13,8 +13,9 @@ import { dressWood } from "./wood";
  *  0–1 Consulting      the pallet floats apart as white outlines
  *  1–2 Planning        measurement lines on the floor (labels are placed by the parent)
  *  2–3 Manufacturing   the outlines turn into wood, the pieces close together, nails drop in
- *  3–4 Storage         three more of the same pallet settle onto it: a stack of four resting on the floor
- *  4–5 ISPM 15 Marking the camera moves round to a side board as the ISPM 15 mark is burned into it
+ *  3–4 Storage         three more of the same pallet settle onto it (a stack of four on the floor);
+ *                      crates and cribbing get a second one set down beside it instead
+ *  4–5 Heat Treatment & Certification  the camera moves to a side board as the ISPM 15 mark is burned in
  *  5–6 Quality control a blue sheet and outline appear under the pallet, a scan passes over it
  * The scene only redraws when `t` changes.
  */
@@ -141,6 +142,8 @@ export default function ProcessScene({
     const decalPoint = new THREE.Vector3();
     let stampAz = 90; // which side the stamp is on: 90 = right side, 0 = front
     let stampSize = 0.24;
+    let stampEl = 12; // camera height angle for the mark close-up (looks down when the mark is on top)
+    let beside = false; // storage shows a second crate / cribbing next to the first instead of on top
     const dimA = new THREE.Vector3();
     const dimB = new THREE.Vector3();
     const dimC = new THREE.Vector3();
@@ -189,9 +192,11 @@ export default function ProcessScene({
         { az: 0, el: 28, d: apartFit * 1.3, at: apartBox.getCenter(new THREE.Vector3()) },
         { az: 0, el: 40, d: apartFit * 1.25, at: apartBox.getCenter(new THREE.Vector3()).setY(apartBox.getCenter(new THREE.Vector3()).y * 0.7) },
         { az: 0, el: 26, d: 1.4, at: new THREE.Vector3(0, H * 0.6, 0) },
-        { az: 0, el: 20, d: 1.5, at: new THREE.Vector3(0, H * (stackItems.length + 1) * 0.5, 0) },
+        beside
+          ? { az: 0, el: 22, d: 1.75, at: new THREE.Vector3(size.x * 0.55, H * 0.5, 0) }
+          : { az: 0, el: 20, d: 1.5, at: new THREE.Vector3(0, H * (stackItems.length + 1) * 0.5, 0) },
         // close enough that the mark fills about a fifth of the screen width, whatever the product's size
-        { az: stampAz, el: 12, d: (stampSize * 6) / fitDist(), at: decalPoint.clone() },
+        { az: stampAz, el: stampEl, d: (stampSize * 6) / fitDist(), at: decalPoint.clone() },
         { az: 0, el: 34, d: 1.45, at: new THREE.Vector3(0, H * 0.5, 0) },
       ];
       return shots[k];
@@ -251,8 +256,8 @@ export default function ProcessScene({
       // planning: measurement lines on the floor
       dimMat.opacity = range(t, 1.0, 1.25) * (1 - range(t, 2.1, 2.35));
 
-      // storage: three more pallets settle one by one onto it (resting flat, no gaps),
-      // then lift away before the stamp close-up
+      // storage: three more pallets settle one by one onto it (resting flat, no gaps), or for crates and
+      // cribbing a second one is set down beside it; then they lift away before the mark close-up
       stack.visible = t > 2.95 && t < 4.02;
       const away = range(t, 3.8, 4.0);
       stackItems.forEach((s, i) => {
@@ -471,12 +476,13 @@ export default function ProcessScene({
         });
         return g;
       };
-      const tall = size.y > size.x * 0.5 || /crate|crib/i.test(model); // crates and cribbing: a stack of two
-      const n = tall ? 1 : 3;
+      // pallets: a stack of four; crates and cribbing are never stacked: a second one sits beside it on the floor
+      beside = size.y > size.x * 0.5 || /crate|crib/i.test(model);
+      const n = beside ? 1 : 3;
       for (let i = 0; i < n; i++) {
         const c = copyOf();
-        const y = (i + 1) * size.y; // exactly on top of the one below
-        c.position.set(0, y, 0);
+        const y = beside ? 0 : (i + 1) * size.y; // exactly on top of the one below
+        c.position.set(beside ? size.x * 1.1 : 0, y, 0);
         stack.add(c);
         stackItems.push({ obj: c, y });
       }
@@ -535,16 +541,42 @@ export default function ProcessScene({
           }
         }
       });
+      // nothing suitable on the sides: on the top face of the widest top piece (never over a gap)
+      let topAlongZ = false;
+      if (best === 0) {
+        let bestTop = 0;
+        const down = new THREE.Vector3(0, -1, 0);
+        for (let iz = 0; iz <= 8; iz++) {
+          for (let ix = 0; ix <= 8; ix++) {
+            const x = box.min.x + (size.x * (ix + 0.5)) / 9;
+            const z = box.min.z + (size.z * (iz + 0.5)) / 9;
+            ray.set(new THREE.Vector3(x, box.max.y + 5, z), down);
+            const hit = ray.intersectObjects(wood, false)[0];
+            if (!hit || hit.point.y < box.max.y - size.y * 0.05) continue;
+            const hb = new THREE.Box3().setFromObject(hit.object);
+            const hs = hb.getSize(new THREE.Vector3());
+            const w = Math.min(maxW * 1.4, Math.max(hs.x, hs.z) * 0.45, Math.min(hs.x, hs.z) * 0.8 * 2);
+            const score = w - Math.hypot(x, z) * 0.01; // biggest, then nearest the middle
+            if (score > bestTop) {
+              bestTop = score;
+              stampW = w;
+              topAlongZ = hs.z > hs.x;
+              const hc = hb.getCenter(new THREE.Vector3());
+              decalPoint.set(hc.x, hit.point.y, hc.z);
+            }
+          }
+        }
+        if (bestTop === 0) decalPoint.set(0, box.max.y, 0);
+      }
       decal = new THREE.Mesh(
         new THREE.PlaneGeometry(stampW, stampW / 2),
         new THREE.MeshBasicMaterial({ map: stampTexture(), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4 }),
       );
       if (best === 0) {
-        // nothing suitable on the sides: lay it on top in the middle
-        decalPoint.set(0, box.max.y, 0);
-        decal.rotation.set(-Math.PI / 2, 0, 0);
+        decal.rotation.set(-Math.PI / 2, 0, topAlongZ ? Math.PI / 2 : 0);
         decal.position.copy(decalPoint).setY(decalPoint.y + 0.003);
         stampAz = 0;
+        stampEl = 62;
       } else if (side === "x") {
         decal.rotation.set(0, Math.PI / 2, 0);
         decal.position.copy(decalPoint).setX(decalPoint.x + 0.003);

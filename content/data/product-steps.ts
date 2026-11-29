@@ -2,12 +2,12 @@
  * "From consulting to quality control" for each product on the Products page.
  * Six steps per product, written from what the site already says (no invented specs or promises).
  * Storage = Geo Pallet keeps stock in its Surrey and Langley yards and delivers when needed (owner, 2026-11-29).
- * Step 5 = ISPM 15 marking: the official name of the export mark (also called the "wheat stamp"); we build
+ * Step 5 = Heat Treatment & Certification (owner's pick): the ISPM 15 mark (also called the "wheat stamp"); we build
  * from pre-heat-treated lumber from certified mills and apply the mark after assembly (as on the Services page).
  * Edit freely: each line shows under that product's 3D model.
  */
 
-export const STEP_NAMES = ["Consulting", "Planning", "Manufacturing", "Storage", "ISPM 15 Marking", "Quality control"] as const;
+export const STEP_NAMES = ["Consulting", "Planning", "Manufacturing", "Storage", "Heat Treatment & Certification", "Quality control"] as const;
 
 export type Steps = [string, string, string, string, string, string];
 

@@ -174,14 +174,17 @@ information only** (no invented specs such as load capacities). About page work 
   `pexels-fwstudio-33348-172277.jpg`, made grain-only and light with sharp), grain along each board, own
   pine shade per board; recycled Grade A/B keep their own model texture. Size lines sit well off the pallet
   (front line +24 %, side line +20 %) so "40 in" never touches the wood.
-  **Step 5 is "ISPM 15 Marking"** (owner asked for the correct industry word; was "Customization" + "HT stamp").
+  **Step 5 is "Heat Treatment & Certification"** (owner's pick from 4 options, 2026-11-30; was "Customization",
+  then "ISPM 15 Marking" which the owner found not professional enough).
   Official name: ISPM 15 mark (informally "wheat stamp"; CFIA Heat Treated Wood program). Step-5 text follows
   the site's own process: pre-heat-treated lumber from certified mills, mark applied after assembly. The mark
   graphic reads HT · GEO PALLET · ISPM 15 (a real mark also has the IPPC symbol and CA + CFIA facility number —
   only add if the owner gives their number). Mark must be fully visible (raycast check) and the close-up is
   sized to the mark. Nails are never longer than the wood they go into (no points poking out, e.g. crates).
   Crate + cribbing show Length, Width **and Height** (`sizes.c`; upright line at the front-left corner).
-  Models whose long side runs front-to-back are turned so it faces the viewer; crates/cribbing stack 2 high.
+  Models whose long side runs front-to-back are turned so it faces the viewer. Storage: **crates and cribbing
+  are never stacked** (owner) — a second one is set down beside the first on the floor; pallets stack 4 high.
+  If no side face fits the mark (cribbing), it goes on the widest top piece and the camera looks down.
 - **Six steps are now a real scroll-driven 3D sequence (2026-11-30)**, like the reference (which loads
   one `palette.glb`). Owner's Blender files: `~/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`
   (.blend1 = backups). Blender 5.3.0 installed in `~/Applications/Blender.app` (owner asked).
