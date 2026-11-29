@@ -169,6 +169,11 @@ information only** (no invented specs such as load capacities). About page work 
   Export script now straightens tilt on all axes, splits joined meshes into boards ("separate by loose
   parts") and takes a texture size argument (all models exported at 2048 for sharper wood):
   `Blender -b file.blend --python scripts/blender/export-pallet-glb.py -- out.glb 2048`. MODEL_VERSION "2026-11-30d".
+  **Wood look:** `components/wood.ts` (`dressWood`, used by both 3D scenes) replaces the model's one stretched
+  picture with real pine grain per board — `public/textures/pallet-wood.jpg` (owner's Pexels pine photo
+  `pexels-fwstudio-33348-172277.jpg`, made grain-only and light with sharp), grain along each board, own
+  pine shade per board; recycled Grade A/B keep their own model texture. Size lines sit well off the pallet
+  (front line +24 %, side line +20 %) so "40 in" never touches the wood.
 - **Six steps are now a real scroll-driven 3D sequence (2026-11-30)**, like the reference (which loads
   one `palette.glb`). Owner's Blender files: `~/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`
   (.blend1 = backups). Blender 5.3.0 installed in `~/Applications/Blender.app` (owner asked).

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { nailGeometry, steelMaterial } from "./nail";
+import { dressWood } from "./wood";
 
 /**
  * The six steps for one product as a real 3D sequence, driven by `t` (0 → 6 while the visitor
@@ -341,6 +342,9 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
         return m;
       });
 
+      // real pine grain on every board (recycled grades keep their own worn look from the model)
+      if (!/recycled/i.test(model)) dressWood(woodMeshes, renderer, () => alive && render(latest.current));
+
       [...woodMeshes, ...nailMeshes].forEach((m) => {
         const nail = nailNormal.has(m);
         m.castShadow = true;
@@ -379,8 +383,9 @@ export default function ProcessScene({ model, t, className, onLabels }: { model:
       // measurement lines (length in front, width on the right), with end ticks
       const L = size.x / 2;
       const W = size.z / 2;
-      const zf = box.max.z + size.z * 0.18;
-      const xr = box.max.x + size.x * 0.08;
+      // set well clear of the pallet so the lines and their labels never touch the wood
+      const zf = box.max.z + size.z * 0.24;
+      const xr = box.max.x + size.x * 0.2;
       const tk = size.z * 0.05;
       const pts = [
         [-L, zf, L, zf],

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { nailGeometry, steelMaterial } from "./nail";
+import { dressWood } from "./wood";
 
 /**
  * Homepage hero pallet (three.js), driven by `p` (0 → 1 while the hero scrolls past):
@@ -182,6 +183,11 @@ export default function HeroPalletScene({ model, p, className, onLayers }: { mod
       });
       meshes.forEach((m) => pallet.attach(m));
       pallet.updateMatrixWorld(true);
+      dressWood(
+        meshes.filter((m) => !/^cylinder/i.test(m.name)),
+        renderer,
+        () => alive && render(latest.current),
+      );
       box.setFromObject(pallet);
       box.getSize(size);
       radius = Math.sqrt(size.x * size.x + size.z * size.z) / 2 + size.y * 0.3;
