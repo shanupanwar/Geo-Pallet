@@ -264,12 +264,13 @@ information only** (no invented specs such as load capacities). About page work 
 
 ## Contact page — `app/contact-geo-pallet/`
 
-- Current design (owner, 2026-11-30, after rejecting 4 others: split list + form, compact row + small maps,
-  split + big map "too large", rüpal-style): left = label, "Get in Touch" H1, intro, list with gold lucide icons
-  (phone 24/7, email, hours), then a **small map (210 px)** with Surrey/Langley switch and the yard's address +
-  "Directions →" under it (`components/ContactMap.tsx`); right = **short form back** ("Send us a message",
-  `content/forms/contact.json`: full name, phone, email, "What can we help with?" dropdown, message). FAQ = one
-  centred column below. Don't invent promises (e.g. reply times) — owner hasn't given any.
+- Current design (owner, 2026-11-30, after rejecting several: split list + form, compact row + small maps,
+  split + big Google map, small Google map with gold "Surrey" button box): top = details left (phone 24/7, email,
+  hours, Surrey · Langley → #yards; gold lucide icons) + short form right ("Send us a message",
+  `content/forms/contact.json`). Then **"Our Yards" row**: `components/YardsMap.tsx` = **our own dark-and-gold SVG
+  map** (owner's pick: no Google embed) drawn from real lat/lng (Fraser River, Hwy 1, coast, U.S. border, towns,
+  gold pins that link to Google directions), list on the right with each yard + "Get directions →". Then FAQ
+  (one centred column). Don't invent promises (e.g. reply times).
 - **FAQ rewritten for buyers** (procurement/logistics/warehouse managers, 2026-11-30): delivery speed (stock 1–2
   business days, urgent same/next day; custom 1–2 weeks), minimum order, delivery area + cost (depends on distance
   and quantity; larger orders can get free delivery — owner gave no number), repeat weekly/monthly deliveries (yes),

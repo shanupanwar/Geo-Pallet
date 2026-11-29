@@ -28,8 +28,65 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.list {
-  margin-bottom: 20px;
+.list li:last-child {
+  border-bottom: 0;
+}
+
+.yards {
+  padding: 40px 0 20px;
+}
+
+.yardsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.yardsTitle {
+  font-size: 28px;
+  margin: 0;
+}
+
+.yardsIntro {
+  margin: 8px 0 8px;
+}
+
+.yardList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.yardList li {
+  display: grid;
+  gap: 2px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.yardList li:last-child {
+  border-bottom: 0;
+}
+
+.yardList strong {
+  color: #fff;
+  font-size: 18px;
+}
+
+.yardList span {
+  font-size: 14px;
+}
+
+.yardList a {
+  margin-top: 6px;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.yardList a:hover {
+  color: var(--gold-light);
 }
 
 .list svg {
@@ -128,8 +185,29 @@
     padding-top: 60px;
   }
 
-  .topGrid {
+  .topGrid,
+  .yardsGrid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    gap: 32px;
+  }
+}
+
+.list strong .dot {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+}
+
+.br {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .list strong .dot {
+    display: none;
+  }
+
+  .br {
+    display: inline;
   }
 }

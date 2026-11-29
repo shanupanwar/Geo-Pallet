@@ -1,6 +1,6 @@
-import { Clock, Mail, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/Blocks";
-import ContactMap from "@/components/ContactMap";
+import YardsMap, { type Yard } from "@/components/YardsMap";
 import JsonLd from "@/components/JsonLd";
 import SchemaForm, { type FormSchema } from "@/components/SchemaForm";
 import contactSchema from "@/content/forms/contact.json";
@@ -17,9 +17,28 @@ export const metadata = pageMetadata({
 });
 
 
+const [SURREY, LANGLEY] = BUSINESS.locations;
+const directions = (q: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
+const YARDS: Yard[] = [
+  {
+    id: "surrey",
+    name: "Surrey",
+    address: `${SURREY.street}, ${SURREY.city}, BC ${SURREY.postalCode}`,
+    at: [49.207, -122.89],
+    label: "left",
+    directions: directions(`Geo Pallet Ltd, ${SURREY.street}, Surrey, BC ${SURREY.postalCode}`),
+  },
+  {
+    id: "langley",
+    name: "Langley",
+    address: `${LANGLEY.street}, ${LANGLEY.city}, BC ${LANGLEY.postalCode}`,
+    at: [49.162, -122.51],
+    directions: directions(`Geo Pallet Ltd, ${LANGLEY.street}, ${LANGLEY.city}, BC ${LANGLEY.postalCode}`),
+  },
+];
+
 export default function ContactPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact-geo-pallet/" }];
-  const [surrey, langley] = BUSINESS.locations;
   return (
     <>
       <section className={styles.top}>
@@ -46,22 +65,44 @@ export default function ContactPage() {
               <li>
                 <Clock strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <strong>Mon–Thu 7 am – 4 pm · Fri 7 am – 3 pm</strong>
+                  <strong>Mon–Thu 7 am – 4 pm<span className={styles.dot}> · </span><br className={styles.br} />Fri 7 am – 3 pm</strong>
                   <span>Office hours, closed Sat &amp; Sun</span>
                 </div>
               </li>
+              <li>
+                <MapPin strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <a href="#yards">Surrey · Langley</a>
+                  <span>Two yards in the Lower Mainland</span>
+                </div>
+              </li>
             </ul>
-            <ContactMap
-              places={[
-                { id: "surrey", name: "Surrey", address: `${surrey.street}, ${surrey.city}, BC ${surrey.postalCode}`, query: `Geo Pallet Ltd, ${surrey.street}, Surrey, BC ${surrey.postalCode}` },
-                { id: "langley", name: "Langley", address: `${langley.street}, ${langley.city}, BC ${langley.postalCode}`, query: `Geo Pallet Ltd, ${langley.street}, ${langley.city}, BC ${langley.postalCode}` },
-              ]}
-            />
           </div>
           <div className={styles.formWrap}>
             <h2 className={styles.formTitle}>Send us a message</h2>
             <p className={styles.formSub}>Our team will get back to you shortly.</p>
             <SchemaForm schema={contactSchema as FormSchema} idPrefix="contact" />
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.yards} id="yards" aria-labelledby="yards-title">
+        <div className={`container ${styles.yardsGrid}`}>
+          <YardsMap yards={YARDS} />
+          <div>
+            <h2 id="yards-title" className={styles.yardsTitle}>Our Yards</h2>
+            <p className={styles.yardsIntro}>Pick up from either yard, or we deliver across the Lower Mainland and to U.S. border areas.</p>
+            <ul className={styles.yardList}>
+              {YARDS.map((y) => (
+                <li key={y.id}>
+                  <strong>{y.name} yard</strong>
+                  <span>{y.address}</span>
+                  <a href={y.directions} target="_blank" rel="noopener noreferrer">
+                    Get directions →
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
