@@ -206,7 +206,7 @@ const PRODUCTS: Product[] = [
     id: "crib",
     card: `${U}/2025/12/Cribing-1.jpg`,
     model: "/models/wood-cribbing.glb",
-    sizes: { a: "Length", b: "Height", note: "Timber sizes to suit your job" },
+    sizes: { a: "Length", b: "Width", c: "Height", note: "Timber sizes to suit your job" },
     steps: PRODUCT_STEPS["crib"],
     short: "Wood cribbing",
     title: "6-Wood Cribbing",
@@ -228,7 +228,7 @@ const PRODUCTS: Product[] = [
     id: "Crates",
     card: `${U}/2025/12/Crate-1.jpg`,
     model: "/models/wooden-crate.glb",
-    sizes: { a: "Length", b: "Height", note: "Built to fit your product (L × W × H)" },
+    sizes: { a: "Length", b: "Width", c: "Height", note: "We measure length, width and height to fit your product" },
     steps: PRODUCT_STEPS["Crates"],
     short: "Crates & boxes",
     title: "7. Wooden Crates & Boxes",
@@ -327,7 +327,7 @@ const COMPARE = {
 const GOOD_TO_KNOW = [
   {
     title: "Export ready (ISPM-15)",
-    text: "We build with pre-heat-treated lumber from certified mills and apply the HT stamp after assembly, so pallets, skids and crates are ready for international shipping.",
+    text: "We build with pre-heat-treated lumber from certified mills and apply the ISPM 15 mark after assembly, so pallets, skids and crates are ready for international shipping.",
     href: "/pallet-supplier-british-columbia/#heat",
     link: "How heat treatment works",
   },

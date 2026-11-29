@@ -145,6 +145,11 @@
   transform: translate(0, -50%);
 }
 
+/* height label sits to the left of its upright line */
+.dimLeft {
+  transform: translate(-100%, -50%);
+}
+
 .hint {
   position: absolute;
   left: 50%;
