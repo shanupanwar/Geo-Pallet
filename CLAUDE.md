@@ -288,7 +288,7 @@ information only** (no invented specs such as load capacities). About page work 
   category, big H1, description and a facts row (Written for / Published / Reading time / By), wide 21:9 photo,
   then article + sticky right "In this article" rail that highlights the current section (`components/ArticleRail.tsx`;
   on phones a fold-out list), numbered H2 sections (01, 02…), key takeaways panel, tables, pull quotes, Checklist card
-  with gold checks, video, FAQ cards, author box (logo + call/quote line + social icons), related articles. No form.
+  with gold checks, video, FAQ cards, **About Geo Pallet Ltd. box** (logo, one line about the company, Get a Quote + phone, Follow us icons; owner removed "Written by the Geo Pallet team" as unprofessional; header fact reads "Published by Geo Pallet Ltd."), related articles. No form.
 - **7 categories** (`lib/blog-categories.ts`): Wooden Pallets & Solutions, Pallet Operations & Management,
   Procurement & Cost, Logistics & Transportation, Export & Compliance, Technology & Automation, Heavy Machinery &
   Crating; old `corporate-strategy-safety` forwards to export-compliance.

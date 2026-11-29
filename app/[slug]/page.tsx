@@ -107,8 +107,8 @@ export default async function PostPage({ params }: PageProps<"/[slug]">) {
               <dd>{post.readingMinutes} min</dd>
             </div>
             <div>
-              <dt>By</dt>
-              <dd>Geo Pallet team</dd>
+              <dt>Published by</dt>
+              <dd>Geo Pallet Ltd.</dd>
             </div>
           </dl>
         </header>
@@ -182,15 +182,28 @@ export default async function PostPage({ params }: PageProps<"/[slug]">) {
               </section>
             ) : null}
 
-            <aside className={styles.author} aria-label="About Geo Pallet">
-              <Image src={BUSINESS.logo} alt="Geo Pallet Ltd." width={120} height={60} className={styles.authorLogo} />
-              <div>
-                <p className={styles.authorName}>Written by the Geo Pallet team</p>
-                <p>
-                  We build new, recycled and custom pallets, skids and crates in Surrey and Langley, BC. Questions about your own pallets? Call{" "}
-                  <a href={`tel:${BUSINESS.phones[0].tel}`}>{BUSINESS.phones[0].label}</a> or <Link href="/#form">get a quote</Link>.
-                </p>
-                <ul className={styles.social} aria-label="Follow Geo Pallet">
+            <aside className={styles.about} aria-labelledby="about-title">
+              <div className={styles.aboutMain}>
+                <Image src={BUSINESS.logo} alt="" width={120} height={60} className={styles.aboutLogo} />
+                <div>
+                  <h2 id="about-title" className={styles.aboutTitle}>About Geo Pallet Ltd.</h2>
+                  <p className={styles.aboutText}>
+                    Wooden pallet manufacturer in Surrey and Langley, BC. New, recycled and custom pallets, skids and crates, heat-treated pallets with the
+                    ISPM 15 mark, and delivery across the Lower Mainland.
+                  </p>
+                  <p className={styles.aboutActions}>
+                    <Link href="/#form" className="btn">
+                      Get a Quote
+                    </Link>
+                    <a href={`tel:${BUSINESS.phones[0].tel}`} className={styles.aboutPhone}>
+                      {BUSINESS.phones[0].label}
+                    </a>
+                  </p>
+                </div>
+              </div>
+              <div className={styles.aboutFollow}>
+                <span>Follow us</span>
+                <ul className={styles.social} aria-label="Geo Pallet on social media">
                   {BUSINESS.social.map((s) => (
                     <li key={s.name}>
                       <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}>

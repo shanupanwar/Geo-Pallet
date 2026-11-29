@@ -66,7 +66,16 @@ function renderer(toc: { id: string; text: string }[]) {
         if (level === 2) {
           let id = slugify(html) || `section-${toc.length + 1}`;
           if (toc.some((t) => t.id === id)) id = `${id}-${toc.length + 1}`;
-          toc.push({ id, text: html.replace(/<[^>]+>/g, "") });
+          toc.push({
+            id,
+            text: html
+              .replace(/<[^>]+>/g, "")
+              .replace(/&quot;/g, '"')
+              .replace(/&#39;|&apos;/g, "'")
+              .replace(/&amp;/g, "&")
+              .replace(/&lt;/g, "<")
+              .replace(/&gt;/g, ">"),
+          });
           return `<h2 id="${id}">${html}</h2>\n`;
         }
         return `<h${level}>${html}</h${level}>\n`;
