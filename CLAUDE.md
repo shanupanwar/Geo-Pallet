@@ -280,9 +280,11 @@ information only** (no invented specs such as load capacities). About page work 
 ## Blog (rebuilt 2026-11-30, redesigned again same day)
 
 - Owner rejected the first redesign as "not professional, not organised, too boring". Current design:
-  **blog home = calm list (owner's pick B)**: one row per article (category · date · read time, title, description,
-  "Read article →", photo on the right, thin lines between), underline category tabs, follow icons
-  (`components/BlogIndex.tsx`). **Article page** (`app/[slug]/page.tsx`): gold reading progress bar, header with
+  **blog home = list + sidebar (owner's pick D, after B "calm list")**: one row per article (category · date ·
+  read time, title, description, "Read article →", photo right, thin lines between); right sticky sidebar with
+  article search (filters the list, `components/BlogList.tsx`), Topics with counts (replaces the old tabs), "Start
+  here" (3 picked guides: true cost, RFQ, ISPM 15 — not "Most read", no visitor stats exist) and follow icons
+  (`components/BlogIndex.tsx`). On phones: search above the list, sidebar boxes after it. **Article page** (`app/[slug]/page.tsx`): gold reading progress bar, header with
   category, big H1, description and a facts row (Written for / Published / Reading time / By), wide 21:9 photo,
   then article + sticky right "In this article" rail that highlights the current section (`components/ArticleRail.tsx`;
   on phones a fold-out list), numbered H2 sections (01, 02…), key takeaways panel, tables, pull quotes, Checklist card
@@ -292,7 +294,7 @@ information only** (no invented specs such as load capacities). About page work 
   Crating; old `corporate-strategy-safety` forwards to export-compliance.
 - Post front matter: `categorySlug`, `image`, `imageAlt`, `audience`, `takeaways`, `checklist`, `faq` (→ FAQPage
   JSON-LD), `video` + `videoTitle`. `##` = numbered H2 sections.
-- **All 21 blog articles rewritten (2026-11-30)** in a clear, practical style (owner's pick), product posts as buyer
+- **All 22 blog articles rewritten (2026-11-30)** in a clear, practical style (owner's pick), product posts as buyer
   guides (when to choose / when not / comparison table / checklist). Body text 300–950 words; owner asked for
   900–1,200 — product guides are shorter, offer to expand. Manager FAQs 1–5 from owner's "Blog 1-5 Faqs.docx".
 - Product poster images (2026/05/*.jpeg) have big printed text; blog uses text-free crops `*-photo.jpeg`
