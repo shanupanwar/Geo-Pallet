@@ -1,9 +1,14 @@
 "use client";
 
-import Image from "next/image";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { STEP_NAMES, type Steps } from "@/content/data/product-steps";
+import type { ModelKind } from "@/lib/pallet3d";
 import styles from "./ProductTabs.module.css";
+
+// The 3D viewer (three.js) only loads in the browser.
+const ProductModel = dynamic(() => import("./ProductModel"), { ssr: false });
 
 export type ProductTab = {
   id: string;
@@ -14,12 +19,15 @@ export type ProductTab = {
   image?: { src: string; alt: string; w: number; h: number };
   readMore?: string;
   order?: string;
+  model: ModelKind;
+  steps?: Steps;
 };
 
 /**
  * "Choose your pallet": a numbered list of product types on the left and the chosen one on the
- * right (photo, text, buttons). Every product's full text stays in the page for Google, and links
- * such as /custom-pallets-british-columbia/#Crates open that product directly.
+ * right: its 3D model, text, buttons, and six steps from consulting to quality control. Every
+ * product's full text stays in the page for Google, and links such as
+ * /custom-pallets-british-columbia/#Crates open that product directly.
  */
 export default function ProductTabs({ items }: { items: ProductTab[] }) {
   const [active, setActive] = useState(0);
@@ -32,7 +40,8 @@ export default function ProductTabs({ items }: { items: ProductTab[] }) {
       const i = items.findIndex((p) => p.id === id);
       if (i >= 0) {
         setActive(i);
-        root.current?.scrollIntoView({ block: "start" });
+        // bring the list into view once the product shows, and again after the page above has settled
+        [80, 700].forEach((ms) => window.setTimeout(() => root.current?.scrollIntoView({ block: "start" }), ms));
       }
     };
     fromHash();
@@ -73,35 +82,48 @@ export default function ProductTabs({ items }: { items: ProductTab[] }) {
           </button>
         ))}
       </div>
-      {items.map((p, i) => {
-        const H = `h${p.level || 2}` as "h2" | "h3";
-        const name = p.title.replace(/^[\d.\- ]+/, "");
-        return (
-          <article key={p.id} id={p.id} role="tabpanel" aria-labelledby={`tab-${p.id}`} hidden={i !== active} className={styles.panel}>
-            {p.image ? (
-              <div className={styles.photo}>
-                <Image src={p.image.src} alt={p.image.alt} width={p.image.w} height={p.image.h} sizes="(max-width: 1024px) 100vw, 700px" />
-              </div>
-            ) : null}
-            <H className={styles.title}>{name}</H>
-            <div className={styles.body}>{p.body}</div>
-            {p.readMore || p.order ? (
-              <div className={styles.actions}>
-                {p.order ? (
-                  <Link href={p.order} className="btn">
-                    Order Now<span className="sr-only">: {name}</span>
-                  </Link>
-                ) : null}
-                {p.readMore ? (
-                  <Link href={p.readMore} className={styles.more}>
-                    Read more<span className="sr-only"> about {name}</span> →
-                  </Link>
-                ) : null}
-              </div>
-            ) : null}
-          </article>
-        );
-      })}
+      <div className={styles.right}>
+        <ProductModel kind={items[active].model} label={`3D model of a ${items[active].short.toLowerCase()}`} className={styles.model} />
+        <p className={styles.hint} aria-hidden="true">Drag to turn</p>
+        {items.map((p, i) => {
+          const H = `h${p.level || 2}` as "h2" | "h3";
+          const name = p.title.replace(/^[\d.\- ]+/, "");
+          return (
+            <article key={p.id} id={p.id} role="tabpanel" aria-labelledby={`tab-${p.id}`} hidden={i !== active} className={styles.panel}>
+              <H className={styles.title}>{name}</H>
+              <div className={styles.body}>{p.body}</div>
+              {p.readMore || p.order ? (
+                <div className={styles.actions}>
+                  {p.order ? (
+                    <Link href={p.order} className="btn">
+                      Order Now<span className="sr-only">: {name}</span>
+                    </Link>
+                  ) : null}
+                  {p.readMore ? (
+                    <Link href={p.readMore} className={styles.more}>
+                      Read more<span className="sr-only"> about {name}</span> →
+                    </Link>
+                  ) : null}
+                </div>
+              ) : null}
+              {p.steps ? (
+                <div className={styles.process}>
+                  <p className={styles.processTitle}>From consulting to quality control</p>
+                  <ol className={styles.steps}>
+                    {p.steps.map((text, k) => (
+                      <li key={STEP_NAMES[k]} style={{ animationDelay: `${k * 70}ms` }}>
+                        <span className={styles.no}>0{k + 1}</span>
+                        <strong>{STEP_NAMES[k]}</strong>
+                        <span>{text}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ) : null}
+            </article>
+          );
+        })}
+      </div>
     </div>
   );
 }

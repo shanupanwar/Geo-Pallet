@@ -3,6 +3,8 @@ import { Eyebrow } from "@/components/Blocks";
 import PalletStory from "@/components/PalletStory";
 import ProductTabs from "@/components/ProductTabs";
 import JsonLd from "@/components/JsonLd";
+import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
+import type { ModelKind } from "@/lib/pallet3d";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import styles from "./products.module.css";
@@ -21,6 +23,8 @@ const U = "/wp-content/uploads";
 type Product = {
   id: string;
   short: string;
+  model: ModelKind;
+  steps: Steps;
   title: string;
   level?: 2 | 3;
   body: React.ReactNode;
@@ -36,6 +40,8 @@ const ORDER = (v: string) => `/pallet-inquiry-forms/?selected=${v}`;
 const PRODUCTS: Product[] = [
   {
     id: "custom",
+    model: "custom",
+    steps: PRODUCT_STEPS["custom"],
     short: "Custom pallets",
     title: "1. Custom Pallets for Every Industry",
     summary: "Custom wooden pallets in any size, from 1’ x 2’ up to 8’ x 30’, including heat treated ISPM 15 export pallets.",
@@ -59,6 +65,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "stringer",
+    model: "stringer",
+    steps: PRODUCT_STEPS["stringer"],
     short: "Stringer pallets",
     title: "2. Stringer Wooden Pallets",
     summary: "Stringer pallets with parallel stringers supporting the deck boards, in 2-way and 4-way entry styles.",
@@ -80,6 +88,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "twoway",
+    model: "twoway",
+    steps: PRODUCT_STEPS["twoway"],
     short: "2-way pallet",
     title: "Two-Way Stringer Wooden Pallet",
     summary: "Two-way stringer pallets with forklift entry from the front and back, also available as reversible pallets.",
@@ -101,6 +111,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "4way",
+    model: "fourway",
+    steps: PRODUCT_STEPS["4way"],
     short: "4-way pallet",
     title: "Four-Way Stringer Wooden Pallet",
     summary: "Four-way stringer pallets with notched stringers for forklift entry from all four sides.",
@@ -122,6 +134,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "block",
+    model: "block",
+    steps: PRODUCT_STEPS["block"],
     short: "Block pallet",
     title: "3-Block Wooden Pallets",
     summary: "Heavy-duty block pallets with solid blocks between the decks and four-way forklift access.",
@@ -140,6 +154,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "wing",
+    model: "wing",
+    steps: PRODUCT_STEPS["wing"],
     short: "Wing pallet",
     title: "4-Wing Wooden Pallets",
     summary: "Single-wing and double-wing pallets with extended deck boards for wider or uneven loads.",
@@ -158,6 +174,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "skid",
+    model: "skid",
+    steps: PRODUCT_STEPS["skid"],
     short: "Wooden skids",
     title: "5-Wooden Skids",
     summary: "Wooden skids without bottom deck boards for heavy machinery and equipment.",
@@ -175,6 +193,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "crib",
+    model: "crib",
+    steps: PRODUCT_STEPS["crib"],
     short: "Wood cribbing",
     title: "6-Wood Cribbing",
     summary: "Wood cribbing for equipment lifting, rigging, machinery support and emergency response.",
@@ -193,6 +213,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "Crates",
+    model: "crate",
+    steps: PRODUCT_STEPS["Crates"],
     short: "Crates & boxes",
     title: "7. Wooden Crates & Boxes",
     summary: "Heat-treated ISPM-15 wooden crates and boxes for bulky, fragile or high-value shipments.",
@@ -211,6 +233,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "recycle",
+    model: "recycled",
+    steps: PRODUCT_STEPS["recycle"],
     short: "Recycled pallets",
     title: "8-Recycled Wooden Pallets",
     summary: "Inspected and repaired recycled pallets, including heat-treated export-ready options.",
@@ -232,6 +256,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "grade1",
+    model: "gradeA",
+    steps: PRODUCT_STEPS["grade1"],
     short: "Grade A recycled",
     title: "Grade A Recycled Wooden Pallet (#1)",
     level: 3,
@@ -248,6 +274,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "grade2",
+    model: "gradeB",
+    steps: PRODUCT_STEPS["grade2"],
     short: "Grade B recycled",
     title: "Grade B Recycled Wooden Pallet (#2)",
     level: 3,

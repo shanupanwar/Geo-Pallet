@@ -145,7 +145,13 @@ information only** (no invented specs such as load capacities). About page work 
   "Sizes we build 1′ × 2′ → 8′ × 30′"). three.js loads only on pages that use it.
 - Products (`app/custom-pallets-british-columbia/`): PalletStory (H1 inside) → "Choose your pallet"
   (`components/ProductTabs.tsx`, numbered list + panel; all product text in the page; `#Crates`,
-  `#custom`, `#recycle` links open that product) → comparison table → Good to know (ISPM-15, recycled
+  `#custom`, `#recycle` links open that product). Each product shows its **own 3D model**
+  (`components/ProductModel.tsx` + `lib/pallet3d.ts`: custom 60×36, stringer/2-way, notched 4-way,
+  block, wing, skid, cribbing tower, crate, recycled/Grade A/Grade B with aged/light/weathered wood;
+  turns slowly, drag to turn) and **six steps: Consulting → Planning → Manufacturing → Storage →
+  Customization → Quality control** (`content/data/product-steps.ts`, written by Claude from existing
+  site text; Storage = "we keep stock in our yard and deliver when you need it" per owner).
+  **Owner still has to review the 72 step lines** before publishing. → comparison table → Good to know (ISPM-15, recycled
   grades, sizes) → CTA "You have the load. We have the pallet." + Get a Quote.
 - Services (`app/pallet-supplier-british-columbia/`): `components/ServiceRail.tsx` (pinned; 7 numbered
   photo cards slide sideways while scrolling on computers, swipe row on phones) → Logistics (#delivery,

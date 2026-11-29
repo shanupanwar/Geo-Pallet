@@ -71,19 +71,90 @@
   }
 }
 
-.photo {
-  margin-bottom: 28px;
-  border-radius: 16px;
-  overflow: hidden;
-  background: radial-gradient(70% 70% at 50% 45%, rgba(210, 181, 130, 0.14), rgba(255, 255, 255, 0.02));
+/* 3D model of the chosen product */
+.right {
+  min-width: 0;
 }
 
-.photo img {
-  display: block;
+.model {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  max-height: 440px;
   width: 100%;
-  height: auto;
-  max-height: 420px;
-  object-fit: contain;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: grab;
+  background:
+    radial-gradient(60% 65% at 50% 55%, rgba(210, 181, 130, 0.16), transparent 70%),
+    rgba(255, 255, 255, 0.02);
+}
+
+.model:active {
+  cursor: grabbing;
+}
+
+.hint {
+  margin: 8px 0 26px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--muted);
+}
+
+/* Six steps: consulting → quality control */
+.process {
+  margin-top: 36px;
+}
+
+.processTitle {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.steps li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  animation: rise 0.5s ease both;
+}
+
+.steps strong {
+  color: #fff;
+  font-size: 16px;
+}
+
+.steps li > span:last-child {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .title {
@@ -124,7 +195,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel {
+  .panel,
+  .steps li {
     animation: none;
   }
 }
@@ -148,5 +220,19 @@
   .tab {
     flex: none;
     width: auto;
+  }
+
+  .model {
+    aspect-ratio: 4 / 3;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1024px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
