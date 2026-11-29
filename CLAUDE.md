@@ -189,18 +189,15 @@ information only** (no invented specs such as load capacities). About page work 
   Models whose long side runs front-to-back are turned so it faces the viewer. Storage: **crates and cribbing
   are never stacked** (owner) — a second one is set down beside the first on the floor; pallets stack 4 high.
   If no side face fits the mark (cribbing), it goes on the widest top piece and the camera looks down.
-- **Products page order (owner, 2026-11-30):** cards → **Our wood** → At a glance → "You have the load" CTA.
-  Both middle sections are slim (owner: clean, minimum space; option A of 3 previews). **Our wood** = one row
-  of 4 woods (SPF, Hem-Fir, Douglas fir, hardwood) with real wood-grain swatches (pallet-wood texture tinted
-  per wood) + one "Lumber" line (Mill Run · Standard graded · Heat-treated for export). **At a glance** =
-  `components/GlanceTabs.tsx`: heading left, Pallets / Cribbing / Crates text tabs right (gold underline),
-  one short table per tab (Size · Forklift entry · Best for · Heat treated with gold check; product names are
-  plain text, not links); rows become cards on phones; generous space + one thin gold line between Our wood
-  and At a glance (owner wanted breathing room like the CTA); only facts the site already states. **Good to know was removed** (it repeated the
-  Contact FAQs); its best answers + "What wood do you build with?" now live in `content/data/faq.ts`.
+- **Products page order (owner, 2026-11-30):** cards → **Our wood** → "You have the load" CTA.
+  **At a glance was removed** (owner: it repeated the quick facts card in each opened product); its data
+  (`GLANCE` in the page) now only feeds those cards. **Good to know was removed** too (it repeated the Contact
+  FAQs); its best answers + "What wood do you build with?" live in `content/data/faq.ts`. **Our wood** (slim,
+  owner's pick A) = one row of 4 woods (SPF, Hem-Fir, Douglas fir, hardwood) with real wood-grain swatches
+  (pallet-wood texture tinted per wood) + one "Lumber" line (Mill Run · Standard graded · Heat-treated).
 - **Opened product box (owner's pick A, 2026-11-30), every product:** title + close button in one row; below,
   text (+ custom note) left and a **quick facts card** right (Size, Forklift entry, Best for, Heat treated —
-  same data as At a glance via `facts`) with a full-width Order Now under the facts. Card stacks under text ≤900px.
+  from `GLANCE` via `facts`) with a full-width Order Now under the facts. Card stacks under text ≤900px.
 - **ISPM 15 stamp** (`stampTexture` in ProcessScene): 1024×512, rounded frame, HT box + two rows
   (GEO PALLET / ISPM 15) split by lines; every word is measured and fitted with clear space (owner: text
   must never touch the lines).

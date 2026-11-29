@@ -104,23 +104,6 @@
 }
 
 /* At a glance: same breathing room as the closing call to action, with one thin gold line above */
-.beforeLine {
-  padding-bottom: clamp(80px, 10vw, 140px);
-}
-
-.divided {
-  padding-top: 0;
-  padding-bottom: clamp(80px, 10vw, 140px);
-}
-
-.divided > :global(.container)::before {
-  content: "";
-  display: block;
-  height: 1px;
-  margin-bottom: clamp(80px, 10vw, 140px);
-  background: linear-gradient(90deg, transparent, rgba(210, 181, 130, 0.45), transparent);
-}
-
 .slimHeader {
   margin: 0 0 26px;
 }
@@ -130,10 +113,6 @@
 }
 
 .slimHeader .h2 {
-  margin: 0;
-}
-
-.flush {
   margin: 0;
 }
 

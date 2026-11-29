@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Eyebrow } from "@/components/Blocks";
-import GlanceTabs, { type GlanceGroup } from "@/components/GlanceTabs";
 import ProductCarousel, { type CarouselItem } from "@/components/ProductCarousel";
 import JsonLd from "@/components/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
@@ -347,7 +346,10 @@ const ROW = ["twoway", "4way", "skid", "wing", "block", "custom", "Crates", "cri
 
 
 /** "At a glance": the facts a buyer or warehouse manager checks first, grouped like the Products menu. */
-const GLANCE: GlanceGroup[] = [
+/** Quick facts shown in each opened product's card, grouped like the Products menu. Only facts the site
+ *  already states (no load ratings). */
+type FactRow = { id: string; name: string; size: string; entry: string; best: string; export: string };
+const GLANCE: { group: string; rows: FactRow[] }[] = [
   {
     group: "Pallets",
     rows: [
@@ -403,7 +405,7 @@ export default function ProductsPage() {
         <ProductCarousel items={CAROUSEL} />
       </section>
 
-      <section className={`section ${styles.slim} ${styles.afterRow} ${styles.beforeLine}`} aria-labelledby="wood-title">
+      <section className={`section ${styles.slim} ${styles.afterRow}`} aria-labelledby="wood-title">
         <div className="container">
           <header className={`${styles.slimHeader} reveal`}>
             <Eyebrow>Our wood</Eyebrow>
@@ -430,20 +432,6 @@ export default function ProductsPage() {
               </span>
             ))}
           </p>
-        </div>
-      </section>
-
-      <section className={`section ${styles.slim} ${styles.divided}`} aria-labelledby="compare-title">
-        <div className="container">
-          <GlanceTabs
-            groups={GLANCE}
-            title={
-              <header className={`${styles.slimHeader} ${styles.flush} reveal`}>
-                <Eyebrow>At a glance</Eyebrow>
-                <h2 id="compare-title" className={styles.h2}>Which product fits your job?</h2>
-              </header>
-            }
-          />
         </div>
       </section>
 
