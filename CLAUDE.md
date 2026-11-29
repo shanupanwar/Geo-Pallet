@@ -195,9 +195,12 @@ information only** (no invented specs such as load capacities). About page work 
   the site already states (no load ratings). Good to know = 4 open Q&As with full answers, no blog links
   (ISPM 15 incl. Canada–U.S. exemption, new vs Grade A/B, sizes, what we need for a quote + delivery area),
   also FAQPage JSON-LD. Thin dividers, no boxes.
-- **Custom Crate** added (menu Crates → Wooden Crate, Custom Crate; card row, table, site map, own text +
-  six steps, id `customcrate`). Owner will send its own picture / Blender file: **until then it uses the
-  wooden crate's card picture and 3D model** — swap `card`/`model` in the page when the files arrive.
+- **Custom Crate is NOT a card** (owner, 2026-11-29: same info as the wooden crate). It stays only in the
+  header menu (Crates → Custom Crate) and site map, linking `#customcrate`, which opens Wooden Crates and
+  scrolls to its "Custom wooden crates" note. **Every product ends with a short "Custom …" note** (`custom`
+  field in the page → `ProductCarousel`): the same product built to the customer's size (pallets 1 × 2 ft
+  up to 8 × 30 ft, skids to the equipment, cribbing timbers to the job, crates any L × W × H; Grade A/B:
+  "Need another size?" → new custom pallet). The Custom pallets card has no note (it is already custom).
 - Owner dropped the idea of showing only pallet cards first (2026-11-30): all cards stay in the row.
 - **Six steps are now a real scroll-driven 3D sequence (2026-11-30)**, like the reference (which loads
   one `palette.glb`). Owner's Blender files: `~/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`

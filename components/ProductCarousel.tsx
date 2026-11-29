@@ -21,6 +21,8 @@ export type CarouselItem = {
   sizes: Sizes;
   steps: Steps;
   order?: string;
+  /** Short "Custom …" note at the end of the text; `id` lets a link (e.g. #customcrate) open it directly. */
+  custom?: { title: string; text: string; id?: string };
 };
 
 /**
@@ -118,10 +120,12 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
   useEffect(() => {
     const fromHash = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
-      const i = items.findIndex((p) => p.id === id);
+      const i = items.findIndex((p) => p.id === id || (id && p.custom?.id === id));
       if (i >= 0) {
         setOpen(i);
-        [80, 700].forEach((ms) => window.setTimeout(() => panel.current?.scrollIntoView({ block: "start" }), ms));
+        // a link to a custom note scrolls to that note, otherwise to the top of the product
+        const to = () => (items[i].custom?.id === id ? document.getElementById(id) : panel.current);
+        [80, 700].forEach((ms) => window.setTimeout(() => to()?.scrollIntoView({ block: id === items[i].id ? "start" : "center" }), ms));
       }
     };
     fromHash();
@@ -187,6 +191,7 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
       <div ref={panel} className={styles.panelWrap}>
         {items.map((p, i) => {
           const H = `h${p.level || 2}` as "h2" | "h3";
+          const H2 = `h${(p.level || 2) + 1}` as "h3" | "h4";
           const name = p.title.replace(/^[\d.\- ]+/, "");
           return (
             <article key={p.id} id={p.id} hidden={open !== i} className={styles.panel} aria-labelledby={`title-${p.id}`}>
@@ -196,6 +201,12 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
                     {name}
                   </H>
                   <div className={styles.body}>{p.body}</div>
+                  {p.custom ? (
+                    <div id={p.custom.id} className={styles.custom}>
+                      <H2 className={styles.customTitle}>{p.custom.title}</H2>
+                      <p>{p.custom.text}</p>
+                    </div>
+                  ) : null}
                 </div>
                 <div className={styles.side}>
                   <button type="button" className={styles.close} onClick={() => setOpen(null)} aria-label={`Close ${p.short}`}>
