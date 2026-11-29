@@ -374,17 +374,19 @@ const GLANCE: { group: string; rows: FactRow[] }[] = [
 const FACTS = new Map(GLANCE.flatMap((g) => g.rows).map((r) => [r.id, { size: r.size, entry: r.entry, best: r.best, export: r.export }]));
 const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id) }));
 
-/** "Our wood": the wood types and lumber quality we build with (owner's answers, 2026-11-30). Each shows as a
- *  wood sample: `tint` colours the real grain, `ink` is the name colour on it, `duty` = 1 (light) to 4 (heaviest). */
+/** "Our wood": the wood types and lumber we build with (owner's answers, 2026-11-30). `tint` colours the
+ *  small real-grain square before each wood name. */
 const WOODS = [
-  { name: "SPF", full: "Spruce-pine-fir", use: "Light and strong, for everyday pallets", tint: "#f0c48c", ink: "#3a240d", duty: 1 },
-  { name: "Hem-Fir", full: "Hemlock-fir", use: "Stiffer, for heavier loads", tint: "#e2ad72", ink: "#3a240d", duty: 2 },
-  { name: "Douglas fir", full: "BC softwood", use: "Very strong, for heavy-duty pallets, skids and cribbing", tint: "#cf8f55", ink: "#2e1a08", duty: 3 },
-  { name: "Hardwood", full: "Oak, maple and similar", use: "Dense, for the heaviest loads and cribbing", tint: "#a96c3d", ink: "#fff4e3", duty: 4 },
+  { name: "SPF", use: "Spruce-pine-fir. Light and strong, for everyday pallets", tint: "#f0c48c" },
+  { name: "Hem-Fir", use: "Hemlock-fir. Stiffer, for heavier loads", tint: "#e2ad72" },
+  { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", tint: "#cf8f55" },
+  { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", tint: "#a96c3d" },
 ];
-const WOOD_LINES = [
-  { label: "Lumber", items: ["Mill Run", "Standard graded", "Kiln-dried, from our mill suppliers", "Heat-treated for export (ISPM 15)"] },
-  { label: "Options", items: ["Notches for 4-way forklift entry", "Your logo stamped on"] },
+const LUMBER = [
+  { name: "Mill Run", text: "Ungraded boards, the lowest cost" },
+  { name: "Standard graded", text: "Even size, fewer knots" },
+  { name: "Kiln-dried", text: "Dried by our mill suppliers" },
+  { name: "Heat-treated", text: "For export, with the ISPM 15 mark" },
 ];
 
 const GRAIN = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/pallet-wood` + ".jpg";
@@ -407,47 +409,38 @@ export default function ProductsPage() {
         <ProductCarousel items={CAROUSEL} />
       </section>
 
-      {/* Our wood as a lumber spec list (owner's pick A, 2026-11-30): intro + lines left, one row per wood right */}
-      <section className={`section ${styles.slim} ${styles.afterRow}`} aria-labelledby="wood-title">
-        <div className={`container ${styles.woodGrid}`}>
-          <div className="reveal">
+      {/* Our wood: two plain lists side by side, no boxes or bars (owner, 2026-11-30) */}
+      <section className={`section ${styles.woodSection}`} aria-labelledby="wood-title">
+        <div className="container">
+          <header className={`${styles.woodHead} reveal`}>
             <Eyebrow>Our wood</Eyebrow>
             <h2 id="wood-title" className={styles.h2}>The wood we build with</h2>
-            <p className={styles.woodIntro}>Matched to your load, how it is handled and your budget.</p>
-            <dl className={styles.lines}>
-              {WOOD_LINES.map((row) => (
-                <div key={row.label}>
-                  <dt>{row.label}</dt>
-                  <dd>
-                    {row.items.map((l) => (
-                      <span key={l}>{l}</span>
-                    ))}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+          </header>
+          <div className={`${styles.woodCols} ${styles.withSwatch}`}>
+            <div>
+              <h3 className={styles.colLabel}>Wood types</h3>
+              <ul className={styles.woodRows}>
+                {WOODS.map((w) => (
+                  <li key={w.name} className="reveal">
+                    <span className={styles.swatch} style={{ backgroundColor: w.tint, backgroundImage: `url(${GRAIN})` }} aria-hidden="true" />
+                    <strong>{w.name}</strong>
+                    <span>{w.use}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className={styles.colLabel}>Lumber</h3>
+              <ul className={styles.woodRows}>
+                {LUMBER.map((l) => (
+                  <li key={l.name} className="reveal">
+                    <strong>{l.name}</strong>
+                    <span>{l.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <ul className={styles.woodList}>
-            {WOODS.map((w) => (
-              <li key={w.name} className="reveal">
-                <span className={styles.strip} style={{ backgroundColor: w.tint, backgroundImage: `url(${GRAIN})` }} aria-hidden="true" />
-                <span className={styles.woodName}>
-                  <strong>{w.name}</strong>
-                  <span>{w.full}</span>
-                </span>
-                <span className={styles.woodUse}>{w.use}</span>
-                <span className={styles.duty}>
-                  <span className={styles.bars} aria-hidden="true">
-                    {[1, 2, 3, 4].map((n) => (
-                      <i key={n} className={n <= w.duty ? styles.barOn : undefined} />
-                    ))}
-                  </span>
-                  <span className="sr-only">Duty: {w.duty} of 4, from light to heaviest</span>
-                  <span aria-hidden="true">{["Light", "Medium", "Heavy", "Heaviest"][w.duty - 1]}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
