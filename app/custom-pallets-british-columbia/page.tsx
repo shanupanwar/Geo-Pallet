@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow, Members } from "@/components/Blocks";
 import ProductCarousel, { type CarouselItem } from "@/components/ProductCarousel";
@@ -408,77 +407,67 @@ export default function ProductsPage() {
         <ProductCarousel items={CAROUSEL} />
       </section>
 
+      {/* Our wood as a lumber spec list (owner's pick A, 2026-11-30): intro + lines left, one row per wood right */}
       <section className={`section ${styles.slim} ${styles.afterRow}`} aria-labelledby="wood-title">
-        <div className="container">
-          <header className={`${styles.slimHeader} reveal`}>
+        <div className={`container ${styles.woodGrid}`}>
+          <div className="reveal">
             <Eyebrow>Our wood</Eyebrow>
             <h2 id="wood-title" className={styles.h2}>The wood we build with</h2>
-          </header>
-          <ul className={styles.woods}>
+            <p className={styles.woodIntro}>Matched to your load, how it is handled and your budget.</p>
+            <dl className={styles.lines}>
+              {WOOD_LINES.map((row) => (
+                <div key={row.label}>
+                  <dt>{row.label}</dt>
+                  <dd>
+                    {row.items.map((l) => (
+                      <span key={l}>{l}</span>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <ul className={styles.woodList}>
             {WOODS.map((w) => (
               <li key={w.name} className="reveal">
-                <div className={styles.sample} style={{ backgroundColor: w.tint, backgroundImage: `url(${GRAIN})`, color: w.ink }}>
+                <span className={styles.strip} style={{ backgroundColor: w.tint, backgroundImage: `url(${GRAIN})` }} aria-hidden="true" />
+                <span className={styles.woodName}>
                   <strong>{w.name}</strong>
                   <span>{w.full}</span>
-                </div>
-                <p className={styles.woodUse}>{w.use}</p>
-                <p className={styles.duty}>
+                </span>
+                <span className={styles.woodUse}>{w.use}</span>
+                <span className={styles.duty}>
                   <span className={styles.bars} aria-hidden="true">
                     {[1, 2, 3, 4].map((n) => (
                       <i key={n} className={n <= w.duty ? styles.barOn : undefined} />
                     ))}
                   </span>
                   <span className="sr-only">Duty: {w.duty} of 4, from light to heaviest</span>
-                  <span aria-hidden="true">{["Light duty", "Medium duty", "Heavy duty", "Heaviest duty"][w.duty - 1]}</span>
-                </p>
+                  <span aria-hidden="true">{["Light", "Medium", "Heavy", "Heaviest"][w.duty - 1]}</span>
+                </span>
               </li>
             ))}
           </ul>
-          <dl className={styles.lines}>
-            {WOOD_LINES.map((row) => (
-              <div key={row.label}>
-                <dt>{row.label}</dt>
-                <dd>
-                  {row.items.map((l, i) => (
-                    <span key={l}>
-                      {i ? <span className={styles.dot} aria-hidden="true">·</span> : null}
-                      {l}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
       <Members title="Industry Association Memberships" centered />
 
-      {/* closing call to action: text left, a real yard photo right (owner's pick A, 2026-11-30) */}
+      {/* closing call to action as a contact strip, no photo (owner's pick C, 2026-11-30) */}
       <section className={`section ${styles.ctaBlock}`} aria-labelledby="cta-title">
         <div className="container">
-          <div className={styles.ctaCard}>
-            <div className={styles.ctaText}>
+          <div className={styles.ctaStrip}>
+            <div>
               <h2 id="cta-title" className={styles.ctaTitle}>
-                You have the load.
-                <br />
-                We have the pallet.
+                You have the load. <span>We have the pallet.</span>
               </h2>
               <p className={styles.ctaSub}>Tell us the size, quantity and use, and we&apos;ll get back to you with a quote.</p>
-              <div className={styles.ctaActions}>
-                <Link href="/#form" className="btn">Get a Quote</Link>
-                <a href={`tel:${BUSINESS.phones[0].tel}`} className={styles.ctaCall}>
-                  or call {BUSINESS.phones[0].label}
-                </a>
-              </div>
             </div>
-            <div className={styles.ctaPhoto}>
-              <Image
-                src="/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg"
-                alt="Stack of custom-size wooden pallets marked 48 x 30 to 48 x 60 in the Geo Pallet yard"
-                fill
-                sizes="(max-width: 900px) 100vw, 45vw"
-              />
+            <div className={styles.ctaActions}>
+              <Link href="/#form" className="btn">Get a Quote</Link>
+              <a href={`tel:${BUSINESS.phones[0].tel}`} className={styles.ctaCall}>
+                {BUSINESS.phones[0].label}
+              </a>
             </div>
           </div>
         </div>

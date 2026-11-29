@@ -189,11 +189,13 @@ information only** (no invented specs such as load capacities). About page work 
   Models whose long side runs front-to-back are turned so it faces the viewer. Storage: **crates and cribbing
   are never stacked** (owner) — a second one is set down beside the first on the floor; pallets stack 4 high.
   If no side face fits the mark (cribbing), it goes on the widest top piece and the camera looks down.
-- **Products page order (owner, 2026-11-30):** cards → **Our wood** (+ Lumber line: Mill Run · Standard graded ·
-  Kiln-dried, from our mill suppliers · Heat-treated; Options line: notches for 4-way entry · your logo stamped on)
-  → Members (CWPCA, NWPCA) → closing CTA as a **split card** (owner's pick A): "You have the load. We have
-  the pallet." + Get a Quote + "or call" left, real photo `2026/11/custom-pallets-sized-stack-surrey.jpeg`
-  right (photo on top on phones); not centred, so it doesn't look like the Members block.
+- **Products page order (owner, 2026-11-30):** cards → **Our wood** → Members (CWPCA, NWPCA) → closing strip.
+  **Our wood = lumber spec list** (owner's pick A; the earlier big wood-sample tiles were rejected): left = heading,
+  one line, Lumber list (Mill Run, Standard graded, Kiln-dried from our mill suppliers, Heat-treated) and Options
+  (notches for 4-way entry, your logo stamped on); right = one row per wood (thin real-grain board strip, name +
+  full name, use, gold 4-bar duty scale). **Closing = contact strip, no photo** (owner's pick C): "You have the
+  load. *We have the pallet.*" (second half gold) + one line, Get a Quote + phone on the right, one thin gold line
+  above only (the footer has its own line; no double lines). Photo versions were rejected.
   **How ordering works moved to the Services page** (owner), after Logistics/#delivery, id `#ordering`:
   lead time in stock 1–2 business days / custom 1–2 weeks; no minimum for yard pickup, delivery has a
   minimum; load capacity = built to your load, **no numbers**; we buy and pick up old pallets. Owner: no painted/colour-coded pallets, no
