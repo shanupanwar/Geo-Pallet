@@ -264,12 +264,13 @@ information only** (no invented specs such as load capacities). About page work 
 
 ## Contact page — `app/contact-geo-pallet/`
 
-- Top redesigned (owner's pick A, 2026-11-30): left = label, "Get in Touch" H1, short intro, plain list with gold
-  lucide line icons (phone 24/7, email, office hours on two lines, Surrey + Langley addresses), thin neutral row
-  lines; right = "Send us a message" form, **no grey card**. Old coloured PNG icons removed.
-- Contact form (`content/forms/contact.json`) simplified (owner): Full name, Phone, Email, "What can we help with?"
-  dropdown (Pallet quote, Delivery, Pallet repair, Sell us old pallets, Something else), Message; button "Send message".
-- Locations (maps) and FAQ sections below are unchanged.
+- Redesigned (owner's pick A, 2026-11-30) after rejecting a split list + form layout ("lots of negative space,
+  locations too big"). **No form on this page** (owner agreed it only repeated the homepage quote form and the
+  product forms). Order: label + "Get in Touch" H1 + one-line intro → three actions in a row with thin gold
+  dividers (phone 24/7, email, "Get a quote →" to `/#form`; gold lucide line icons; stacked with icon beside text
+  on phones) → "Our Locations" = two small maps (220 px, 180 on phones) with name, address, "Directions →" →
+  office hours line → FAQ (kept, owner). The FAQ's "Contact sales" button was removed (duplicate of the phone link).
+  `content/forms/contact.json` deleted.
 
 ## Forms
 
