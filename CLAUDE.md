@@ -25,8 +25,8 @@ _Last updated: 2026-11-27._
   sketch/preview) and let them pick, unless the request is already specific.
 - **Push / publish only when the owner says so.** After finishing work: run checks, commit locally,
   then ask "Publish these changes to the test site?".
-- **Do not change the homepage video** (`components/HeroVideo.tsx`, `public/video/`). An earlier
-  "video polish" was reverted at their request.
+- Homepage video: **replaced by a 3D hero pallet (`components/HeroPallet`) at the owner's request
+  (2026-11-30)**. `components/HeroVideo.tsx` and `public/video/` are kept unused in case they want it back.
 - They dislike: cluttered/chaotic layouts, capsule/pill-shaped buttons, duplicate buttons,
   grey boxes on the dark background, faded/colour-filtered photos, double lines between sections,
   sections that copy each other's look, plain browser dropdowns.
@@ -80,7 +80,17 @@ _Last updated: 2026-11-27._
 Title "Wooden Pallets in BC | Custom & Heat-Treated | Geo Pallet";
 H1 "High-Performance Wooden Pallets in British Columbia". Section order:
 
-1. Hero video (unchanged; pause button; muted autoplay)
+1. 3D hero pallet (was the hero video until 2026-11-30), like the rüpal.de #produkte animation, pallet only
+   (no tree shadows, coloured lines or bubbles): `components/HeroPallet.tsx` + `HeroPalletScene.tsx`, pinned
+   ~4 screens. **Owner's custom pallet** (`public/models/custom-pallet.glb`; block pallet rejected, 2026-11-30).
+   Starts square to the screen (not tilted) with floor measurement lines "Length 2′ – 30′" / "Width 1′ – 8′"
+   and intro "Custom pallets · Built to your size. From 1 × 2 ft up to 8 × 30 ft…" (size labels are plain text,
+   no box, written "Length: 2 ft to 30 ft" / "Width: 1 ft to 8 ft" — owner found ′ marks confusing); on scroll it
+   comes apart, slim real-size nails (head + shank + point, replacing the model's dot nails; owner: must not look
+   bigger than the boards, so they don't grow when apart) lift out, heading
+   "26 boards. 130 nails." + labels counted from the model (130 nails, 10 deck boards, 10 stringers,
+   6 bottom boards; this model has no blocks). Label lines are fixed on screen (owner: must not follow
+   the pallet). One full turn, reassembles, ends square again with the intro; then the headline text below
 2. Trust numbers strip (`TrustStrip`)
 3. About ("Our Story" button)
 4. Products (`ProductTiles`, shadow/spotlight only on hover)
@@ -97,6 +107,92 @@ number, one gold "Get a Quote →" link; see-through over the video, dark glass 
 Footer: three aligned columns (brand + social, contact info, newsletter); bottom bar with ©,
 "Announcements & Updates" and "Site Map". `/announcements/` is a placeholder page, noindex and
 excluded from the sitemap.
+
+## About page (in progress, section by section) — `app/about/page.tsx`
+
+- **Lesson:** after many rejected redesigns, the owner picked these directions from previews
+  (2026-11-29). For further About-page design changes, show options with previews first.
+  Owner wants it to look like a professional **B2B wooden pallet company**, dark + gold theme kept.
+- Owner wants it **short and clean** (2026-11-29). Removed as repeats of other pages: Key Benefits,
+  Testimonials. Order: hero → Our Story → Logo + video → Team → Quality Policy → Associations.
+  Sections use `.block` (64–100px padding).
+- Hero (owner's pick): full-width photo — **forklift moving pallet lumber in the yard, blue sky**
+  (`2026/11/geo-pallet-forklift-lumber-yard.jpeg`, 1350 px, from the owner's Google Business photos,
+  printed logo strip cropped off; owner picked it from 8 side-by-side choices). Rejected: warehouse
+  stacks ("colourless"), Langley lumber stack, yellow delivery truck.
+  Many owner photos on Google are stock/AI warehouse images or social posts with text — use only
+  real Geo Pallet photos without printed text.
+  darkened only on the left third (evenly on phones), "About Geo Pallet" label, "About Us" H1, tagline, short gold line. No numbers/buttons.
+  Rejected: side-fading photo + numbers; photo growing on scroll; homepage-style wide photo with
+  charcoal bands; Services-style title + photo tiles; split text-left/rounded-photo-right.
+- Our Story (`components/StoryTabs.tsx`): sliding carousel — each slide is photo + text and the
+  **whole slide moves sideways** every 7 s (owner: no zoom/fade on the photo alone). Numbered
+  milestone buttons (01 The Need … 05 Our Answer, current one has a soft gold-tint background) and
+  ← → arrow buttons; pauses on hover/focus/off-screen; no auto-play for reduced motion.
+  Rejected: tall timeline, sticky scrolling photo, photo-only fade/zoom.
+  For "Inheritance" use a work photo, **not** the illustrated picture of the two men.
+- Logo: **one section** — heading + one-line intro on top; below, video (left, ~1.7 : 1) and the three
+  numbered parts + "Read the full logo story →" (right) stretched to exactly the video's height. Owner said logo and video are the same thing: never split them.
+- Team: centred heading + text, wide rounded photo, then three Mission / Vision / Goal cards (thin
+  neutral border) overlapping the photo's lower edge; stacked under the photo on phones.
+  The stray word "Text" on the owners' illustration (blue shirt sleeve) was painted out (2026-11-29).
+- **No gold lines on the About page** except the Associations divider and the line above the footer
+  (owner, 2026-11-29). Gold is fine for text, numbers and buttons.
+- Quality Policy: statement + "Get a Quote" button (the page's one action) left, four commitments
+  with gold checks right (no frame lines). Then `<Members ... centered />` as on homepage.
+- Photos from the Google profiles: most are social posts with text/logos, so only three clean ones
+  were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.
+- Waiting for owner feedback on the forklift photo at the top (2026-11-29).
+
+## Products + Services pages (2026-11-29, waiting for owner feedback)
+
+Owner asked to rebuild them in the style of the reference site https://rüpal.de/en (scrolling story,
+3D pallet, numbered services, product "chapters", comparison table, "good to know"), with **our own
+information only** (no invented specs such as load capacities). About page work is paused.
+- The old code-built pallet story (`PalletStory`/`PalletScene`) was removed (2026-11-30); the homepage
+  uses `HeroPallet` with the owner's GLB. three.js loads only on pages that use it.
+- Products page now has only (owner, 2026-11-30): Explore our Products (H1 "Custom Pallets in British
+  Columbia", card row + steps) → At a glance table → Good to know → "You have the load" CTA. The 3D
+  story moved to the homepage; the stringer/recycled text boxes were removed (#recycle no longer exists).
+  Step animations made "fully animated" like the reference site: drawing sketched in with a pen line +
+  notes, size lines drawn, pallet breaks into 24 pieces that scatter inside the frame and reassemble
+  with nails, 5 pallets drop on a stack, zoom in while the HT stamp slams down, scanner sweep + checks +
+  blue QC sheet "Approved". ~6 s per step.
+- **Six steps are now a real scroll-driven 3D sequence (2026-11-30)**, like the reference (which loads
+  one `palette.glb`). Owner's Blender files: `~/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`
+  (.blend1 = backups). Blender 5.3.0 installed in `~/Applications/Blender.app` (owner asked).
+  Export with `scripts/blender/export-pallet-glb.py` (removes ground planes/hidden objects/stray nails,
+  straightens crooked pallets, shrinks textures to 1024 JPEG) → `public/models/*.glb` (0.1–3.2 MB each):
+  2 way → two-way-pallet, 4 way → four-way-pallet, skid → wooden-skid, wing pallet → wing-pallet,
+  Regular Standard block pallet → block-pallet, Custom Pallet → custom-pallet, Crate → wooden-crate,
+  Cribbing → wood-cribbing, Grade A/B Pallet → grade-a/grade-b-recycled-pallet. Bump `MODEL_VERSION`
+  in `components/ProcessScroller.tsx` after re-exporting (browser cache).
+  `components/ProcessScroller.tsx` (pinned ~6 screens, step list left, caption card) +
+  `components/ProcessScene.tsx` (three.js): 01 white-outline exploded view, 02 floor size lines + labels,
+  03 wood fades in, pieces close, nails ("Cylinder*" objects) drop, 04 copies stack behind,
+  05 camera swoops down onto the front-most top board as the HT · GEO PALLET · ISPM-15 stamp burns in,
+  06 blue sheet + outline under the pallet and a scan. **Only 6 steps — no Transport (owner).**
+  Picture-based StepStage removed.
+- (older notes) Products: PalletStory (H1 inside) → "Choose your pallet"
+  (`components/ProductTabs.tsx`, numbered list + panel; all product text in the page; `#Crates`,
+  `#custom`, `#recycle` links open that product). **Replaced (owner, 2026-11-30)** by
+  `components/ProductCarousel.tsx`: the original 10 product poster cards (2025/12/*.jpg) slide right→left
+  by themselves (pause on hover); nothing opens until a card is clicked; then the product text + the six
+  steps open underneath as pictures made from the old cut-out PNGs (`components/StepStage.tsx`):
+  01 Consulting = blueprint line drawing (edge-detected in the browser), 02 Planning = size lines,
+  03 Manufacturing = picture assembles in strips + nails, 04 Storage = stack of 4, 05 Customization =
+  HT · GEO PALLET · ISPM-15 stamp, 06 Quality control = blue checklist sheet "Approved". Plays by
+  itself, pause on hover. Stringer + general recycled pallets have no card/steps (owner): shown as two
+  text boxes below the row (ids #stringer, #recycle). Owner rejected my per-product 3D models — use
+  their own pallet pictures. Step wording (`content/data/product-steps.ts`) approved by owner. → comparison table → Good to know (ISPM-15, recycled
+  grades, sizes) → CTA "You have the load. We have the pallet." + Get a Quote.
+- Services (`app/pallet-supplier-british-columbia/`): `components/ServiceRail.tsx` (pinned; 7 numbered
+  photo cards slide sideways while scrolling on computers, swipe row on phones) → Logistics (#delivery,
+  map) → Repair (#repair, 4 steps) → Heat treatment (#heat, "56 °C" figure) → Why choose us (5 columns,
+  line icons) → gallery → testimonials → CTA. Internal links in client components must use next/link
+  (plain <a> misses the /Geo-Pallet base path → SEO check fails).
+- The recycled Grade A/B images have big printed text: don't use them in cards.
+- `components/AnchorTiles` (old photo tiles) was removed — no page uses it now.
 
 ## Forms
 

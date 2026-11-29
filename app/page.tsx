@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Eyebrow, Members, QuoteSection, Testimonials } from "@/components/Blocks";
 import AnnouncementCard from "@/components/AnnouncementCard";
-import HeroVideo from "@/components/HeroVideo";
 import { ReasonCards, ServiceCards, TrustStrip } from "@/components/HomeCards";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
+import HeroPallet from "@/components/HeroPallet";
 import ProductTiles from "@/components/ProductTiles";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS, SITE_URL, absoluteUrl } from "@/lib/site";
@@ -23,9 +23,9 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <div className={styles.home}>
-      {/* 1. Video + headline */}
+      {/* 1. 3D pallet that comes apart and goes back together (replaced the video, owner 2026-11-30) + headline */}
       <section className={styles.hero} aria-labelledby="home-title">
-        <HeroVideo className={styles.heroMedia} />
+        <HeroPallet />
         <div className={`container ${styles.heroText}`}>
           <p className={styles.pre}>Trusted Source for a Wooden Pallet in British Columbia.</p>
           <h1 id="home-title" className={styles.h1}>High-Performance Wooden Pallets in British Columbia</h1>

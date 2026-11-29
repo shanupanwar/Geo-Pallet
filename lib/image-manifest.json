@@ -403,20 +403,6 @@
   960,
   1024
  ],
- "/wp-content/uploads/2026/03/Repair-02.jpg.jpeg": [
-  384,
-  640,
-  960,
-  1280,
-  1920
- ],
- "/wp-content/uploads/2026/03/Repair.jpg-e1775853615414.jpeg": [
-  384,
-  640,
-  960,
-  1280,
-  1455
- ],
  "/wp-content/uploads/2026/03/geo-pallet-delivery-truck.jpeg": [
   384,
   640,
@@ -430,32 +416,6 @@
   960,
   1280,
   1920
- ],
- "/wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing-819x1024.jpeg": [
-  384,
-  640,
-  819
- ],
- "/wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg": [
-  384,
-  640,
-  960,
-  1080
- ],
- "/wp-content/uploads/2026/03/icons8-example-50-1.png": [
-  50
- ],
- "/wp-content/uploads/2026/03/icons8-goal-oriented-focus-50-1.png": [
-  50
- ],
- "/wp-content/uploads/2026/03/icons8-good-quality-50-1.png": [
-  50
- ],
- "/wp-content/uploads/2026/03/icons8-pricing-48.png": [
-  48
- ],
- "/wp-content/uploads/2026/03/icons8-team-goal-48.png": [
-  48
  ],
  "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun-819x1024.jpeg": [
   384,
@@ -473,40 +433,7 @@
   640,
   768
  ],
- "/wp-content/uploads/2026/04/geo-pallet-lumber-yard.jpeg": [
-  384,
-  640,
-  960,
-  1200
- ],
  "/wp-content/uploads/2026/04/geo-pallet-team-measuring-lumber.jpeg": [
-  384,
-  640,
-  960,
-  1080
- ],
- "/wp-content/uploads/2026/04/new-wooden-pallet-top-view.jpeg": [
-  384,
-  640,
-  960,
-  1280,
-  1347
- ],
- "/wp-content/uploads/2026/04/new-wooden-pallets-stack-yard.jpeg": [
-  384,
-  640,
-  960,
-  1280,
-  1350
- ],
- "/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg": [
-  384,
-  640,
-  960,
-  1280,
-  1350
- ],
- "/wp-content/uploads/2026/04/wooden-skid-frame-stringers.jpeg": [
   384,
   640,
   960,
@@ -602,5 +529,28 @@
   960,
   1280,
   1600
+ ],
+ "/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg": [
+  384,
+  640,
+  960,
+  1280,
+  1920,
+  2017
+ ],
+ "/wp-content/uploads/2026/11/geo-pallet-forklift-lumber-yard.jpeg": [
+  384,
+  640,
+  960,
+  1280,
+  1350
+ ],
+ "/wp-content/uploads/2026/11/pallet-lumber-stack-langley-yard.jpeg": [
+  384,
+  640,
+  960,
+  1280,
+  1920,
+  2400
  ]
 }
