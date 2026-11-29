@@ -6,7 +6,7 @@ Read this first in every new chat. It sums up the decisions, preferences and sta
 chats so work can continue without asking the same questions again. Keep it up to date when
 something important changes (new decision, finished task, new preference).
 
-_Last updated: 2026-11-27._
+_Last updated: 2026-11-30._
 
 ## What this is
 
@@ -144,7 +144,7 @@ excluded from the sitemap.
   were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.
 - Waiting for owner feedback on the forklift photo at the top (2026-11-29).
 
-## Products + Services pages (2026-11-29, waiting for owner feedback)
+## Products + Services pages (published 2026-11-30, PR #9)
 
 Owner asked to rebuild them in the style of the reference site https://rüpal.de/en (scrolling story,
 3D pallet, numbered services, product "chapters", comparison table, "good to know"), with **our own
