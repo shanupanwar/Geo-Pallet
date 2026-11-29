@@ -1,12 +1,46 @@
-/** Contact page FAQ (also sent to Google as FAQ structured data). */
+/**
+ * Contact page FAQ (also sent to Google as FAQ structured data).
+ * Written for buyers: procurement, logistics and warehouse managers (owner-approved facts, 2026-11-30).
+ */
 export const FAQ = [
-  { q: "Do you sell new, used (recycled), and custom wooden pallets?", a: "Yes. We offer new pallets, reconditioned used pallets, and custom builds based on your size, load, and handling needs." },
-  { q: "Are used pallets reliable, and how are they graded/inspected?", a: "Yes—used pallets can be a reliable option when properly reconditioned. Every used pallet is inspected and repaired before reuse, checking for broken boards, loose nails and structural issues, then sorted by grade. Grade A is restored to near-new, with clean boards and few marks (good for food, pharmaceuticals and retail). Grade B is repaired for strength but shows more wear, the lowest-cost choice for warehouse, logistics and manufacturing. Used pallets are often available faster and can be heat-treated for export." },
-  { q: "What sizes do you carry, and can you build non-standard sizes?", a: "We stock standard 40\" × 48\" pallets and other common sizes. We also build custom (non-standard) pallets in any size from 1 × 2 ft up to 8 × 30 ft; share your dimensions and quantity for pricing and availability." },
-  { q: "What wood do you build with?", a: "SPF (spruce-pine-fir), Hem-Fir (hemlock-fir), Douglas fir and hardwood, in Mill Run (ungraded, lower cost) or standard graded lumber. We match the wood to your load, handling and budget, and use pre-heat-treated lumber for export pallets." },
-  { q: "How much weight can your pallets hold, and are they suitable for racking?", a: "Capacity depends on pallet design and use (static/dynamic/racking). If you use warehouse racking, tell us your racking type and load weight and we’ll recommend a suitable pallet specification." },
-  { q: "Do you supply heat-treated (HT) / ISPM 15 pallets for export?", a: "Yes. Shipping overseas, wood packaging must be heat-treated and carry the ISPM 15 mark. We build from pre-heat-treated lumber from certified mills (core heated to at least 56 °C for 30 minutes) and apply the ISPM 15 mark after assembly. Shipping from Canada to the continental U.S., pallets can be exempt, but only when they were made in Canada or the U.S. from Canadian or U.S. wood and your shipping documents show it (CFIA may inspect). Not sure? Order heat-treated." },
-  { q: "Do you provide export documentation for heat-treated pallets?", a: "Yes, documentation can be provided upon request, depending on the shipment requirement." },
-  { q: "What details do you need to give an accurate quote?", a: "Pallet size, pallet type (new/used/custom), quantity and how often you need them, load weight, whether you use forklifts or pallet jacks, delivery location, and whether HT/ISPM 15 is required. For crates, your product’s length, width, height and weight. Use our quotation form (by pallet type) to submit the exact details and we’ll reply with pricing and lead time." },
-  { q: "Do you offer freight services?", a: "Yes, We serve British Columbia with pallet delivery across the Lower Mainland and U.S. border areas. We also offer a buy-back program for standard 40\" × 48\" pallets." },
+  {
+    q: "How quickly can you deliver?",
+    a: "Pallets we have in stock usually go out in 1–2 business days, and urgent orders can often go out the same or next day. Custom pallets take about 1–2 weeks, depending on size and quantity.",
+  },
+  {
+    q: "Is there a minimum order?",
+    a: "There is no minimum when you pick up from our Surrey or Langley yard. Delivered orders have a minimum quantity, which we confirm in your quote.",
+  },
+  {
+    q: "Where do you deliver, and what does delivery cost?",
+    a: "We deliver across the Lower Mainland and to U.S. border areas in Washington. The delivery price depends on distance and quantity, larger orders can qualify for free delivery, and the cost is always shown in your quote.",
+  },
+  {
+    q: "Can you set up regular weekly or monthly deliveries?",
+    a: "Yes. Tell us the pallet type, quantity and how often you need them, and we’ll set up a repeat delivery schedule so you always have pallets on hand without reordering each time.",
+  },
+  {
+    q: "Can we pay on account?",
+    a: "Yes, regular business customers can set up an account and pay by invoice. Ask our team when you request your quote.",
+  },
+  {
+    q: "Can you build pallets to our size and load?",
+    a: "Yes. We build custom pallets in any size from 1 × 2 ft up to 8 × 30 ft. Tell us the load weight, how the pallets are moved (forklift or pallet jack) and whether they go into racking, and we’ll build them to suit.",
+  },
+  {
+    q: "Are used pallets a good option for us?",
+    a: "For many warehouses, yes. Used pallets are inspected, repaired and sorted: Grade A looks close to new, Grade B shows more wear and is the lowest-cost choice for warehouse and shipping use.",
+  },
+  {
+    q: "Do our pallets need to be heat-treated (ISPM 15)?",
+    a: "For shipping overseas, yes: wood packaging must be heat-treated and carry the ISPM 15 mark, and we can supply that. Shipping from Canada to the continental U.S., pallets made from Canadian or U.S. wood can be exempt if your documents show it. Not sure? Order heat-treated.",
+  },
+  {
+    q: "Will you pick up or buy our old pallets?",
+    a: "Yes. We pick up old pallets from your site and buy back standard 48 × 40 pallets, which clears space in your warehouse.",
+  },
+  {
+    q: "What do you need from us for a quote?",
+    a: "Pallet type and size, quantity and how often you need them, load weight, delivery location, and whether you need heat-treated (ISPM 15) pallets. For crates, also your product’s size and weight.",
+  },
 ];

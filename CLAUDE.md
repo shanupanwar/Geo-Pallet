@@ -272,6 +272,13 @@ information only** (no invented specs such as load capacities). About page work 
   switch top-right, dark card on the map with address + "Directions →"). Stacks on ≤1024px.
 - **No form on this page** (owner: it repeated the quote/product forms; `content/forms/contact.json` deleted).
 - FAQ = one centred column (max 860px) with centred heading; no button.
+- **FAQ rewritten for buyers** (procurement/logistics/warehouse managers, 2026-11-30): delivery speed (stock 1–2
+  business days, urgent same/next day; custom 1–2 weeks), minimum order, delivery area + cost (depends on distance
+  and quantity; larger orders can get free delivery — owner gave no number), repeat weekly/monthly deliveries (yes),
+  pay on account for regular business customers (yes), custom size/load/racking, used grades, ISPM 15, old pallet
+  pickup + buy-back, what we need for a quote. Dropped: new/used/custom, wood, export documents, "freight".
+- **Owner rejected the split + big map design too** ("map too big / plain", wants a real photo) and then also
+  answered "something else" to rüpal-style options — ask what they want before building again.
 
 ## Forms
 
