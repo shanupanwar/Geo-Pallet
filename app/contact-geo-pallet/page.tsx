@@ -1,6 +1,5 @@
-import Image from "next/image";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/Blocks";
-import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import SchemaForm, { type FormSchema } from "@/components/SchemaForm";
 import { FAQ } from "@/content/data/faq";
@@ -28,51 +27,46 @@ export default function ContactPage() {
           <div>
             <Eyebrow>Contact Us</Eyebrow>
             <h1 className="h-xl">Get in Touch</h1>
-            <p className="lead">
-              Looking to contact Geo Pallet Ltd.? Whether you need support, have questions, or want a quote, our team is here to help reach us
-              via the form or visit our Surrey or Langley offices.
+            <p className={styles.intro}>
+              Questions, a quote or a delivery to schedule? Call us any time, 24/7, or send the form and our team will get back to you.
             </p>
-            <h2 className={styles.h2}>
-              Call us anytime!
-              <br /> Our contact support is available 24 / 7
-            </h2>
-            <p>
-              At Geo Pallet Ltd., keeping our customers happy is always our priority. Our support team is available 24/7 to help with quotes,
-              delivery scheduling, and any pallet questions. Feel free to reach out anytime!
-            </p>
-            <ul className={styles.boxes}>
+            <ul className={styles.list}>
               <li>
-                <a href={`tel:${BUSINESS.phones[0].tel}`}>
-                  <Image src="/wp-content/uploads/2024/05/phone-call.png" alt="" width={64} height={64} />
-                  <strong>+1 (604) 584-4368</strong>
-                  <span>Talk to an expert</span>
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${BUSINESS.email}`}>
-                  <Image src="/wp-content/uploads/2024/05/email.png" alt="" width={64} height={64} />
-                  <strong>{BUSINESS.email}</strong>
-                  <span>Send an email</span>
-                </a>
-              </li>
-              <li>
+                <Phone strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <Image src="/wp-content/uploads/2024/05/event.png" alt="" width={64} height={64} />
-                  <strong>{BUSINESS.hoursText}</strong>
-                  <span>Business Hour</span>
+                  <a href={`tel:${BUSINESS.phones[0].tel}`}>+1 (604) 584-4368</a>
+                  <span>Call us, 24/7</span>
                 </div>
               </li>
               <li>
-                <address>
-                  <Icon name="location" className={styles.pin} />
-                  <span>Surrey Office: {surrey.street} {surrey.city}, BC Canada {surrey.postalCode}</span>
-                  <span>Langley Office: {langley.street}, {langley.city}, BC {langley.postalCode}</span>
-                </address>
+                <Mail strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+                  <span>Email us</span>
+                </div>
+              </li>
+              <li>
+                <Clock strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <strong>Mon–Thu 7 am – 4 pm<br />Fri 7 am – 3 pm</strong>
+                  <span>Office hours (closed Sat &amp; Sun)</span>
+                </div>
+              </li>
+              <li>
+                <MapPin strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <strong>Surrey · Langley</strong>
+                  <span>
+                    {surrey.street}, {surrey.city} {surrey.postalCode}
+                    <br />
+                    {langley.street}, {langley.city} {langley.postalCode}
+                  </span>
+                </div>
               </li>
             </ul>
           </div>
-          <div className={styles.formCard}>
-            <h2 className={styles.formTitle}>Get Free Quote</h2>
+          <div className={styles.formWrap}>
+            <h2 className={styles.formTitle}>Send us a message</h2>
             <SchemaForm schema={contactSchema as FormSchema} idPrefix="contact" />
           </div>
         </div>

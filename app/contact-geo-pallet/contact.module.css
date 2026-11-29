@@ -4,75 +4,68 @@
 
 .topGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
-  gap: 70px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 80px;
   align-items: start;
 }
 
-.h2 {
-  font-size: 22px;
-  margin-top: 40px;
+.intro {
+  max-width: 520px;
+  margin: 0 0 28px;
 }
 
-.boxes {
+.list {
   list-style: none;
-  margin: 30px 0 0;
+  margin: 0;
   padding: 0;
+}
+
+.list li {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 28px minmax(0, 1fr);
   gap: 18px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.boxes a,
-.boxes > li > div,
-.boxes address {
-  display: grid;
-  gap: 6px;
-  height: 100%;
-  padding: 22px;
-  border-radius: var(--radius);
-  background: var(--bg-card);
-  font-style: normal;
-  font-size: 14px;
+.list li:last-child {
+  border-bottom: 0;
 }
 
-.boxes img {
-  width: 44px;
-  height: 44px;
-  margin-bottom: 8px;
+.list svg {
+  width: 26px;
+  height: 26px;
+  color: var(--gold);
+  margin-top: 2px;
 }
 
-.boxes strong {
+.list a,
+.list strong {
+  display: block;
   color: #fff;
-  font-size: 15px;
+  font-size: 18px;
+  font-weight: 700;
   word-break: break-word;
 }
 
-.boxes a:hover strong {
+.list a:hover {
   color: var(--gold-light);
 }
 
-.pin {
-  font-size: 40px;
-  color: var(--gold);
-  margin-bottom: 8px;
+.list span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
 }
 
-.formCard {
-  background: var(--bg-card);
-  border-radius: var(--radius);
-  padding: 34px 30px;
-  position: sticky;
-  top: calc(var(--header-h) + 20px);
+.formWrap {
+  padding-top: 8px;
 }
 
 .formTitle {
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  text-align: center;
-  margin-bottom: 26px;
+  font-size: 24px;
+  margin: 0 0 24px;
 }
 
 .maps {
@@ -145,15 +138,5 @@
   .faqGrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
-  }
-
-  .formCard {
-    position: static;
-  }
-}
-
-@media (max-width: 600px) {
-  .boxes {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

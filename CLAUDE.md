@@ -262,6 +262,15 @@ information only** (no invented specs such as load capacities). About page work 
 - The recycled Grade A/B images have big printed text: don't use them in cards.
 - `components/AnchorTiles` (old photo tiles) was removed — no page uses it now.
 
+## Contact page — `app/contact-geo-pallet/`
+
+- Top redesigned (owner's pick A, 2026-11-30): left = label, "Get in Touch" H1, short intro, plain list with gold
+  lucide line icons (phone 24/7, email, office hours on two lines, Surrey + Langley addresses), thin neutral row
+  lines; right = "Send us a message" form, **no grey card**. Old coloured PNG icons removed.
+- Contact form (`content/forms/contact.json`) simplified (owner): Full name, Phone, Email, "What can we help with?"
+  dropdown (Pallet quote, Delivery, Pallet repair, Sell us old pallets, Something else), Message; button "Send message".
+- Locations (maps) and FAQ sections below are unchanged.
+
 ## Forms
 
 - `components/SchemaForm.tsx` renders forms from JSON in `content/forms/*.json` (show/hide rules,
