@@ -7,7 +7,7 @@ import styles from "./HeroPallet.module.css";
 
 const HeroPalletScene = dynamic(() => import("./HeroPalletScene"), { ssr: false });
 
-const MODEL = "/models/custom-pallet.glb?v=2026-11-30c";
+const MODEL = "/models/custom-pallet.glb?v=2026-11-30d";
 
 /** Sizes we build custom pallets in (same as the Products page). */
 const SIZE_MIN = "1 × 2 ft";

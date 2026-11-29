@@ -1,6 +1,8 @@
 import bpy, sys
 from mathutils import Vector
-out=sys.argv[sys.argv.index('--')+1]
+args=sys.argv[sys.argv.index('--')+1:]
+out=args[0]
+TEX=int(args[1]) if len(args)>1 else 1024  # biggest texture size kept (2048 = sharper wood, bigger file)
 sc=bpy.context.scene
 # drop ground planes, hidden objects, lights and cameras
 for o in list(sc.objects):
@@ -28,28 +30,45 @@ if wood:
         if any(c[i] < lo[i]-pad[i] or c[i] > hi[i]+pad[i] for i in range(3)):
             bpy.data.objects.remove(o, do_unlink=True); removed+=1
     print('STRAY_NAILS_REMOVED', removed)
-# straighten a pallet that sits at an angle in the scene: line it up with the axes using its biggest piece
+# straighten a pallet that sits at an angle in the scene (turned or tilted): line its biggest piece up
+# with the axes, and turn every piece the same way around that piece's centre
 import math
+from mathutils import Matrix
 meshes=[o for o in sc.objects if o.type=='MESH']
 if meshes:
     ref=max(meshes, key=lambda o: o.dimensions.x*o.dimensions.y*o.dimensions.z)
-    ang=ref.matrix_world.to_euler('XYZ').z
-    snap=round(ang/(math.pi/2))*(math.pi/2)
-    turn=snap-ang
-    if abs(turn)>math.radians(0.5):
-        piv=bpy.data.objects.new('pivot', None); sc.collection.objects.link(piv)
+    R=ref.matrix_world.to_3x3().normalized()
+    S=Matrix.Identity(3)
+    used=set()
+    for c in range(3):
+        col=[R[r][c] for r in range(3)]
+        order=sorted(range(3), key=lambda r: -abs(col[r]))
+        r=next(r for r in order if r not in used); used.add(r)
+        for k in range(3): S[k][c]=0.0
+        S[r][c]=1.0 if col[r]>0 else -1.0
+    delta=S @ R.inverted()
+    ang=math.degrees(delta.to_quaternion().angle)
+    if ang>0.3:
+        centre=sum((ref.matrix_world @ Vector(c) for c in ref.bound_box), Vector())/8
+        M=Matrix.Translation(centre) @ delta.to_4x4() @ Matrix.Translation(-centre)
         for o in meshes:
-            mw=o.matrix_world.copy(); o.parent=piv; o.matrix_world=mw
-        piv.rotation_euler.z=turn
+            o.matrix_world = M @ o.matrix_world
         bpy.context.view_layer.update()
-        for o in meshes:
-            mw=o.matrix_world.copy(); o.parent=None; o.matrix_world=mw
-        bpy.data.objects.remove(piv, do_unlink=True)
-        print('STRAIGHTENED', round(math.degrees(turn),1))
+        print('STRAIGHTENED', round(ang,1))
+# a pallet modelled as one joined piece: split it into its separate boards / blocks
+for o in [o for o in sc.objects if o.type=='MESH' and not o.name.lower().startswith('cylinder')]:
+    bpy.ops.object.select_all(action='DESELECT')
+    o.select_set(True)
+    bpy.context.view_layer.objects.active=o
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.mesh.separate(type='LOOSE')
+    bpy.ops.object.mode_set(mode='OBJECT')
+print('WOOD_PIECES', len([o for o in sc.objects if o.type=='MESH' and not o.name.lower().startswith('cylinder')]))
 # shrink textures for the web
 for img in bpy.data.images:
-    if img.size[0]>1024 or img.size[1]>1024:
-        w,h=img.size; k=1024/max(w,h); img.scale(max(1,int(w*k)),max(1,int(h*k)))
+    if img.size[0]>TEX or img.size[1]>TEX:
+        w,h=img.size; k=TEX/max(w,h); img.scale(max(1,int(w*k)),max(1,int(h*k)))
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', use_selection=True, export_yup=True,
     export_apply=True, export_image_format='JPEG', export_jpeg_quality=82, export_animations=False,

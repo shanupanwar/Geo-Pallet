@@ -11,7 +11,7 @@ const ProcessScene = dynamic(() => import("./ProcessScene"), { ssr: false });
 export type Sizes = { a: string; b: string; note: string };
 
 /** Change this whenever the files in public/models are re-exported, so browsers fetch the new ones. */
-const MODEL_VERSION = "2026-11-30c";
+const MODEL_VERSION = "2026-11-30d";
 
 /**
  * Pinned, scroll-driven "From consulting to quality control" for one product: while this section
@@ -63,10 +63,11 @@ export default function ProcessScroller({ model, name, sizes, steps }: { model: 
       <div className={styles.stage}>
         <ProcessScene model={`${base}${model}?v=${MODEL_VERSION}`} t={t} className={styles.canvas} onLabels={setLabels} />
 
-        <span className={styles.dim} style={{ left: labels.a.x, top: labels.a.y, opacity: labels.show }} aria-hidden="true">
+        {/* size labels sit just off their lines: below the front line, to the right of the side line */}
+        <span className={styles.dim} style={{ left: labels.a.x, top: labels.a.y + 14, opacity: labels.show }} aria-hidden="true">
           {sizes.a}
         </span>
-        <span className={styles.dim} style={{ left: labels.b.x, top: labels.b.y, opacity: labels.show }} aria-hidden="true">
+        <span className={`${styles.dim} ${styles.dimSide}`} style={{ left: labels.b.x + 16, top: labels.b.y, opacity: labels.show }} aria-hidden="true">
           {sizes.b}
         </span>
 

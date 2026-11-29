@@ -158,11 +158,22 @@ information only** (no invented specs such as load capacities). About page work 
   notes, size lines drawn, pallet breaks into 24 pieces that scatter inside the frame and reassemble
   with nails, 5 pallets drop on a stack, zoom in while the HT stamp slams down, scanner sweep + checks +
   blue QC sheet "Approved". ~6 s per step.
+- **Owner changes (2026-11-30):** header Products menu grouped into **Pallets / Cribbing / Crates** (also
+  in the phone menu). Product row: still slides by itself, plus ← → arrows on the right and mouse/touch
+  drag (a drag never opens a card). Opened product shows only "Order Now" (**no "Read more"**). 3D steps:
+  pallet **straight / square to the screen** (no tilt), drawn smaller; size labels plain text in words
+  ("48 in", "Length: 2 ft to 30 ft"), no box, set off their lines; **real slim nails** (`components/nail.ts`,
+  shared with the homepage; pallet nails always vertical); Storage = 3 copies settle exactly on the pallet
+  (stack of 4 on the floor, 2 for crate/cribbing), then lift away; stamp ~10% of pallet length on the
+  biggest **outside side board** (right side or front), camera swings round to it.
+  Export script now straightens tilt on all axes, splits joined meshes into boards ("separate by loose
+  parts") and takes a texture size argument (all models exported at 2048 for sharper wood):
+  `Blender -b file.blend --python scripts/blender/export-pallet-glb.py -- out.glb 2048`. MODEL_VERSION "2026-11-30d".
 - **Six steps are now a real scroll-driven 3D sequence (2026-11-30)**, like the reference (which loads
   one `palette.glb`). Owner's Blender files: `~/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`
   (.blend1 = backups). Blender 5.3.0 installed in `~/Applications/Blender.app` (owner asked).
   Export with `scripts/blender/export-pallet-glb.py` (removes ground planes/hidden objects/stray nails,
-  straightens crooked pallets, shrinks textures to 1024 JPEG) → `public/models/*.glb` (0.1–3.2 MB each):
+  straightens crooked pallets, splits joined boards, shrinks textures to the given size as JPEG) → `public/models/*.glb` (0.1–3.2 MB each):
   2 way → two-way-pallet, 4 way → four-way-pallet, skid → wooden-skid, wing pallet → wing-pallet,
   Regular Standard block pallet → block-pallet, Custom Pallet → custom-pallet, Crate → wooden-crate,
   Cribbing → wood-cribbing, Grade A/B Pallet → grade-a/grade-b-recycled-pallet. Bump `MODEL_VERSION`
