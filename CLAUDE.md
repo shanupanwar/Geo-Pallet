@@ -84,8 +84,10 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
    (no tree shadows, coloured lines or bubbles): `components/HeroPallet.tsx` + `HeroPalletScene.tsx`, pinned
    ~4 screens. **Owner's custom pallet** (`public/models/custom-pallet.glb`; block pallet rejected, 2026-11-30).
    Starts square to the screen (not tilted) with floor measurement lines "Length 2′ – 30′" / "Width 1′ – 8′"
-   and intro "Custom pallets · Built to your size. From 1′ × 2′ up to 8′ × 30′…"; on scroll it comes apart,
-   real nail shapes (head + shank + point, replacing the model's dot nails) lift out, heading
+   and intro "Custom pallets · Built to your size. From 1 × 2 ft up to 8 × 30 ft…" (size labels are plain text,
+   no box, written "Length: 2 ft to 30 ft" / "Width: 1 ft to 8 ft" — owner found ′ marks confusing); on scroll it
+   comes apart, slim real-size nails (head + shank + point, replacing the model's dot nails; owner: must not look
+   bigger than the boards, so they don't grow when apart) lift out, heading
    "26 boards. 130 nails." + labels counted from the model (130 nails, 10 deck boards, 10 stringers,
    6 bottom boards; this model has no blocks). Label lines are fixed on screen (owner: must not follow
    the pallet). One full turn, reassembles, ends square again with the intro; then the headline text below

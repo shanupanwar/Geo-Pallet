@@ -84,11 +84,8 @@
   position: absolute;
   z-index: 2;
   transform: translate(-50%, -50%);
-  padding: 4px 10px;
-  border: 1px solid rgba(243, 236, 224, 0.6);
-  border-radius: 6px;
-  background: rgba(8, 9, 13, 0.75);
   color: #f3ece0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -173,6 +170,10 @@
 
   .dim {
     font-size: 11px;
-    padding: 3px 8px;
+  }
+
+  /* width runs up along the side line, so it doesn't sit on the wood */
+  .dimSide {
+    transform: translate(-50%, -50%) rotate(-90deg);
   }
 }

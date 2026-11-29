@@ -10,10 +10,10 @@ const HeroPalletScene = dynamic(() => import("./HeroPalletScene"), { ssr: false 
 const MODEL = "/models/custom-pallet.glb?v=2026-11-30c";
 
 /** Sizes we build custom pallets in (same as the Products page). */
-const SIZE_MIN = "1′ × 2′";
-const SIZE_MAX = "8′ × 30′";
-const LENGTH = "Length 2′ – 30′";
-const WIDTH = "Width 1′ – 8′";
+const SIZE_MIN = "1 × 2 ft";
+const SIZE_MAX = "8 × 30 ft";
+const LENGTH = "Length: 2 ft to 30 ft";
+const WIDTH = "Width: 1 ft to 8 ft";
 
 const LABELS: { key: LayerKey; one: string; many: string }[] = [
   { key: "nails", one: "nail", many: "nails" },
@@ -106,7 +106,7 @@ export default function HeroPallet() {
             <span className={styles.dim} style={{ left: inside(dims.a.x), top: dims.a.y, opacity: dims.show }} aria-hidden="true">
               {LENGTH}
             </span>
-            <span className={styles.dim} style={{ left: inside(dims.b.x), top: dims.b.y, opacity: dims.show }} aria-hidden="true">
+            <span className={`${styles.dim} ${styles.dimSide}`} style={{ left: wide ? inside(dims.b.x) : Math.min(dims.b.x, box.w - 14), top: dims.b.y, opacity: dims.show }} aria-hidden="true">
               {WIDTH}
             </span>
           </>

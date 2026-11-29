@@ -25,9 +25,9 @@ const ORDER: LayerKey[] = ["bottom", "blocks", "stringers", "cross", "deck", "na
 
 /** A real-looking nail along +Y: flat head on top, round shank, sharp point. Length 1. */
 function nailGeometry() {
-  const head = new THREE.CylinderGeometry(0.09, 0.09, 0.03, 20).translate(0, 0.985, 0);
-  const shank = new THREE.CylinderGeometry(0.032, 0.032, 0.86, 12).translate(0, 0.54, 0);
-  const point = new THREE.ConeGeometry(0.032, 0.11, 12).rotateX(Math.PI).translate(0, 0.055, 0);
+  const head = new THREE.CylinderGeometry(0.055, 0.055, 0.02, 16).translate(0, 0.99, 0);
+  const shank = new THREE.CylinderGeometry(0.018, 0.018, 0.88, 8).translate(0, 0.54, 0);
+  const point = new THREE.ConeGeometry(0.018, 0.1, 8).rotateX(Math.PI).translate(0, 0.05, 0);
   return mergeGeometries([head.toNonIndexed(), shank.toNonIndexed(), point.toNonIndexed()])!;
 }
 
@@ -144,7 +144,6 @@ export default function HeroPalletScene({ model, p, className, onLayers }: { mod
       parts.forEach((part) => {
         const k = part.layer === "nails" ? clamp(apartK * 1.15 - part.delay * 0.15) : apartK;
         part.mesh.position.copy(part.home).lerp(part.apart, smooth(k));
-        if (part.nailScale) part.mesh.scale.setScalar(part.nailScale * (1 + 1.6 * smooth(k)));
       });
       // starts square to the screen, makes one full turn while apart, ends square again
       pallet.rotation.y = Math.PI * 2 * range(p, 0.12, 0.92);
@@ -256,10 +255,10 @@ export default function HeroPalletScene({ model, p, className, onLayers }: { mod
         const spread = layer === "blocks" ? 0.18 : layer === "nails" ? 0.04 : 0.06;
         const apart = home.clone().add(new THREE.Vector3(i.cc.x * spread, lift[layer] ?? 0, i.cc.z * spread));
         // nails all rise to one level above the boards, whether they came from the top or the bottom
-        if (nailScale) apart.y = (lift.nails ?? 0) + (mesh.rotation.x ? nailScale * 2.6 : 0);
+        if (nailScale) apart.y = (lift.nails ?? 0) + (mesh.rotation.x ? nailScale : 0);
         parts.push({ mesh, home, apart, layer, delay: (n % 17) / 17, nailScale });
         const sm = (sums[layer] ??= { y: 0, n: 0 });
-        sm.y += nailScale ? (lift.nails ?? 0) + nailScale * 1.3 : i.cc.y + (lift[layer] ?? 0);
+        sm.y += nailScale ? (lift.nails ?? 0) + nailScale * 0.5 : i.cc.y + (lift[layer] ?? 0);
         sm.n += 1;
       });
       ORDER.forEach((key) => {
