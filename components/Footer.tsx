@@ -51,7 +51,6 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} {BUSINESS.name} All rights reserved.</p>
           <nav aria-label="Footer" className={styles.bottomLinks}>
             <Link href="/announcements/">Announcements &amp; Updates</Link>
-            <Link href="/contact-us_geopallet-site-map/">Site Map</Link>
           </nav>
         </div>
       </div>

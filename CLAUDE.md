@@ -104,9 +104,8 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
 
 Header: logo, centered text menu with gold underline on current page and thin separators, phone
 number, one gold "Get a Quote →" link; see-through over the video, dark glass when scrolled.
-Footer: three aligned columns (brand + social, contact info, newsletter); bottom bar with ©,
-"Announcements & Updates" and "Site Map". `/announcements/` is a placeholder page, noindex and
-excluded from the sitemap.
+Footer: three aligned columns (brand + social, contact info, newsletter); bottom bar with © and
+"Announcements & Updates" (Site Map page removed 2026-11-30). `/announcements/` is a real page now (see Announcements section).
 
 ## About page (in progress, section by section) — `app/about/page.tsx`
 
@@ -325,8 +324,8 @@ information only** (no invented specs such as load capacities). About page work 
   stringers, 108″ × 70″, 1,200+/day line, ~3,000/day total; date shown as "Fall 2026" — confirm); MP Randeep Sarai
   visit (YouTube, ~2025 — confirm); CWPCA + NWPCA memberships.
 - LinkedIn link in `BUSINESS.social` (linkedin.com/company/geo-pallet-ltd.) showed "company unavailable" — ask owner.
-- Site Map page (`/contact-us_geopallet-site-map/`, old WordPress address kept): human-readable list of all pages;
-  title fixed to "Site Map | Geo Pallet Ltd.", Announcements added. Separate from `sitemap.xml` (for Google).
+- **Site Map page removed (owner, 2026-11-30)**: footer link gone; old address forwards to the homepage via
+  `lib/redirects.ts`. `sitemap.xml` (for Google, `app/sitemap.ts`) is kept.
 
 ## Forms
 
@@ -362,7 +361,7 @@ information only** (no invented specs such as load capacities). About page work 
    office@geopalletltd.com; add Cloudflare Turnstile before go-live.
    Local dev uses `.env.local` (gitignored) with `NEXT_PUBLIC_FORM_ENDPOINT`.
 2. **UI/UX for the other pages** (About, Products + pallet pages, Services, Blog, Contact, Inquiry
-   forms, Site Map, 404) to match the homepage — show designs for approval first.
+   forms, 404) to match the homepage — show designs for approval first.
 3. **Test everything** (links, phones, speed/SEO).
 4. Go-live later: point geopalletltd.com to the site, set `SITE_URL` and `INDEXABLE=true`.
 

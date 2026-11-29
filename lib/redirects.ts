@@ -15,4 +15,6 @@ export const REDIRECTS: Record<string, string> = {
   geoblogs: "/blogs-geopallet/",
   "custom-pallet-solutions": "/custom-pallets-british-columbia/",
   "wooden-pallets-british-columbia": "/custom-pallets-british-columbia/",
+  // Site Map page removed (owner, 2026-11-30); old address forwards to the homepage.
+  "contact-us_geopallet-site-map": "/",
 };
