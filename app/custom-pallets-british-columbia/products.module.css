@@ -94,269 +94,180 @@
   color: var(--muted);
 }
 
-/* At a glance: spec table (one row per product, grouped like the Products menu) */
-.spec {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
+/* Our wood + At a glance: slimmer sections */
+.slim {
+  padding-block: clamp(44px, 5vw, 68px);
 }
 
-.spec th,
-.spec td {
-  padding: 16px 18px;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+.afterRow {
+  padding-top: clamp(16px, 2vw, 28px);
 }
 
-.spec thead th {
-  color: var(--gold-light);
+/* At a glance: same breathing room as the closing call to action, with one thin gold line above */
+.slimHeader {
+  margin: 0 0 26px;
+}
+
+.slimHeader :global(.eyebrow) {
+  margin-bottom: 10px;
+}
+
+.slimHeader .h2 {
+  margin: 0;
+}
+
+/* Our wood: two plain lists side by side (Wood types | Lumber), thin row lines, no boxes */
+.woodSection {
+  padding-block: clamp(36px, 4vw, 56px) clamp(64px, 7vw, 100px);
+}
+
+.woodHead {
+  margin-bottom: 34px;
+}
+
+.woodHead :global(.eyebrow) {
+  margin-bottom: 10px;
+}
+
+.woodHead .h2 {
+  margin: 0;
+}
+
+.woodCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.colLabel {
+  margin: 0 0 6px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
-  border-bottom: 1px solid rgba(210, 181, 130, 0.35);
-}
-
-.spec tbody th {
-  width: 22%;
-  font-weight: 700;
-}
-
-.spec tbody th a {
-  color: #fff;
-  text-decoration: none;
-}
-
-.spec tbody th a:hover {
-  color: var(--gold-light);
-}
-
-.spec td {
-  color: var(--muted);
-}
-
-.spec .specGroup th {
-  padding: 26px 18px 10px;
   color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
+}
+
+.woodRows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.woodRows li {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+  padding: 18px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.spec tbody tr:not(.specGroup):hover th,
-.spec tbody tr:not(.specGroup):hover td {
-  background: rgba(210, 181, 130, 0.05);
+.woodRows li:last-child {
+  border-bottom: 0;
 }
 
-/* Good to know: question on the left, full answer on the right, thin lines between */
-.faq {
-  margin: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.faqRow {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
-  gap: 32px;
-  padding: 30px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.faqRow dt {
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-  margin: 0;
-  font-size: 20px;
+.woodRows strong {
+  white-space: nowrap;
+  font-size: 19px;
   font-weight: 700;
-  line-height: 1.35;
   color: #fff;
 }
 
-.faqRow dd {
-  margin: 0;
-}
-
-.faqRow ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 10px;
-}
-
-.faqRow li {
-  position: relative;
-  padding-left: 20px;
+.woodRows span {
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--muted);
-  line-height: 1.6;
 }
 
-.faqRow li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.7em;
-  width: 8px;
-  height: 1px;
-  background: var(--gold);
+/* swatch layout: a small square of real grain before each wood name */
+.withSwatch .woodRows li {
+  grid-template-columns: 170px minmax(0, 1fr);
 }
 
-@media (max-width: 760px) {
-  /* each product becomes a small card: name on top, facts as label / value lines */
-  .spec thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-
-  .spec,
-  .spec tbody,
-  .spec tr,
-  .spec th,
-  .spec td {
-    display: block;
-    width: 100%;
-  }
-
-  .spec tbody tr:not(.specGroup) {
-    padding: 14px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  }
-
-  .spec tbody th,
-  .spec td {
-    padding: 4px 0;
-    border: 0;
-  }
-
-  .spec tbody th {
-    width: 100%;
-    font-size: 17px;
-    margin-bottom: 4px;
-  }
-
-  .spec td {
-    display: grid;
-    grid-template-columns: 130px minmax(0, 1fr);
-    gap: 10px;
-    font-size: 14px;
-  }
-
-  .spec td::before {
-    content: attr(data-label);
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 12px;
-    letter-spacing: 0.4px;
-  }
-
-  .spec .specGroup th {
-    padding: 22px 0 6px;
-  }
-
-  .faqRow {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    padding: 24px 0;
-  }
-
-  .faqRow dt {
-    font-size: 18px;
-  }
+.withSwatch .woodRows li:has(.swatch) {
+  grid-template-columns: 34px 122px minmax(0, 1fr);
+  align-items: center;
 }
 
-/* Good to know: three numbered notes */
-.know {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+.swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background-size: 200px auto;
+  background-position: center;
+  background-blend-mode: multiply;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 
-.know li {
+/* Closing call to action: a contact strip, no photo, no lines */
+.ctaBlock {
+  padding-block: clamp(48px, 6vw, 88px) clamp(56px, 6vw, 96px);
+}
+
+.ctaStrip {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-}
-
-.know h3 {
-  margin: 0;
-  font-size: 20px;
-  color: #fff;
-}
-
-.know p {
-  margin: 0;
-  flex: 1;
-  color: var(--muted);
-}
-
-/* Closing call to action */
-.cta {
-  padding-block: clamp(80px, 10vw, 140px);
-  text-align: center;
-  background: radial-gradient(60% 70% at 50% 100%, rgba(210, 181, 130, 0.14), transparent 70%);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: 0;
 }
 
 .ctaTitle {
-  margin: 0 0 18px;
-  font-size: clamp(36px, 6vw, 84px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
-.ctaSub {
-  max-width: 520px;
-  margin: 0 auto 30px;
-  color: var(--muted);
-}
-
-@media (max-width: 1024px) {
-  .know {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Stringer and recycled pallets (below the card row) */
-.moreGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.moreItem {
-  padding: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  scroll-margin-top: 110px;
-}
-
-.moreTitle {
-  margin: 0 0 12px;
-  font-size: 22px;
-  color: #fff;
-}
-
-.moreBody p {
-  color: var(--muted);
-}
-
-.moreBody a {
+.ctaTitle span {
   color: var(--gold-light);
 }
 
-@media (max-width: 1024px) {
-  .moreGrid {
+.ctaSub {
+  margin: 0;
+  color: var(--muted);
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+}
+
+.ctaCall {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ctaCall:hover {
+  color: var(--gold-light);
+}
+
+@media (max-width: 900px) {
+  .woodCols {
     grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  .woodRows li,
+  .withSwatch .woodRows li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .withSwatch .woodRows li:has(.swatch) {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 4px 14px;
+  }
+
+  .withSwatch .woodRows li:has(.swatch) span:last-child {
+    grid-column: 2;
   }
 }

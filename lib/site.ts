@@ -79,7 +79,7 @@ export const BUSINESS = {
   areaServed: ["Surrey", "Langley", "Vancouver", "Richmond", "Coquitlam", "British Columbia"],
 } as const;
 
-export type NavItem = { label: string; href: string; children?: { label: string; items: { label: string; href: string }[] }[] };
+export type NavItem = { label: string; href: string; children?: { label: string; href?: string; items?: { label: string; href: string }[] }[] };
 
 const P = "/custom-pallets-british-columbia/";
 export const NAV: NavItem[] = [
@@ -102,14 +102,9 @@ export const NAV: NavItem[] = [
           { label: "Grade-B Pallet", href: `${P}#grade2` },
         ],
       },
-      { label: "Cribbing", items: [{ label: "Wood Cribbing", href: `${P}#crib` }] },
-      {
-        label: "Crates",
-        items: [
-          { label: "Wooden Crate", href: `${P}#Crates` },
-          { label: "Custom Crate", href: `${P}#customcrate` },
-        ],
-      },
+      // owner: no sub-list under Cribbing and Crates, they open the product directly
+      { label: "Cribbing", href: `${P}#crib` },
+      { label: "Crates", href: `${P}#Crates` },
     ],
   },
   { label: "Services", href: "/pallet-supplier-british-columbia/" },

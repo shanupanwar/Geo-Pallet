@@ -1,4 +1,4 @@
-import { Award, Handshake, Headset, PencilRuler, Wallet, type LucideIcon } from "lucide-react";
+import { Award, Clock, Handshake, Headset, PencilRuler, Recycle, Truck, Wallet, Weight, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow, Testimonials } from "@/components/Blocks";
@@ -24,7 +24,7 @@ const RAIL: RailItem[] = [
   { href: "/custom-pallets-british-columbia/", title: "Pallet supply", text: "New wooden pallets for shipping, warehousing and everyday use.", image: `${U}/2026/04/new-wooden-pallets-stack-yard.jpeg`, alt: "New wooden pallets stacked in the Geo Pallet yard" },
   { href: "/custom-pallets-british-columbia/#custom", title: "Custom pallets", text: "Built to your size, load and handling, from 1′ × 2′ to 8′ × 30′.", image: `${U}/2026/11/custom-pallets-sized-stack-surrey.jpeg`, alt: "Custom-size wooden pallets marked with their sizes" },
   { href: "#repair", title: "Pallet repair", text: "Inspect, remove, replace, check: pallets back in service.", image: `${U}/2026/03/Repair.jpg-e1775853615414.jpeg`, alt: "Wooden pallet being repaired" },
-  { href: "#heat", title: "Heat treatment", text: "ISPM-15 export-ready pallets with the HT stamp.", image: `${U}/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg`, alt: "HT stamp being printed on a heat-treated pallet" },
+  { href: "#heat", title: "Heat treatment", text: "ISPM 15 export-ready pallets with the ISPM 15 mark.", image: `${U}/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg`, alt: "ISPM 15 mark being printed on a heat-treated pallet" },
   { href: "/custom-pallets-british-columbia/#grade1", title: "Recycled pallets", text: "Inspected and repaired Grade A and Grade B pallets.", image: `${U}/2026/03/Repair-02.jpg.jpeg`, alt: "Used wooden pallet being repaired for reuse" },
   { href: "#delivery", title: "Delivery", text: "Our own trucks across the Lower Mainland and U.S. border areas.", image: `${U}/2026/03/geo-pallet-delivery-truck.jpeg`, alt: "Geo Pallet delivery truck loaded with pallets" },
   { href: "#delivery", title: "Freight for large orders", text: "Pickup from our yard through trusted logistics partners.", image: `${U}/2026/11/geo-pallet-forklift-lumber-yard.jpeg`, alt: "Forklift moving pallet lumber in the Geo Pallet yard" },
@@ -60,6 +60,15 @@ const WHY: { icon: LucideIcon; title: string; text: React.ReactNode }[] = [
   { icon: Handshake, title: "Customer-first approach", text: "Your needs come first. We provide dependable service, quick responses, and pallets built for long-term use." },
   { icon: Award, title: "Quality assurance", text: "Every pallet is checked to meet high standards, so you receive a reliable wooden pallet supply you can count on." },
   { icon: Headset, title: "Professional support", text: "Expert support with orders, logistics, and fast issue resolution: exactly what you expect from a trusted pallet supplier." },
+];
+
+/** "Ordering": what buyers ask before they order (owner's answers, 2026-11-30). No load numbers on purpose:
+ *  the owner builds to the customer's load. */
+const ORDERING = [
+  { icon: Clock, title: "Lead time", text: "In stock: 1–2 business days. Custom builds: 1–2 weeks." },
+  { icon: Truck, title: "Minimum order", text: "No minimum when you pick up at our yard. Delivery has a minimum order; ask us." },
+  { icon: Weight, title: "Load capacity", text: "Built for your load. Tell us the weight and if you use racking, and we build to it." },
+  { icon: Recycle, title: "Your old pallets", text: "We buy and pick up your used pallets." },
 ];
 
 export default function ServicesPage() {
@@ -128,6 +137,24 @@ export default function ServicesPage() {
       </section>
 
       {/* Repair: four numbered steps */}
+      <section className={styles.block} id="ordering" aria-labelledby="order-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Ordering</Eyebrow>
+            <h2 id="order-title" className={styles.h2}>How ordering works</h2>
+          </header>
+          <ul className={styles.orderList}>
+            {ORDERING.map(({ icon: I, title, text }) => (
+              <li key={title} className="reveal">
+                <I className={styles.orderIcon} aria-hidden="true" strokeWidth={1.5} />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className={styles.block} id="repair" aria-labelledby="repair-title">
         <div className={`container ${styles.split} ${styles.flip}`}>
           <div className="reveal">
@@ -171,17 +198,17 @@ export default function ServicesPage() {
           </div>
           <div className="reveal">
             <Eyebrow>Export ready</Eyebrow>
-            <h2 id="heat-title" className={styles.h2}>Heat treated pallets (ISPM-15 compliant)</h2>
+            <h2 id="heat-title" className={styles.h2}>Heat treated pallets (ISPM 15 compliant)</h2>
             <p>
-              Geo Pallet Ltd. provides <strong>ISPM-15 compliant heat-treated pallets</strong> to help businesses ship internationally with
+              Geo Pallet Ltd. provides <strong>ISPM 15 compliant heat-treated pallets</strong> to help businesses ship internationally with
               fewer delays at the border. Heat treatment is required in global trade to reduce the risk of spreading wood pests through
               packaging materials.
             </p>
             <p>
-              <strong>Our ISPM-15 process:</strong> we purchase <strong>pre-heat-treated lumber from certified mills</strong> and apply the{" "}
-              <strong>HT stamp after the pallets are assembled</strong>, ensuring pallets are export-ready.
+              <strong>Our ISPM 15 process:</strong> we purchase <strong>pre-heat-treated lumber from certified mills</strong> and apply the{" "}
+              <strong>ISPM 15 mark after the pallets are assembled</strong>, ensuring pallets are export-ready.
             </p>
-            <h3 className={styles.small}>Approved ISPM-15 treatment options</h3>
+            <h3 className={styles.small}>Approved ISPM 15 treatment options</h3>
             <ul className={styles.ticks}>
               <li>
                 <strong>Heat Treatment (HT):</strong> minimum 56 °C core temperature for 30 minutes
@@ -191,7 +218,7 @@ export default function ServicesPage() {
               </li>
             </ul>
             <p className={styles.note}>
-              ISPM-15 applies to both <strong>softwood (coniferous)</strong> and <strong>hardwood (non-coniferous)</strong> wood packaging
+              ISPM 15 applies to both <strong>softwood (coniferous)</strong> and <strong>hardwood (non-coniferous)</strong> wood packaging
               materials.
             </p>
           </div>
@@ -256,7 +283,7 @@ export default function ServicesPage() {
           breadcrumbLd(crumbs),
           serviceLd({ name: "Pallet delivery", description: "Pallet delivery across the Lower Mainland and U.S. border areas, plus freight options for large orders.", path: "/pallet-supplier-british-columbia/#delivery" }),
           serviceLd({ name: "Pallet repair", description: "Inspection, removal of broken parts, replacement with strong materials and a final safety check.", path: "/pallet-supplier-british-columbia/#repair" }),
-          serviceLd({ name: "ISPM-15 heat treated pallets", description: "Export-ready pallets built from pre-heat-treated lumber from certified mills and HT-stamped after assembly.", path: "/pallet-supplier-british-columbia/#heat" }),
+          serviceLd({ name: "ISPM 15 heat treated pallets", description: "Export-ready pallets built from pre-heat-treated lumber from certified mills and marked with the ISPM 15 mark after assembly.", path: "/pallet-supplier-british-columbia/#heat" }),
         ]}
       />
     </>

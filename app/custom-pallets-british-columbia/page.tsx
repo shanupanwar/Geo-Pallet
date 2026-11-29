@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Eyebrow } from "@/components/Blocks";
+import { Eyebrow, Members } from "@/components/Blocks";
 import ProductCarousel, { type CarouselItem } from "@/components/ProductCarousel";
 import JsonLd from "@/components/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { SITE_URL, absoluteUrl } from "@/lib/site";
+import { BUSINESS, SITE_URL, absoluteUrl } from "@/lib/site";
 import styles from "./products.module.css";
 
 export const metadata = pageMetadata({
@@ -31,15 +31,34 @@ type Product = {
   image?: { src: string; alt: string; w: number; h: number };
   readMore?: string;
   order?: string;
+  /** "Custom …" note at the end of the product text: the same product built to the customer's own size. */
+  custom?: CarouselItem["custom"];
   /** Short description for Google's product list. */
   summary: string;
 };
 
 const ORDER = (v: string) => `/pallet-inquiry-forms/?selected=${v}`;
+/** Products without a detailed form: the short quote form on the homepage, with the product already chosen. */
+const QUOTE = (v: string) => `/?pallet=${encodeURIComponent(v)}#form`;
+
+/** Owner: one plain "custom" note per kind of product (not "custom two-way pallet" etc.). */
+const CUSTOM_PALLET = {
+  title: "Custom pallet",
+  text: "Need a size that isn’t standard? We build custom pallets to any size from 1 × 2 ft up to 8 × 30 ft, with the length, width, board spacing and lumber chosen for your load, and heat-treated for export on request (ISPM 15).",
+};
+const CUSTOM_CRIB = {
+  title: "Custom cribbing",
+  text: "Besides our regular cribbing, we cut cribbing timbers to the lengths and sizes your job needs, with heat treatment on request (ISPM 15).",
+};
+const CUSTOM_CRATE = {
+  title: "Custom crate",
+  text: "Besides our standard crates, we build custom crates to any length, width and height. We measure your product, then plan the base, walls and bracing around it. They are built from heat-treated, ISPM 15 compliant wood with the ISPM 15 mark for international shipping.",
+};
 
 const PRODUCTS: Product[] = [
   {
     id: "custom",
+    order: QUOTE("Custom"),
     card: `${U}/2025/12/Custom-1.jpg`,
     model: "/models/custom-pallet.glb",
     sizes: { a: "Length: 2 ft to 30 ft", b: "Width: 1 ft to 8 ft", note: "From 1 × 2 ft up to 8 × 30 ft" },
@@ -56,7 +75,7 @@ const PRODUCTS: Product[] = [
           manufacture custom wooden pallets for manufacturing, agriculture, logistics, construction, retail, food production, and export
           shipping.
         </p>
-        <p>Common sizes include 48” x 40”, 42” x 42”, 36” x 36”,</p>
+        <p>Common sizes include 48” x 40”, 42” x 42” and 36” x 36”, and we build any size in between:</p>
         <ul className={styles.ticks}>
           <li>Large wooden pallets up to 8’ x 30’</li>
           <li>Small wooden pallets as compact as 1’ x 2’</li>
@@ -89,6 +108,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "twoway",
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/2-IE-Way.jpg`,
     model: "/models/two-way-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
@@ -114,6 +134,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "4way",
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/4-Way-1.jpg`,
     model: "/models/four-way-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
@@ -139,6 +160,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "block",
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/Blockh.jpg`,
     model: "/models/block-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
@@ -161,6 +183,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "wing",
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/Wing-1.jpg`,
     model: "/models/wing-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
@@ -183,6 +206,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "skid",
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/Skid-2.jpg`,
     model: "/models/wooden-skid.glb",
     sizes: { a: "Length", b: "Width", note: "Sized to your equipment" },
@@ -204,6 +228,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "crib",
+    custom: CUSTOM_CRIB,
     card: `${U}/2025/12/Cribing-1.jpg`,
     model: "/models/wood-cribbing.glb",
     sizes: { a: "Length", b: "Width", c: "Height", note: "Timber sizes to suit your job" },
@@ -226,48 +251,26 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "Crates",
+    order: QUOTE("Crate"),
+    custom: CUSTOM_CRATE,
     card: `${U}/2025/12/Crate-1.jpg`,
     model: "/models/wooden-crate.glb",
     sizes: { a: "Length", b: "Width", c: "Height", note: "We measure length, width and height to fit your product" },
     steps: PRODUCT_STEPS["Crates"],
     short: "Crates & boxes",
     title: "7. Wooden Crates & Boxes",
-    summary: "Heat-treated ISPM-15 wooden crates and boxes for bulky, fragile or high-value shipments.",
+    summary: "Heat-treated ISPM 15 wooden crates and boxes for bulky, fragile or high-value shipments.",
     image: { src: `${U}/2025/02/Crate-PAllet.png`, alt: "Wooden Crates", w: 2000, h: 1000 },
     readMore: "/wooden-crates-boxes/",
     body: (
       <p>
         Our wooden crates and boxes are built for businesses that need extra product protection during shipping. They are especially useful
         for bulky, fragile, or high-value items that need more coverage than a regular pallet can provide. We build crates and boxes using
-        heat-treated ISPM-15 compliant wood, making them suitable for international shipping. These packaging solutions help protect products
+        heat-treated, ISPM 15 compliant wood, making them suitable for international shipping. These packaging solutions help protect products
         from moisture, rough handling, and pressure during transportation. Our crates are strong, stackable, and designed to make better use of
         space in warehouses and shipping containers. They are a practical option for companies shipping machinery, equipment, parts, and export
         goods.
       </p>
-    ),
-  },
-  {
-    id: "customcrate",
-    // TEMPORARY card picture and 3D model (the wooden crate's) until the owner sends a custom crate picture / Blender file
-    card: `${U}/2025/12/Crate-1.jpg`,
-    model: "/models/wooden-crate.glb",
-    sizes: { a: "Length", b: "Width", c: "Height", note: "Built to your product's length, width and height" },
-    steps: PRODUCT_STEPS["customcrate"],
-    short: "Custom crate",
-    title: "Custom Wooden Crates",
-    summary: "Custom wooden crates built to your product's length, width and height, for heavy machinery, automation equipment and export.",
-    body: (
-      <>
-        <p>
-          Our custom wooden crates are built around your product. We measure its length, width and height, then plan the base, walls and
-          bracing to fit it. They are mostly used to protect heavy machinery, automation equipment and other high-value items during shipping
-          and storage.
-        </p>
-        <p>
-          Custom crates are built from heat-treated, ISPM 15 compliant wood and carry the ISPM 15 mark, so they are ready for international
-          shipping.
-        </p>
-      </>
     ),
   },
   {
@@ -294,13 +297,14 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "grade1",
+    order: QUOTE("Grade A recycled"),
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/Grade-A-1.jpg`,
     model: "/models/grade-a-recycled-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in" },
     steps: PRODUCT_STEPS["grade1"],
     short: "Grade A recycled",
     title: "Grade A Recycled Wooden Pallet (#1)",
-    level: 3,
     summary: "Grade A recycled pallets restored to near-new condition for food, pharmaceutical and retail use.",
     image: { src: `${U}/2025/09/Grade-A-final-output-e1757573773530.png`, alt: "Grade A recycled pallet restored for food and pharmaceutical industries.", w: 1440, h: 810 },
     readMore: "/grade-a-recycled-wooden-pallet-1/",
@@ -314,15 +318,16 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "grade2",
+    order: QUOTE("Grade B recycled"),
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/Grade-B-1.jpg`,
     model: "/models/grade-b-recycled-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in" },
     steps: PRODUCT_STEPS["grade2"],
     short: "Grade B recycled",
     title: "Grade B Recycled Wooden Pallet (#2)",
-    level: 3,
     summary: "Grade B recycled pallets repaired for strength: a cost-effective choice when appearance matters less.",
-    image: { src: `${U}/2026/06/ChatGPT-Image-Jun-24-2026-11_18_17-AM.png`, alt: "Grade B recycled wooden pallet", w: 1536, h: 1024 },
+    image: { src: `${U}/2025/12/Grade-B-1.jpg`, alt: "Grade B recycled wooden pallet", w: 1280, h: 1814 },
     readMore: "/grade-b-recycled-wooden-pallet-2/",
     body: (
       <p>
@@ -335,77 +340,56 @@ const PRODUCTS: Product[] = [
 ];
 
 // Card row order, as on the original page (owner: no stringer or general recycled card)
-const ROW = ["twoway", "4way", "skid", "wing", "block", "custom", "Crates", "customcrate", "crib", "grade1", "grade2"];
-const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes! }));
+const ROW = ["twoway", "4way", "skid", "wing", "block", "custom", "Crates", "crib", "grade1", "grade2"];
+
 
 /** "At a glance": the facts a buyer or warehouse manager checks first, grouped like the Products menu. */
-type GlanceRow = { id: string; name: string; size: string; entry: string; best: string; export: string };
-const GLANCE: { group: string; rows: GlanceRow[] }[] = [
+/** Quick facts shown in each opened product's card, grouped like the Products menu. Only facts the site
+ *  already states (no load ratings). */
+type FactRow = { id: string; name: string; size: string; entry: string; best: string; export: string };
+const GLANCE: { group: string; rows: FactRow[] }[] = [
   {
     group: "Pallets",
     rows: [
-      { id: "twoway", name: "2-way pallet", size: "48 × 40 in, or your size", entry: "2 sides (front and back)", best: "Products that move in one direction", export: "On request" },
-      { id: "4way", name: "4-way pallet", size: "48 × 40 in, or your size", entry: "All 4 sides", best: "Busy warehouses and fast handling", export: "On request" },
-      { id: "block", name: "Block pallet", size: "48 × 40 in, or your size", entry: "All 4 sides", best: "Heavier loads, racking, industrial shipping", export: "On request" },
-      { id: "wing", name: "Wing pallet", size: "48 × 40 in, or your size", entry: "2 sides, or 4 when notched", best: "Wide or uneven loads", export: "On request" },
-      { id: "skid", name: "Wooden skid", size: "Sized to your equipment", entry: "2 sides (no bottom deck)", best: "Heavy machinery and equipment", export: "On request" },
-      { id: "custom", name: "Custom pallet", size: "1 × 2 ft up to 8 × 30 ft", entry: "2 or 4 sides, your choice", best: "Loads that don't fit standard sizes", export: "On request" },
-      { id: "grade1", name: "Grade A recycled", size: "48 × 40 in", entry: "Depends on the pallet", best: "Food, pharmaceuticals, retail", export: "On request" },
-      { id: "grade2", name: "Grade B recycled", size: "48 × 40 in", entry: "Depends on the pallet", best: "Warehouse and logistics on a budget", export: "On request" },
+      { id: "twoway", name: "2-way pallet", size: "48 × 40 in or custom", entry: "2 sides", best: "One-direction product flow", export: "On request" },
+      { id: "4way", name: "4-way pallet", size: "48 × 40 in or custom", entry: "4 sides", best: "Busy warehouses", export: "On request" },
+      { id: "block", name: "Block pallet", size: "48 × 40 in or custom", entry: "4 sides", best: "Heavy loads and racking", export: "On request" },
+      { id: "wing", name: "Wing pallet", size: "48 × 40 in or custom", entry: "2 sides, 4 if notched", best: "Wide or uneven loads", export: "On request" },
+      { id: "skid", name: "Wooden skid", size: "Sized to your equipment", entry: "2 sides", best: "Heavy machinery", export: "On request" },
+      { id: "custom", name: "Custom pallet", size: "1 × 2 ft to 8 × 30 ft", entry: "2 or 4 sides", best: "Non-standard loads", export: "On request" },
+      { id: "grade1", name: "Grade A recycled", size: "48 × 40 in", entry: "Varies", best: "Food, pharma, retail", export: "On request" },
+      { id: "grade2", name: "Grade B recycled", size: "48 × 40 in", entry: "Varies", best: "Warehouses on a budget", export: "On request" },
     ],
   },
   {
     group: "Cribbing",
-    rows: [{ id: "crib", name: "Wood cribbing", size: "Timber sizes to suit your job", entry: "Not a pallet", best: "Lifting, rigging, machinery support", export: "On request" }],
+    rows: [{ id: "crib", name: "Wood cribbing", size: "Timbers sized to your job", entry: "Not a pallet", best: "Lifting, rigging, machinery support", export: "On request" }],
   },
   {
     group: "Crates",
-    rows: [
-      { id: "Crates", name: "Wooden crate", size: "Fitted to your product", entry: "Built to suit", best: "Bulky, fragile or high-value items", export: "Included" },
-      { id: "customcrate", name: "Custom crate", size: "Your product's L × W × H", entry: "Built to suit", best: "Heavy machinery and automation", export: "Included" },
-    ],
+    rows: [{ id: "Crates", name: "Wooden crate", size: "Standard or your L × W × H", entry: "Built to suit", best: "Fragile or high-value items, machinery", export: "Included" }],
   },
 ];
-const GLANCE_COLS = ["Common size", "Forklift entry", "Best for", "Heat treated (ISPM 15)"];
 
-/** "Good to know": what managers ask before ordering, answered in full on the page (no links out). */
-const FAQ: { q: string; a: string[] }[] = [
-  {
-    q: "Do my pallets need the ISPM 15 mark?",
-    a: [
-      "Shipping overseas: yes. Wood packaging must be heat-treated and carry the ISPM 15 mark.",
-      "Canada to the continental U.S.: it can be exempt, but only when the pallet was made in Canada or the U.S. from Canadian or U.S. wood, and your shipping documents show it. CFIA may inspect.",
-      "Not sure? Order heat-treated. We build from pre-heat-treated lumber from certified mills (core heated to at least 56 °C for 30 minutes) and apply the ISPM 15 mark after assembly.",
-    ],
-  },
-  {
-    q: "New or recycled: which should I choose?",
-    a: [
-      "New: built to your size and specification.",
-      "Grade A recycled: restored to near-new, with clean boards and few marks. Suits food, pharmaceuticals and retail.",
-      "Grade B recycled: repaired for strength, with more visible wear. The lowest-cost choice for warehouse, logistics and manufacturing.",
-      "Every recycled pallet is inspected and repaired before reuse, is often available faster, and can be heat-treated for export.",
-    ],
-  },
-  {
-    q: "What sizes can you build?",
-    a: [
-      "Common pallet sizes: 48 × 40 in, 42 × 42 in and 36 × 36 in.",
-      "Custom pallets from 1 × 2 ft up to 8 × 30 ft.",
-      "Skids are sized to your equipment; crates are built to your product's length, width and height.",
-    ],
-  },
-  {
-    q: "What do you need for a quote?",
-    a: [
-      "Product type and size (for crates, your product's length, width and height).",
-      "Quantity, and how often you need them.",
-      "What goes on it, and whether you use forklifts or pallet jacks.",
-      "Whether you need heat treatment (ISPM 15).",
-      "Delivery location: we deliver across the Lower Mainland and to U.S. border areas in Washington.",
-    ],
-  },
+const FACTS = new Map(GLANCE.flatMap((g) => g.rows).map((r) => [r.id, { size: r.size, entry: r.entry, best: r.best, export: r.export }]));
+const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id) }));
+
+/** "Our wood": the wood types and lumber we build with (owner's answers, 2026-11-30). `tint` colours the
+ *  small real-grain square before each wood name. */
+const WOODS = [
+  { name: "SPF", use: "Spruce-pine-fir. Light and strong, for everyday pallets", tint: "#f0c48c" },
+  { name: "Hem-Fir", use: "Hemlock-fir. Stiffer, for heavier loads", tint: "#e2ad72" },
+  { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", tint: "#cf8f55" },
+  { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", tint: "#a96c3d" },
 ];
+const LUMBER = [
+  { name: "Mill Run", text: "Ungraded boards, the lowest cost" },
+  { name: "Standard graded", text: "Even size, fewer knots" },
+  { name: "Kiln-dried", text: "Dried by our mill suppliers" },
+  { name: "Heat-treated", text: "For export, with the ISPM 15 mark" },
+];
+
+const GRAIN = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/pallet-wood` + ".jpg";
 
 export default function ProductsPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Products", path: "/custom-pallets-british-columbia/" }];
@@ -425,91 +409,66 @@ export default function ProductsPage() {
         <ProductCarousel items={CAROUSEL} />
       </section>
 
-      <section className={`section ${styles.block}`} aria-labelledby="compare-title">
+      {/* Our wood: two plain lists side by side, no boxes or bars (owner, 2026-11-30) */}
+      <section className={`section ${styles.woodSection}`} aria-labelledby="wood-title">
         <div className="container">
-          <header className={`${styles.header} reveal`}>
-            <Eyebrow>At a glance</Eyebrow>
-            <h2 id="compare-title" className={styles.h2}>Which product fits your job?</h2>
+          <header className={`${styles.woodHead} reveal`}>
+            <Eyebrow>Our wood</Eyebrow>
+            <h2 id="wood-title" className={styles.h2}>The wood we build with</h2>
           </header>
-          <div className={styles.tableWrap}>
-            <table className={styles.spec}>
-              <thead>
-                <tr>
-                  <th scope="col">Product</th>
-                  {GLANCE_COLS.map((c) => (
-                    <th key={c} scope="col">{c}</th>
-                  ))}
-                </tr>
-              </thead>
-              {GLANCE.map((g) => (
-                <tbody key={g.group}>
-                  <tr className={styles.specGroup}>
-                    <th scope="rowgroup" colSpan={5}>{g.group}</th>
-                  </tr>
-                  {g.rows.map((r) => (
-                    <tr key={r.id}>
-                      <th scope="row">
-                        <a href={`#${r.id}`}>{r.name}</a>
-                      </th>
-                      <td data-label={GLANCE_COLS[0]}>{r.size}</td>
-                      <td data-label={GLANCE_COLS[1]}>{r.entry}</td>
-                      <td data-label={GLANCE_COLS[2]}>{r.best}</td>
-                      <td data-label={GLANCE_COLS[3]}>{r.export}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              ))}
-            </table>
+          <div className={`${styles.woodCols} ${styles.withSwatch}`}>
+            <div>
+              <h3 className={styles.colLabel}>Wood types</h3>
+              <ul className={styles.woodRows}>
+                {WOODS.map((w) => (
+                  <li key={w.name} className="reveal">
+                    <span className={styles.swatch} style={{ backgroundColor: w.tint, backgroundImage: `url(${GRAIN})` }} aria-hidden="true" />
+                    <strong>{w.name}</strong>
+                    <span>{w.use}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className={styles.colLabel}>Lumber</h3>
+              <ul className={styles.woodRows}>
+                {LUMBER.map((l) => (
+                  <li key={l.name} className="reveal">
+                    <strong>{l.name}</strong>
+                    <span>{l.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className={`section ${styles.block}`} aria-labelledby="know-title">
-        <div className="container">
-          <header className={`${styles.header} reveal`}>
-            <Eyebrow>Good to know</Eyebrow>
-            <h2 id="know-title" className={styles.h2}>Before you order</h2>
-          </header>
-          <dl className={styles.faq}>
-            {FAQ.map((f, i) => (
-              <div key={f.q} className={`${styles.faqRow} reveal`}>
-                <dt>
-                  <span className={styles.no}>0{i + 1}</span>
-                  {f.q}
-                </dt>
-                <dd>
-                  <ul>
-                    {f.a.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <Members title="Industry Association Memberships" centered />
 
-      <section className={styles.cta} aria-labelledby="cta-title">
+      {/* closing call to action as a contact strip, no photo (owner's pick C, 2026-11-30) */}
+      <section className={`section ${styles.ctaBlock}`} aria-labelledby="cta-title">
         <div className="container">
-          <h2 id="cta-title" className={styles.ctaTitle}>
-            You have the load.
-            <br />
-            We have the pallet.
-          </h2>
-          <p className={styles.ctaSub}>Tell us the size, quantity and use, and we&apos;ll get back to you with a quote.</p>
-          <Link href="/#form" className="btn">Get a Quote</Link>
+          <div className={styles.ctaStrip}>
+            <div>
+              <h2 id="cta-title" className={styles.ctaTitle}>
+                You have the load. <span>We have the pallet.</span>
+              </h2>
+              <p className={styles.ctaSub}>Tell us the size, quantity and use, and we&apos;ll get back to you with a quote.</p>
+            </div>
+            <div className={styles.ctaActions}>
+              <Link href="/#form" className="btn">Get a Quote</Link>
+              <a href={`tel:${BUSINESS.phones[0].tel}`} className={styles.ctaCall}>
+                {BUSINESS.phones[0].label}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
       <JsonLd
         data={[
           breadcrumbLd(crumbs),
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.join(" ") } })),
-          },
           {
             "@context": "https://schema.org",
             "@type": "OfferCatalog",

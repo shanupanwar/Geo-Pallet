@@ -184,7 +184,8 @@
   cursor: default;
 }
 
-.subsub a {
+.subsub a,
+a.groupLabel {
   cursor: pointer;
 }
 

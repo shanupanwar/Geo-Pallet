@@ -18,10 +18,10 @@ const DETAILED: Record<string, string> = {
   "wood cribbing": "Cribbing",
 };
 
-/** Address of the detailed form for the pallet type chosen in the short form. */
-export function detailedFormHref(pallet: string | undefined): string {
+/** Address of the detailed form for the pallet type chosen in the short form (null when it has none). */
+export function detailedFormHref(pallet: string | undefined): string | null {
   const label = DETAILED[(pallet || "").trim().toLowerCase().replace(/-/g, " ")];
-  return label ? `/pallet-inquiry-forms/?selected=${label.replace(/ /g, "+")}` : "/pallet-inquiry-forms/";
+  return label ? `/pallet-inquiry-forms/?selected=${label.replace(/ /g, "+")}` : null;
 }
 
 export function savePrefill(p: Prefill) {

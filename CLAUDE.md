@@ -189,15 +189,42 @@ information only** (no invented specs such as load capacities). About page work 
   Models whose long side runs front-to-back are turned so it faces the viewer. Storage: **crates and cribbing
   are never stacked** (owner) — a second one is set down beside the first on the floor; pallets stack 4 high.
   If no side face fits the mark (cribbing), it goes on the widest top piece and the camera looks down.
-- **At a glance + Good to know (owner's picks, 2026-11-30):** At a glance = spec table, one row per product
-  grouped Pallets / Cribbing / Crates (same as the menu), columns Common size · Forklift entry · Best for ·
-  Heat treated (ISPM 15); product names jump to that product; rows turn into small cards on phones. Only facts
-  the site already states (no load ratings). Good to know = 4 open Q&As with full answers, no blog links
-  (ISPM 15 incl. Canada–U.S. exemption, new vs Grade A/B, sizes, what we need for a quote + delivery area),
-  also FAQPage JSON-LD. Thin dividers, no boxes.
-- **Custom Crate** added (menu Crates → Wooden Crate, Custom Crate; card row, table, site map, own text +
-  six steps, id `customcrate`). Owner will send its own picture / Blender file: **until then it uses the
-  wooden crate's card picture and 3D model** — swap `card`/`model` in the page when the files arrive.
+- **Products page order (owner, 2026-11-30):** cards → **Our wood** → Members (CWPCA, NWPCA) → closing strip.
+  **Our wood = two plain lists side by side** (owner's pick after rejecting tiles, a spec list, cards and a table):
+  left "Wood types" (small real-grain square + name + one short line: SPF, Hem-Fir, Douglas fir, Hardwood),
+  right "Lumber" (Mill Run, Standard graded, Kiln-dried by our mill suppliers, Heat-treated with the ISPM 15 mark).
+  Owner removed: strength/duty bars, the "matched to your load…" line and the **Options** list (notches /
+  logo stamp are not shown here). **Closing = contact strip, no photo** (owner's pick C): "You have the load.
+  *We have the pallet.*" (second half gold) + one line, Get a Quote + phone on the right. **No lines between
+  sections** (owner was upset about one): only the footer's own line.
+  **How ordering works moved to the Services page** (owner), after Logistics/#delivery, id `#ordering`:
+  lead time in stock 1–2 business days / custom 1–2 weeks; no minimum for yard pickup, delivery has a
+  minimum; load capacity = built to your load, **no numbers**; we buy and pick up old pallets. Owner: no painted/colour-coded pallets, no
+  bins/dunnage/pre-cut lumber; kiln-drying is done by their mill suppliers, not by Geo Pallet; no CFIA
+  facility number yet (hold). Custom pallet size range everywhere = 1 × 2 ft up to 8 × 30 ft. Wording
+  everywhere: "ISPM 15 mark" (not "HT stamp" / "ISPM-15").
+  **At a glance was removed** (owner: it repeated the quick facts card in each opened product); its data
+  (`GLANCE` in the page) now only feeds those cards. **Good to know was removed** too (it repeated the Contact
+  FAQs); its best answers + "What wood do you build with?" live in `content/data/faq.ts`. **Our wood** (Products page
+  only; owner's pick A "wood sample boards") = 4 boards of real grain (pallet-wood texture tinted per wood)
+  with the name printed on the wood, a short use and a gold 4-bar duty scale (SPF light → hardwood heaviest),
+  lift on hover; 2 per row on phones; then one "Lumber" line (Mill Run · Standard graded · Heat-treated).
+- **Opened product box (owner's pick A, 2026-11-30), every product:** title + close button in one row; below,
+  text (+ custom note) left and a **quick facts card** right (Size, Forklift entry, Best for, Heat treated —
+  from `GLANCE` via `facts`) with a full-width Order Now under the facts. Card stacks under text ≤900px.
+- **ISPM 15 stamp** (`stampTexture` in ProcessScene): 1024×512, rounded frame, HT box + two rows
+  (GEO PALLET / ISPM 15) split by lines; every word is measured and fitted with clear space (owner: text
+  must never touch the lines).
+- **Header Products menu (owner, 2026-11-29):** Pallets → list of all pallet types incl. Custom Pallet;
+  **Cribbing** and **Crates** are direct links with no sub-list (`NAV` group without `items`). No Custom Crate
+  anywhere (no card, menu item or steps). Every product ends with ONE plain note per kind — "Custom pallet"
+  (same text on every pallet type incl. Grade A/B), "Custom cribbing", "Custom crate" (`custom` field →
+  `ProductCarousel`). Owner: don't write "custom two-way pallet" etc. The Custom pallets card has no note.
+- **Order Now on every product:** 2-way, 4-way, skid, wing, block, cribbing → detailed form
+  (`/pallet-inquiry-forms/?selected=…`); Custom pallet, Crate, Grade A, Grade B have no detailed form → the
+  homepage short quote form with the product already chosen (`/?pallet=Crate#form`, read in `QuoteForm`).
+  After sending, the "Add exact specifications" offer only shows when a detailed form exists. The
+  detailed-form product picker uses the styled `Dropdown`.
 - Owner dropped the idea of showing only pallet cards first (2026-11-30): all cards stay in the row.
 - **Six steps are now a real scroll-driven 3D sequence (2026-11-30)**, like the reference (which loads
   one `palette.glb`). Owner's Blender files: `~/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`

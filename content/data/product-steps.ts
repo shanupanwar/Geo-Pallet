@@ -80,18 +80,10 @@ export const PRODUCT_STEPS = {
   Crates: [
     "We talk through what you are shipping: bulky, fragile or high-value items that need more than a pallet.",
     "We plan the crate or box around your product so it fits well and makes good use of container space.",
-    "Crates and boxes are built from heat-treated, ISPM-15 compliant wood.",
+    "Crates and boxes are built from heat-treated, ISPM 15 compliant wood.",
     "We can keep crates at our yard and deliver them when you need them.",
     "Crates are built from pre-heat-treated, ISPM 15 compliant wood and carry the ISPM 15 mark for international shipping.",
     "Each crate is checked for strength, a good fit and protection from moisture and rough handling.",
-  ],
-  customcrate: [
-    "We talk through the machine or equipment you are shipping, its weight, how it will be lifted and where it is going.",
-    "We measure your product's length, width and height and plan the base, walls and bracing around it.",
-    "The crate is built to those measurements, with a base and bracing sized for the load.",
-    "We can keep your crates at our yard and deliver them when you need them.",
-    "Custom crates are built from pre-heat-treated, ISPM 15 compliant wood and carry the ISPM 15 mark for international shipping.",
-    "Each crate is checked against your product's measurements and for strength before it leaves the yard.",
   ],
   recycle: [
     "We talk through your needs to see if recycled pallets fit your budget and use.",

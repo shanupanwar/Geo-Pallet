@@ -50,18 +50,24 @@ export default function MobileMenu({ nav, phone }: { nav: NavItem[]; phone: { la
                       <li>
                         <Link href={item.href}>All products</Link>
                       </li>
-                      {item.children.map((g) => (
-                        <li key={g.label}>
-                          <span className={styles.panelGroup}>{g.label}</span>
-                          <ul>
-                            {g.items.map((it) => (
-                              <li key={it.href}>
-                                <Link href={it.href} onClick={() => setOpen(false)}>{it.label}</Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </li>
-                      ))}
+                      {item.children.map((g) =>
+                        g.items ? (
+                          <li key={g.label}>
+                            <span className={styles.panelGroup}>{g.label}</span>
+                            <ul>
+                              {g.items.map((it) => (
+                                <li key={it.href}>
+                                  <Link href={it.href} onClick={() => setOpen(false)}>{it.label}</Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </li>
+                        ) : (
+                          <li key={g.label}>
+                            <Link href={g.href!} onClick={() => setOpen(false)}>{g.label}</Link>
+                          </li>
+                        ),
+                      )}
                     </ul>
                   ) : null}
                 </>

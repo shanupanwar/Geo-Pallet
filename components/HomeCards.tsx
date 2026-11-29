@@ -35,7 +35,7 @@ const SERVICES = [
     text: "Our heat treated pallets are ISPM 15 pallets compliant, offering reliable protection for your export needs.",
     href: "/pallet-supplier-british-columbia/#heat",
     image: "/images/heat-treated-pallets-ispm-15-ht-stamp.webp",
-    alt: "ISPM-15 HT stamp being printed on heat-treated wooden pallets",
+    alt: "ISPM 15 mark being printed on heat-treated wooden pallets",
   },
 ];
 

@@ -3,7 +3,9 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { prefillValues, readPrefill } from "@/lib/prefill";
+import Dropdown from "./Dropdown";
 import SchemaForm, { type FormSchema } from "./SchemaForm";
+import formStyles from "./SchemaForm.module.css";
 import styles from "@/app/pallet-inquiry-forms/inquiry.module.css";
 
 /** The six pallet quotation forms. Each loads only when chosen, so the page stays light. */
@@ -43,17 +45,14 @@ export default function InquiryForms() {
 
   return (
     <>
-      <div className={styles.picker}>
+      <div className={`${styles.picker} ${formStyles.form} ${formStyles.light}`}>
         <label htmlFor="pallet-type">Pallet Type</label>
-        <select
+        <Dropdown
           id="pallet-type"
           value={slug}
-          onChange={(e) => router.replace(`?selected=${encodeURIComponent(FORMS[e.target.value].label).replace(/%20/g, "+")}`, { scroll: false })}
-        >
-          {Object.entries(FORMS).map(([k, v]) => (
-            <option key={k} value={k}>{v.label}</option>
-          ))}
-        </select>
+          options={Object.entries(FORMS).map(([k, v]) => ({ value: k, label: v.label }))}
+          onChange={(v) => router.replace(`?selected=${encodeURIComponent(FORMS[v].label).replace(/%20/g, "+")}`, { scroll: false })}
+        />
       </div>
       {schema ? (
         <SchemaForm key={slug} schema={schema} initialValues={current?.initial} variant="light" idPrefix={`inq-${slug}`} cancelHref="/custom-pallets-british-columbia/" />
