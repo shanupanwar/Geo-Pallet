@@ -76,7 +76,7 @@ const PRODUCTS: Product[] = [
           manufacture custom wooden pallets for manufacturing, agriculture, logistics, construction, retail, food production, and export
           shipping.
         </p>
-        <p>Common sizes include 48” x 40”, 42” x 42”, 36” x 36”,</p>
+        <p>Common sizes include 48” x 40”, 42” x 42” and 36” x 36”, and we build any size in between:</p>
         <ul className={styles.ticks}>
           <li>Large wooden pallets up to 8’ x 30’</li>
           <li>Small wooden pallets as compact as 1’ x 2’</li>
@@ -344,7 +344,7 @@ const PRODUCTS: Product[] = [
 
 // Card row order, as on the original page (owner: no stringer or general recycled card)
 const ROW = ["twoway", "4way", "skid", "wing", "block", "custom", "Crates", "crib", "grade1", "grade2"];
-const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes! }));
+
 
 /** "At a glance": the facts a buyer or warehouse manager checks first, grouped like the Products menu. */
 const GLANCE: GlanceGroup[] = [
@@ -370,6 +370,9 @@ const GLANCE: GlanceGroup[] = [
     rows: [{ id: "Crates", name: "Wooden crate", size: "Standard or your L × W × H", entry: "Built to suit", best: "Fragile or high-value items, machinery", export: "Included" }],
   },
 ];
+
+const FACTS = new Map(GLANCE.flatMap((g) => g.rows).map((r) => [r.id, { size: r.size, entry: r.entry, best: r.best, export: r.export }]));
+const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id) }));
 
 /** "Our wood": the wood types and lumber quality we build with (owner's answers, 2026-11-30). `tint` colours
  *  the wood-grain swatch so each wood shows its own natural shade. */
@@ -400,7 +403,7 @@ export default function ProductsPage() {
         <ProductCarousel items={CAROUSEL} />
       </section>
 
-      <section className={`section ${styles.slim} ${styles.afterRow}`} aria-labelledby="wood-title">
+      <section className={`section ${styles.slim} ${styles.afterRow} ${styles.beforeLine}`} aria-labelledby="wood-title">
         <div className="container">
           <header className={`${styles.slimHeader} reveal`}>
             <Eyebrow>Our wood</Eyebrow>
@@ -430,7 +433,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className={`section ${styles.slim} ${styles.afterRow}`} aria-labelledby="compare-title">
+      <section className={`section ${styles.slim} ${styles.divided}`} aria-labelledby="compare-title">
         <div className="container">
           <GlanceTabs
             groups={GLANCE}

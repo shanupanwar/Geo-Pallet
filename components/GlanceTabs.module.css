@@ -92,14 +92,8 @@
   font-weight: 700;
 }
 
-.spec tbody th a {
+.spec tbody th {
   color: #fff;
-  text-decoration: none;
-}
-
-.spec tbody tr:hover th a,
-.spec tbody th a:hover {
-  color: var(--gold-light);
 }
 
 .spec td {

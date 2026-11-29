@@ -59,9 +59,7 @@ export default function GlanceTabs({ title, groups }: { title: React.ReactNode; 
             <tbody>
               {g.rows.map((r) => (
                 <tr key={r.id}>
-                  <th scope="row">
-                    <a href={`#${r.id}`}>{r.name}</a>
-                  </th>
+                  <th scope="row">{r.name}</th>
                   <td data-label={COLS[0]}>{r.size}</td>
                   <td data-label={COLS[1]}>{r.entry}</td>
                   <td data-label={COLS[2]}>{r.best}</td>

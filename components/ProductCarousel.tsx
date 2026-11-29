@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { STEP_NAMES, type Steps } from "@/content/data/product-steps";
 import ProcessScroller, { type Sizes } from "./ProcessScroller";
@@ -21,6 +21,8 @@ export type CarouselItem = {
   sizes: Sizes;
   steps: Steps;
   order?: string;
+  /** Quick facts shown in the card beside the text (same as the "At a glance" table). */
+  facts?: { size: string; entry: string; best: string; export: string };
   /** Short "Custom …" note at the end of the text. */
   custom?: { title: string; text: string };
 };
@@ -193,29 +195,56 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
           const name = p.title.replace(/^[\d.\- ]+/, "");
           return (
             <article key={p.id} id={p.id} hidden={open !== i} className={styles.panel} aria-labelledby={`title-${p.id}`}>
-              <div id={`panel-${p.id}`} className={`container ${styles.panelGrid}`}>
-                <div>
+              <div id={`panel-${p.id}`} className="container">
+                <div className={styles.panelHead}>
                   <H id={`title-${p.id}`} className={styles.title}>
                     {name}
                   </H>
-                  <div className={styles.body}>{p.body}</div>
-                  {p.custom ? (
-                    <div className={styles.custom}>
-                      <H2 className={styles.customTitle}>{p.custom.title}</H2>
-                      <p>{p.custom.text}</p>
-                    </div>
-                  ) : null}
-                </div>
-                <div className={styles.side}>
                   <button type="button" className={styles.close} onClick={() => setOpen(null)} aria-label={`Close ${p.short}`}>
                     ×
                   </button>
-                  {p.order ? (
-                    <div className={styles.actions}>
-                      <Link href={p.order} className="btn">
-                        Order Now<span className="sr-only">: {name}</span>
-                      </Link>
-                    </div>
+                </div>
+                <div className={styles.panelGrid}>
+                  <div>
+                    <div className={styles.body}>{p.body}</div>
+                    {p.custom ? (
+                      <div className={styles.custom}>
+                        <H2 className={styles.customTitle}>{p.custom.title}</H2>
+                        <p>{p.custom.text}</p>
+                      </div>
+                    ) : null}
+                  </div>
+                  {p.facts || p.order ? (
+                    <aside className={styles.factsCard} aria-label={`${p.short}: quick facts`}>
+                      {p.facts ? (
+                        <dl className={styles.facts}>
+                          <div>
+                            <dt>Size</dt>
+                            <dd>{p.facts.size}</dd>
+                          </div>
+                          <div>
+                            <dt>Forklift entry</dt>
+                            <dd>{p.facts.entry}</dd>
+                          </div>
+                          <div>
+                            <dt>Best for</dt>
+                            <dd>{p.facts.best}</dd>
+                          </div>
+                          <div>
+                            <dt>Heat treated</dt>
+                            <dd className={styles.ht}>
+                              <Check aria-hidden="true" />
+                              {p.facts.export}
+                            </dd>
+                          </div>
+                        </dl>
+                      ) : null}
+                      {p.order ? (
+                        <Link href={p.order} className={`btn ${styles.orderBtn}`}>
+                          Order Now<span className="sr-only">: {name}</span>
+                        </Link>
+                      ) : null}
+                    </aside>
                   ) : null}
                 </div>
               </div>

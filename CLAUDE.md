@@ -194,9 +194,13 @@ information only** (no invented specs such as load capacities). About page work 
   of 4 woods (SPF, Hem-Fir, Douglas fir, hardwood) with real wood-grain swatches (pallet-wood texture tinted
   per wood) + one "Lumber" line (Mill Run · Standard graded · Heat-treated for export). **At a glance** =
   `components/GlanceTabs.tsx`: heading left, Pallets / Cribbing / Crates text tabs right (gold underline),
-  one short table per tab (Size · Forklift entry · Best for · Heat treated with gold check); rows become
-  cards on phones; only facts the site already states. **Good to know was removed** (it repeated the
+  one short table per tab (Size · Forklift entry · Best for · Heat treated with gold check; product names are
+  plain text, not links); rows become cards on phones; generous space + one thin gold line between Our wood
+  and At a glance (owner wanted breathing room like the CTA); only facts the site already states. **Good to know was removed** (it repeated the
   Contact FAQs); its best answers + "What wood do you build with?" now live in `content/data/faq.ts`.
+- **Opened product box (owner's pick A, 2026-11-30), every product:** title + close button in one row; below,
+  text (+ custom note) left and a **quick facts card** right (Size, Forklift entry, Best for, Heat treated —
+  same data as At a glance via `facts`) with a full-width Order Now under the facts. Card stacks under text ≤900px.
 - **ISPM 15 stamp** (`stampTexture` in ProcessScene): 1024×512, rounded frame, HT box + two rows
   (GEO PALLET / ISPM 15) split by lines; every word is measured and fitted with clear space (owner: text
   must never touch the lines).
