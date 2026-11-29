@@ -80,7 +80,7 @@ export const PRODUCT_STEPS = {
   Crates: [
     "We talk through what you are shipping: bulky, fragile or high-value items that need more than a pallet.",
     "We plan the crate or box around your product so it fits well and makes good use of container space.",
-    "Crates and boxes are built from heat-treated, ISPM-15 compliant wood.",
+    "Crates and boxes are built from heat-treated, ISPM 15 compliant wood.",
     "We can keep crates at our yard and deliver them when you need them.",
     "Crates are built from pre-heat-treated, ISPM 15 compliant wood and carry the ISPM 15 mark for international shipping.",
     "Each crate is checked for strength, a good fit and protection from moisture and rough handling.",

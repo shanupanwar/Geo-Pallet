@@ -24,7 +24,7 @@ const RAIL: RailItem[] = [
   { href: "/custom-pallets-british-columbia/", title: "Pallet supply", text: "New wooden pallets for shipping, warehousing and everyday use.", image: `${U}/2026/04/new-wooden-pallets-stack-yard.jpeg`, alt: "New wooden pallets stacked in the Geo Pallet yard" },
   { href: "/custom-pallets-british-columbia/#custom", title: "Custom pallets", text: "Built to your size, load and handling, from 1′ × 2′ to 8′ × 30′.", image: `${U}/2026/11/custom-pallets-sized-stack-surrey.jpeg`, alt: "Custom-size wooden pallets marked with their sizes" },
   { href: "#repair", title: "Pallet repair", text: "Inspect, remove, replace, check: pallets back in service.", image: `${U}/2026/03/Repair.jpg-e1775853615414.jpeg`, alt: "Wooden pallet being repaired" },
-  { href: "#heat", title: "Heat treatment", text: "ISPM-15 export-ready pallets with the HT stamp.", image: `${U}/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg`, alt: "HT stamp being printed on a heat-treated pallet" },
+  { href: "#heat", title: "Heat treatment", text: "ISPM 15 export-ready pallets with the ISPM 15 mark.", image: `${U}/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg`, alt: "ISPM 15 mark being printed on a heat-treated pallet" },
   { href: "/custom-pallets-british-columbia/#grade1", title: "Recycled pallets", text: "Inspected and repaired Grade A and Grade B pallets.", image: `${U}/2026/03/Repair-02.jpg.jpeg`, alt: "Used wooden pallet being repaired for reuse" },
   { href: "#delivery", title: "Delivery", text: "Our own trucks across the Lower Mainland and U.S. border areas.", image: `${U}/2026/03/geo-pallet-delivery-truck.jpeg`, alt: "Geo Pallet delivery truck loaded with pallets" },
   { href: "#delivery", title: "Freight for large orders", text: "Pickup from our yard through trusted logistics partners.", image: `${U}/2026/11/geo-pallet-forklift-lumber-yard.jpeg`, alt: "Forklift moving pallet lumber in the Geo Pallet yard" },
@@ -171,17 +171,17 @@ export default function ServicesPage() {
           </div>
           <div className="reveal">
             <Eyebrow>Export ready</Eyebrow>
-            <h2 id="heat-title" className={styles.h2}>Heat treated pallets (ISPM-15 compliant)</h2>
+            <h2 id="heat-title" className={styles.h2}>Heat treated pallets (ISPM 15 compliant)</h2>
             <p>
-              Geo Pallet Ltd. provides <strong>ISPM-15 compliant heat-treated pallets</strong> to help businesses ship internationally with
+              Geo Pallet Ltd. provides <strong>ISPM 15 compliant heat-treated pallets</strong> to help businesses ship internationally with
               fewer delays at the border. Heat treatment is required in global trade to reduce the risk of spreading wood pests through
               packaging materials.
             </p>
             <p>
-              <strong>Our ISPM-15 process:</strong> we purchase <strong>pre-heat-treated lumber from certified mills</strong> and apply the{" "}
-              <strong>HT stamp after the pallets are assembled</strong>, ensuring pallets are export-ready.
+              <strong>Our ISPM 15 process:</strong> we purchase <strong>pre-heat-treated lumber from certified mills</strong> and apply the{" "}
+              <strong>ISPM 15 mark after the pallets are assembled</strong>, ensuring pallets are export-ready.
             </p>
-            <h3 className={styles.small}>Approved ISPM-15 treatment options</h3>
+            <h3 className={styles.small}>Approved ISPM 15 treatment options</h3>
             <ul className={styles.ticks}>
               <li>
                 <strong>Heat Treatment (HT):</strong> minimum 56 °C core temperature for 30 minutes
@@ -191,7 +191,7 @@ export default function ServicesPage() {
               </li>
             </ul>
             <p className={styles.note}>
-              ISPM-15 applies to both <strong>softwood (coniferous)</strong> and <strong>hardwood (non-coniferous)</strong> wood packaging
+              ISPM 15 applies to both <strong>softwood (coniferous)</strong> and <strong>hardwood (non-coniferous)</strong> wood packaging
               materials.
             </p>
           </div>
@@ -256,7 +256,7 @@ export default function ServicesPage() {
           breadcrumbLd(crumbs),
           serviceLd({ name: "Pallet delivery", description: "Pallet delivery across the Lower Mainland and U.S. border areas, plus freight options for large orders.", path: "/pallet-supplier-british-columbia/#delivery" }),
           serviceLd({ name: "Pallet repair", description: "Inspection, removal of broken parts, replacement with strong materials and a final safety check.", path: "/pallet-supplier-british-columbia/#repair" }),
-          serviceLd({ name: "ISPM-15 heat treated pallets", description: "Export-ready pallets built from pre-heat-treated lumber from certified mills and HT-stamped after assembly.", path: "/pallet-supplier-british-columbia/#heat" }),
+          serviceLd({ name: "ISPM 15 heat treated pallets", description: "Export-ready pallets built from pre-heat-treated lumber from certified mills and marked with the ISPM 15 mark after assembly.", path: "/pallet-supplier-british-columbia/#heat" }),
         ]}
       />
     </>

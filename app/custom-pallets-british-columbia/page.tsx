@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Eyebrow } from "@/components/Blocks";
+import { Clock, Recycle, Truck, Weight } from "lucide-react";
+import { Eyebrow, Members } from "@/components/Blocks";
 import ProductCarousel, { type CarouselItem } from "@/components/ProductCarousel";
 import JsonLd from "@/components/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
@@ -259,14 +260,14 @@ const PRODUCTS: Product[] = [
     steps: PRODUCT_STEPS["Crates"],
     short: "Crates & boxes",
     title: "7. Wooden Crates & Boxes",
-    summary: "Heat-treated ISPM-15 wooden crates and boxes for bulky, fragile or high-value shipments.",
+    summary: "Heat-treated ISPM 15 wooden crates and boxes for bulky, fragile or high-value shipments.",
     image: { src: `${U}/2025/02/Crate-PAllet.png`, alt: "Wooden Crates", w: 2000, h: 1000 },
     readMore: "/wooden-crates-boxes/",
     body: (
       <p>
         Our wooden crates and boxes are built for businesses that need extra product protection during shipping. They are especially useful
         for bulky, fragile, or high-value items that need more coverage than a regular pallet can provide. We build crates and boxes using
-        heat-treated ISPM-15 compliant wood, making them suitable for international shipping. These packaging solutions help protect products
+        heat-treated, ISPM 15 compliant wood, making them suitable for international shipping. These packaging solutions help protect products
         from moisture, rough handling, and pressure during transportation. Our crates are strong, stackable, and designed to make better use of
         space in warehouses and shipping containers. They are a practical option for companies shipping machinery, equipment, parts, and export
         goods.
@@ -305,7 +306,6 @@ const PRODUCTS: Product[] = [
     steps: PRODUCT_STEPS["grade1"],
     short: "Grade A recycled",
     title: "Grade A Recycled Wooden Pallet (#1)",
-    level: 3,
     summary: "Grade A recycled pallets restored to near-new condition for food, pharmaceutical and retail use.",
     image: { src: `${U}/2025/09/Grade-A-final-output-e1757573773530.png`, alt: "Grade A recycled pallet restored for food and pharmaceutical industries.", w: 1440, h: 810 },
     readMore: "/grade-a-recycled-wooden-pallet-1/",
@@ -327,9 +327,8 @@ const PRODUCTS: Product[] = [
     steps: PRODUCT_STEPS["grade2"],
     short: "Grade B recycled",
     title: "Grade B Recycled Wooden Pallet (#2)",
-    level: 3,
     summary: "Grade B recycled pallets repaired for strength: a cost-effective choice when appearance matters less.",
-    image: { src: `${U}/2026/06/ChatGPT-Image-Jun-24-2026-11_18_17-AM.png`, alt: "Grade B recycled wooden pallet", w: 1536, h: 1024 },
+    image: { src: `${U}/2025/12/Grade-B-1.jpg`, alt: "Grade B recycled wooden pallet", w: 1280, h: 1814 },
     readMore: "/grade-b-recycled-wooden-pallet-2/",
     body: (
       <p>
@@ -384,7 +383,19 @@ const WOODS = [
   { name: "Douglas fir", full: "BC softwood", use: "Very strong, for heavy-duty pallets, skids and cribbing", tint: "#cf8f55", ink: "#2e1a08", duty: 3 },
   { name: "Hardwood", full: "Oak, maple and similar", use: "Dense, for the heaviest loads and cribbing", tint: "#a96c3d", ink: "#fff4e3", duty: 4 },
 ];
-const LUMBER = ["Mill Run", "Standard graded lumber", "Heat-treated for export (ISPM 15)"];
+const WOOD_LINES = [
+  { label: "Lumber", items: ["Mill Run", "Standard graded", "Kiln-dried, from our mill suppliers", "Heat-treated for export (ISPM 15)"] },
+  { label: "Options", items: ["Notches for 4-way forklift entry", "Your logo stamped on"] },
+];
+
+/** "Ordering": what buyers ask before they order (owner's answers, 2026-11-30). No load numbers on purpose:
+ *  the owner builds to the customer's load. */
+const ORDERING = [
+  { icon: Clock, title: "Lead time", text: "In stock: 1–2 business days. Custom builds: 1–2 weeks." },
+  { icon: Truck, title: "Minimum order", text: "No minimum when you pick up at our yard. Delivery has a minimum order; ask us." },
+  { icon: Weight, title: "Load capacity", text: "Built for your load. Tell us the weight and if you use racking, and we build to it." },
+  { icon: Recycle, title: "Your old pallets", text: "We buy and pick up your used pallets." },
+];
 const GRAIN = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/pallet-wood` + ".jpg";
 
 export default function ProductsPage() {
@@ -431,17 +442,43 @@ export default function ProductsPage() {
               </li>
             ))}
           </ul>
-          <p className={styles.lumber}>
-            <span className={styles.lumberLabel}>Lumber</span>
-            {LUMBER.map((l, i) => (
-              <span key={l}>
-                {i ? <span className={styles.dot} aria-hidden="true">·</span> : null}
-                {l}
-              </span>
+          <dl className={styles.lines}>
+            {WOOD_LINES.map((row) => (
+              <div key={row.label}>
+                <dt>{row.label}</dt>
+                <dd>
+                  {row.items.map((l, i) => (
+                    <span key={l}>
+                      {i ? <span className={styles.dot} aria-hidden="true">·</span> : null}
+                      {l}
+                    </span>
+                  ))}
+                </dd>
+              </div>
             ))}
-          </p>
+          </dl>
         </div>
       </section>
+
+      <section className={`section ${styles.ordering}`} aria-labelledby="order-title">
+        <div className="container">
+          <header className={`${styles.slimHeader} reveal`}>
+            <Eyebrow>Ordering</Eyebrow>
+            <h2 id="order-title" className={styles.h2}>How ordering works</h2>
+          </header>
+          <ul className={styles.orderList}>
+            {ORDERING.map(({ icon: I, title, text }) => (
+              <li key={title} className="reveal">
+                <I className={styles.orderIcon} aria-hidden="true" strokeWidth={1.5} />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Members title="Industry Association Memberships" centered />
 
       <section className={styles.cta} aria-labelledby="cta-title">
         <div className="container">

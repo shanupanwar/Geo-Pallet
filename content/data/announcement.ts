@@ -9,7 +9,7 @@ export const ANNOUNCEMENT = {
   id: "2026-11-ispm15",
   label: "New",
   title: "Shipping pallets to the U.S.?",
-  text: "What the ISPM-15 stamp means, and when you need it.",
+  text: "What the ISPM 15 mark means, and when you need it.",
   href: "/do-canada-to-u-s-wood-pallets-need-ispm-15-stamps/",
   linkText: "Read the update",
 };

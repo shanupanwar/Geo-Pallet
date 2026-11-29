@@ -189,7 +189,14 @@ information only** (no invented specs such as load capacities). About page work 
   Models whose long side runs front-to-back are turned so it faces the viewer. Storage: **crates and cribbing
   are never stacked** (owner) — a second one is set down beside the first on the floor; pallets stack 4 high.
   If no side face fits the mark (cribbing), it goes on the widest top piece and the camera looks down.
-- **Products page order (owner, 2026-11-30):** cards → **Our wood** → "You have the load" CTA.
+- **Products page order (owner, 2026-11-30):** cards → **Our wood** (+ Lumber line: Mill Run · Standard graded ·
+  Kiln-dried, from our mill suppliers · Heat-treated; Options line: notches for 4-way entry · your logo stamped on)
+  → **How ordering works** (lead time in stock 1–2 business days / custom 1–2 weeks; no minimum for yard
+  pickup, delivery has a minimum; load capacity = built to your load, **no numbers**; we buy and pick up old
+  pallets) → Members (CWPCA, NWPCA) → "You have the load" CTA. Owner: no painted/colour-coded pallets, no
+  bins/dunnage/pre-cut lumber; kiln-drying is done by their mill suppliers, not by Geo Pallet; no CFIA
+  facility number yet (hold). Custom pallet size range everywhere = 1 × 2 ft up to 8 × 30 ft. Wording
+  everywhere: "ISPM 15 mark" (not "HT stamp" / "ISPM-15").
   **At a glance was removed** (owner: it repeated the quick facts card in each opened product); its data
   (`GLANCE` in the page) now only feeds those cards. **Good to know was removed** too (it repeated the Contact
   FAQs); its best answers + "What wood do you build with?" live in `content/data/faq.ts`. **Our wood** (Products page
