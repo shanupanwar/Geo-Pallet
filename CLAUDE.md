@@ -191,9 +191,12 @@ information only** (no invented specs such as load capacities). About page work 
   If no side face fits the mark (cribbing), it goes on the widest top piece and the camera looks down.
 - **Products page order (owner, 2026-11-30):** cards → **Our wood** (+ Lumber line: Mill Run · Standard graded ·
   Kiln-dried, from our mill suppliers · Heat-treated; Options line: notches for 4-way entry · your logo stamped on)
-  → **How ordering works** (lead time in stock 1–2 business days / custom 1–2 weeks; no minimum for yard
-  pickup, delivery has a minimum; load capacity = built to your load, **no numbers**; we buy and pick up old
-  pallets) → Members (CWPCA, NWPCA) → "You have the load" CTA. Owner: no painted/colour-coded pallets, no
+  → Members (CWPCA, NWPCA) → closing CTA as a **split card** (owner's pick A): "You have the load. We have
+  the pallet." + Get a Quote + "or call" left, real photo `2026/11/custom-pallets-sized-stack-surrey.jpeg`
+  right (photo on top on phones); not centred, so it doesn't look like the Members block.
+  **How ordering works moved to the Services page** (owner), after Logistics/#delivery, id `#ordering`:
+  lead time in stock 1–2 business days / custom 1–2 weeks; no minimum for yard pickup, delivery has a
+  minimum; load capacity = built to your load, **no numbers**; we buy and pick up old pallets. Owner: no painted/colour-coded pallets, no
   bins/dunnage/pre-cut lumber; kiln-drying is done by their mill suppliers, not by Geo Pallet; no CFIA
   facility number yet (hold). Custom pallet size range everywhere = 1 × 2 ft up to 8 × 30 ft. Wording
   everywhere: "ISPM 15 mark" (not "HT stamp" / "ISPM-15").

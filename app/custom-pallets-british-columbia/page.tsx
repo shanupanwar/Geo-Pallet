@@ -1,11 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Clock, Recycle, Truck, Weight } from "lucide-react";
 import { Eyebrow, Members } from "@/components/Blocks";
 import ProductCarousel, { type CarouselItem } from "@/components/ProductCarousel";
 import JsonLd from "@/components/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { SITE_URL, absoluteUrl } from "@/lib/site";
+import { BUSINESS, SITE_URL, absoluteUrl } from "@/lib/site";
 import styles from "./products.module.css";
 
 export const metadata = pageMetadata({
@@ -388,14 +388,6 @@ const WOOD_LINES = [
   { label: "Options", items: ["Notches for 4-way forklift entry", "Your logo stamped on"] },
 ];
 
-/** "Ordering": what buyers ask before they order (owner's answers, 2026-11-30). No load numbers on purpose:
- *  the owner builds to the customer's load. */
-const ORDERING = [
-  { icon: Clock, title: "Lead time", text: "In stock: 1–2 business days. Custom builds: 1–2 weeks." },
-  { icon: Truck, title: "Minimum order", text: "No minimum when you pick up at our yard. Delivery has a minimum order; ask us." },
-  { icon: Weight, title: "Load capacity", text: "Built for your load. Tell us the weight and if you use racking, and we build to it." },
-  { icon: Recycle, title: "Your old pallets", text: "We buy and pick up your used pallets." },
-];
 const GRAIN = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/pallet-wood` + ".jpg";
 
 export default function ProductsPage() {
@@ -460,35 +452,35 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className={`section ${styles.ordering}`} aria-labelledby="order-title">
-        <div className="container">
-          <header className={`${styles.slimHeader} reveal`}>
-            <Eyebrow>Ordering</Eyebrow>
-            <h2 id="order-title" className={styles.h2}>How ordering works</h2>
-          </header>
-          <ul className={styles.orderList}>
-            {ORDERING.map(({ icon: I, title, text }) => (
-              <li key={title} className="reveal">
-                <I className={styles.orderIcon} aria-hidden="true" strokeWidth={1.5} />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <Members title="Industry Association Memberships" centered />
 
-      <section className={styles.cta} aria-labelledby="cta-title">
+      {/* closing call to action: text left, a real yard photo right (owner's pick A, 2026-11-30) */}
+      <section className={`section ${styles.ctaBlock}`} aria-labelledby="cta-title">
         <div className="container">
-          <h2 id="cta-title" className={styles.ctaTitle}>
-            You have the load.
-            <br />
-            We have the pallet.
-          </h2>
-          <p className={styles.ctaSub}>Tell us the size, quantity and use, and we&apos;ll get back to you with a quote.</p>
-          <Link href="/#form" className="btn">Get a Quote</Link>
+          <div className={styles.ctaCard}>
+            <div className={styles.ctaText}>
+              <h2 id="cta-title" className={styles.ctaTitle}>
+                You have the load.
+                <br />
+                We have the pallet.
+              </h2>
+              <p className={styles.ctaSub}>Tell us the size, quantity and use, and we&apos;ll get back to you with a quote.</p>
+              <div className={styles.ctaActions}>
+                <Link href="/#form" className="btn">Get a Quote</Link>
+                <a href={`tel:${BUSINESS.phones[0].tel}`} className={styles.ctaCall}>
+                  or call {BUSINESS.phones[0].label}
+                </a>
+              </div>
+            </div>
+            <div className={styles.ctaPhoto}>
+              <Image
+                src="/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg"
+                alt="Stack of custom-size wooden pallets marked 48 x 30 to 48 x 60 in the Geo Pallet yard"
+                fill
+                sizes="(max-width: 900px) 100vw, 45vw"
+              />
+            </div>
+          </div>
         </div>
       </section>
 

@@ -1,4 +1,4 @@
-import { Award, Handshake, Headset, PencilRuler, Wallet, type LucideIcon } from "lucide-react";
+import { Award, Clock, Handshake, Headset, PencilRuler, Recycle, Truck, Wallet, Weight, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow, Testimonials } from "@/components/Blocks";
@@ -60,6 +60,15 @@ const WHY: { icon: LucideIcon; title: string; text: React.ReactNode }[] = [
   { icon: Handshake, title: "Customer-first approach", text: "Your needs come first. We provide dependable service, quick responses, and pallets built for long-term use." },
   { icon: Award, title: "Quality assurance", text: "Every pallet is checked to meet high standards, so you receive a reliable wooden pallet supply you can count on." },
   { icon: Headset, title: "Professional support", text: "Expert support with orders, logistics, and fast issue resolution: exactly what you expect from a trusted pallet supplier." },
+];
+
+/** "Ordering": what buyers ask before they order (owner's answers, 2026-11-30). No load numbers on purpose:
+ *  the owner builds to the customer's load. */
+const ORDERING = [
+  { icon: Clock, title: "Lead time", text: "In stock: 1–2 business days. Custom builds: 1–2 weeks." },
+  { icon: Truck, title: "Minimum order", text: "No minimum when you pick up at our yard. Delivery has a minimum order; ask us." },
+  { icon: Weight, title: "Load capacity", text: "Built for your load. Tell us the weight and if you use racking, and we build to it." },
+  { icon: Recycle, title: "Your old pallets", text: "We buy and pick up your used pallets." },
 ];
 
 export default function ServicesPage() {
@@ -128,6 +137,24 @@ export default function ServicesPage() {
       </section>
 
       {/* Repair: four numbered steps */}
+      <section className={styles.block} id="ordering" aria-labelledby="order-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Ordering</Eyebrow>
+            <h2 id="order-title" className={styles.h2}>How ordering works</h2>
+          </header>
+          <ul className={styles.orderList}>
+            {ORDERING.map(({ icon: I, title, text }) => (
+              <li key={title} className="reveal">
+                <I className={styles.orderIcon} aria-hidden="true" strokeWidth={1.5} />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className={styles.block} id="repair" aria-labelledby="repair-title">
         <div className={`container ${styles.split} ${styles.flip}`}>
           <div className="reveal">
