@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import quoteSchema from "@/content/forms/quote.json";
 import { detailedFormHref, savePrefill } from "@/lib/prefill";
 import { withBase } from "@/lib/site";
@@ -24,13 +25,34 @@ export default function QuoteForm({
   freeGuide?: boolean;
 }) {
   const schema = quoteSchema as FormSchema;
+  const gift = (
+    <p className="quote-gift">
+      As a thank-you, here&rsquo;s our free{" "}
+      <a href={withBase(GUIDE_PDF)} download>
+        Pallet Buyer&rsquo;s Checklist (PDF)
+      </a>
+      .
+    </p>
+  );
   const s = compact ? { ...schema, fields: schema.fields.map((f) => ({ ...f, width: "full" as const })) } : schema;
+  // "Order Now" on the Products page links here as /?pallet=Crate#form: start with that product chosen
+  const [preset, setPreset] = useState("");
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("pallet") || "";
+    const choices = schema.fields.find((f) => f.id === "pallet")?.choices || [];
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from the address after loading
+    if (choices.includes(want)) setPreset(want);
+  }, [schema]);
   return (
     <SchemaForm
+      key={preset}
       schema={s}
       idPrefix={idPrefix}
+      initialValues={preset ? { pallet: preset } : undefined}
       next={(v) => {
         const href = detailedFormHref(v.pallet);
+        // custom pallets, crates and recycled pallets have no detailed form: just say thanks
+        if (!href) return freeGuide ? <div className="quote-next">{gift}</div> : null;
         return (
           <div className="quote-next">
             <p>
@@ -46,15 +68,7 @@ export default function QuoteForm({
             >
               Add exact specifications <span className="btn-dot"><Icon name="arrowRight" /></span>
             </Link>
-            {freeGuide ? (
-              <p className="quote-gift">
-                As a thank-you, here&rsquo;s our free{" "}
-                <a href={withBase(GUIDE_PDF)} download>
-                  Pallet Buyer&rsquo;s Checklist (PDF)
-                </a>
-                .
-              </p>
-            ) : null}
+            {freeGuide ? gift : null}
           </div>
         );
       }}

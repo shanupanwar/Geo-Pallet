@@ -38,10 +38,27 @@ type Product = {
 };
 
 const ORDER = (v: string) => `/pallet-inquiry-forms/?selected=${v}`;
+/** Products without a detailed form: the short quote form on the homepage, with the product already chosen. */
+const QUOTE = (v: string) => `/?pallet=${encodeURIComponent(v)}#form`;
+
+/** Owner: one plain "custom" note per kind of product (not "custom two-way pallet" etc.). */
+const CUSTOM_PALLET = {
+  title: "Custom pallet",
+  text: "Need a size that isn’t standard? We build custom pallets to any size from 1 × 2 ft up to 8 × 30 ft, with the length, width, board spacing and lumber chosen for your load, and heat-treated for export on request (ISPM 15).",
+};
+const CUSTOM_CRIB = {
+  title: "Custom cribbing",
+  text: "Besides our regular cribbing, we cut cribbing timbers to the lengths and sizes your job needs, with heat treatment on request (ISPM 15).",
+};
+const CUSTOM_CRATE = {
+  title: "Custom crate",
+  text: "Besides our standard crates, we build custom crates to any length, width and height. We measure your product, then plan the base, walls and bracing around it. They are built from heat-treated, ISPM 15 compliant wood with the ISPM 15 mark for international shipping.",
+};
 
 const PRODUCTS: Product[] = [
   {
     id: "custom",
+    order: QUOTE("Custom"),
     card: `${U}/2025/12/Custom-1.jpg`,
     model: "/models/custom-pallet.glb",
     sizes: { a: "Length: 2 ft to 30 ft", b: "Width: 1 ft to 8 ft", note: "From 1 × 2 ft up to 8 × 30 ft" },
@@ -91,7 +108,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "twoway",
-    custom: { title: "Custom two-way pallets", text: "Besides the common 48 × 40 in size, we build two-way pallets to any size from 1 × 2 ft up to 8 × 30 ft. Tell us about your load and we adjust the length, width, board spacing and lumber, and can make them reversible or heat-treated for export (ISPM 15)." },
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/2-IE-Way.jpg`,
     model: "/models/two-way-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
@@ -117,7 +134,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "4way",
-    custom: { title: "Custom four-way pallets", text: "Besides the common 48 × 40 in size, we build four-way pallets to any size from 1 × 2 ft up to 8 × 30 ft, with the stringers notched for forklift entry from all four sides. We adjust the length, width, board spacing and lumber to your load, and heat-treat them for export on request (ISPM 15)." },
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/4-Way-1.jpg`,
     model: "/models/four-way-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
@@ -143,7 +160,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "block",
-    custom: { title: "Custom block pallets", text: "Besides the common 48 × 40 in size, we build block pallets to any size from 1 × 2 ft up to 8 × 30 ft. We adjust the length, width, deck boards and lumber to your load and racking, and heat-treat them for export on request (ISPM 15)." },
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/Blockh.jpg`,
     model: "/models/block-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
@@ -166,7 +183,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "wing",
-    custom: { title: "Custom wing pallets", text: "Besides the common 48 × 40 in size, we build wing pallets to any size from 1 × 2 ft up to 8 × 30 ft. You choose single or double wing, how far the deck boards reach past the stringers, and notched stringers for four-way entry. Heat treatment for export on request (ISPM 15)." },
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/Wing-1.jpg`,
     model: "/models/wing-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
@@ -189,7 +206,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "skid",
-    custom: { title: "Custom wooden skids", text: "Skids are often made for one machine. Tell us your equipment’s footprint and weight, and we build the skid to that length and width, with stringers and deck boards to match. Heat treatment for export on request (ISPM 15)." },
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/Skid-2.jpg`,
     model: "/models/wooden-skid.glb",
     sizes: { a: "Length", b: "Width", note: "Sized to your equipment" },
@@ -211,7 +228,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "crib",
-    custom: { title: "Custom wood cribbing", text: "Besides our regular cribbing, we cut cribbing timbers to the lengths and sizes your job needs, so you get the support height and footprint your equipment or structure calls for. Heat treatment on request (ISPM 15)." },
+    custom: CUSTOM_CRIB,
     card: `${U}/2025/12/Cribing-1.jpg`,
     model: "/models/wood-cribbing.glb",
     sizes: { a: "Length", b: "Width", c: "Height", note: "Timber sizes to suit your job" },
@@ -234,7 +251,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "Crates",
-    custom: { title: "Custom wooden crates", text: "Besides our standard crates, we build custom crates to any length, width and height. We measure your product, then plan the base, walls and bracing around it. They are mostly used to protect heavy machinery, automation equipment and other high-value items, and are built from heat-treated, ISPM 15 compliant wood with the ISPM 15 mark for international shipping.", id: "customcrate" },
+    order: QUOTE("Crate"),
+    custom: CUSTOM_CRATE,
     card: `${U}/2025/12/Crate-1.jpg`,
     model: "/models/wooden-crate.glb",
     sizes: { a: "Length", b: "Width", c: "Height", note: "We measure length, width and height to fit your product" },
@@ -279,7 +297,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "grade1",
-    custom: { title: "Need another size?", text: "Recycled pallets come in the sizes we have in stock, mostly 48 × 40 in. If your load needs a different size, we build a new custom pallet to any size from 1 × 2 ft up to 8 × 30 ft." },
+    order: QUOTE("Grade A recycled"),
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/Grade-A-1.jpg`,
     model: "/models/grade-a-recycled-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in" },
@@ -300,7 +319,8 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "grade2",
-    custom: { title: "Need another size?", text: "Recycled pallets come in the sizes we have in stock, mostly 48 × 40 in. If your load needs a different size, we build a new custom pallet to any size from 1 × 2 ft up to 8 × 30 ft." },
+    order: QUOTE("Grade B recycled"),
+    custom: CUSTOM_PALLET,
     card: `${U}/2025/12/Grade-B-1.jpg`,
     model: "/models/grade-b-recycled-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in" },

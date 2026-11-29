@@ -195,12 +195,16 @@ information only** (no invented specs such as load capacities). About page work 
   the site already states (no load ratings). Good to know = 4 open Q&As with full answers, no blog links
   (ISPM 15 incl. Canada–U.S. exemption, new vs Grade A/B, sizes, what we need for a quote + delivery area),
   also FAQPage JSON-LD. Thin dividers, no boxes.
-- **Custom Crate is NOT a card** (owner, 2026-11-29: same info as the wooden crate). It stays only in the
-  header menu (Crates → Custom Crate) and site map, linking `#customcrate`, which opens Wooden Crates and
-  scrolls to its "Custom wooden crates" note. **Every product ends with a short "Custom …" note** (`custom`
-  field in the page → `ProductCarousel`): the same product built to the customer's size (pallets 1 × 2 ft
-  up to 8 × 30 ft, skids to the equipment, cribbing timbers to the job, crates any L × W × H; Grade A/B:
-  "Need another size?" → new custom pallet). The Custom pallets card has no note (it is already custom).
+- **Header Products menu (owner, 2026-11-29):** Pallets → list of all pallet types incl. Custom Pallet;
+  **Cribbing** and **Crates** are direct links with no sub-list (`NAV` group without `items`). No Custom Crate
+  anywhere (no card, menu item or steps). Every product ends with ONE plain note per kind — "Custom pallet"
+  (same text on every pallet type incl. Grade A/B), "Custom cribbing", "Custom crate" (`custom` field →
+  `ProductCarousel`). Owner: don't write "custom two-way pallet" etc. The Custom pallets card has no note.
+- **Order Now on every product:** 2-way, 4-way, skid, wing, block, cribbing → detailed form
+  (`/pallet-inquiry-forms/?selected=…`); Custom pallet, Crate, Grade A, Grade B have no detailed form → the
+  homepage short quote form with the product already chosen (`/?pallet=Crate#form`, read in `QuoteForm`).
+  After sending, the "Add exact specifications" offer only shows when a detailed form exists. The
+  detailed-form product picker uses the styled `Dropdown`.
 - Owner dropped the idea of showing only pallet cards first (2026-11-30): all cards stay in the row.
 - **Six steps are now a real scroll-driven 3D sequence (2026-11-30)**, like the reference (which loads
   one `palette.glb`). Owner's Blender files: `~/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`

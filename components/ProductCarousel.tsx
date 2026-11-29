@@ -21,8 +21,8 @@ export type CarouselItem = {
   sizes: Sizes;
   steps: Steps;
   order?: string;
-  /** Short "Custom …" note at the end of the text; `id` lets a link (e.g. #customcrate) open it directly. */
-  custom?: { title: string; text: string; id?: string };
+  /** Short "Custom …" note at the end of the text. */
+  custom?: { title: string; text: string };
 };
 
 /**
@@ -120,12 +120,10 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
   useEffect(() => {
     const fromHash = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
-      const i = items.findIndex((p) => p.id === id || (id && p.custom?.id === id));
+      const i = items.findIndex((p) => p.id === id);
       if (i >= 0) {
         setOpen(i);
-        // a link to a custom note scrolls to that note, otherwise to the top of the product
-        const to = () => (items[i].custom?.id === id ? document.getElementById(id) : panel.current);
-        [80, 700].forEach((ms) => window.setTimeout(() => to()?.scrollIntoView({ block: id === items[i].id ? "start" : "center" }), ms));
+        [80, 700].forEach((ms) => window.setTimeout(() => panel.current?.scrollIntoView({ block: "start" }), ms));
       }
     };
     fromHash();
@@ -202,7 +200,7 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
                   </H>
                   <div className={styles.body}>{p.body}</div>
                   {p.custom ? (
-                    <div id={p.custom.id} className={styles.custom}>
+                    <div className={styles.custom}>
                       <H2 className={styles.customTitle}>{p.custom.title}</H2>
                       <p>{p.custom.text}</p>
                     </div>

@@ -38,14 +38,7 @@ export default function SiteMapPage() {
           ],
         },
         { label: "Wood Cribbing", href: "/custom-pallets-british-columbia/#crib" },
-        {
-          label: "Crates",
-          href: "/custom-pallets-british-columbia/#Crates",
-          children: [
-            { label: "Wooden Crate", href: "/custom-pallets-british-columbia/#Crates" },
-            { label: "Custom Crate", href: "/custom-pallets-british-columbia/#customcrate" },
-          ],
-        },
+        { label: "Wooden Crates", href: "/custom-pallets-british-columbia/#Crates" },
       ],
     },
     {

@@ -26,21 +26,29 @@ export default function Header() {
                 </NavLink>
                 {item.children ? (
                   <ul className={styles.sub}>
-                    {item.children.map((group) => (
-                      <li key={group.label} className={styles.group}>
-                        <span className={styles.groupLabel}>
-                          {group.label}
-                          <Icon name="chevronDown" className={styles.caretSide} />
-                        </span>
-                        <ul className={styles.subsub}>
-                          {group.items.map((it) => (
-                            <li key={it.href}>
-                              <Link href={it.href}>{it.label}</Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </li>
-                    ))}
+                    {item.children.map((group) =>
+                      group.items ? (
+                        <li key={group.label} className={styles.group}>
+                          <span className={styles.groupLabel}>
+                            {group.label}
+                            <Icon name="chevronDown" className={styles.caretSide} />
+                          </span>
+                          <ul className={styles.subsub}>
+                            {group.items.map((it) => (
+                              <li key={it.href}>
+                                <Link href={it.href}>{it.label}</Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      ) : (
+                        <li key={group.label} className={styles.group}>
+                          <Link href={group.href!} className={styles.groupLabel}>
+                            {group.label}
+                          </Link>
+                        </li>
+                      ),
+                    )}
                   </ul>
                 ) : null}
               </li>
