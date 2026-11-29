@@ -106,7 +106,7 @@ export default function HeroPallet() {
             <span className={styles.dim} style={{ left: inside(dims.a.x), top: dims.a.y, opacity: dims.show }} aria-hidden="true">
               {LENGTH}
             </span>
-            <span className={`${styles.dim} ${styles.dimSide}`} style={{ left: wide ? inside(dims.b.x) : Math.min(dims.b.x, box.w - 14), top: dims.b.y, opacity: dims.show }} aria-hidden="true">
+            <span className={`${styles.dim} ${styles.dimSide}`} style={{ left: wide ? Math.min(dims.b.x + 18, box.w - 150) : Math.min(dims.b.x + 16, box.w - 10), top: dims.b.y, opacity: dims.show }} aria-hidden="true">
               {WIDTH}
             </span>
           </>

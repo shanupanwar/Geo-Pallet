@@ -92,6 +92,11 @@
   pointer-events: none;
 }
 
+/* width label starts just right of its line, with a gap */
+.dimSide {
+  transform: translate(0, -50%);
+}
+
 /* thin lines from each layer to its label */
 .lines {
   position: absolute;

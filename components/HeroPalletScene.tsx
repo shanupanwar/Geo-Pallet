@@ -282,7 +282,7 @@ export default function HeroPalletScene({ model, p, className, onLayers }: { mod
       ].flatMap(([x1, z1, x2, z2]) => [x1, 0.003, z1, x2, 0.003, z2]);
       dims.geometry.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
       dimA.set(0, 0, zf + size.z * 0.07);
-      dimB.set(xr + size.x * 0.1, 0, 0);
+      dimB.set(xr, 0, 0); // on the width line; the label is placed just right of it
       ready = true;
       render(latest.current);
     };
