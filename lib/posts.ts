@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { Marked, type Tokens } from "marked";
+import { BLOG_CATEGORIES, categoryName } from "./blog-categories";
 import { BASE_PATH } from "./site";
 
 /**
@@ -28,14 +29,57 @@ export type Post = {
   html: string;
   readingMinutes: number;
   excerpt: string;
+  /** Questions and answers shown at the end of the article (and sent to Google as FAQPage). */
+  faq: { q: string; a: string }[];
+  /** Short bullet list shown near the top. */
+  takeaways: string[];
+  /** "Before you order" checklist shown after the article. */
+  checklist: string[];
+  /** Who the article is for, e.g. "Procurement managers". */
+  audience?: string;
+  /** YouTube video id from our channel, shown after the article. */
+  video?: string;
+  videoTitle?: string;
+  /** H2 sections, for the "In this article" list. */
+  toc: { id: string; text: string }[];
 };
+
+const slugify = (t: string) =>
+  t
+    .toLowerCase()
+    .replace(/<[^>]+>/g, "")
+    .replace(/&[a-z#0-9]+;/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 60);
 
 const YT = /^https?:\/\/(?:www\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})\S*$/;
 
-function renderer() {
+function renderer(toc: { id: string; text: string }[]) {
   const md = new Marked({ gfm: true });
   md.use({
     renderer: {
+      heading(token: Tokens.Heading) {
+        const html = this.parser.parseInline(token.tokens);
+        // The article title is the page's only H1, so a "#" inside an article becomes an H2.
+        const level = Math.min(Math.max(token.depth, 2), 4);
+        if (level === 2) {
+          let id = slugify(html) || `section-${toc.length + 1}`;
+          if (toc.some((t) => t.id === id)) id = `${id}-${toc.length + 1}`;
+          toc.push({
+            id,
+            text: html
+              .replace(/<[^>]+>/g, "")
+              .replace(/&quot;/g, '"')
+              .replace(/&#39;|&apos;/g, "'")
+              .replace(/&amp;/g, "&")
+              .replace(/&lt;/g, "<")
+              .replace(/&gt;/g, ">"),
+          });
+          return `<h2 id="${id}">${html}</h2>\n`;
+        }
+        return `<h${level}>${html}</h${level}>\n`;
+      },
       paragraph(token: Tokens.Paragraph) {
         const raw = token.raw.trim();
         const yt = raw.match(YT);
@@ -69,7 +113,6 @@ let cache: Post[] | null = null;
 
 export function getAllPosts(): Post[] {
   if (cache && process.env.NODE_ENV === "production") return cache; // in development, always re-read so edits show at once
-  const md = renderer();
   cache = fs
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".md"))
@@ -79,6 +122,9 @@ export function getAllPosts(): Post[] {
       const words = content.split(/\s+/).filter(Boolean).length;
       const plain = content.replace(/^#.*$/gm, "").replace(/[*_>#`[\]()|-]/g, " ").replace(/https?:\S+/g, "").replace(/\s+/g, " ").trim();
       const image = data.image ? String(data.image) : DEFAULT_POST_IMAGE;
+      const toc: { id: string; text: string }[] = [];
+      const html = renderer(toc).parse(content) as string;
+      const catSlug = String(data.categorySlug || "uncategorized");
       return {
         slug,
         title: String(data.title),
@@ -86,15 +132,22 @@ export function getAllPosts(): Post[] {
         description: String(data.description || plain.slice(0, 155)),
         date: String(data.date),
         updated: String(data.updated || data.date),
-        category: String(data.category || "Uncategorized"),
-        categorySlug: String(data.categorySlug || "uncategorized"),
-        categories: (data.categories as string[]) || [String(data.categorySlug || "uncategorized")],
+        category: categoryName(catSlug),
+        categorySlug: catSlug,
+        categories: [catSlug],
         image,
         imageAlt: String(data.imageAlt || data.title),
         hasImage: Boolean(data.image),
-        html: md.parse(content) as string,
+        html,
         readingMinutes: Math.max(1, Math.round(words / 220)),
         excerpt: plain.split(" ").slice(0, 10).join(" ") + " ...",
+        faq: ((data.faq as { q: string; a: string }[]) || []).map((f) => ({ q: String(f.q), a: String(f.a) })),
+        takeaways: ((data.takeaways as string[]) || []).map(String),
+        checklist: ((data.checklist as string[]) || []).map(String),
+        audience: data.audience ? String(data.audience) : undefined,
+        video: data.video ? String(data.video) : undefined,
+        videoTitle: data.videoTitle ? String(data.videoTitle) : undefined,
+        toc,
       } satisfies Post;
     })
     .sort((a, b) => (a.date < b.date ? 1 : -1));
@@ -107,17 +160,13 @@ export function getPost(slug: string): Post | undefined {
 
 /** Articles shown on the Blogs page: everything except "Uncategorized"-only posts (same rule as the WordPress site). */
 export function getBlogPosts(): Post[] {
-  return getAllPosts().filter((p) => p.categories.some((c) => c !== "uncategorized"));
+  return getAllPosts().filter((p) => p.categorySlug !== "uncategorized");
 }
 
-export function getCategories(): { slug: string; name: string; count: number }[] {
-  const map = new Map<string, { slug: string; name: string; count: number }>();
-  for (const p of getBlogPosts()) {
-    const cur = map.get(p.categorySlug) || { slug: p.categorySlug, name: p.category, count: 0 };
-    cur.count += 1;
-    map.set(p.categorySlug, cur);
-  }
-  return [...map.values()].sort((a, b) => a.slug.localeCompare(b.slug));
+/** Categories that have at least one article, in the fixed order of BLOG_CATEGORIES. */
+export function getCategories(): { slug: string; name: string; intro: string; count: number }[] {
+  const posts = getBlogPosts();
+  return BLOG_CATEGORIES.map((c) => ({ ...c, count: posts.filter((p) => p.categorySlug === c.slug).length })).filter((c) => c.count > 0);
 }
 
 export function formatDate(iso: string): string {
