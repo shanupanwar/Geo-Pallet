@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Eyebrow } from "@/components/Blocks";
+import GlanceTabs, { type GlanceGroup } from "@/components/GlanceTabs";
 import ProductCarousel, { type CarouselItem } from "@/components/ProductCarousel";
 import JsonLd from "@/components/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
@@ -346,46 +347,40 @@ const ROW = ["twoway", "4way", "skid", "wing", "block", "custom", "Crates", "cri
 const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes! }));
 
 /** "At a glance": the facts a buyer or warehouse manager checks first, grouped like the Products menu. */
-type GlanceRow = { id: string; name: string; size: string; entry: string; best: string; export: string };
-const GLANCE: { group: string; rows: GlanceRow[] }[] = [
+const GLANCE: GlanceGroup[] = [
   {
     group: "Pallets",
     rows: [
-      { id: "twoway", name: "2-way pallet", size: "48 × 40 in, or your size", entry: "2 sides (front and back)", best: "Products that move in one direction", export: "On request" },
-      { id: "4way", name: "4-way pallet", size: "48 × 40 in, or your size", entry: "All 4 sides", best: "Busy warehouses and fast handling", export: "On request" },
-      { id: "block", name: "Block pallet", size: "48 × 40 in, or your size", entry: "All 4 sides", best: "Heavier loads, racking, industrial shipping", export: "On request" },
-      { id: "wing", name: "Wing pallet", size: "48 × 40 in, or your size", entry: "2 sides, or 4 when notched", best: "Wide or uneven loads", export: "On request" },
-      { id: "skid", name: "Wooden skid", size: "Sized to your equipment", entry: "2 sides (no bottom deck)", best: "Heavy machinery and equipment", export: "On request" },
-      { id: "custom", name: "Custom pallet", size: "1 × 2 ft up to 8 × 30 ft", entry: "2 or 4 sides, your choice", best: "Loads that don't fit standard sizes", export: "On request" },
-      { id: "grade1", name: "Grade A recycled", size: "48 × 40 in", entry: "Depends on the pallet", best: "Food, pharmaceuticals, retail", export: "On request" },
-      { id: "grade2", name: "Grade B recycled", size: "48 × 40 in", entry: "Depends on the pallet", best: "Warehouse and logistics on a budget", export: "On request" },
+      { id: "twoway", name: "2-way pallet", size: "48 × 40 in or custom", entry: "2 sides", best: "One-direction product flow", export: "On request" },
+      { id: "4way", name: "4-way pallet", size: "48 × 40 in or custom", entry: "4 sides", best: "Busy warehouses", export: "On request" },
+      { id: "block", name: "Block pallet", size: "48 × 40 in or custom", entry: "4 sides", best: "Heavy loads and racking", export: "On request" },
+      { id: "wing", name: "Wing pallet", size: "48 × 40 in or custom", entry: "2 sides, 4 if notched", best: "Wide or uneven loads", export: "On request" },
+      { id: "skid", name: "Wooden skid", size: "Sized to your equipment", entry: "2 sides", best: "Heavy machinery", export: "On request" },
+      { id: "custom", name: "Custom pallet", size: "1 × 2 ft to 8 × 30 ft", entry: "2 or 4 sides", best: "Non-standard loads", export: "On request" },
+      { id: "grade1", name: "Grade A recycled", size: "48 × 40 in", entry: "Varies", best: "Food, pharma, retail", export: "On request" },
+      { id: "grade2", name: "Grade B recycled", size: "48 × 40 in", entry: "Varies", best: "Warehouses on a budget", export: "On request" },
     ],
   },
   {
     group: "Cribbing",
-    rows: [{ id: "crib", name: "Wood cribbing", size: "Timber sizes to suit your job", entry: "Not a pallet", best: "Lifting, rigging, machinery support", export: "On request" }],
+    rows: [{ id: "crib", name: "Wood cribbing", size: "Timbers sized to your job", entry: "Not a pallet", best: "Lifting, rigging, machinery support", export: "On request" }],
   },
   {
     group: "Crates",
-    rows: [
-      { id: "Crates", name: "Wooden crate", size: "Standard sizes, or your product's L × W × H", entry: "Built to suit", best: "Bulky, fragile or high-value items, machinery", export: "Included" },
-    ],
+    rows: [{ id: "Crates", name: "Wooden crate", size: "Standard or your L × W × H", entry: "Built to suit", best: "Fragile or high-value items, machinery", export: "Included" }],
   },
 ];
-const GLANCE_COLS = ["Common size", "Forklift entry", "Best for", "Heat treated (ISPM 15)"];
 
-/** "Our wood": the wood types and lumber quality we build with (owner's answers, 2026-11-30). */
+/** "Our wood": the wood types and lumber quality we build with (owner's answers, 2026-11-30). `tint` colours
+ *  the wood-grain swatch so each wood shows its own natural shade. */
 const WOODS = [
-  { name: "SPF (spruce-pine-fir)", text: "Light and strong. The most common pallet lumber in Canada, used for most everyday pallets." },
-  { name: "Hem-Fir (hemlock-fir)", text: "BC coastal lumber, a little heavier and stiffer. Good for pallets that carry more weight." },
-  { name: "Douglas fir", text: "One of the strongest BC softwoods. Used for heavy-duty pallets, skids and cribbing." },
-  { name: "Hardwood", text: "Very dense and hard-wearing. Chosen for the heaviest loads and for cribbing." },
+  { name: "SPF", full: "Spruce-pine-fir", use: "Light and strong, for everyday pallets", tint: "#f0c48c" },
+  { name: "Hem-Fir", full: "Hemlock-fir", use: "Stiffer, for heavier loads", tint: "#e2ad72" },
+  { name: "Douglas fir", full: "BC softwood", use: "Very strong, for heavy-duty pallets, skids and cribbing", tint: "#cf8f55" },
+  { name: "Hardwood", full: "Oak, maple and similar", use: "Dense, for the heaviest loads and cribbing", tint: "#a96c3d" },
 ];
-const LUMBER = [
-  { name: "Mill Run", text: "Ungraded boards straight from the mill. They may show knots and bark edges, and keep the price down for everyday use." },
-  { name: "Standard lumber", text: "Graded boards with an even size and fewer defects, for a cleaner look and more consistent strength." },
-  { name: "Heat-treated", text: "For export we build from pre-heat-treated lumber from certified mills and apply the ISPM 15 mark after assembly." },
-];
+const LUMBER = ["Mill Run", "Standard graded lumber", "Heat-treated for export (ISPM 15)"];
+const GRAIN = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/pallet-wood` + ".jpg";
 
 export default function ProductsPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Products", path: "/custom-pallets-british-columbia/" }];
@@ -405,72 +400,47 @@ export default function ProductsPage() {
         <ProductCarousel items={CAROUSEL} />
       </section>
 
-      <section className={`section ${styles.block}`} aria-labelledby="wood-title">
+      <section className={`section ${styles.slim} ${styles.afterRow}`} aria-labelledby="wood-title">
         <div className="container">
-          <header className={`${styles.header} reveal`}>
+          <header className={`${styles.slimHeader} reveal`}>
             <Eyebrow>Our wood</Eyebrow>
             <h2 id="wood-title" className={styles.h2}>The wood we build with</h2>
-            <p className={styles.sub}>
-              We match the wood and lumber quality to your load, how it is handled and your budget, for pallets, crates and cribbing.
-            </p>
           </header>
-          <h3 className={styles.woodLabel}>Wood types</h3>
-          <ul className={`${styles.wood} ${styles.wood4}`}>
+          <ul className={styles.woods}>
             {WOODS.map((w) => (
               <li key={w.name} className="reveal">
-                <h4>{w.name}</h4>
-                <p>{w.text}</p>
+                <span className={styles.swatch} style={{ backgroundColor: w.tint, backgroundImage: `url(${GRAIN})` }} aria-hidden="true" />
+                <span>
+                  <strong>{w.name}</strong>
+                  <span className={styles.woodFull}>{w.full}</span>
+                  <span className={styles.woodUse}>{w.use}</span>
+                </span>
               </li>
             ))}
           </ul>
-          <h3 className={styles.woodLabel}>Lumber quality</h3>
-          <ul className={`${styles.wood} ${styles.wood3}`}>
-            {LUMBER.map((w) => (
-              <li key={w.name} className="reveal">
-                <h4>{w.name}</h4>
-                <p>{w.text}</p>
-              </li>
+          <p className={styles.lumber}>
+            <span className={styles.lumberLabel}>Lumber</span>
+            {LUMBER.map((l, i) => (
+              <span key={l}>
+                {i ? <span className={styles.dot} aria-hidden="true">·</span> : null}
+                {l}
+              </span>
             ))}
-          </ul>
+          </p>
         </div>
       </section>
 
-      <section className={`section ${styles.block}`} aria-labelledby="compare-title">
+      <section className={`section ${styles.slim} ${styles.afterRow}`} aria-labelledby="compare-title">
         <div className="container">
-          <header className={`${styles.header} reveal`}>
-            <Eyebrow>At a glance</Eyebrow>
-            <h2 id="compare-title" className={styles.h2}>Which product fits your job?</h2>
-          </header>
-          <div className={styles.tableWrap}>
-            <table className={styles.spec}>
-              <thead>
-                <tr>
-                  <th scope="col">Product</th>
-                  {GLANCE_COLS.map((c) => (
-                    <th key={c} scope="col">{c}</th>
-                  ))}
-                </tr>
-              </thead>
-              {GLANCE.map((g) => (
-                <tbody key={g.group}>
-                  <tr className={styles.specGroup}>
-                    <th scope="rowgroup" colSpan={5}>{g.group}</th>
-                  </tr>
-                  {g.rows.map((r) => (
-                    <tr key={r.id}>
-                      <th scope="row">
-                        <a href={`#${r.id}`}>{r.name}</a>
-                      </th>
-                      <td data-label={GLANCE_COLS[0]}>{r.size}</td>
-                      <td data-label={GLANCE_COLS[1]}>{r.entry}</td>
-                      <td data-label={GLANCE_COLS[2]}>{r.best}</td>
-                      <td data-label={GLANCE_COLS[3]}>{r.export}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              ))}
-            </table>
-          </div>
+          <GlanceTabs
+            groups={GLANCE}
+            title={
+              <header className={`${styles.slimHeader} ${styles.flush} reveal`}>
+                <Eyebrow>At a glance</Eyebrow>
+                <h2 id="compare-title" className={styles.h2}>Which product fits your job?</h2>
+              </header>
+            }
+          />
         </div>
       </section>
 

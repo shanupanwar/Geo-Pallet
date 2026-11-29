@@ -190,12 +190,16 @@ information only** (no invented specs such as load capacities). About page work 
   are never stacked** (owner) — a second one is set down beside the first on the floor; pallets stack 4 high.
   If no side face fits the mark (cribbing), it goes on the widest top piece and the camera looks down.
 - **Products page order (owner, 2026-11-30):** cards → **Our wood** → At a glance → "You have the load" CTA.
-  **Good to know was removed** (it repeated the Contact page FAQs); its best answers (ISPM 15 incl. Canada–U.S.
-  exemption, Grade A/B, quote details incl. crates) and a new "What wood do you build with?" now live in
-  `content/data/faq.ts` (Contact page). **Our wood** = owner's facts: wood types SPF, Hem-Fir, Douglas fir,
-  hardwood; lumber quality Mill Run, standard graded lumber, plus pre-heat-treated lumber for export.
-  At a glance = spec table, one row per product grouped Pallets / Cribbing / Crates, columns Common size ·
-  Forklift entry · Best for · Heat treated (ISPM 15); only facts the site already states (no load ratings).
+  Both middle sections are slim (owner: clean, minimum space; option A of 3 previews). **Our wood** = one row
+  of 4 woods (SPF, Hem-Fir, Douglas fir, hardwood) with real wood-grain swatches (pallet-wood texture tinted
+  per wood) + one "Lumber" line (Mill Run · Standard graded · Heat-treated for export). **At a glance** =
+  `components/GlanceTabs.tsx`: heading left, Pallets / Cribbing / Crates text tabs right (gold underline),
+  one short table per tab (Size · Forklift entry · Best for · Heat treated with gold check); rows become
+  cards on phones; only facts the site already states. **Good to know was removed** (it repeated the
+  Contact FAQs); its best answers + "What wood do you build with?" now live in `content/data/faq.ts`.
+- **ISPM 15 stamp** (`stampTexture` in ProcessScene): 1024×512, rounded frame, HT box + two rows
+  (GEO PALLET / ISPM 15) split by lines; every word is measured and fitted with clear space (owner: text
+  must never touch the lines).
 - **Header Products menu (owner, 2026-11-29):** Pallets → list of all pallet types incl. Custom Pallet;
   **Cribbing** and **Crates** are direct links with no sub-list (`NAV` group without `items`). No Custom Crate
   anywhere (no card, menu item or steps). Every product ends with ONE plain note per kind — "Custom pallet"

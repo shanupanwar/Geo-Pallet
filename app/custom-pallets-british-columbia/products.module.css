@@ -94,191 +94,130 @@
   color: var(--muted);
 }
 
-/* At a glance: spec table (one row per product, grouped like the Products menu) */
-.spec {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
+/* Our wood + At a glance: slimmer sections */
+.slim {
+  padding-block: clamp(44px, 5vw, 68px);
 }
 
-.spec th,
-.spec td {
-  padding: 16px 18px;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+.afterRow {
+  padding-top: clamp(16px, 2vw, 28px);
 }
 
-.spec thead th {
-  color: var(--gold-light);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  border-bottom: 1px solid rgba(210, 181, 130, 0.35);
+.slimHeader {
+  margin: 0 0 26px;
 }
 
-.spec tbody th {
-  width: 22%;
-  font-weight: 700;
+.slimHeader :global(.eyebrow) {
+  margin-bottom: 10px;
 }
 
-.spec tbody th a {
+.slimHeader .h2 {
+  margin: 0;
+}
+
+.flush {
+  margin: 0;
+}
+
+/* four woods in one row, each with a real wood-grain swatch */
+.woods {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.woods li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.swatch {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  background-size: 170px auto;
+  background-position: center;
+  background-blend-mode: multiply;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.woods strong {
+  display: block;
+  font-size: 17px;
+  line-height: 1.25;
   color: #fff;
-  text-decoration: none;
 }
 
-.spec tbody th a:hover {
-  color: var(--gold-light);
+.woodFull {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  color: var(--gold);
 }
 
-.spec td {
+.woodUse {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--muted);
 }
 
-.spec .specGroup th {
-  padding: 26px 18px 10px;
-  color: var(--gold);
+.lumber {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 15px;
+  color: #fff;
+}
+
+.lumberLabel {
+  margin-right: 18px;
   font-size: 12px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.spec tbody tr:not(.specGroup):hover th,
-.spec tbody tr:not(.specGroup):hover td {
-  background: rgba(210, 181, 130, 0.05);
-}
-
-/* Our wood: columns with thin dividers, no boxes */
-.woodLabel {
-  margin: 0 0 18px;
-  font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.4px;
   text-transform: uppercase;
   color: var(--gold);
 }
 
-.wood {
-  display: grid;
-  margin: 0 0 48px;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.wood:last-child {
-  margin-bottom: 0;
-}
-
-.wood4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.wood3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.wood li {
-  padding: 26px 28px 4px;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.wood li:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.wood h4 {
-  margin: 0 0 8px;
-  font-size: 18px;
-  line-height: 1.3;
-  color: #fff;
-}
-
-.wood p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.6;
+.dot {
+  margin: 0 12px;
+  color: var(--gold);
 }
 
 @media (max-width: 1024px) {
-  .wood4 {
+  .woods {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .wood4 li:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
 }
 
-@media (max-width: 700px) {
-  .wood4,
-  .wood3 {
+@media (max-width: 560px) {
+  .woods {
     grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
 
-  .wood li {
-    padding: 20px 0;
-    border-left: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-}
-
-@media (max-width: 760px) {
-  /* each product becomes a small card: name on top, facts as label / value lines */
-  .spec thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
+  .lumber {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .spec,
-  .spec tbody,
-  .spec tr,
-  .spec th,
-  .spec td {
-    display: block;
-    width: 100%;
+  .lumber .dot {
+    display: none;
   }
 
-  .spec tbody tr:not(.specGroup) {
-    padding: 14px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  }
-
-  .spec tbody th,
-  .spec td {
-    padding: 4px 0;
-    border: 0;
-  }
-
-  .spec tbody th {
-    width: 100%;
-    font-size: 17px;
+  .lumberLabel {
     margin-bottom: 4px;
-  }
-
-  .spec td {
-    display: grid;
-    grid-template-columns: 130px minmax(0, 1fr);
-    gap: 10px;
-    font-size: 14px;
-  }
-
-  .spec td::before {
-    content: attr(data-label);
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 12px;
-    letter-spacing: 0.4px;
-  }
-
-  .spec .specGroup th {
-    padding: 22px 0 6px;
   }
 }
 

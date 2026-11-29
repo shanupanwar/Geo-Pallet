@@ -28,33 +28,61 @@ const smooth = (v: number) => {
 };
 const range = (t: number, from: number, to: number) => smooth((t - from) / (to - from));
 
-/** Burned-in ISPM 15 mark (HT = heat treated), drawn once. */
+/** Burned-in ISPM 15 mark (HT = heat treated), drawn once. Every text is measured and fitted inside its
+ *  own box, so nothing ever touches the frame or the dividing lines. */
 function stampTexture() {
+  const W = 1024;
+  const H = 512;
   const c = document.createElement("canvas");
-  c.width = 512;
-  c.height = 256;
+  c.width = W;
+  c.height = H;
   const g = c.getContext("2d")!;
-  g.clearRect(0, 0, 512, 256);
-  g.strokeStyle = "rgba(38, 20, 8, 0.88)";
-  g.fillStyle = "rgba(38, 20, 8, 0.88)";
-  g.lineWidth = 12;
-  g.strokeRect(14, 14, 484, 228);
+  const ink = "rgba(34, 18, 8, 0.9)";
+  g.strokeStyle = ink;
+  g.fillStyle = ink;
+  g.lineJoin = "round";
+  const pad = 22; // frame inset
+  const line = 18; // frame thickness
+  g.lineWidth = line;
   g.beginPath();
-  g.moveTo(190, 14);
-  g.lineTo(190, 242);
+  g.roundRect(pad, pad, W - pad * 2, H - pad * 2, 26);
   g.stroke();
-  g.font = "800 150px Arial, sans-serif";
+  // left box: HT, right box: two rows split by a thinner line
+  const split = 372;
+  g.beginPath();
+  g.moveTo(split, pad);
+  g.lineTo(split, H - pad);
+  g.stroke();
+  g.lineWidth = 10;
+  g.beginPath();
+  g.moveTo(split, H / 2);
+  g.lineTo(W - pad, H / 2);
+  g.stroke();
   g.textAlign = "center";
   g.textBaseline = "middle";
-  g.fillText("HT", 102, 134);
-  g.font = "800 50px Arial, sans-serif";
-  g.fillText("GEO PALLET", 345, 88);
-  g.fillText("ISPM 15", 345, 172);
-  // scorch texture so it reads as burned into the wood
-  for (let i = 0; i < 2600; i++) {
-    g.fillStyle = `rgba(255, 255, 255, ${Math.random() * 0.5})`;
-    g.globalCompositeOperation = "destination-out";
-    g.fillRect(Math.random() * 512, Math.random() * 256, 2, 2);
+  /** Largest bold font (up to `max` px) whose text fits in w × h. */
+  const fit = (text: string, cx: number, cy: number, w: number, h: number, max: number) => {
+    let size = max;
+    g.font = `800 ${size}px Arial, Helvetica, sans-serif`;
+    while (size > 10 && (g.measureText(text).width > w || size * 0.74 > h)) {
+      size -= 2;
+      g.font = `800 ${size}px Arial, Helvetica, sans-serif`;
+    }
+    g.fillText(text, cx, cy + size * 0.04);
+  };
+  const inner = pad + line; // inside edge of the frame
+  const gap = 34; // clear space between text and any line
+  fit("HT", (inner + split) / 2, H / 2, split - inner - gap * 2, H - inner * 2 - gap * 2, 260);
+  const rx = (split + W - inner) / 2;
+  const rw = W - inner - split - gap * 2;
+  const rh = H / 2 - inner - gap * 1.6;
+  fit("GEO PALLET", rx, (inner + H / 2) / 2, rw, rh, 110);
+  fit("ISPM 15", rx, (H / 2 + H - inner) / 2, rw, rh, 120);
+  // light scorch texture so it reads as burned into the wood, without eating the letters
+  g.globalCompositeOperation = "destination-out";
+  for (let i = 0; i < 2200; i++) {
+    g.fillStyle = `rgba(0, 0, 0, ${Math.random() * 0.35})`;
+    g.fillRect(Math.random() * W, Math.random() * H, 3, 3);
   }
   g.globalCompositeOperation = "source-over";
   const tex = new THREE.CanvasTexture(c);
