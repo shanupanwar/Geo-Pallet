@@ -1,13 +1,60 @@
 ---
 title: Do Canada to U.S. Wood Pallets Need ISPM-15 Stamps?
 seoTitle: Do Canada to U.S. Pallets Need ISPM-15 Stamps?
-description: Canada–U.S. shipments can be exempt from ISPM-15, but only when the pallet qualifies. Learn when heat-treated, stamped pallets are still required.
+description: >-
+  Canada–U.S. shipments can be exempt from ISPM-15, but only when the pallet
+  qualifies. Learn when heat-treated, stamped pallets are still required.
 date: '2026-10-31T12:11:51'
 updated: '2026-10-31T12:17:20'
-category: Corporate Strategy & Safety
-categorySlug: corporate-strategy-safety
-categories:
-  - corporate-strategy-safety
+categorySlug: export-compliance
+image: /wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg
+imageAlt: Heat-treated pallets being marked with the HT stamp
+video: vVBUBcZe_5U
+videoTitle: Why truck types matter for your pallet shipments
+takeaways:
+  - >-
+    Pallets made in Canada or the U.S. from Canadian or U.S. wood can be exempt
+    for Canada–U.S. shipments.
+  - >-
+    You need to be able to show where the wood came from; a pallet in a Canadian
+    warehouse is not proof.
+  - Recycled pallets of unknown origin are where most risk sits.
+  - >-
+    When in doubt, heat-treated pallets with the ISPM 15 mark are the simplest
+    choice.
+faq:
+  - q: Do wooden pallets shipped from Canada to the U.S. need the ISPM 15 mark?
+    a: >-
+      Not always. Pallets made in Canada or the U.S. from Canadian or U.S. wood
+      can be exempt for shipments between the two countries, as long as you can
+      show it. If you can't confirm where the wood came from, use heat-treated
+      pallets with the ISPM 15 mark.
+  - q: >-
+      What should we do if we can't confirm where our recycled pallets came
+      from?
+    a: >-
+      Don't assume they're exempt simply because they're in a Canadian
+      warehouse. Ask your supplier for origin records. If eligibility can't be
+      confirmed, use verified ISPM 15 compliant pallets instead.
+  - q: >-
+      Can a U.S. shipment be rejected because the ISPM 15 mark is faded or
+      unreadable?
+    a: >-
+      Yes, an illegible mark can create compliance problems when ISPM 15
+      certification is required. Check the markings before loading and replace
+      pallets whose compliance cannot be verified.
+  - q: What if our shipment is going through the U.S. to another country?
+    a: >-
+      Check the requirements of both the destination and any transit countries.
+      The Canada–U.S. exemption doesn't automatically cover onward international
+      shipments. Confirm the full route before selecting wooden packaging.
+  - q: >-
+      Do wood blocking and dunnage used to secure cargo also need ISPM 15
+      compliance?
+    a: >-
+      They can. Solid-wood blocking and dunnage are considered wood packaging
+      material. They must qualify for an applicable exemption or meet the ISPM
+      15 rules, just like regulated wooden pallets and crates.
 ---
 
 **“It's going to the U.S. We don't need heat-treated pallets.”**
@@ -24,7 +71,7 @@ You need to know something about the pallet itself.
 
 Those questions matter more than whether somebody in the warehouse remembers being told that “U.S. pallets don't need a stamp.”
 
-**What CFIA requires**
+## What CFIA requires
 
 The Canadian Food Inspection Agency says wood packaging exported from Canada to the United States may be inspected to confirm that it either **meets ISPM 15 or qualifies for the Canada-U.S. exemption**.
 
@@ -42,7 +89,7 @@ And there is another detail that is easy to miss: the exemption is for the **con
 
 The destination therefore matters before the pallet is selected, not after the load has been built.
 
-**The recycled pallet in the corner is where things get interesting**
+## The recycled pallet in the corner is where things get interesting
 
 New pallets with known sourcing are relatively easy to discuss.
 
@@ -52,7 +99,7 @@ Picture a warehouse that receives domestic products, Canadian imports and overse
 
 A shipping employee preparing a U.S. order sees a good-looking pallet and uses it.
 
-#### Where did that pallet come from?
+## Where did that pallet come from?
 
 If nobody knows, the fact that it is currently sitting in Canada doesn't establish that it was produced from Canadian or U.S. wood.
 
@@ -64,7 +111,7 @@ It means **unknown origin and export compliance are a poor combination**.
 
 For companies shipping regularly into the U.S., separating the approved outbound pallet pool can be much easier than expecting someone at the dock to investigate the history of every pallet while loading a trailer.
 
-**A stamp doesn't necessarily tell you the whole story either**
+## A stamp doesn't necessarily tell you the whole story either
 
 Suppose the pallet already has an IPPC mark.
 
@@ -116,7 +163,7 @@ and
 
 For an exporter, those aren't interchangeable descriptions.
 
-**Sometimes the simplest operational choice is still an HT pallet**
+## Sometimes the simplest operational choice is still an HT pallet
 
 The Canada-U.S. exemption can be useful. If the company knows its pallet and wood origin and maintains the required documentation, there is no reason to pretend the exemption doesn't exist.
 
@@ -136,7 +183,7 @@ A company with mixed international destinations and mixed pallet pools may decid
 
 The right choice depends on the operation.
 
-**Before the trailer door closes**
+## Before the trailer door closes
 
 Most of this can be settled long before anybody is standing at the border.
 
@@ -152,7 +199,7 @@ CFIA is clear that exporters are responsible for ensuring the wood packaging use
 
 That makes this a procurement and warehouse-control issue as much as a customs issue.
 
-**One sentence isn't enough for your export pallet specification**
+## One sentence isn't enough for your export pallet specification
 
 Instead of telling Purchasing:
 
@@ -172,7 +219,7 @@ And it avoids the worst time to discover a pallet problem:
 
 Geo Pallet supplies standard and custom wood packaging for Canadian and international shipments, including heat-treated ISPM-15 options where required. For an export pallet, skid or crate quote, providing the destination together with the package dimensions, product weight and handling requirements helps determine the appropriate packaging approach before production begins.
 
-**Official References & Further Reading**
+## References and further reading
 
 **Canadian Food Inspection Agency — Wood Packaging Material Requirements to the United States** Current CFIA guidance covering ISPM-15 compliance, the Canada-U.S. exemption and requirements for wood packaging moving from Canada to the United States. [https://inspection.canada.ca/en/plant-health/forestry/exports/wood-packaging-u-s](https://inspection.canada.ca/en/plant-health/forestry/exports/wood-packaging-u-s)
 

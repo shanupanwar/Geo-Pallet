@@ -19,15 +19,6 @@
  "/wp-content/uploads/2024/05/cwcpa-logo-2.png": [
   115
  ],
- "/wp-content/uploads/2024/05/email.png": [
-  128
- ],
- "/wp-content/uploads/2024/05/event.png": [
-  128
- ],
- "/wp-content/uploads/2024/05/phone-call.png": [
-  128
- ],
  "/wp-content/uploads/2025/03/2-way-Top-Leading-boards.png": [
   384,
   640,
@@ -403,6 +394,13 @@
   960,
   1024
  ],
+ "/wp-content/uploads/2026/03/Repair-02.jpg.jpeg": [
+  384,
+  640,
+  960,
+  1280,
+  1920
+ ],
  "/wp-content/uploads/2026/03/geo-pallet-delivery-truck.jpeg": [
   384,
   640,
@@ -416,6 +414,12 @@
   960,
   1280,
   1920
+ ],
+ "/wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg": [
+  384,
+  640,
+  960,
+  1080
  ],
  "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun-819x1024.jpeg": [
   384,
@@ -439,10 +443,25 @@
   960,
   1080
  ],
- "/wp-content/uploads/2026/05/2-way-stringer-pallet-768x432.jpeg": [
+ "/wp-content/uploads/2026/04/new-wooden-pallet-top-view.jpeg": [
   384,
   640,
-  768
+  960,
+  1280,
+  1347
+ ],
+ "/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg": [
+  384,
+  640,
+  960,
+  1280,
+  1350
+ ],
+ "/wp-content/uploads/2026/04/wooden-skid-frame-stringers.jpeg": [
+  384,
+  640,
+  960,
+  1080
  ],
  "/wp-content/uploads/2026/05/2-way-stringer-pallet.jpeg": [
   384,
@@ -457,11 +476,6 @@
   960,
   1280,
   1512
- ],
- "/wp-content/uploads/2026/05/block-pallet-768x432.jpeg": [
-  384,
-  640,
-  768
  ],
  "/wp-content/uploads/2026/05/block-pallet.jpeg": [
   384,
@@ -487,22 +501,12 @@
   1280,
   1600
  ],
- "/wp-content/uploads/2026/05/wing-pallet-768x432.jpeg": [
-  384,
-  640,
-  768
- ],
  "/wp-content/uploads/2026/05/wing-pallet.jpeg": [
   384,
   640,
   960,
   1280,
   1600
- ],
- "/wp-content/uploads/2026/05/wood-cribbing-768x432.jpeg": [
-  384,
-  640,
-  768
  ],
  "/wp-content/uploads/2026/05/wood-cribbing.jpeg": [
   384,
@@ -517,11 +521,6 @@
   960,
   1280,
   1600
- ],
- "/wp-content/uploads/2026/05/wooden-skid-768x432.jpeg": [
-  384,
-  640,
-  768
  ],
  "/wp-content/uploads/2026/05/wooden-skid.jpeg": [
   384,
@@ -544,6 +543,13 @@
   960,
   1280,
   1350
+ ],
+ "/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg": [
+  384,
+  640,
+  960,
+  1280,
+  1800
  ],
  "/wp-content/uploads/2026/11/pallet-lumber-stack-langley-yard.jpeg": [
   384,

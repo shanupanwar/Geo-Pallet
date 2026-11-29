@@ -1,54 +1,37 @@
-import Link from "next/link";
-import { Breadcrumbs } from "@/components/Blocks";
+import BlogIndex from "@/components/BlogIndex";
 import JsonLd from "@/components/JsonLd";
-import PostCard from "@/components/PostCard";
-import { getBlogPosts, getCategories } from "@/lib/posts";
+import { getBlogPosts } from "@/lib/posts";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
-import styles from "./blogs.module.css";
 
 export const metadata = pageMetadata({
-  title: "Pallet Industry Insights & Guides | Geo Pallet Ltd.",
+  title: "Pallet Insights for Managers: Guides & Articles | Geo Pallet",
   description:
-    "Explore guides on wooden pallets, pallet type, warehousing, and shipping. Get practical insights for businesses across British Columbia.",
+    "Practical pallet articles for operations, procurement, logistics and warehouse managers: true pallet cost, supply, automation, ISPM 15 export and heavy machinery.",
   path: "/blogs-geopallet/",
 });
 
 export default function BlogsPage() {
   const posts = getBlogPosts();
-  const cats = getCategories();
-  const crumbs = [{ name: "Home", path: "/" }, { name: "Blogs", path: "/blogs-geopallet/" }];
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: "Blogs", path: "/blogs-geopallet/" },
+  ];
   return (
     <>
-      <section className={styles.hero}>
-        <div className="container">
-          <Breadcrumbs items={crumbs} />
-          <h1 className="h-md">Pallet Industry Insights &amp; Guides</h1>
-          <p className={styles.sub}>Explore our Latest Pallet Articles</p>
-        </div>
-      </section>
-      <section className="section" aria-label="Articles">
-        <div className="container">
-          <nav aria-label="Article categories" className={styles.filters}>
-            <Link href="/blogs-geopallet/" aria-current="page">All</Link>
-            {cats.map((c) => (
-              <Link key={c.slug} href={`/category/${c.slug}/`}>{c.name}</Link>
-            ))}
-          </nav>
-          <div className={styles.grid}>
-            {posts.map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <BlogIndex
+        title="Pallet Insights & Guides"
+        intro="Practical articles for operations, procurement, logistics and warehouse managers, from the team that builds your pallets."
+        posts={posts}
+        crumbs={crumbs}
+      />
       <JsonLd
         data={[
           breadcrumbLd(crumbs),
           {
             "@context": "https://schema.org",
             "@type": "Blog",
-            name: "Pallet Industry Insights & Guides",
+            name: "Pallet Insights & Guides",
             url: absoluteUrl("/blogs-geopallet/"),
             blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: absoluteUrl(`/${p.slug}/`), datePublished: p.date })),
           },

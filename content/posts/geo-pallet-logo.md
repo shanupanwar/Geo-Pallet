@@ -1,13 +1,12 @@
 ---
 title: The Journey of the Geo Pallet Ltd. Logo
 seoTitle: 'Logo Design: Unveiling the Story Behind Geo Pallet''s Emblem'
-description: Discover the story behind Geo Pallet's logo. It represents heritage, growth, and a commitment to quality wooden pallets.
+description: >-
+  Discover the story behind Geo Pallet's logo. It represents heritage, growth,
+  and a commitment to quality wooden pallets.
 date: '2024-10-25T10:15:47'
 updated: '2026-05-12T23:59:56'
-category: Uncategorized
 categorySlug: uncategorized
-categories:
-  - uncategorized
 focusKeyword: Logo
 ---
 

@@ -1,16 +1,32 @@
 ---
 title: Wooden Skids for Industrial Shipping & Heavy Loads
 seoTitle: Wooden Skids for Heavy Loads | Industrial Skid Pallets
-description: Need strong support for heavy machinery or oversized loads? Explore wooden skids built for industrial shipping & long-term durability.
+description: >-
+  Need strong support for heavy machinery or oversized loads? Explore wooden
+  skids built for industrial shipping & long-term durability.
 date: '2026-05-15T02:36:24'
 updated: '2026-06-17T12:20:21'
-category: WOODEN PALLETS & SOLUTIONS
 categorySlug: wooden-pallets-solutions
-categories:
-  - wooden-pallets-solutions
 image: /wp-content/uploads/2026/05/wooden-skid.jpeg
 imageAlt: Wooden skids for heavy industrial loads
 focusKeyword: wooden skids
+faq:
+  - q: What is the difference between a skid and a pallet?
+    a: >-
+      A skid has a top deck on runners or stringers but no bottom deck. A pallet
+      has both top and bottom boards.
+  - q: What are wooden skids used for?
+    a: >-
+      Heavy machinery, equipment and industrial loads that are moved by forklift
+      and often stay in one place for a long time.
+  - q: Can skids be custom-built for a machine?
+    a: >-
+      Yes. Skids are often built to match a machine's footprint, weight and
+      mounting points.
+  - q: Are skids easy to move with a pallet jack?
+    a: >-
+      Usually not, because there is no bottom deck for the wheels to roll on.
+      Skids are mostly moved with forklifts.
 ---
 
 Wooden skids (also known as skid pallets or wooden pallet skids) have been around for a long time, and there’s a reason many industrial companies still rely on them today. They’re simple, durable, and built to handle heavy products without adding unnecessary complexity.

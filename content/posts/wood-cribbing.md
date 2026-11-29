@@ -1,16 +1,32 @@
 ---
 title: Wood Cribbing
 seoTitle: Wood Cribbing for Heavy Equipment Support
-description: Wood cribbing supports heavy machinery during lifting, repairs and installation, with stable stacking options for industrial applications.
+description: >-
+  Wood cribbing supports heavy machinery during lifting, repairs and
+  installation, with stable stacking options for industrial applications.
 date: '2026-05-15T02:46:16'
 updated: '2026-10-19T23:16:55'
-category: WOODEN PALLETS & SOLUTIONS
 categorySlug: wooden-pallets-solutions
-categories:
-  - wooden-pallets-solutions
 image: /wp-content/uploads/2026/05/wood-cribbing.jpeg
 imageAlt: Wood cribbing stacked to support heavy equipment
 focusKeyword: Wood cribbing
+faq:
+  - q: What is wood cribbing used for?
+    a: >-
+      Supporting heavy loads such as machinery, vehicles and structures during
+      lifting, maintenance, construction and rescue work.
+  - q: Why use wood for cribbing?
+    a: >-
+      Wood is strong, grips well and gives visible warning, by cracking or
+      crushing, before it fails.
+  - q: What sizes of cribbing does Geo Pallet supply?
+    a: >-
+      We supply wood cribbing in common sizes and can cut custom sizes to suit
+      your load and job.
+  - q: How should cribbing be stacked?
+    a: >-
+      In a stable crisscross pattern on firm, level ground, kept within safe
+      height limits for the block size and load.
 ---
 
 When heavy equipment needs stable support, regular pallets usually aren’t enough. That’s where wood cribbing comes in.
@@ -23,7 +39,7 @@ One reason businesses rely on wood cribbing is because it provides a stable base
 
 https://youtu.be/rchyMVTqw74
 
-#### Wood cribbing is often used for:
+## Common uses
 
 -   Machinery support
 -   Equipment lifting

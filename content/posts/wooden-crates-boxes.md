@@ -1,16 +1,32 @@
 ---
 title: Wooden Crates & Boxes
 seoTitle: Wooden Crates & Boxes for Shipping
-description: Learn how wooden crates protect heavy, fragile and oversized goods, with custom sizes, open or enclosed designs and ISPM 15 export options.
+description: >-
+  Learn how wooden crates protect heavy, fragile and oversized goods, with
+  custom sizes, open or enclosed designs and ISPM 15 export options.
 date: '2026-05-15T03:30:32'
 updated: '2026-10-19T23:15:06'
-category: WOODEN PALLETS & SOLUTIONS
 categorySlug: wooden-pallets-solutions
-categories:
-  - wooden-pallets-solutions
 image: /wp-content/uploads/2026/05/wooden-crates-boxes.jpeg
 imageAlt: Custom wooden shipping crates
 focusKeyword: Wooden Crates
+faq:
+  - q: What are wooden crates used for?
+    a: >-
+      Protecting machinery, parts and fragile or high-value goods during storage
+      and shipping.
+  - q: Can crates be built to our product size?
+    a: >-
+      Yes. Crates are built to your product's size and weight, with a base
+      designed for forklift handling.
+  - q: Do wooden crates for export need heat treatment?
+    a: >-
+      Solid wood parts of crates shipped overseas generally need to be
+      heat-treated and carry the ISPM 15 mark.
+  - q: What information do you need to quote a crate?
+    a: >-
+      The product's length, width, height and weight, how it will be lifted and
+      shipped, and whether it is going overseas.
 ---
 
 Some products need more protection than a standard pallet can provide. That’s why many businesses use wooden crates and boxes for shipping heavy, fragile, or high-value items.

@@ -277,6 +277,27 @@ information only** (no invented specs such as load capacities). About page work 
   pay on account for regular business customers (yes), custom size/load/racking, used grades, ISPM 15, old pallet
   pickup + buy-back, what we need for a quote. Dropped: new/used/custom, wood, export documents, "freight".
 
+## Blog (rebuilt 2026-11-30)
+
+- Owner's picks: **article layout B** (one centred column, no form), **7 categories** (`lib/blog-categories.ts`:
+  Wooden Pallets & Solutions, Pallet Operations & Management, Procurement & Cost, Logistics & Transportation,
+  Export & Compliance, Technology & Automation, Heavy Machinery & Crating; old `corporate-strategy-safety` forwards
+  to export-compliance), **product posts kept** under Wooden Pallets, first batch of **6 new manager articles**.
+- Post front matter: `categorySlug`, `image`, `imageAlt`, `takeaways` (list), `faq` (q/a list → FAQ section +
+  FAQPage JSON-LD), `video` + `videoTitle` (YouTube id from @GeoPallet, shown after the article). `##` = H2 sections
+  → "In this article" list. Every post has its own FAQ (manager posts 1–5 from owner's "Blog 1-5 Faqs.docx").
+- Pages: `components/BlogIndex.tsx` (blog home + category pages: H1, intro, underline category tabs, featured latest
+  article, 3-column grid, follow-us social icons), `components/PostCard.tsx`, `app/[slug]/page.tsx` (category,
+  H1, description, meta, photo 16:9, contents, key takeaways, article, video, FAQ, one call/quote line, follow
+  icons, related articles). No quote form on articles (owner).
+- Topic source: owner's `~/Desktop/Geo Pallet Data/Website/Blogs/knowledgable topics For blogs .docx` (153 manager
+  pain points in tiers; validated against trade sources: Swisslog AS/RS, MMH/NWPCA core shortage, TCO articles) and
+  "Blog category and topic.docx". Written so far from it: AS/RS tolerances, pallet RFQ, recycled grades, repeated
+  damage root cause, pickup/recovery, crating machinery. Don't invent stats or Geo Pallet promises.
+- YouTube ids: RznO46fOIYs nailing line, vVBUBcZe_5U truck types, oMabaKUuK70 intro, kUUCIp_iPHY lumber,
+  rchyMVTqw74 cribbing, Bqd7FH8GuN8 recycle, EU3BEGeYlQE saves money, IPknzpBy6_A crate, UCZpayr3SNk custom,
+  mbZnMVIk6xQ block, jMoToT7-rQs wing, d0fhmSXncbc skids, ulknJV8HPG4 4-way, 8p0NnPaCi0c 2-way, dc6iyPsnslM logo.
+
 ## Forms
 
 - `components/SchemaForm.tsx` renders forms from JSON in `content/forms/*.json` (show/hide rules,

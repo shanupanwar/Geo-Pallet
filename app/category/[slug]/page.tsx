@@ -1,56 +1,58 @@
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "@/components/Blocks";
+import BlogIndex from "@/components/BlogIndex";
 import JsonLd from "@/components/JsonLd";
-import PostCard from "@/components/PostCard";
+import { CATEGORY_MOVED } from "@/lib/blog-categories";
 import { getBlogPosts, getCategories } from "@/lib/posts";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import styles from "../../blogs-geopallet/blogs.module.css";
+import { absoluteUrl, withBase } from "@/lib/site";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getCategories().map((c) => ({ slug: c.slug }));
+  return [...getCategories().map((c) => ({ slug: c.slug })), ...Object.keys(CATEGORY_MOVED).map((slug) => ({ slug }))];
 }
-
-const titleCase = (s: string) => s.toLowerCase().replace(/\b\w/g, (m) => m.toUpperCase()).replace(/\bAnd\b/g, "and");
 
 export async function generateMetadata({ params }: PageProps<"/category/[slug]">) {
   const { slug } = await params;
+  if (CATEGORY_MOVED[slug]) {
+    const to = `/category/${CATEGORY_MOVED[slug]}/`;
+    return { title: "Moved", alternates: { canonical: absoluteUrl(to) }, robots: { index: false, follow: true } };
+  }
   const cat = getCategories().find((c) => c.slug === slug);
   if (!cat) return {};
   return pageMetadata({
-    title: `${titleCase(cat.name)} Articles | Geo Pallet Ltd.`,
-    description: `Articles from Geo Pallet Ltd. about ${titleCase(cat.name).toLowerCase()}: practical pallet guides for businesses across British Columbia.`,
+    title: `${cat.name} Articles | Geo Pallet`,
+    description: `${cat.intro} Practical pallet articles from Geo Pallet Ltd. for managers across British Columbia.`,
     path: `/category/${cat.slug}/`,
   });
 }
 
 export default async function CategoryPage({ params }: PageProps<"/category/[slug]">) {
   const { slug } = await params;
+  if (CATEGORY_MOVED[slug]) {
+    const href = withBase(`/category/${CATEGORY_MOVED[slug]}/`);
+    return (
+      <section className="section">
+        <meta httpEquiv="refresh" content={`0;url=${href}`} />
+        <div className="container narrow center">
+          <p className="lead">
+            This page has moved. <a href={href}>Continue to the new page</a>.
+          </p>
+        </div>
+      </section>
+    );
+  }
   const cat = getCategories().find((c) => c.slug === slug);
   if (!cat) notFound();
-  const posts = getBlogPosts().filter((p) => p.categories.includes(slug));
+  const posts = getBlogPosts().filter((p) => p.categorySlug === slug);
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Blogs", path: "/blogs-geopallet/" },
-    { name: titleCase(cat.name), path: `/category/${slug}/` },
+    { name: cat.name, path: `/category/${slug}/` },
   ];
   return (
     <>
-      <section className={styles.hero}>
-        <div className="container">
-          <Breadcrumbs items={crumbs} />
-          <h1 className="h-md">{titleCase(cat.name)}</h1>
-          <p className={styles.sub}>{posts.length} {posts.length === 1 ? "article" : "articles"}</p>
-        </div>
-      </section>
-      <section className="section">
-        <div className={`container ${styles.grid}`}>
-          {posts.map((p) => (
-            <PostCard key={p.slug} post={p} />
-          ))}
-        </div>
-      </section>
+      <BlogIndex title={cat.name} intro={cat.intro} posts={posts} current={slug} crumbs={crumbs} />
       <JsonLd data={breadcrumbLd(crumbs)} />
     </>
   );
