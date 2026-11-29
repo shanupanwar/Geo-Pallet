@@ -304,7 +304,7 @@ information only** (no invented specs such as load capacities). About page work 
   pallet counts drift, recycled core shortage, repair vs replace, load capacity (floor/forklift/rack), quality reports
   (NCR) patterns, importing into Canada, checking HT suppliers, skid vs crate format, safe uncrating, reusable loops,
   storage, receiving inspection checklist, securing loads, sustainability, **EU PPWR 2026** and **lumber duties 2026**
-  (both with sources; facts hedged). 50 blog articles total. Not yet published.
+  (both with sources; facts hedged). 50 blog articles total. Published 2026-11-30 (PR #12).
 - Product poster images (2026/05/*.jpeg) have big printed text; blog uses text-free crops `*-photo.jpeg`
   (made with sips). Grade A uses `2026/03/Repair.jpg-e1775853615414.jpeg`. Real photos would be better.
 - Topic source: owner's `~/Desktop/Geo Pallet Data/Website/Blogs/knowledgable topics For blogs .docx` (153 manager
