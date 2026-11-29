@@ -1,10 +1,10 @@
-import Image from "next/image";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/Blocks";
-import Icon from "@/components/Icon";
+import YardsMap, { type Yard } from "@/components/YardsMap";
 import JsonLd from "@/components/JsonLd";
 import SchemaForm, { type FormSchema } from "@/components/SchemaForm";
-import { FAQ } from "@/content/data/faq";
 import contactSchema from "@/content/forms/contact.json";
+import { FAQ } from "@/content/data/faq";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS } from "@/lib/site";
 import styles from "./contact.module.css";
@@ -16,99 +16,103 @@ export const metadata = pageMetadata({
   path: "/contact-geo-pallet/",
 });
 
-const mapSrc = (q: string) => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=14&output=embed`;
+
+const [SURREY, LANGLEY] = BUSINESS.locations;
+const directions = (q: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
+const YARDS: Yard[] = [
+  {
+    id: "surrey",
+    name: "Surrey",
+    address: `${SURREY.street}, ${SURREY.city}, BC ${SURREY.postalCode}`,
+    at: [49.207, -122.89],
+    label: "left",
+    directions: directions(`Geo Pallet Ltd, ${SURREY.street}, Surrey, BC ${SURREY.postalCode}`),
+  },
+  {
+    id: "langley",
+    name: "Langley",
+    address: `${LANGLEY.street}, ${LANGLEY.city}, BC ${LANGLEY.postalCode}`,
+    at: [49.162, -122.51],
+    directions: directions(`Geo Pallet Ltd, ${LANGLEY.street}, ${LANGLEY.city}, BC ${LANGLEY.postalCode}`),
+  },
+];
 
 export default function ContactPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact-geo-pallet/" }];
-  const [surrey, langley] = BUSINESS.locations;
   return (
     <>
       <section className={styles.top}>
         <div className={`container ${styles.topGrid}`}>
-          <div>
+          <div className={styles.info}>
             <Eyebrow>Contact Us</Eyebrow>
             <h1 className="h-xl">Get in Touch</h1>
-            <p className="lead">
-              Looking to contact Geo Pallet Ltd.? Whether you need support, have questions, or want a quote, our team is here to help reach us
-              via the form or visit our Surrey or Langley offices.
-            </p>
-            <h2 className={styles.h2}>
-              Call us anytime!
-              <br /> Our contact support is available 24 / 7
-            </h2>
-            <p>
-              At Geo Pallet Ltd., keeping our customers happy is always our priority. Our support team is available 24/7 to help with quotes,
-              delivery scheduling, and any pallet questions. Feel free to reach out anytime!
-            </p>
-            <ul className={styles.boxes}>
+            <p className={styles.intro}>Call us any time, 24/7, email us, visit our Surrey or Langley yard, or send us a message.</p>
+            <ul className={styles.list}>
               <li>
-                <a href={`tel:${BUSINESS.phones[0].tel}`}>
-                  <Image src="/wp-content/uploads/2024/05/phone-call.png" alt="" width={64} height={64} />
-                  <strong>+1 (604) 584-4368</strong>
-                  <span>Talk to an expert</span>
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${BUSINESS.email}`}>
-                  <Image src="/wp-content/uploads/2024/05/email.png" alt="" width={64} height={64} />
-                  <strong>{BUSINESS.email}</strong>
-                  <span>Send an email</span>
-                </a>
-              </li>
-              <li>
+                <Phone strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <Image src="/wp-content/uploads/2024/05/event.png" alt="" width={64} height={64} />
-                  <strong>{BUSINESS.hoursText}</strong>
-                  <span>Business Hour</span>
+                  <a href={`tel:${BUSINESS.phones[0].tel}`}>+1 (604) 584-4368</a>
+                  <span>Call us, 24/7</span>
                 </div>
               </li>
               <li>
-                <address>
-                  <Icon name="location" className={styles.pin} />
-                  <span>Surrey Office: {surrey.street} {surrey.city}, BC Canada {surrey.postalCode}</span>
-                  <span>Langley Office: {langley.street}, {langley.city}, BC {langley.postalCode}</span>
-                </address>
+                <Mail strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+                  <span>Email us</span>
+                </div>
+              </li>
+              <li>
+                <Clock strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <strong>Mon–Thu 7 am – 4 pm<span className={styles.dot}> · </span><br className={styles.br} />Fri 7 am – 3 pm</strong>
+                  <span>Office hours, closed Sat &amp; Sun</span>
+                </div>
+              </li>
+              <li>
+                <MapPin strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <a href="#yards">Surrey · Langley</a>
+                  <span>Two yards in the Lower Mainland</span>
+                </div>
               </li>
             </ul>
           </div>
-          <div className={styles.formCard}>
-            <h2 className={styles.formTitle}>Get Free Quote</h2>
+          <div className={styles.formWrap}>
+            <h2 className={styles.formTitle}>Send us a message</h2>
+            <p className={styles.formSub}>Our team will get back to you shortly.</p>
             <SchemaForm schema={contactSchema as FormSchema} idPrefix="contact" />
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="locations-title">
-        <div className="container narrow center reveal">
-          <Eyebrow>Visit Us Nearby</Eyebrow>
-          <h2 id="locations-title" className="h-md">Our Locations</h2>
-          <p>
-            Visit our <strong>Surrey Office </strong> for quick assistance with pallet solutions our experienced team is ready to help. Our{" "}
-            <strong>Langley Office</strong> serves customers across the region, offering custom pallets, repairs, and more contact us for fast
-            and reliable service.
-          </p>
-        </div>
-        <div className={`container grid grid-2 ${styles.maps}`}>
-          {[
-            { title: "LANGLEY Office", loc: langley, q: `Geo Pallet Ltd, ${langley.street}, ${langley.city}, BC ${langley.postalCode}` },
-            { title: "SURREY Office", loc: surrey, q: `Geo Pallet Ltd, ${surrey.street}, Surrey, BC ${surrey.postalCode}` },
-          ].map((m) => (
-            <div key={m.title} className={styles.map}>
-              <iframe src={mapSrc(m.q)} title={`Map: Geo Pallet Ltd. ${m.title}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-              <h3>{m.title}</h3>
-              <p>{m.loc.display.replace(/^\w+: /, "")}</p>
-            </div>
-          ))}
+      <section className={styles.yards} id="yards" aria-labelledby="yards-title">
+        <div className={`container ${styles.yardsGrid}`}>
+          <YardsMap yards={YARDS} />
+          <div>
+            <h2 id="yards-title" className={styles.yardsTitle}>Our Yards</h2>
+            <p className={styles.yardsIntro}>Pick up from either yard, or we deliver across the Lower Mainland and to U.S. border areas.</p>
+            <ul className={styles.yardList}>
+              {YARDS.map((y) => (
+                <li key={y.id}>
+                  <strong>{y.name} yard</strong>
+                  <span>{y.address}</span>
+                  <a href={y.directions} target="_blank" rel="noopener noreferrer">
+                    Get directions →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       <section className="section" aria-labelledby="faq-title">
-        <div className={`container ${styles.faqGrid}`}>
-          <div className="reveal">
+        <div className={`container ${styles.faqWrap}`}>
+          <header className={styles.faqHead}>
             <h2 id="faq-title" className="h-md">Frequently Asked Questions</h2>
-            <p>Find quick answers to common questions about our pallet products, services, and support.</p>
-            <a href={`tel:${BUSINESS.phones[0].tel}`} className="btn">Contact sales</a>
-          </div>
+            <p>Quick answers about our pallets, delivery and quotes.</p>
+          </header>
           <div className={styles.faq}>
             {FAQ.map((f) => (
               <details key={f.q}>

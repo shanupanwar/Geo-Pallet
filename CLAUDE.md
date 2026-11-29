@@ -6,7 +6,7 @@ Read this first in every new chat. It sums up the decisions, preferences and sta
 chats so work can continue without asking the same questions again. Keep it up to date when
 something important changes (new decision, finished task, new preference).
 
-_Last updated: 2026-11-27._
+_Last updated: 2026-11-30._
 
 ## What this is
 
@@ -144,7 +144,7 @@ excluded from the sitemap.
   were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.
 - Waiting for owner feedback on the forklift photo at the top (2026-11-29).
 
-## Products + Services pages (2026-11-29, waiting for owner feedback)
+## Products + Services pages (published 2026-11-30, PR #9)
 
 Owner asked to rebuild them in the style of the reference site https://rüpal.de/en (scrolling story,
 3D pallet, numbered services, product "chapters", comparison table, "good to know"), with **our own
@@ -261,6 +261,21 @@ information only** (no invented specs such as load capacities). About page work 
   (plain <a> misses the /Geo-Pallet base path → SEO check fails).
 - The recycled Grade A/B images have big printed text: don't use them in cards.
 - `components/AnchorTiles` (old photo tiles) was removed — no page uses it now.
+
+## Contact page — `app/contact-geo-pallet/`
+
+- Current design (owner, 2026-11-30, after rejecting several: split list + form, compact row + small maps,
+  split + big Google map, small Google map with gold "Surrey" button box): top = details left (phone 24/7, email,
+  hours, Surrey · Langley → #yards; gold lucide icons) + short form right ("Send us a message",
+  `content/forms/contact.json`). Then **"Our Yards" row**: `components/YardsMap.tsx` = **our own dark-and-gold SVG
+  map** (owner's pick: no Google embed) drawn from real lat/lng (Fraser River, Hwy 1, coast, U.S. border, towns,
+  gold pins that link to Google directions), list on the right with each yard + "Get directions →". Then FAQ
+  (one centred column). Don't invent promises (e.g. reply times).
+- **FAQ rewritten for buyers** (procurement/logistics/warehouse managers, 2026-11-30): delivery speed (stock 1–2
+  business days, urgent same/next day; custom 1–2 weeks), minimum order, delivery area + cost (depends on distance
+  and quantity; larger orders can get free delivery — owner gave no number), repeat weekly/monthly deliveries (yes),
+  pay on account for regular business customers (yes), custom size/load/racking, used grades, ISPM 15, old pallet
+  pickup + buy-back, what we need for a quote. Dropped: new/used/custom, wood, export documents, "freight".
 
 ## Forms
 

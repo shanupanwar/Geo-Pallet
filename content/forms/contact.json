@@ -1,24 +1,17 @@
 {
   "slug": "contact",
   "label": "Contact page",
-  "submit": "Get Free Quote",
-  "success": "The form was sent successfully.",
+  "submit": "Send message",
+  "success": "Thanks, your message was sent. We'll get back to you shortly.",
   "fields": [
     {
-      "id": "first",
+      "id": "name",
       "type": "text",
-      "label": "First name",
+      "label": "Full name",
       "required": true,
       "width": "half",
-      "autocomplete": "given-name"
-    },
-    {
-      "id": "last",
-      "type": "text",
-      "label": "Last name",
-      "required": true,
-      "width": "half",
-      "autocomplete": "family-name"
+      "autocomplete": "name",
+      "validate": "fullName"
     },
     {
       "id": "phone",
@@ -36,16 +29,24 @@
       "autocomplete": "email"
     },
     {
-      "id": "service",
-      "type": "text",
-      "label": "Required service",
+      "id": "topic",
+      "type": "select",
+      "label": "What can we help with?",
       "required": true,
-      "width": "full"
+      "width": "half",
+      "placeholder": "Choose one",
+      "choices": [
+        "Pallet quote",
+        "Delivery",
+        "Pallet repair",
+        "Sell us old pallets",
+        "Something else"
+      ]
     },
     {
       "id": "details",
       "type": "textarea",
-      "label": "Project details",
+      "label": "Message",
       "required": true,
       "width": "full"
     }

@@ -1,0 +1,102 @@
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.land {
+  fill: #17181b;
+}
+
+.sea {
+  fill: #0b131c;
+}
+
+.usa {
+  fill: #121315;
+}
+
+.river {
+  fill: none;
+  stroke: #2c5573;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.road {
+  fill: none;
+  stroke: #5a5143;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.border {
+  stroke: #4a4a4a;
+  stroke-width: 1.5;
+  stroke-dasharray: 8 7;
+}
+
+.riverLabel {
+  fill: #6f93ad;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.roadLabel {
+  fill: #8a8070;
+  font-size: 16px;
+}
+
+.usaLabel {
+  fill: #6a6a6a;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.town {
+  fill: #8d8d8d;
+  font-size: 19px;
+}
+
+.halo {
+  fill: rgba(178, 153, 111, 0.18);
+  transition: r 0.2s ease;
+}
+
+.pin {
+  fill: var(--gold);
+  stroke: #0b0b0c;
+  stroke-width: 3;
+}
+
+.pinLabel {
+  fill: #fff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+a:hover .halo,
+a:focus-visible .halo {
+  r: 28px;
+  fill: rgba(178, 153, 111, 0.3);
+}
+
+@media (max-width: 760px) {
+  .town {
+    font-size: 34px;
+  }
+
+  .pinLabel {
+    font-size: 40px;
+  }
+
+  .riverLabel,
+  .roadLabel,
+  .usaLabel,
+  .wideOnly {
+    display: none;
+  }
+}
