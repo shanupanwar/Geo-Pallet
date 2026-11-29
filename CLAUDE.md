@@ -297,7 +297,7 @@ information only** (no invented specs such as load capacities). About page work 
 - **All 22 blog articles rewritten (2026-11-30)** in a clear, practical style (owner's pick), product posts as buyer
   guides (when to choose / when not / comparison table / checklist). Body text 300–950 words; owner asked for
   900–1,200 — product guides are shorter, offer to expand. Manager FAQs 1–5 from owner's "Blog 1-5 Faqs.docx".
-- **8 more articles (2026-11-30, owner picked all):** hardwood vs softwood pallets, pallet size and freight cost,
+- **Published 2026-11-30 (PR #11).** **8 more articles (owner picked all):** hardwood vs softwood pallets, pallet size and freight cost,
   export-ready pallets / ISPM 15 mistakes, pallet SKU creep, damaged pallets safety, free replacements vs downtime,
   automation upgrade rejects, long skids lifting (~450–700 words body each). 30 blog articles total.
 - Product poster images (2026/05/*.jpeg) have big printed text; blog uses text-free crops `*-photo.jpeg`
