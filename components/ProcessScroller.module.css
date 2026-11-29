@@ -1,0 +1,207 @@
+/* About six screens tall; the stage stays pinned while it scrolls past */
+.scroller {
+  position: relative;
+  height: 600vh;
+  margin-top: 28px;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 60% at 60% 55%, rgba(210, 181, 130, 0.12), transparent 70%),
+    #08090d;
+  border-block: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Step list on the left, like a table of contents */
+.side {
+  position: absolute;
+  top: calc(var(--header-h) + 24px);
+  left: var(--gutter);
+  z-index: 2;
+  max-width: 300px;
+}
+
+.kicker {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kicker span {
+  white-space: nowrap;
+  color: var(--gold-light);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.32);
+  font: inherit;
+  font-size: clamp(18px, 1.9vw, 26px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.item:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.item[aria-current="step"] {
+  color: #fff;
+  transform: translateX(6px);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.no {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+/* Caption card bottom-left */
+.card {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 40px;
+  z-index: 2;
+  max-width: 340px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(8, 9, 13, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: cardIn 0.45s ease both;
+}
+
+.cardNo {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.cardText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cardNote {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #cfe6ff;
+}
+
+/* Size labels that follow the measurement lines */
+.dim {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  padding: 4px 10px;
+  border: 1px solid rgba(232, 242, 255, 0.7);
+  border-radius: 6px;
+  background: rgba(8, 9, 13, 0.75);
+  color: #e8f2ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 2;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: opacity 0.3s ease;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .scroller {
+    height: 520vh;
+  }
+
+  .side {
+    top: calc(var(--header-h) + 12px);
+    right: var(--gutter);
+    max-width: none;
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+
+  .item {
+    font-size: 14px;
+  }
+
+  .item[aria-current="step"] {
+    transform: none;
+  }
+
+  .card {
+    right: var(--gutter);
+    bottom: 24px;
+    max-width: none;
+  }
+}

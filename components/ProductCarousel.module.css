@@ -117,16 +117,20 @@
 
 .panelGrid {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 64px);
   align-items: start;
 }
 
+.side {
+  display: grid;
+  justify-items: end;
+  gap: 24px;
+}
+
 .close {
-  float: right;
   width: 40px;
   height: 40px;
-  margin: 0 0 8px 12px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 8px;
   background: none;
@@ -181,15 +185,6 @@
   color: var(--gold-soft);
 }
 
-.processTitle {
-  margin: 0 0 14px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--gold-light);
-}
-
 @keyframes open {
   from {
     opacity: 0;
@@ -218,5 +213,14 @@
 @media (max-width: 1024px) {
   .panelGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    justify-items: start;
+    grid-row: 1;
+  }
+
+  .close {
+    justify-self: end;
   }
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { STEP_NAMES, type Steps } from "@/content/data/product-steps";
-import StepStage, { type Sizes } from "./StepStage";
+import ProcessScroller, { type Sizes } from "./ProcessScroller";
 import styles from "./ProductCarousel.module.css";
 
 export type CarouselItem = {
@@ -14,7 +14,7 @@ export type CarouselItem = {
   level?: 2 | 3;
   body: React.ReactNode;
   card: string;
-  cutout: string;
+  model: string;
   sizes: Sizes;
   steps: Steps;
   readMore?: string;
@@ -79,21 +79,23 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
       </div>
       <p className={styles.hint}>{open === null ? "Click a product to see how we make it" : " "}</p>
 
-      <div ref={panel} className={`container ${styles.panelWrap}`}>
+      <div ref={panel} className={styles.panelWrap}>
         {items.map((p, i) => {
           const H = `h${p.level || 2}` as "h2" | "h3";
           const name = p.title.replace(/^[\d.\- ]+/, "");
           return (
             <article key={p.id} id={p.id} hidden={open !== i} className={styles.panel} aria-labelledby={`title-${p.id}`}>
-              <div id={`panel-${p.id}`} className={styles.panelGrid}>
+              <div id={`panel-${p.id}`} className={`container ${styles.panelGrid}`}>
                 <div>
-                  <button type="button" className={styles.close} onClick={() => setOpen(null)} aria-label={`Close ${p.short}`}>
-                    ×
-                  </button>
                   <H id={`title-${p.id}`} className={styles.title}>
                     {name}
                   </H>
                   <div className={styles.body}>{p.body}</div>
+                </div>
+                <div className={styles.side}>
+                  <button type="button" className={styles.close} onClick={() => setOpen(null)} aria-label={`Close ${p.short}`}>
+                    ×
+                  </button>
                   {p.readMore || p.order ? (
                     <div className={styles.actions}>
                       {p.order ? (
@@ -109,19 +111,16 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
                     </div>
                   ) : null}
                 </div>
-                <div>
-                  <p className={styles.processTitle}>From consulting to quality control</p>
-                  {open === i ? <StepStage image={p.cutout} name={p.short} sizes={p.sizes} steps={p.steps} /> : null}
-                  {/* the six steps as text, always in the page for Google and screen readers */}
-                  <ol className="sr-only">
-                    {p.steps.map((t, k) => (
-                      <li key={k}>
-                        {STEP_NAMES[k]}: {t}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
               </div>
+              {open === i ? <ProcessScroller model={p.model} name={p.short} sizes={p.sizes} steps={p.steps} /> : null}
+              {/* the six steps as text, always in the page for Google and screen readers */}
+              <ol className="sr-only">
+                {p.steps.map((t, k) => (
+                  <li key={k}>
+                    {STEP_NAMES[k]}: {t}
+                  </li>
+                ))}
+              </ol>
             </article>
           );
         })}

@@ -21,7 +21,7 @@ const U = "/wp-content/uploads";
 type Product = {
   id: string;
   card?: string;
-  cutout?: string;
+  model?: string;
   sizes?: CarouselItem["sizes"];
   short: string;
   steps: Steps;
@@ -41,7 +41,7 @@ const PRODUCTS: Product[] = [
   {
     id: "custom",
     card: `${U}/2025/12/Custom-1.jpg`,
-    cutout: `${U}/2026/02/custom-pallet-1.png`,
+    model: "/models/custom-pallet.glb",
     sizes: { a: "1′ – 8′", b: "2′ – 30′", note: "From 1′ × 2′ up to 8′ × 30′" },
     steps: PRODUCT_STEPS["custom"],
     short: "Custom pallets",
@@ -90,7 +90,7 @@ const PRODUCTS: Product[] = [
   {
     id: "twoway",
     card: `${U}/2025/12/2-IE-Way.jpg`,
-    cutout: `${U}/2025/02/2-Way-Pallet-1024x512.png`,
+    model: "/models/two-way-pallet.glb",
     sizes: { a: "48″", b: "40″", note: "Common size 48″ × 40″, or built to your size" },
     steps: PRODUCT_STEPS["twoway"],
     short: "2-way pallet",
@@ -115,7 +115,7 @@ const PRODUCTS: Product[] = [
   {
     id: "4way",
     card: `${U}/2025/12/4-Way-1.jpg`,
-    cutout: `${U}/2025/02/4-Way-Pallet-1024x512.png`,
+    model: "/models/four-way-pallet.glb",
     sizes: { a: "48″", b: "40″", note: "Common size 48″ × 40″, or built to your size" },
     steps: PRODUCT_STEPS["4way"],
     short: "4-way pallet",
@@ -140,7 +140,7 @@ const PRODUCTS: Product[] = [
   {
     id: "block",
     card: `${U}/2025/12/Blockh.jpg`,
-    cutout: `${U}/2025/02/Block-Pallet.png`,
+    model: "/models/block-pallet.glb",
     sizes: { a: "48″", b: "40″", note: "Common size 48″ × 40″, or built to your size" },
     steps: PRODUCT_STEPS["block"],
     short: "Block pallet",
@@ -162,7 +162,7 @@ const PRODUCTS: Product[] = [
   {
     id: "wing",
     card: `${U}/2025/12/Wing-1.jpg`,
-    cutout: `${U}/2025/02/Wing-Pallet.png`,
+    model: "/models/wing-pallet.glb",
     sizes: { a: "48″", b: "40″", note: "Common size 48″ × 40″, or built to your size" },
     steps: PRODUCT_STEPS["wing"],
     short: "Wing pallet",
@@ -184,7 +184,7 @@ const PRODUCTS: Product[] = [
   {
     id: "skid",
     card: `${U}/2025/12/Skid-2.jpg`,
-    cutout: `${U}/2025/02/Skid-PAllet.png`,
+    model: "/models/wooden-skid.glb",
     sizes: { a: "Length", b: "Width", note: "Sized to your equipment" },
     steps: PRODUCT_STEPS["skid"],
     short: "Wooden skids",
@@ -205,7 +205,7 @@ const PRODUCTS: Product[] = [
   {
     id: "crib",
     card: `${U}/2025/12/Cribing-1.jpg`,
-    cutout: `${U}/2025/12/crib.png`,
+    model: "/models/wood-cribbing.glb",
     sizes: { a: "Length", b: "Height", note: "Timber sizes to suit your job" },
     steps: PRODUCT_STEPS["crib"],
     short: "Wood cribbing",
@@ -227,7 +227,7 @@ const PRODUCTS: Product[] = [
   {
     id: "Crates",
     card: `${U}/2025/12/Crate-1.jpg`,
-    cutout: `${U}/2025/02/Crate-PAllet.png`,
+    model: "/models/wooden-crate.glb",
     sizes: { a: "Length", b: "Height", note: "Built to fit your product (L × W × H)" },
     steps: PRODUCT_STEPS["Crates"],
     short: "Crates & boxes",
@@ -271,7 +271,7 @@ const PRODUCTS: Product[] = [
   {
     id: "grade1",
     card: `${U}/2025/12/Grade-A-1.jpg`,
-    cutout: `${U}/2025/09/Grade-A-final-output-e1757573773530.png`,
+    model: "/models/grade-a-recycled-pallet.glb",
     sizes: { a: "48″", b: "40″", note: "Common size 48″ × 40″" },
     steps: PRODUCT_STEPS["grade1"],
     short: "Grade A recycled",
@@ -291,7 +291,7 @@ const PRODUCTS: Product[] = [
   {
     id: "grade2",
     card: `${U}/2025/12/Grade-B-1.jpg`,
-    cutout: `${U}/2026/06/ChatGPT-Image-Jun-24-2026-11_18_17-AM.png`,
+    model: "/models/grade-b-recycled-pallet.glb",
     sizes: { a: "48″", b: "40″", note: "Common size 48″ × 40″" },
     steps: PRODUCT_STEPS["grade2"],
     short: "Grade B recycled",
@@ -312,7 +312,7 @@ const PRODUCTS: Product[] = [
 
 // Card row order, as on the original page (owner: no stringer or general recycled card)
 const ROW = ["twoway", "4way", "skid", "wing", "block", "custom", "Crates", "crib", "grade1", "grade2"];
-const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, cutout: p.cutout!, sizes: p.sizes! }));
+const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes! }));
 
 const COMPARE = {
   cols: ["2-way", "4-way", "Block", "Wing", "Skid"],

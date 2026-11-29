@@ -1,0 +1,103 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import { STEP_NAMES, type Steps } from "@/content/data/product-steps";
+import styles from "./ProcessScroller.module.css";
+
+// three.js only runs in the browser
+const ProcessScene = dynamic(() => import("./ProcessScene"), { ssr: false });
+
+export type Sizes = { a: string; b: string; note: string };
+
+/** Change this whenever the files in public/models are re-exported, so browsers fetch the new ones. */
+const MODEL_VERSION = "2026-11-30c";
+
+/**
+ * Pinned, scroll-driven "From consulting to quality control" for one product: while this section
+ * scrolls past, the 3D model goes through the six steps. The step list sits on the left (current one
+ * highlighted) and a caption card shows that step's text. Clicking a step scrolls to it.
+ */
+export default function ProcessScroller({ model, name, sizes, steps }: { model: string; name: string; sizes: Sizes; steps: Steps }) {
+  const section = useRef<HTMLElement>(null);
+  const [t, setT] = useState(0);
+  const [labels, setLabels] = useState({ a: { x: 0, y: 0 }, b: { x: 0, y: 0 }, show: 0 });
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+  useEffect(() => {
+    const el = section.current;
+    if (!el) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const r = el.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      setT(Math.min(5.999, p * 6));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const step = Math.min(5, Math.floor(t));
+
+  const goTo = (i: number) => {
+    const el = section.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const total = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + ((i + 0.55) / 6) * total, behavior: "smooth" });
+  };
+
+  return (
+    <section ref={section} className={styles.scroller} aria-label={`How we make: ${name}`}>
+      <div className={styles.stage}>
+        <ProcessScene model={`${base}${model}?v=${MODEL_VERSION}`} t={t} className={styles.canvas} onLabels={setLabels} />
+
+        <span className={styles.dim} style={{ left: labels.a.x, top: labels.a.y, opacity: labels.show }} aria-hidden="true">
+          {sizes.a}
+        </span>
+        <span className={styles.dim} style={{ left: labels.b.x, top: labels.b.y, opacity: labels.show }} aria-hidden="true">
+          {sizes.b}
+        </span>
+
+        <div className={styles.side}>
+          <p className={styles.kicker}>
+            From consulting to quality control <span>( {String(step + 1).padStart(2, "0")} / 06 )</span>
+          </p>
+          <ol className={styles.list}>
+            {STEP_NAMES.map((n, i) => (
+              <li key={n}>
+                <button type="button" className={styles.item} aria-current={i === step ? "step" : undefined} onClick={() => goTo(i)}>
+                  <span className={styles.no}>0{i + 1}</span>
+                  {n}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className={styles.card} key={step}>
+          <p className={styles.cardNo}>
+            0{step + 1} · {STEP_NAMES[step]}
+          </p>
+          <p className={styles.cardText}>{steps[step]}</p>
+          {step === 1 ? <p className={styles.cardNote}>{sizes.note}</p> : null}
+        </div>
+
+        <p className={styles.hint} style={{ opacity: t < 0.4 ? 1 : 0 }} aria-hidden="true">
+          Keep scrolling
+        </p>
+      </div>
+    </section>
+  );
+}

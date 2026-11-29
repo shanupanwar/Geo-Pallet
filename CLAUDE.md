@@ -150,12 +150,21 @@ information only** (no invented specs such as load capacities). About page work 
   notes, size lines drawn, pallet breaks into 24 pieces that scatter inside the frame and reassemble
   with nails, 5 pallets drop on a stack, zoom in while the HT stamp slams down, scanner sweep + checks +
   blue QC sheet "Approved". ~6 s per step.
-- **Next (2026-11-30):** rebuild the six steps as a real scroll-driven 3D sequence like the reference
-  (reference loads one `palette.glb`; parts move with scroll: wireframe exploded → size lines → wood +
-  nails assemble → stack behind → camera zooms to stamped block → blue QC outline). Owner will send
-  GLB files per pallet type (each board/block/nail a separate piece, wood textures, real size, < ~5 MB).
-  Don't use the reference's model or branding. **Only 6 steps on the Products page — no Transport
-  step** (owner may use transport elsewhere later). Waiting for the GLB files.
+- **Six steps are now a real scroll-driven 3D sequence (2026-11-30)**, like the reference (which loads
+  one `palette.glb`). Owner's Blender files: `~/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`
+  (.blend1 = backups). Blender 5.3.0 installed in `~/Applications/Blender.app` (owner asked).
+  Export with `scripts/blender/export-pallet-glb.py` (removes ground planes/hidden objects/stray nails,
+  straightens crooked pallets, shrinks textures to 1024 JPEG) → `public/models/*.glb` (0.1–3.2 MB each):
+  2 way → two-way-pallet, 4 way → four-way-pallet, skid → wooden-skid, wing pallet → wing-pallet,
+  Regular Standard block pallet → block-pallet, Custom Pallet → custom-pallet, Crate → wooden-crate,
+  Cribbing → wood-cribbing, Grade A/B Pallet → grade-a/grade-b-recycled-pallet. Bump `MODEL_VERSION`
+  in `components/ProcessScroller.tsx` after re-exporting (browser cache).
+  `components/ProcessScroller.tsx` (pinned ~6 screens, step list left, caption card) +
+  `components/ProcessScene.tsx` (three.js): 01 white-outline exploded view, 02 floor size lines + labels,
+  03 wood fades in, pieces close, nails ("Cylinder*" objects) drop, 04 copies stack behind,
+  05 camera swoops down onto the front-most top board as the HT · GEO PALLET · ISPM-15 stamp burns in,
+  06 blue sheet + outline under the pallet and a scan. **Only 6 steps — no Transport (owner).**
+  Picture-based StepStage removed.
 - (older notes) Products: PalletStory (H1 inside) → "Choose your pallet"
   (`components/ProductTabs.tsx`, numbered list + panel; all product text in the page; `#Crates`,
   `#custom`, `#recycle` links open that product). **Replaced (owner, 2026-11-30)** by
