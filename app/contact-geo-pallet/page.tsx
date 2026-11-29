@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Clock, FileText, Mail, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/Blocks";
+import ContactMap from "@/components/ContactMap";
 import JsonLd from "@/components/JsonLd";
 import { FAQ } from "@/content/data/faq";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
@@ -14,7 +15,6 @@ export const metadata = pageMetadata({
   path: "/contact-geo-pallet/",
 });
 
-const mapSrc = (q: string) => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=14&output=embed`;
 
 export default function ContactPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact-geo-pallet/" }];
@@ -22,66 +22,60 @@ export default function ContactPage() {
   return (
     <>
       <section className={styles.top}>
-        <div className="container">
-          <Eyebrow>Contact Us</Eyebrow>
-          <h1 className="h-xl">Get in Touch</h1>
-          <p className={styles.intro}>Call us any time, 24/7, send us an email, or visit one of our two yards.</p>
-
-          <ul className={styles.actions}>
-            <li>
-              <a href={`tel:${BUSINESS.phones[0].tel}`}>
+        <div className={`container ${styles.topGrid}`}>
+          <div className={styles.info}>
+            <Eyebrow>Contact Us</Eyebrow>
+            <h1 className="h-xl">Get in Touch</h1>
+            <p className={styles.intro}>Call us any time, 24/7, email us, or visit one of our two yards in Surrey and Langley.</p>
+            <ul className={styles.list}>
+              <li>
                 <Phone strokeWidth={1.5} aria-hidden="true" />
-                <strong>+1 (604) 584-4368</strong>
-                <span>Call us, 24/7</span>
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${BUSINESS.email}`}>
-                <Mail strokeWidth={1.5} aria-hidden="true" />
-                <strong>{BUSINESS.email}</strong>
-                <span>Email us</span>
-              </a>
-            </li>
-            <li>
-              <Link href="/#form">
-                <FileText strokeWidth={1.5} aria-hidden="true" />
-                <strong>Get a quote →</strong>
-                <span>Short form, about one minute</span>
-              </Link>
-            </li>
-          </ul>
-
-          <h2 id="locations-title" className={styles.h2}>Our Locations</h2>
-          <div className={styles.offices}>
-            {[
-              { title: "Surrey", loc: surrey, q: `Geo Pallet Ltd, ${surrey.street}, Surrey, BC ${surrey.postalCode}` },
-              { title: "Langley", loc: langley, q: `Geo Pallet Ltd, ${langley.street}, ${langley.city}, BC ${langley.postalCode}` },
-            ].map((m) => (
-              <div key={m.title} className={styles.office}>
-                <iframe src={mapSrc(m.q)} title={`Map: Geo Pallet Ltd. ${m.title}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-                <div className={styles.officeText}>
-                  <h3>{m.title}</h3>
-                  <p>{m.loc.display.replace(/^\w+: /, "")}</p>
-                  <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(m.q)}`} target="_blank" rel="noopener noreferrer">
-                    Directions →
-                  </a>
+                <div>
+                  <a href={`tel:${BUSINESS.phones[0].tel}`}>+1 (604) 584-4368</a>
+                  <span>Call us, 24/7</span>
                 </div>
-              </div>
-            ))}
+              </li>
+              <li>
+                <Mail strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+                  <span>Email us</span>
+                </div>
+              </li>
+              <li>
+                <Clock strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <strong>Mon–Thu 7 am – 4 pm · Fri 7 am – 3 pm</strong>
+                  <span>Office hours, closed Sat &amp; Sun</span>
+                </div>
+              </li>
+              <li>
+                <MapPin strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <strong>Surrey · Langley</strong>
+                  <span>Two yards in the Lower Mainland</span>
+                </div>
+              </li>
+            </ul>
+            <Link href="/#form" className={`btn ${styles.quoteBtn}`}>
+              Get a Quote →
+            </Link>
           </div>
-          <p className={styles.hours}>
-            <Clock strokeWidth={1.5} aria-hidden="true" />
-            Office hours: Mon–Thu 7 am – 4 pm · Fri 7 am – 3 pm · Closed Sat &amp; Sun
-          </p>
+          <ContactMap
+            places={[
+              { id: "surrey", name: "Surrey", address: `${surrey.street}, ${surrey.city}, BC ${surrey.postalCode}`, query: `Geo Pallet Ltd, ${surrey.street}, Surrey, BC ${surrey.postalCode}` },
+              { id: "langley", name: "Langley", address: `${langley.street}, ${langley.city}, BC ${langley.postalCode}`, query: `Geo Pallet Ltd, ${langley.street}, ${langley.city}, BC ${langley.postalCode}` },
+            ]}
+          />
         </div>
       </section>
 
       <section className="section" aria-labelledby="faq-title">
-        <div className={`container ${styles.faqGrid}`}>
-          <div className="reveal">
+        <div className={`container ${styles.faqWrap}`}>
+          <header className={styles.faqHead}>
             <h2 id="faq-title" className="h-md">Frequently Asked Questions</h2>
-            <p>Find quick answers to common questions about our pallet products, services, and support.</p>
-          </div>
+            <p>Quick answers about our pallets, delivery and quotes.</p>
+          </header>
           <div className={styles.faq}>
             {FAQ.map((f) => (
               <details key={f.q}>

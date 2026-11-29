@@ -264,13 +264,14 @@ information only** (no invented specs such as load capacities). About page work 
 
 ## Contact page — `app/contact-geo-pallet/`
 
-- Redesigned (owner's pick A, 2026-11-30) after rejecting a split list + form layout ("lots of negative space,
-  locations too big"). **No form on this page** (owner agreed it only repeated the homepage quote form and the
-  product forms). Order: label + "Get in Touch" H1 + one-line intro → three actions in a row with thin gold
-  dividers (phone 24/7, email, "Get a quote →" to `/#form`; gold lucide line icons; stacked with icon beside text
-  on phones) → "Our Locations" = two small maps (220 px, 180 on phones) with name, address, "Directions →" →
-  office hours line → FAQ (kept, owner). The FAQ's "Contact sales" button was removed (duplicate of the phone link).
-  `content/forms/contact.json` deleted.
+- Final design (owner's pick A "split + big map", 2026-11-30, after researching Awwwards/Dribbble/Untitled UI
+  contact pages). Owner rejected: split list + form ("negative space"), compact row + two small maps ("empty right
+  side in the hero, empty left side in the FAQ"). Rule: **no half-empty rows** — fill both sides or centre it.
+- Hero: left = label, "Get in Touch" H1, intro, list with gold lucide icons (phone 24/7, email, hours, Surrey ·
+  Langley), one "Get a Quote →" button (`/#form`); right = `components/ContactMap.tsx` (large map, Surrey/Langley
+  switch top-right, dark card on the map with address + "Directions →"). Stacks on ≤1024px.
+- **No form on this page** (owner: it repeated the quote/product forms; `content/forms/contact.json` deleted).
+- FAQ = one centred column (max 860px) with centred heading; no button.
 
 ## Forms
 
