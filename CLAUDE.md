@@ -25,7 +25,7 @@ _Last updated: 2026-11-27._
   sketch/preview) and let them pick, unless the request is already specific.
 - **Push / publish only when the owner says so.** After finishing work: run checks, commit locally,
   then ask "Publish these changes to the test site?".
-- Homepage video: **replaced by the 3D pallet story (`components/PalletStory`) at the owner's request
+- Homepage video: **replaced by a 3D hero pallet (`components/HeroPallet`) at the owner's request
   (2026-11-30)**. `components/HeroVideo.tsx` and `public/video/` are kept unused in case they want it back.
 - They dislike: cluttered/chaotic layouts, capsule/pill-shaped buttons, duplicate buttons,
   grey boxes on the dark background, faded/colour-filtered photos, double lines between sections,
@@ -80,7 +80,11 @@ _Last updated: 2026-11-27._
 Title "Wooden Pallets in BC | Custom & Heat-Treated | Geo Pallet";
 H1 "High-Performance Wooden Pallets in British Columbia". Section order:
 
-1. 3D pallet story (was the hero video until 2026-11-30): "Our Products" title, pallet turns with 48″/40″ labels, cartons land; then the same headline text below
+1. 3D hero pallet (was the hero video until 2026-11-30), like the rüpal.de #produkte animation, pallet only
+   (no tree shadows, coloured lines or bubbles): `components/HeroPallet.tsx` + `HeroPalletScene.tsx`, pinned
+   ~4 screens. The owner's block pallet (`public/models/block-pallet.glb`) comes apart layer by layer with
+   the nails lifting out, heading "17 boards. 9 blocks. 111 nails." + labels per layer (counted from the
+   model: 9 deck, 3 cross, 5 bottom boards, 9 blocks, 111 nails), turns, then reassembles; then the headline text below
 2. Trust numbers strip (`TrustStrip`)
 3. About ("Our Story" button)
 4. Products (`ProductTiles`, shadow/spotlight only on hover)
@@ -139,10 +143,8 @@ excluded from the sitemap.
 Owner asked to rebuild them in the style of the reference site https://rüpal.de/en (scrolling story,
 3D pallet, numbered services, product "chapters", comparison table, "good to know"), with **our own
 information only** (no invented specs such as load capacities). About page work is paused.
-- 3D pallet: `components/PalletScene.tsx` (three.js 0.180, a real 48″ × 40″ stringer pallet built in
-  code with wood-grain textures; redraws only when scroll changes) inside `components/PalletStory.tsx`
-  (pinned, ~3 screens tall: top view + big title → turns to 3/4 view with 48″/40″ labels → cartons land,
-  "Sizes we build 1′ × 2′ → 8′ × 30′"). three.js loads only on pages that use it.
+- The old code-built pallet story (`PalletStory`/`PalletScene`) was removed (2026-11-30); the homepage
+  uses `HeroPallet` with the owner's GLB. three.js loads only on pages that use it.
 - Products page now has only (owner, 2026-11-30): Explore our Products (H1 "Custom Pallets in British
   Columbia", card row + steps) → At a glance table → Good to know → "You have the load" CTA. The 3D
   story moved to the homepage; the stringer/recycled text boxes were removed (#recycle no longer exists).

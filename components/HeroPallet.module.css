@@ -1,0 +1,118 @@
+/* About four screens tall; the stage stays pinned while it scrolls past */
+.hero {
+  position: relative;
+  height: 400vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(55% 60% at 50% 58%, rgba(210, 181, 130, 0.12), transparent 70%), var(--bg);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* "17 boards. 9 blocks. 111 nails." across the top */
+.counts {
+  position: absolute;
+  top: calc(var(--header-h) + 18px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0 var(--gutter);
+  text-align: center;
+  font-size: clamp(30px, 4.6vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #f3ece0;
+  pointer-events: none;
+}
+
+.counts span {
+  transition: opacity 0.25s ease;
+}
+
+/* thin lines from each layer to its label */
+.lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lines line {
+  stroke: rgba(243, 236, 224, 0.55);
+  stroke-width: 1;
+}
+
+.labels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.labels li {
+  position: absolute;
+  z-index: 2;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #f3ece0;
+  white-space: nowrap;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  z-index: 2;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: opacity 0.3s ease;
+}
+
+/* phones and tablets: the labels sit as a list at the bottom, without lines */
+@media (max-width: 1024px) {
+  .hero {
+    height: 340vh;
+  }
+
+  .hint {
+    bottom: 96px;
+  }
+
+  .labels {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 120px; /* above the phone Call / Get a Quote bar */
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+  }
+
+  .labels li {
+    position: static;
+    transform: none;
+    font-size: 11px;
+  }
+}
