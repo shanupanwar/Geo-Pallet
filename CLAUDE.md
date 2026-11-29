@@ -300,6 +300,12 @@ information only** (no invented specs such as load capacities). About page work 
 - **Published 2026-11-30 (PR #11).** **8 more articles (owner picked all):** hardwood vs softwood pallets, pallet size and freight cost,
   export-ready pallets / ISPM 15 mistakes, pallet SKU creep, damaged pallets safety, free replacements vs downtime,
   automation upgrade rejects, long skids lifting (~450–700 words body each). 30 blog articles total.
+- **20 more articles (2026-11-30)** covering the rest of the owner's pain-point file (grouped; dropped ones already
+  covered or too narrow): packaging planned late, national contract vs local plant, spec out of date, delivered cost,
+  pallet counts drift, recycled core shortage, repair vs replace, load capacity (floor/forklift/rack), quality reports
+  (NCR) patterns, importing into Canada, checking HT suppliers, skid vs crate format, safe uncrating, reusable loops,
+  storage, receiving inspection checklist, securing loads, sustainability, **EU PPWR 2026** and **lumber duties 2026**
+  (both with sources; facts hedged). 50 blog articles total. Not yet published.
 - Product poster images (2026/05/*.jpeg) have big printed text; blog uses text-free crops `*-photo.jpeg`
   (made with sips). Grade A uses `2026/03/Repair.jpg-e1775853615414.jpeg`. Real photos would be better.
 - Topic source: owner's `~/Desktop/Geo Pallet Data/Website/Blogs/knowledgable topics For blogs .docx` (153 manager
@@ -309,6 +315,18 @@ information only** (no invented specs such as load capacities). About page work 
 - YouTube ids: RznO46fOIYs nailing line, vVBUBcZe_5U truck types, oMabaKUuK70 intro, kUUCIp_iPHY lumber,
   rchyMVTqw74 cribbing, Bqd7FH8GuN8 recycle, EU3BEGeYlQE saves money, IPknzpBy6_A crate, UCZpayr3SNk custom,
   mbZnMVIk6xQ block, jMoToT7-rQs wing, d0fhmSXncbc skids, ulknJV8HPG4 4-way, 8p0NnPaCi0c 2-way, dc6iyPsnslM logo.
+
+## Announcements & Updates — `app/announcements/` (live in sitemap since 2026-11-30)
+
+- Owner: only communities Geo Pallet is linked with, events it takes part in, and company updates. Data in
+  `content/data/announcements.ts` (timeline: date, kind Community / Company update / Membership, text, video/link).
+- Items (from Geo Pallet's own Facebook/YouTube): Platinum Sponsor, Shaukat Khanum Memorial Cancer Hospital breast
+  cancer awareness campaign (FB post Oct 28, 2026); new automated nailing line "Woodpecker" (owner's post: up to 5
+  stringers, 108″ × 70″, 1,200+/day line, ~3,000/day total; date shown as "Fall 2026" — confirm); MP Randeep Sarai
+  visit (YouTube, ~2025 — confirm); CWPCA + NWPCA memberships.
+- LinkedIn link in `BUSINESS.social` (linkedin.com/company/geo-pallet-ltd.) showed "company unavailable" — ask owner.
+- Site Map page (`/contact-us_geopallet-site-map/`, old WordPress address kept): human-readable list of all pages;
+  title fixed to "Site Map | Geo Pallet Ltd.", Announcements added. Separate from `sitemap.xml` (for Google).
 
 ## Forms
 
