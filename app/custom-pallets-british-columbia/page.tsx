@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Eyebrow } from "@/components/Blocks";
-import PalletStory from "@/components/PalletStory";
 import ProductCarousel, { type CarouselItem } from "@/components/ProductCarousel";
 import JsonLd from "@/components/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
@@ -311,10 +310,9 @@ const PRODUCTS: Product[] = [
   },
 ];
 
-// Card row order, as on the original page; stringer and recycled pallets are described below the row
+// Card row order, as on the original page (owner: no stringer or general recycled card)
 const ROW = ["twoway", "4way", "skid", "wing", "block", "custom", "Crates", "crib", "grade1", "grade2"];
 const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, cutout: p.cutout!, sizes: p.sizes! }));
-const MORE = PRODUCTS.filter((p) => !ROW.includes(p.id));
 
 const COMPARE = {
   cols: ["2-way", "4-way", "Block", "Wing", "Skid"],
@@ -351,46 +349,11 @@ export default function ProductsPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Products", path: "/custom-pallets-british-columbia/" }];
   return (
     <>
-      <PalletStory
-        title="Our Products"
-        withLoad
-        stat={{ from: 0.7, label: "Sizes we build", value: "1′ × 2′ → 8′ × 30′" }}
-        steps={[
-          {
-            from: 0,
-            to: 0.26,
-            left: (
-              <>
-                <h1>Custom Pallets in British Columbia</h1>
-                <p>Strong, reliable pallets for shipping, storage and handling, built in Surrey and Langley.</p>
-              </>
-            ),
-            right: <p>Pallets · Skids · Crates · Cribbing · Recycled pallets</p>,
-          },
-          {
-            from: 0.3,
-            to: 0.6,
-            left: <h2>More than a few boards.</h2>,
-            right: <p>A pallet looks simple. Behind it are the right lumber, the right size and careful assembly. 48″ × 40″ is just where it starts.</p>,
-          },
-          {
-            from: 0.64,
-            to: 1,
-            left: (
-              <>
-                <h2>Built for your load.</h2>
-                <p>We adjust the lumber, spacing, size and strength to match your products and the way you ship them.</p>
-              </>
-            ),
-          },
-        ]}
-      />
-
       <section className={`section ${styles.block}`} id="products" aria-labelledby="choose-title">
         <div className="container">
-          <header className={`${styles.header} reveal`}>
+          <header className={styles.header}>
             <Eyebrow>Explore our Products</Eyebrow>
-            <h2 id="choose-title" className={styles.h2}>Choose your pallet</h2>
+            <h1 id="choose-title" className={styles.h2}>Custom Pallets in British Columbia</h1>
             <p className={styles.sub}>
               Whether you move products locally or prepare shipments for export, we focus on strength, consistency and dependable
               performance. We serve businesses in Surrey, Vancouver, Langley, Richmond, Coquitlam and across British Columbia.
@@ -398,28 +361,6 @@ export default function ProductsPage() {
           </header>
         </div>
         <ProductCarousel items={CAROUSEL} />
-      </section>
-
-      <section className={`section ${styles.block}`} aria-labelledby="more-title">
-        <div className="container">
-          <header className={`${styles.header} reveal`}>
-            <Eyebrow>Also from Geo Pallet</Eyebrow>
-            <h2 id="more-title" className={styles.h2}>Stringer and recycled pallets</h2>
-          </header>
-          <div className={styles.moreGrid}>
-            {MORE.map((p) => (
-              <article key={p.id} id={p.id} className={`${styles.moreItem} reveal`}>
-                <h3 className={styles.moreTitle}>{p.title.replace(/^[\d.\- ]+/, "")}</h3>
-                <div className={styles.moreBody}>{p.body}</div>
-                {p.readMore ? (
-                  <Link href={p.readMore} className={styles.more}>
-                    Read more<span className="sr-only"> about {p.title.replace(/^[\d.\- ]+/, "")}</span> →
-                  </Link>
-                ) : null}
-              </article>
-            ))}
-          </div>
-        </div>
       </section>
 
       <section className={`section ${styles.block}`} aria-labelledby="compare-title">
@@ -493,7 +434,7 @@ export default function ProductsPage() {
             name: "Wooden pallets, skids, crates and cribbing",
             url: absoluteUrl("/custom-pallets-british-columbia/"),
             provider: { "@id": `${SITE_URL}/#business` },
-            itemListElement: PRODUCTS.map((p) => ({
+            itemListElement: CAROUSEL.map((p) => ({
               "@type": "Offer",
               availability: "https://schema.org/InStock",
               areaServed: "British Columbia",

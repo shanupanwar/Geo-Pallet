@@ -8,7 +8,37 @@ import styles from "./StepStage.module.css";
 
 export type Sizes = { a: string; b: string; note: string };
 
-const STEP_MS = 4200;
+const STEP_MS = 6000;
+
+// Manufacturing: the picture is cut into a grid of pieces; each piece flies out in its own direction
+// (fixed values, so every visit looks the same) and then returns to its place.
+const ROWS = 4;
+const COLS = 6;
+const TILES = Array.from({ length: ROWS * COLS }, (_, i) => {
+  const r = Math.floor(i / COLS);
+  const c = i % COLS;
+  const n = Math.sin(i * 12.9898) * 43758.5453;
+  const rnd = n - Math.floor(n);
+  // spread stays inside the picture frame so every piece stays visible
+  const dx = (c - (COLS - 1) / 2) * (10 + rnd * 6);
+  const dy = (r - (ROWS - 1) / 2) * (16 + rnd * 10) - 4;
+  return {
+    clip: `inset(${(r * 100) / ROWS}% ${100 - ((c + 1) * 100) / COLS}% ${100 - ((r + 1) * 100) / ROWS}% ${(c * 100) / COLS}%)`,
+    tx: `${dx.toFixed(1)}%`,
+    ty: `${dy.toFixed(1)}%`,
+    rot: `${((rnd - 0.5) * 40).toFixed(1)}deg`,
+    delay: Math.round(rnd * 220),
+  };
+});
+const NAILS = [
+  [26, 40],
+  [40, 34],
+  [56, 32],
+  [72, 40],
+  [34, 56],
+  [52, 58],
+  [68, 56],
+];
 
 /** Line-drawing ("blueprint") version of a cut-out picture, made once per image in the browser. */
 const blueprintCache = new Map<string, Promise<string>>();
@@ -110,19 +140,27 @@ export default function StepStage({ image, name, sizes, steps }: { image: string
         {/* key restarts the animation each time a step opens */}
         <div key={step} className={styles.scene}>
           {step === 0 ? (
-            <div className={styles.center}>{lines ? <img src={lines} alt="" className={styles.lines} draggable={false} /> : pic(styles.ghost)}</div>
+            // 01 Consulting: the pallet is sketched as a drawing while notes about the job pop up
+            <div className={styles.center}>
+              {lines ? <img src={lines} alt="" className={styles.sketch} draggable={false} /> : pic(`${styles.ghost} ${styles.sketch}`)}
+              <span className={styles.pen} aria-hidden="true" />
+              <span className={`${styles.callout} ${styles.c1}`}>Your load</span>
+              <span className={`${styles.callout} ${styles.c2}`}>Forklift handling</span>
+              <span className={`${styles.callout} ${styles.c3}`}>Storage &amp; shipping</span>
+            </div>
           ) : null}
 
           {step === 1 ? (
-            <div className={styles.center}>
-              {lines ? <img src={lines} alt="" className={`${styles.lines} ${styles.dim}`} draggable={false} /> : pic(styles.ghost)}
+            // 02 Planning: measurement lines are drawn and the sizes appear
+            <div className={`${styles.center} ${styles.plan}`}>
+              {lines ? <img src={lines} alt="" className={styles.dim} draggable={false} /> : pic(styles.ghost)}
               <svg className={styles.dims} viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true">
-                <line x1="12" y1="57" x2="88" y2="57" />
-                <line x1="12" y1="54.5" x2="12" y2="59.5" />
-                <line x1="88" y1="54.5" x2="88" y2="59.5" />
-                <line x1="95" y1="14" x2="95" y2="48" />
-                <line x1="92.5" y1="14" x2="97.5" y2="14" />
-                <line x1="92.5" y1="48" x2="97.5" y2="48" />
+                <line x1="10" y1="58" x2="90" y2="58" />
+                <line x1="10" y1="55" x2="10" y2="61" />
+                <line x1="90" y1="55" x2="90" y2="61" />
+                <line x1="96" y1="12" x2="96" y2="50" />
+                <line x1="93" y1="12" x2="99" y2="12" />
+                <line x1="93" y1="50" x2="99" y2="50" />
               </svg>
               <span className={`${styles.tag} ${styles.tagA}`}>{sizes.a}</span>
               <span className={`${styles.tag} ${styles.tagB}`}>{sizes.b}</span>
@@ -131,62 +169,81 @@ export default function StepStage({ image, name, sizes, steps }: { image: string
           ) : null}
 
           {step === 2 ? (
-            <div className={styles.center}>
-              {Array.from({ length: 7 }, (_, i) => (
+            // 03 Manufacturing: the pallet breaks into pieces, they come back together, nails go in
+            <div className={`${styles.center} ${styles.build}`}>
+              {TILES.map((t, i) => (
                 <div
                   key={i}
-                  className={styles.strip}
+                  className={styles.tile}
                   style={{
-                    clipPath: `inset(${(i * 100) / 7}% 0 ${100 - ((i + 1) * 100) / 7}% 0)`,
-                    animationDelay: `${i * 110}ms`,
-                    ["--from" as string]: i % 2 ? "70%" : "-70%",
+                    clipPath: t.clip,
+                    ["--tx" as string]: t.tx,
+                    ["--ty" as string]: t.ty,
+                    ["--rot" as string]: t.rot,
+                    animationDelay: `${t.delay}ms`,
                   }}
                 >
                   {pic()}
                 </div>
               ))}
-              {[
-                [30, 40],
-                [50, 34],
-                [70, 41],
-                [38, 55],
-                [62, 56],
-              ].map(([x, y], i) => (
-                <span key={i} className={styles.nail} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${900 + i * 120}ms` }} />
+              {NAILS.map(([x, y], i) => (
+                <span key={i} className={styles.nail} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${3900 + i * 140}ms` }}>
+                  <span className={styles.spark} />
+                </span>
               ))}
+              <span className={styles.chip}>Assembling</span>
             </div>
           ) : null}
 
           {step === 3 ? (
+            // 04 Storage: pallets drop one by one onto a stack in our yard
             <div className={`${styles.center} ${styles.stack}`}>
-              {[0, 1, 2, 3].map((i) => (
-                <div key={i} className={styles.layer} style={{ bottom: `${6 + i * 15}%`, animationDelay: `${i * 260}ms`, zIndex: i }}>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className={styles.layer} style={{ bottom: `${2 + i * 13}%`, animationDelay: `${i * 420}ms`, zIndex: i }}>
                   {pic()}
                 </div>
               ))}
+              <span className={`${styles.chip} ${styles.chipLate}`}>In stock at our yard</span>
             </div>
           ) : null}
 
           {step === 4 ? (
-            <div className={styles.center}>
-              {pic(styles.base)}
-              <div className={styles.stamp} aria-hidden="true">
-                <strong>HT</strong>
-                <span>GEO PALLET</span>
-                <span>ISPM-15</span>
+            // 05 Customization: the view zooms in and the stamp slams down
+            <div className={styles.zoom}>
+              <div className={styles.center}>
+                {pic()}
+                <span className={styles.ink} aria-hidden="true" />
+                <div className={styles.stamp} aria-hidden="true">
+                  <strong>HT</strong>
+                  <span>GEO PALLET</span>
+                  <span>ISPM-15</span>
+                </div>
               </div>
             </div>
           ) : null}
 
           {step === 5 ? (
+            // 06 Quality control: a scanner checks the pallet, then the blue sheet is ticked off
             <div className={styles.qc}>
-              <div className={styles.qcPic}>{pic()}</div>
+              <div className={styles.qcPic}>
+                {pic()}
+                <span className={styles.scan} aria-hidden="true" />
+                {[
+                  [28, 38],
+                  [55, 30],
+                  [72, 55],
+                ].map(([x, y], i) => (
+                  <span key={i} className={styles.ok} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${1300 + i * 250}ms` }}>
+                    ✓
+                  </span>
+                ))}
+              </div>
               <div className={styles.sheet} aria-hidden="true">
                 <p className={styles.sheetHead}>Quality control</p>
                 <p className={styles.sheetName}>{name}</p>
                 <ul>
                   {["Size and build", "Boards and blocks", "Fasteners", "Ready to ship"].map((t, i) => (
-                    <li key={t} style={{ animationDelay: `${500 + i * 260}ms` }}>
+                    <li key={t} style={{ animationDelay: `${2300 + i * 380}ms` }}>
                       <span className={styles.box}>✓</span>
                       {t}
                     </li>

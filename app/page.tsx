@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Eyebrow, Members, QuoteSection, Testimonials } from "@/components/Blocks";
 import AnnouncementCard from "@/components/AnnouncementCard";
-import HeroVideo from "@/components/HeroVideo";
 import { ReasonCards, ServiceCards, TrustStrip } from "@/components/HomeCards";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
+import PalletStory from "@/components/PalletStory";
 import ProductTiles from "@/components/ProductTiles";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS, SITE_URL, absoluteUrl } from "@/lib/site";
@@ -23,9 +23,42 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <div className={styles.home}>
-      {/* 1. Video + headline */}
+      {/* 1. 3D pallet story (replaced the video, owner 2026-11-30) + headline */}
       <section className={styles.hero} aria-labelledby="home-title">
-        <HeroVideo className={styles.heroMedia} />
+        <PalletStory
+          title="Our Products"
+          withLoad
+          stat={{ from: 0.7, label: "Sizes we build", value: "1′ × 2′ → 8′ × 30′" }}
+          steps={[
+            {
+              from: 0,
+              to: 0.26,
+              left: (
+                <>
+                  <h2>Custom Pallets in British Columbia</h2>
+                  <p>Strong, reliable pallets for shipping, storage and handling, built in Surrey and Langley.</p>
+                </>
+              ),
+              right: <p>Pallets · Skids · Crates · Cribbing · Recycled pallets</p>,
+            },
+            {
+              from: 0.3,
+              to: 0.6,
+              left: <h2>More than a few boards.</h2>,
+              right: <p>A pallet looks simple. Behind it are the right lumber, the right size and careful assembly. 48″ × 40″ is just where it starts.</p>,
+            },
+            {
+              from: 0.64,
+              to: 1,
+              left: (
+                <>
+                  <h2>Built for your load.</h2>
+                  <p>We adjust the lumber, spacing, size and strength to match your products and the way you ship them.</p>
+                </>
+              ),
+            },
+          ]}
+        />
         <div className={`container ${styles.heroText}`}>
           <p className={styles.pre}>Trusted Source for a Wooden Pallet in British Columbia.</p>
           <h1 id="home-title" className={styles.h1}>High-Performance Wooden Pallets in British Columbia</h1>

@@ -25,8 +25,8 @@ _Last updated: 2026-11-27._
   sketch/preview) and let them pick, unless the request is already specific.
 - **Push / publish only when the owner says so.** After finishing work: run checks, commit locally,
   then ask "Publish these changes to the test site?".
-- **Do not change the homepage video** (`components/HeroVideo.tsx`, `public/video/`). An earlier
-  "video polish" was reverted at their request.
+- Homepage video: **replaced by the 3D pallet story (`components/PalletStory`) at the owner's request
+  (2026-11-30)**. `components/HeroVideo.tsx` and `public/video/` are kept unused in case they want it back.
 - They dislike: cluttered/chaotic layouts, capsule/pill-shaped buttons, duplicate buttons,
   grey boxes on the dark background, faded/colour-filtered photos, double lines between sections,
   sections that copy each other's look, plain browser dropdowns.
@@ -80,7 +80,7 @@ _Last updated: 2026-11-27._
 Title "Wooden Pallets in BC | Custom & Heat-Treated | Geo Pallet";
 H1 "High-Performance Wooden Pallets in British Columbia". Section order:
 
-1. Hero video (unchanged; pause button; muted autoplay)
+1. 3D pallet story (was the hero video until 2026-11-30): "Our Products" title, pallet turns with 48″/40″ labels, cartons land; then the same headline text below
 2. Trust numbers strip (`TrustStrip`)
 3. About ("Our Story" button)
 4. Products (`ProductTiles`, shadow/spotlight only on hover)
@@ -143,7 +143,14 @@ information only** (no invented specs such as load capacities). About page work 
   code with wood-grain textures; redraws only when scroll changes) inside `components/PalletStory.tsx`
   (pinned, ~3 screens tall: top view + big title → turns to 3/4 view with 48″/40″ labels → cartons land,
   "Sizes we build 1′ × 2′ → 8′ × 30′"). three.js loads only on pages that use it.
-- Products (`app/custom-pallets-british-columbia/`): PalletStory (H1 inside) → "Choose your pallet"
+- Products page now has only (owner, 2026-11-30): Explore our Products (H1 "Custom Pallets in British
+  Columbia", card row + steps) → At a glance table → Good to know → "You have the load" CTA. The 3D
+  story moved to the homepage; the stringer/recycled text boxes were removed (#recycle no longer exists).
+  Step animations made "fully animated" like the reference site: drawing sketched in with a pen line +
+  notes, size lines drawn, pallet breaks into 24 pieces that scatter inside the frame and reassemble
+  with nails, 5 pallets drop on a stack, zoom in while the HT stamp slams down, scanner sweep + checks +
+  blue QC sheet "Approved". ~6 s per step.
+- (older notes) Products: PalletStory (H1 inside) → "Choose your pallet"
   (`components/ProductTabs.tsx`, numbered list + panel; all product text in the page; `#Crates`,
   `#custom`, `#recycle` links open that product). **Replaced (owner, 2026-11-30)** by
   `components/ProductCarousel.tsx`: the original 10 product poster cards (2025/12/*.jpg) slide right→left
