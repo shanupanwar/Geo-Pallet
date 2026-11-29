@@ -1,8 +1,9 @@
-import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/Blocks";
 import ContactMap from "@/components/ContactMap";
 import JsonLd from "@/components/JsonLd";
+import SchemaForm, { type FormSchema } from "@/components/SchemaForm";
+import contactSchema from "@/content/forms/contact.json";
 import { FAQ } from "@/content/data/faq";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS } from "@/lib/site";
@@ -26,7 +27,7 @@ export default function ContactPage() {
           <div className={styles.info}>
             <Eyebrow>Contact Us</Eyebrow>
             <h1 className="h-xl">Get in Touch</h1>
-            <p className={styles.intro}>Call us any time, 24/7, email us, or visit one of our two yards in Surrey and Langley.</p>
+            <p className={styles.intro}>Call us any time, 24/7, email us, visit our Surrey or Langley yard, or send us a message.</p>
             <ul className={styles.list}>
               <li>
                 <Phone strokeWidth={1.5} aria-hidden="true" />
@@ -49,24 +50,19 @@ export default function ContactPage() {
                   <span>Office hours, closed Sat &amp; Sun</span>
                 </div>
               </li>
-              <li>
-                <MapPin strokeWidth={1.5} aria-hidden="true" />
-                <div>
-                  <strong>Surrey · Langley</strong>
-                  <span>Two yards in the Lower Mainland</span>
-                </div>
-              </li>
             </ul>
-            <Link href="/#form" className={`btn ${styles.quoteBtn}`}>
-              Get a Quote →
-            </Link>
+            <ContactMap
+              places={[
+                { id: "surrey", name: "Surrey", address: `${surrey.street}, ${surrey.city}, BC ${surrey.postalCode}`, query: `Geo Pallet Ltd, ${surrey.street}, Surrey, BC ${surrey.postalCode}` },
+                { id: "langley", name: "Langley", address: `${langley.street}, ${langley.city}, BC ${langley.postalCode}`, query: `Geo Pallet Ltd, ${langley.street}, ${langley.city}, BC ${langley.postalCode}` },
+              ]}
+            />
           </div>
-          <ContactMap
-            places={[
-              { id: "surrey", name: "Surrey", address: `${surrey.street}, ${surrey.city}, BC ${surrey.postalCode}`, query: `Geo Pallet Ltd, ${surrey.street}, Surrey, BC ${surrey.postalCode}` },
-              { id: "langley", name: "Langley", address: `${langley.street}, ${langley.city}, BC ${langley.postalCode}`, query: `Geo Pallet Ltd, ${langley.street}, ${langley.city}, BC ${langley.postalCode}` },
-            ]}
-          />
+          <div className={styles.formWrap}>
+            <h2 className={styles.formTitle}>Send us a message</h2>
+            <p className={styles.formSub}>Our team will get back to you shortly.</p>
+            <SchemaForm schema={contactSchema as FormSchema} idPrefix="contact" />
+          </div>
         </div>
       </section>
 

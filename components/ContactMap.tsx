@@ -13,14 +13,16 @@ export default function ContactMap({ places }: { places: MapPlace[] }) {
   const [current, setCurrent] = useState(0);
   const p = places[current];
   return (
-    <div className={styles.wrap}>
-      <iframe key={p.id} src={embed(p.query)} title={`Map: Geo Pallet Ltd. ${p.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-      <div className={styles.switch} role="group" aria-label="Choose a location">
-        {places.map((x, i) => (
-          <button key={x.id} type="button" aria-pressed={i === current} className={i === current ? styles.on : undefined} onClick={() => setCurrent(i)}>
-            {x.name}
-          </button>
-        ))}
+    <div>
+      <div className={styles.wrap}>
+        <iframe key={p.id} src={embed(p.query)} title={`Map: Geo Pallet Ltd. ${p.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <div className={styles.switch} role="group" aria-label="Choose a location">
+          {places.map((x, i) => (
+            <button key={x.id} type="button" aria-pressed={i === current} className={i === current ? styles.on : undefined} onClick={() => setCurrent(i)}>
+              {x.name}
+            </button>
+          ))}
+        </div>
       </div>
       <div className={styles.card}>
         <div>

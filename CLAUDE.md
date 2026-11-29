@@ -264,21 +264,17 @@ information only** (no invented specs such as load capacities). About page work 
 
 ## Contact page — `app/contact-geo-pallet/`
 
-- Final design (owner's pick A "split + big map", 2026-11-30, after researching Awwwards/Dribbble/Untitled UI
-  contact pages). Owner rejected: split list + form ("negative space"), compact row + two small maps ("empty right
-  side in the hero, empty left side in the FAQ"). Rule: **no half-empty rows** — fill both sides or centre it.
-- Hero: left = label, "Get in Touch" H1, intro, list with gold lucide icons (phone 24/7, email, hours, Surrey ·
-  Langley), one "Get a Quote →" button (`/#form`); right = `components/ContactMap.tsx` (large map, Surrey/Langley
-  switch top-right, dark card on the map with address + "Directions →"). Stacks on ≤1024px.
-- **No form on this page** (owner: it repeated the quote/product forms; `content/forms/contact.json` deleted).
-- FAQ = one centred column (max 860px) with centred heading; no button.
+- Current design (owner, 2026-11-30, after rejecting 4 others: split list + form, compact row + small maps,
+  split + big map "too large", rüpal-style): left = label, "Get in Touch" H1, intro, list with gold lucide icons
+  (phone 24/7, email, hours), then a **small map (210 px)** with Surrey/Langley switch and the yard's address +
+  "Directions →" under it (`components/ContactMap.tsx`); right = **short form back** ("Send us a message",
+  `content/forms/contact.json`: full name, phone, email, "What can we help with?" dropdown, message). FAQ = one
+  centred column below. Don't invent promises (e.g. reply times) — owner hasn't given any.
 - **FAQ rewritten for buyers** (procurement/logistics/warehouse managers, 2026-11-30): delivery speed (stock 1–2
   business days, urgent same/next day; custom 1–2 weeks), minimum order, delivery area + cost (depends on distance
   and quantity; larger orders can get free delivery — owner gave no number), repeat weekly/monthly deliveries (yes),
   pay on account for regular business customers (yes), custom size/load/racking, used grades, ISPM 15, old pallet
   pickup + buy-back, what we need for a quote. Dropped: new/used/custom, wood, export documents, "freight".
-- **Owner rejected the split + big map design too** ("map too big / plain", wants a real photo) and then also
-  answered "something else" to rüpal-style options — ask what they want before building again.
 
 ## Forms
 
