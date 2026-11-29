@@ -335,8 +335,12 @@ export default function ProcessScene({
       const nailLen = Math.max(size.x, size.z) * 0.05;
       const nailGeo = nailGeometry();
       const headGeo = new THREE.CylinderGeometry(1, 1, 1, 20);
-      const headR = Math.max(size.x, size.z) * 0.0075; // a little larger than life so heads read on screen
-      const headT = headR * 0.32;
+      // real proportions: a pallet nail head is about 9/32 in across, i.e. ~0.3 % of a 48-in pallet's length;
+      // galvanised grey, set almost flush like a driven nail, so it reads as a neat dot on the wood
+      const headR = Math.max(size.x, size.z) * 0.0032;
+      const headT = headR * 0.18;
+      const headMat = new THREE.MeshStandardMaterial({ color: 0x7e848b, metalness: 0.55, roughness: 0.45, transparent: true });
+      nailMats.add(headMat);
       const steel = steelMaterial();
       steel.transparent = true;
       nailMats.add(steel);
@@ -391,10 +395,10 @@ export default function ProcessScene({
         m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
         m.position.copy(surface).addScaledVector(normal, -len);
         // a proper, visible head resting on the board (same size on every nail, like a real ~½-inch head)
-        const head = new THREE.Mesh(headGeo, steel);
+        const head = new THREE.Mesh(headGeo, headMat);
         head.scale.set(headR / len, headT / len, headR / len);
         head.position.y = 1 + headT / 2 / len;
-        head.castShadow = true;
+        head.castShadow = false;
         m.add(head);
         pallet.remove(d);
         pallet.add(m);

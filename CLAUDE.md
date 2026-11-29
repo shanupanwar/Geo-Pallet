@@ -181,7 +181,8 @@ information only** (no invented specs such as load capacities). About page work 
   graphic reads HT · GEO PALLET · ISPM 15 (a real mark also has the IPPC symbol and CA + CFIA facility number —
   only add if the owner gives their number). Mark must be fully visible (raycast check) and the close-up is
   sized to the mark. Nails are never longer than the wood they go into (no points poking out, e.g. crates).
-  Nail heads sit **on** the board face with a visible head (~0.75 % of pallet length) so nails show after
+  Nail heads sit **on** the board face, true to size (~0.3 % of pallet length, galvanised grey, nearly flush;
+  owner found bigger white heads unprofessional) so nails show after
   manufacturing too (storage stack copies include them; owner asked, 2026-11-30). Mark close-up looks from
   24° above on pallets (nail heads visible next to the mark), straight-on (12°) for crates/cribbing.
   Crate + cribbing show Length, Width **and Height** (`sizes.c`; upright line at the front-left corner).
