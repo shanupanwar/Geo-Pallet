@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { Eyebrow } from "@/components/Blocks";
 import PalletStory from "@/components/PalletStory";
-import ProductTabs from "@/components/ProductTabs";
+import ProductCarousel, { type CarouselItem } from "@/components/ProductCarousel";
 import JsonLd from "@/components/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
-import type { ModelKind } from "@/lib/pallet3d";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import styles from "./products.module.css";
@@ -22,8 +21,10 @@ const U = "/wp-content/uploads";
 
 type Product = {
   id: string;
+  card?: string;
+  cutout?: string;
+  sizes?: CarouselItem["sizes"];
   short: string;
-  model: ModelKind;
   steps: Steps;
   title: string;
   level?: 2 | 3;
@@ -40,7 +41,9 @@ const ORDER = (v: string) => `/pallet-inquiry-forms/?selected=${v}`;
 const PRODUCTS: Product[] = [
   {
     id: "custom",
-    model: "custom",
+    card: `${U}/2025/12/Custom-1.jpg`,
+    cutout: `${U}/2026/02/custom-pallet-1.png`,
+    sizes: { a: "1′ – 8′", b: "2′ – 30′", note: "From 1′ × 2′ up to 8′ × 30′" },
     steps: PRODUCT_STEPS["custom"],
     short: "Custom pallets",
     title: "1. Custom Pallets for Every Industry",
@@ -65,7 +68,6 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "stringer",
-    model: "stringer",
     steps: PRODUCT_STEPS["stringer"],
     short: "Stringer pallets",
     title: "2. Stringer Wooden Pallets",
@@ -88,7 +90,9 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "twoway",
-    model: "twoway",
+    card: `${U}/2025/12/2-IE-Way.jpg`,
+    cutout: `${U}/2025/02/2-Way-Pallet-1024x512.png`,
+    sizes: { a: "48″", b: "40″", note: "Common size 48″ × 40″, or built to your size" },
     steps: PRODUCT_STEPS["twoway"],
     short: "2-way pallet",
     title: "Two-Way Stringer Wooden Pallet",
@@ -111,7 +115,9 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "4way",
-    model: "fourway",
+    card: `${U}/2025/12/4-Way-1.jpg`,
+    cutout: `${U}/2025/02/4-Way-Pallet-1024x512.png`,
+    sizes: { a: "48″", b: "40″", note: "Common size 48″ × 40″, or built to your size" },
     steps: PRODUCT_STEPS["4way"],
     short: "4-way pallet",
     title: "Four-Way Stringer Wooden Pallet",
@@ -134,7 +140,9 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "block",
-    model: "block",
+    card: `${U}/2025/12/Blockh.jpg`,
+    cutout: `${U}/2025/02/Block-Pallet.png`,
+    sizes: { a: "48″", b: "40″", note: "Common size 48″ × 40″, or built to your size" },
     steps: PRODUCT_STEPS["block"],
     short: "Block pallet",
     title: "3-Block Wooden Pallets",
@@ -154,7 +162,9 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "wing",
-    model: "wing",
+    card: `${U}/2025/12/Wing-1.jpg`,
+    cutout: `${U}/2025/02/Wing-Pallet.png`,
+    sizes: { a: "48″", b: "40″", note: "Common size 48″ × 40″, or built to your size" },
     steps: PRODUCT_STEPS["wing"],
     short: "Wing pallet",
     title: "4-Wing Wooden Pallets",
@@ -174,7 +184,9 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "skid",
-    model: "skid",
+    card: `${U}/2025/12/Skid-2.jpg`,
+    cutout: `${U}/2025/02/Skid-PAllet.png`,
+    sizes: { a: "Length", b: "Width", note: "Sized to your equipment" },
     steps: PRODUCT_STEPS["skid"],
     short: "Wooden skids",
     title: "5-Wooden Skids",
@@ -193,7 +205,9 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "crib",
-    model: "crib",
+    card: `${U}/2025/12/Cribing-1.jpg`,
+    cutout: `${U}/2025/12/crib.png`,
+    sizes: { a: "Length", b: "Height", note: "Timber sizes to suit your job" },
     steps: PRODUCT_STEPS["crib"],
     short: "Wood cribbing",
     title: "6-Wood Cribbing",
@@ -213,7 +227,9 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "Crates",
-    model: "crate",
+    card: `${U}/2025/12/Crate-1.jpg`,
+    cutout: `${U}/2025/02/Crate-PAllet.png`,
+    sizes: { a: "Length", b: "Height", note: "Built to fit your product (L × W × H)" },
     steps: PRODUCT_STEPS["Crates"],
     short: "Crates & boxes",
     title: "7. Wooden Crates & Boxes",
@@ -233,7 +249,6 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "recycle",
-    model: "recycled",
     steps: PRODUCT_STEPS["recycle"],
     short: "Recycled pallets",
     title: "8-Recycled Wooden Pallets",
@@ -256,7 +271,9 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "grade1",
-    model: "gradeA",
+    card: `${U}/2025/12/Grade-A-1.jpg`,
+    cutout: `${U}/2025/09/Grade-A-final-output-e1757573773530.png`,
+    sizes: { a: "48″", b: "40″", note: "Common size 48″ × 40″" },
     steps: PRODUCT_STEPS["grade1"],
     short: "Grade A recycled",
     title: "Grade A Recycled Wooden Pallet (#1)",
@@ -274,7 +291,9 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "grade2",
-    model: "gradeB",
+    card: `${U}/2025/12/Grade-B-1.jpg`,
+    cutout: `${U}/2026/06/ChatGPT-Image-Jun-24-2026-11_18_17-AM.png`,
+    sizes: { a: "48″", b: "40″", note: "Common size 48″ × 40″" },
     steps: PRODUCT_STEPS["grade2"],
     short: "Grade B recycled",
     title: "Grade B Recycled Wooden Pallet (#2)",
@@ -291,6 +310,11 @@ const PRODUCTS: Product[] = [
     ),
   },
 ];
+
+// Card row order, as on the original page; stringer and recycled pallets are described below the row
+const ROW = ["twoway", "4way", "skid", "wing", "block", "custom", "Crates", "crib", "grade1", "grade2"];
+const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, cutout: p.cutout!, sizes: p.sizes! }));
+const MORE = PRODUCTS.filter((p) => !ROW.includes(p.id));
 
 const COMPARE = {
   cols: ["2-way", "4-way", "Block", "Wing", "Skid"],
@@ -372,7 +396,29 @@ export default function ProductsPage() {
               performance. We serve businesses in Surrey, Vancouver, Langley, Richmond, Coquitlam and across British Columbia.
             </p>
           </header>
-          <ProductTabs items={PRODUCTS} />
+        </div>
+        <ProductCarousel items={CAROUSEL} />
+      </section>
+
+      <section className={`section ${styles.block}`} aria-labelledby="more-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Also from Geo Pallet</Eyebrow>
+            <h2 id="more-title" className={styles.h2}>Stringer and recycled pallets</h2>
+          </header>
+          <div className={styles.moreGrid}>
+            {MORE.map((p) => (
+              <article key={p.id} id={p.id} className={`${styles.moreItem} reveal`}>
+                <h3 className={styles.moreTitle}>{p.title.replace(/^[\d.\- ]+/, "")}</h3>
+                <div className={styles.moreBody}>{p.body}</div>
+                {p.readMore ? (
+                  <Link href={p.readMore} className={styles.more}>
+                    Read more<span className="sr-only"> about {p.title.replace(/^[\d.\- ]+/, "")}</span> →
+                  </Link>
+                ) : null}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

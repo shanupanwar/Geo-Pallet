@@ -1,0 +1,501 @@
+.wrap {
+  display: grid;
+  gap: 18px;
+}
+
+/* The picture area */
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(60% 70% at 50% 55%, rgba(210, 181, 130, 0.16), transparent 72%), #0b0c11;
+  transition: background-color 0.4s ease;
+}
+
+/* Steps 1–2 look like a drawing on blueprint paper */
+.paper {
+  background:
+    linear-gradient(rgba(160, 200, 255, 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(160, 200, 255, 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
+    #0c2440;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  animation: fade 0.45s ease both;
+}
+
+.center {
+  position: absolute;
+  inset: 8% 12%;
+}
+
+.center img,
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* 01 consulting: the drawing appears line by line */
+.lines {
+  animation: draw 1.4s ease both;
+}
+
+.ghost {
+  filter: grayscale(1) brightness(1.6) opacity(0.5);
+}
+
+.dim {
+  opacity: 0.55;
+  animation: none;
+}
+
+/* 02 planning: measurement lines and labels */
+.dims {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dims line {
+  stroke: #e8f2ff;
+  stroke-width: 0.35;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: line 0.9s ease forwards;
+}
+
+.tag {
+  position: absolute;
+  padding: 3px 9px;
+  border: 1px solid rgba(232, 242, 255, 0.6);
+  border-radius: 6px;
+  background: #0c2440;
+  color: #e8f2ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  transform: translate(-50%, -50%);
+  animation: popCentered 0.4s ease 0.7s both;
+}
+
+.tagA {
+  left: 50%;
+  top: 92%;
+}
+
+.tagB {
+  left: 95%;
+  top: 50%;
+}
+
+.note {
+  position: absolute;
+  left: 0;
+  top: -2%;
+  color: #cfe6ff;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  animation: pop 0.4s ease 1s both;
+}
+
+/* 03 manufacturing: the picture arrives in strips, then nails pop in */
+.strip {
+  position: absolute;
+  inset: 0;
+  animation: assemble 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.nail {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e6e6e6, #6b6b6b);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
+  animation: pop 0.3s ease both;
+}
+
+/* 04 storage: pallets drop onto a stack */
+.stack {
+  inset: 4% 22% 6%;
+}
+
+.layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 46%;
+  animation: drop 0.55s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+
+.layer img {
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+}
+
+/* 05 customization: the HT stamp is pressed on */
+.base {
+  animation: none;
+}
+
+.stamp {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 10px 16px;
+  border: 3px solid #a3241a;
+  border-radius: 6px;
+  color: #a3241a;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  background: rgba(246, 236, 220, 0.88);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%) rotate(-8deg);
+  animation: stamp 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) 0.35s both;
+}
+
+.stamp strong {
+  font-size: 34px;
+}
+
+.stamp span {
+  font-size: 11px;
+}
+
+/* 06 quality control: a blue sheet with ticks */
+.qc {
+  position: absolute;
+  inset: 8% 6%;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 4%;
+  align-items: center;
+}
+
+.qcPic {
+  position: relative;
+  height: 80%;
+}
+
+.qcPic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sheet {
+  position: relative;
+  padding: 18px 18px 22px;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #2f6fd1, #1e4fa3);
+  color: #eaf2ff;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  transform: rotate(2deg);
+  animation: slide 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.sheetHead {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.sheetName {
+  margin: 2px 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sheet ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.sheet li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  animation: pop 0.3s ease both;
+}
+
+.box {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #eaf2ff;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.approved {
+  position: absolute;
+  right: 12px;
+  bottom: -12px;
+  padding: 4px 10px;
+  border: 2px solid #b9f5c8;
+  border-radius: 4px;
+  color: #b9f5c8;
+  background: #1e4fa3;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  animation: approve 0.5s ease 1.7s both;
+}
+
+/* Step buttons under the picture */
+.nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.step:hover {
+  color: #fff;
+}
+
+.step[aria-current="step"] {
+  color: #fff;
+  border-color: rgba(210, 181, 130, 0.45);
+  background: rgba(210, 181, 130, 0.1);
+}
+
+.step:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.no {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+/* thin bar filling up while a step plays */
+.fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.run {
+  animation-name: fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.text {
+  margin: 0;
+  min-height: 3.2em;
+  color: var(--muted);
+  animation: fade 0.4s ease both;
+}
+
+.text strong {
+  color: #fff;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.3;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes popCentered {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes approve {
+  from {
+    opacity: 0;
+    transform: rotate(-6deg) scale(2);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+  }
+}
+
+@keyframes assemble {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-140%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-8deg) scale(2.2);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-8deg) scale(1);
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(40%) rotate(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .lines,
+  .dims line,
+  .tag,
+  .note,
+  .strip,
+  .nail,
+  .layer,
+  .stamp,
+  .sheet,
+  .sheet li,
+  .approved,
+  .text {
+    animation: none !important;
+  }
+
+  .dims line {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .stage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .qc {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+
+  .qcPic {
+    display: none;
+  }
+
+  .stamp strong {
+    font-size: 26px;
+  }
+}
