@@ -1,10 +1,11 @@
+import { Award, Handshake, Headset, PencilRuler, Wallet, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import AnchorTiles from "@/components/AnchorTiles";
-import { Eyebrow, PageHero, Testimonials } from "@/components/Blocks";
+import { Eyebrow, Testimonials } from "@/components/Blocks";
 import CoverFlow from "@/components/CoverFlow";
-import Icon from "@/components/Icon";
+import { LineIcon } from "@/components/HomeCards";
 import JsonLd from "@/components/JsonLd";
+import ServiceRail, { type RailItem } from "@/components/ServiceRail";
 import { breadcrumbLd, pageMetadata, serviceLd } from "@/lib/seo";
 import styles from "./services.module.css";
 
@@ -17,199 +18,236 @@ export const metadata = pageMetadata({
   imageAlt: "Pallet delivery service",
 });
 
-const TILES = [
-  { href: "#delivery", src: "/wp-content/uploads/2026/03/geo-pallet-delivery-truck.jpeg", alt: "Pallet delivery service", title: "Delivery Solutions" },
-  { href: "#repair", src: "/wp-content/uploads/2026/03/Repair.jpg-e1775853615414.jpeg", alt: "Pallet repair", title: "Pallet Repair" },
-  { href: "#heat", src: "/wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg", alt: "Heat treated pallets", title: "Heat treated Pallets" },
-  { href: "#choose", src: "/wp-content/uploads/2026/03/geo-pallet-facility-british-columbia.jpeg", alt: "Wooden pallet supplier | Geo pallet Ltd", title: "Why Choose Us" },
-  { href: "#gallery", src: "/wp-content/uploads/2026/04/geo-pallet-lumber-yard.jpeg", alt: "Pallet Gallery", title: "Pallet Gallery" },
+const U = "/wp-content/uploads";
+
+const RAIL: RailItem[] = [
+  { href: "/custom-pallets-british-columbia/", title: "Pallet supply", text: "New wooden pallets for shipping, warehousing and everyday use.", image: `${U}/2026/04/new-wooden-pallets-stack-yard.jpeg`, alt: "New wooden pallets stacked in the Geo Pallet yard" },
+  { href: "/custom-pallets-british-columbia/#custom", title: "Custom pallets", text: "Built to your size, load and handling, from 1′ × 2′ to 8′ × 30′.", image: `${U}/2026/11/custom-pallets-sized-stack-surrey.jpeg`, alt: "Custom-size wooden pallets marked with their sizes" },
+  { href: "#repair", title: "Pallet repair", text: "Inspect, remove, replace, check: pallets back in service.", image: `${U}/2026/03/Repair.jpg-e1775853615414.jpeg`, alt: "Wooden pallet being repaired" },
+  { href: "#heat", title: "Heat treatment", text: "ISPM-15 export-ready pallets with the HT stamp.", image: `${U}/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg`, alt: "HT stamp being printed on a heat-treated pallet" },
+  { href: "/custom-pallets-british-columbia/#recycle", title: "Recycled pallets", text: "Inspected and repaired Grade A and Grade B pallets.", image: `${U}/2026/03/Repair-02.jpg.jpeg`, alt: "Used wooden pallet being repaired for reuse" },
+  { href: "#delivery", title: "Delivery", text: "Our own trucks across the Lower Mainland and U.S. border areas.", image: `${U}/2026/03/geo-pallet-delivery-truck.jpeg`, alt: "Geo Pallet delivery truck loaded with pallets" },
+  { href: "#delivery", title: "Freight for large orders", text: "Pickup from our yard through trusted logistics partners.", image: `${U}/2026/11/geo-pallet-forklift-lumber-yard.jpeg`, alt: "Forklift moving pallet lumber in the Geo Pallet yard" },
 ];
 
 const GALLERY = [
-  "/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg",
-  "/wp-content/uploads/2026/04/new-wooden-pallets-stack-yard.jpeg",
-  "/wp-content/uploads/2026/04/geo-pallet-lumber-yard.jpeg",
-  "/wp-content/uploads/2026/04/new-wooden-pallet-top-view.jpeg",
-  "/wp-content/uploads/2026/04/wooden-skid-frame-stringers.jpeg",
+  `${U}/2026/04/wooden-pallets-stacked-warehouse.jpeg`,
+  `${U}/2026/04/new-wooden-pallets-stack-yard.jpeg`,
+  `${U}/2026/04/geo-pallet-lumber-yard.jpeg`,
+  `${U}/2026/04/new-wooden-pallet-top-view.jpeg`,
+  `${U}/2026/04/wooden-skid-frame-stringers.jpeg`,
 ].map((src, i) => ({ src, alt: `Wooden pallets at Geo Pallet Ltd. (photo ${i + 1})` }));
 
-const WHY = [
-  { icon: "/wp-content/uploads/2026/03/icons8-pricing-48.png", title: "Value for Money", text: <>Affordable pallets that deliver strength and performance helping businesses reduce costs without sacrificing durability.</> },
+const REPAIR_STEPS = [
+  { title: "Inspection", text: "Identify and assess pallet damage." },
+  { title: "Removal", text: "Remove broken or weakened components." },
+  { title: "Replacement", text: "Install strong materials to restore durability." },
+  { title: "Final check", text: "Confirm correct alignment, safety, and performance." },
+];
+
+const WHY: { icon: LucideIcon; title: string; text: React.ReactNode }[] = [
+  { icon: Wallet, title: "Value for money", text: "Affordable pallets that deliver strength and performance, helping businesses reduce costs without sacrificing durability." },
   {
-    icon: "/wp-content/uploads/2026/03/icons8-example-50-1.png",
-    title: "Tailor-made Strategies",
+    icon: PencilRuler,
+    title: "Tailor-made strategies",
     text: (
       <>
-        <Link href="/custom-pallets-british-columbia/">Custom pallet solutions</Link> aligned with your needs, improving handling efficiency &amp; performance.
+        <Link href="/custom-pallets-british-columbia/">Custom pallet solutions</Link> aligned with your needs, improving handling efficiency and
+        performance.
       </>
     ),
   },
-  { icon: "/wp-content/uploads/2026/03/icons8-goal-oriented-focus-50-1.png", title: "Customer-First Approach", text: <>Your needs come first. We provide dependable service, quick responses, and pallets built for long-term use.</> },
-  { icon: "/wp-content/uploads/2026/03/icons8-good-quality-50-1.png", title: "Quality Assurance", text: <>Every pallet is checked to meet high standards so you receive a reliable wooden pallet supply you can count on.</> },
-  { icon: "/wp-content/uploads/2026/03/icons8-team-goal-48.png", title: "Professional Support", text: <>Expert support to help with orders, logistics, and fast issue resolution exactly what you expect from trusted pallet suppliers.</> },
+  { icon: Handshake, title: "Customer-first approach", text: "Your needs come first. We provide dependable service, quick responses, and pallets built for long-term use." },
+  { icon: Award, title: "Quality assurance", text: "Every pallet is checked to meet high standards, so you receive a reliable wooden pallet supply you can count on." },
+  { icon: Headset, title: "Professional support", text: "Expert support with orders, logistics, and fast issue resolution: exactly what you expect from a trusted pallet supplier." },
 ];
 
 export default function ServicesPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Services", path: "/pallet-supplier-british-columbia/" }];
   return (
     <>
-      <PageHero
-        as="p"
-        title="Our Services"
-        intro={<p>End-to-end wooden pallet solutions: supply, repair, recovery, and delivery</p>}
-      />
-      <AnchorTiles tiles={TILES} label="Services on this page" />
-
-      <section className="section">
-        <div className="container narrow center reveal">
-          <h1 className="h-md">Affordable Pallet Supplier</h1>
-          <p className="lead">
-            As an experienced pallet supplier, we provide affordable wooden pallets that deliver reliable strength for shipping, warehousing,
-            and everyday operations. Our pallet supplier team helps you choose the right pallet style based on your load weight,
-            forklift/pallet jack handling, and storage needs so you get the best value without sacrificing durability.
-          </p>
-        </div>
-      </section>
-
-      <section className="section" id="delivery" aria-labelledby="delivery-title">
-        <div className="container split">
-          <Image
-            src="/wp-content/uploads/2024/05/BC-and-WA-geo-pallet-map.svg"
-            alt="Map of Geo Pallet's delivery area in British Columbia and Washington"
-            width={650}
-            height={1024}
-            className={styles.map}
-          />
-          <div className="reveal">
-            <Eyebrow>Wooden Pallet Supplier</Eyebrow>
-            <div className={styles.iconBox}>
-              <span className={styles.boxIcon}><Icon name="truckFast" /></span>
-              <div>
-                <h2 id="delivery-title" className={styles.h3}>Delivery Solutions</h2>
-                <p>
-                  As a <Link href="/">wooden pallet supplier</Link> serving British Columbia, we provide pallet delivery across the Lower
-                  Mainland and U.S. border areas. Our trucks are ideal for small to medium orders, ensuring timely and efficient service for
-                  your business.
-                </p>
-              </div>
-            </div>
-            <div className={styles.iconBox}>
-              <span className={styles.boxIcon}><Icon name="truck" /></span>
-              <div>
-                <h3 className={styles.h3}>Freight Options for Large Orders</h3>
-                <p>
-                  For larger orders, we can arrange freight pickup from our yard through trusted logistics partners. This gives businesses
-                  seamless shipping support and dependable service from trusted pallet suppliers.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="repair" aria-labelledby="repair-title">
-        <div className="container split">
-          <div className="reveal">
-            <h2 id="repair-title" className={styles.h2}>
-              <Icon name="hammer" className="gold" /> Pallet Repair
-            </h2>
+      <ServiceRail
+        words="Supply · Repair · Heat treatment · Delivery ·"
+        heading={<p className="bigTitle">Our Services</p>}
+        intro={
+          <>
+            <h1 className={styles.h1}>Affordable Pallet Supplier in British Columbia</h1>
             <p>
-              Maintaining wooden pallets properly is essential for any business. If pallets become damaged or worn, fast repairs help extend
-              their lifespan, reduce replacement costs, and keep your operations running smoothly.
+              End-to-end wooden pallet solutions: supply, repair, recovery, and delivery. We help you choose the right pallet for your load,
+              forklift or pallet-jack handling, and storage, so you get the best value without sacrificing durability.
             </p>
-            <h3 className={styles.h3}>Our Pallet Repair Process</h3>
-            <ol className={styles.steps}>
-              <li><Icon name="circleCheck" /> <span><strong>Inspection:</strong> Identify and assess pallet damage</span></li>
-              <li><Icon name="circleCheck" /> <span><strong>Removal:</strong> Remove broken or weakened components</span></li>
-              <li><Icon name="circleCheck" /> <span><strong>Replacement:</strong> Install strong materials to restore durability</span></li>
-              <li><Icon name="circleCheck" /> <span><strong>Final Check:</strong> Confirm correct alignment, safety, and performance</span></li>
+          </>
+        }
+        items={RAIL}
+      />
+
+      {/* Logistics: map + our own delivery and freight */}
+      <section className={styles.block} id="delivery" aria-labelledby="delivery-title">
+        <div className={`container ${styles.split}`}>
+          <div className={styles.mapWrap}>
+            <Image
+              src="/wp-content/uploads/2024/05/BC-and-WA-geo-pallet-map.svg"
+              alt="Map of Geo Pallet's delivery area in British Columbia and Washington"
+              width={650}
+              height={1024}
+              className={styles.map}
+            />
+          </div>
+          <div className="reveal">
+            <Eyebrow>Logistics</Eyebrow>
+            <h2 id="delivery-title" className={styles.h2}>
+              From our yard
+              <br />
+              to your dock.
+            </h2>
+            <ol className={styles.numbered}>
+              <li>
+                <span className={styles.no}>01</span>
+                <div>
+                  <h3 className={styles.itemTitle}>Delivery solutions</h3>
+                  <p>
+                    As a <Link href="/">wooden pallet supplier</Link> serving British Columbia, we provide pallet delivery across the Lower
+                    Mainland and U.S. border areas. Our trucks are ideal for small to medium orders, ensuring timely and efficient service for
+                    your business.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span className={styles.no}>02</span>
+                <div>
+                  <h3 className={styles.itemTitle}>Freight options for large orders</h3>
+                  <p>
+                    For larger orders, we can arrange freight pickup from our yard through trusted logistics partners. This gives businesses
+                    seamless shipping support and dependable service from trusted pallet suppliers.
+                  </p>
+                </div>
+              </li>
             </ol>
           </div>
-          <Image
-            src="/wp-content/uploads/2026/03/Repair-02.jpg.jpeg"
-            alt="Wooden pallet being repaired at Geo Pallet"
-            width={1920}
-            height={2560}
-            sizes="(max-width: 1024px) 100vw, 560px"
-            className={styles.photo}
-          />
         </div>
       </section>
 
-      <section className="section" id="heat" aria-labelledby="heat-title">
-        <div className="container split">
-          <Image
-            src="/wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing-819x1024.jpeg"
-            alt="Heat treated pallets"
-            width={819}
-            height={1024}
-            sizes="(max-width: 1024px) 100vw, 560px"
-            className={styles.photo}
-          />
+      {/* Repair: four numbered steps */}
+      <section className={styles.block} id="repair" aria-labelledby="repair-title">
+        <div className={`container ${styles.split} ${styles.flip}`}>
           <div className="reveal">
-            <h2 id="heat-title" className={styles.h2}>
-              <Icon name="fire" className="gold" /> Heat Treated Pallets (ISPM-15 Compliant)
-            </h2>
+            <Eyebrow>Pallet repair</Eyebrow>
+            <h2 id="repair-title" className={styles.h2}>Back in service, not in the bin.</h2>
+            <p className={styles.sub}>
+              Maintaining wooden pallets properly is essential for any business. Fast repairs extend their lifespan, reduce replacement
+              costs, and keep your operations running smoothly.
+            </p>
+            <h3 className={styles.small}>Our pallet repair process</h3>
+            <ol className={styles.steps}>
+              {REPAIR_STEPS.map((s, i) => (
+                <li key={s.title}>
+                  <span className={styles.no}>0{i + 1}</span>
+                  <strong>{s.title}</strong>
+                  <span>{s.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className={styles.photo}>
+            <Image src={`${U}/2026/03/Repair-02.jpg.jpeg`} alt="Wooden pallet being repaired at Geo Pallet" fill sizes="(max-width: 1024px) 100vw, 560px" />
+          </div>
+        </div>
+      </section>
+
+      {/* Heat treatment: big figure + explanation */}
+      <section className={styles.block} id="heat" aria-labelledby="heat-title">
+        <div className={`container ${styles.split}`}>
+          <div className={styles.photo}>
+            <Image
+              src={`${U}/2026/03/heat-treated-pallets-ht-stamp-printing-819x1024.jpeg`}
+              alt="Heat treated pallets"
+              fill
+              sizes="(max-width: 1024px) 100vw, 560px"
+            />
+            <div className={styles.figure}>
+              <strong>56 °C</strong>
+              <span>core temperature for 30 minutes</span>
+            </div>
+          </div>
+          <div className="reveal">
+            <Eyebrow>Export ready</Eyebrow>
+            <h2 id="heat-title" className={styles.h2}>Heat treated pallets (ISPM-15 compliant)</h2>
             <p>
               Geo Pallet Ltd. provides <strong>ISPM-15 compliant heat-treated pallets</strong> to help businesses ship internationally with
               fewer delays at the border. Heat treatment is required in global trade to reduce the risk of spreading wood pests through
-              packaging materials. <strong>Our ISPM-15 process:</strong> We purchase <strong>pre-heat-treated lumber from certified mills</strong>{" "}
-              and apply the <strong>HT stamp after the pallets are assembled</strong>, ensuring pallets are export-ready.
+              packaging materials.
             </p>
-            <h3 className={styles.h3}>Approved ISPM-15 treatment options include</h3>
-            <ul className={styles.steps}>
-              <li><Icon name="fire" /> <span><strong>Heat Treatment (HT):</strong> minimum 56°C core temperature for 30 minutes</span></li>
-              <li><Icon name="leaf" /> <span><strong>Methyl Bromide (MB) fumigation</strong></span></li>
-            </ul>
             <p>
-              <strong>Note:</strong> ISPM-15 applies to both <strong>softwood (coniferous)</strong> and <strong>hardwood (non-coniferous)</strong>{" "}
-              wood packaging materials.
+              <strong>Our ISPM-15 process:</strong> we purchase <strong>pre-heat-treated lumber from certified mills</strong> and apply the{" "}
+              <strong>HT stamp after the pallets are assembled</strong>, ensuring pallets are export-ready.
+            </p>
+            <h3 className={styles.small}>Approved ISPM-15 treatment options</h3>
+            <ul className={styles.ticks}>
+              <li>
+                <strong>Heat Treatment (HT):</strong> minimum 56 °C core temperature for 30 minutes
+              </li>
+              <li>
+                <strong>Methyl Bromide (MB) fumigation</strong>
+              </li>
+            </ul>
+            <p className={styles.note}>
+              ISPM-15 applies to both <strong>softwood (coniferous)</strong> and <strong>hardwood (non-coniferous)</strong> wood packaging
+              materials.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="section" id="choose" aria-labelledby="choose-title">
-        <div className="container narrow center reveal">
-          <Eyebrow>Why Choose Us</Eyebrow>
-          <h2 id="choose-title" className="h-md">Built on Quality. Backed by Service.</h2>
-          <p>
-            Quality and excellence drive everything we do from planning to final delivery. As industrial pallet suppliers, we don’t just
-            provide pallets—we deliver consistent support, reliable supply, and long-term value for your business.
-          </p>
+      {/* Why choose us: five numbered columns */}
+      <section className={styles.block} id="choose" aria-labelledby="choose-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Why Choose Us</Eyebrow>
+            <h2 id="choose-title" className={styles.h2}>Built on quality. Backed by service.</h2>
+            <p className={styles.sub}>
+              Quality drives everything we do, from planning to final delivery. As industrial pallet suppliers, we don’t just provide
+              pallets: we deliver consistent support, reliable supply, and long-term value for your business.
+            </p>
+          </header>
+          <ul className={styles.why}>
+            {WHY.map((w, i) => (
+              <li key={w.title} className="reveal">
+                <div className={styles.whyHead}>
+                  <LineIcon icon={w.icon} size="sm" />
+                  <span className={styles.no}>0{i + 1}</span>
+                </div>
+                <h3 className={styles.itemTitle}>{w.title}</h3>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className={`container ${styles.why}`}>
-          {WHY.map((w) => (
-            <li key={w.title} className="reveal">
-              <Image src={w.icon} alt="" width={50} height={50} />
-              <h3>{w.title}</h3>
-              <p>{w.text}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
-      <section className="section" id="gallery" aria-labelledby="gallery-title">
-        <div className="container narrow center reveal">
-          <Eyebrow>Pallets Gallery</Eyebrow>
-          <h2 id="gallery-title" className="h-md">Experience wooden pallet at its best.</h2>
-          <p>
-            At <Link href="/about/">Geo Pallet Ltd</Link>, every project is a chance to make an impression. At Geo Pallet we demonstrate our
-            dedication to providing premium, innovative pallet solutions. Moreover , our commitment to quality and excellence is unmatched.
-          </p>
+      <section className={styles.block} id="gallery" aria-labelledby="gallery-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Pallets Gallery</Eyebrow>
+            <h2 id="gallery-title" className={styles.h2}>From our yard.</h2>
+            <p className={styles.sub}>
+              Every project at <Link href="/about/">Geo Pallet Ltd</Link> is a chance to show the quality we put into each pallet.
+            </p>
+          </header>
         </div>
         <CoverFlow images={GALLERY} />
       </section>
 
-      <Testimonials intro="Customers drive our commitment to continuous improvement. On the whole , regular process reviews ensure compliance and consistently meet evolving needs with high-quality solutions." />
+      <Testimonials intro="Customers drive our commitment to continuous improvement. Regular process reviews help us meet changing needs with high-quality solutions." />
 
-      <section className="section">
-        <div className="container center reveal">
-          <h2 className={styles.cta}>Your satisfaction is extremely important to us!</h2>
-          <p className={styles.ctaSub}>
-            Our <Link href="/contact-geo-pallet/">Contact Support</Link> is available 24/7
-          </p>
-          <Link href="/contact-geo-pallet/" className="btn">Talk to us</Link>
+      <section className={styles.cta} aria-labelledby="cta-title">
+        <div className="container">
+          <h2 id="cta-title" className={styles.ctaTitle}>
+            You have the goods.
+            <br />
+            We have the pallets and the truck.
+          </h2>
+          <p className={styles.ctaSub}>Tell us what you need and where it’s going, and we’ll get back to you with a quote.</p>
+          <Link href="/#form" className="btn">Get a Quote</Link>
         </div>
       </section>
 

@@ -134,6 +134,27 @@ excluded from the sitemap.
   were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.
 - Waiting for owner feedback on the forklift photo at the top (2026-11-29).
 
+## Products + Services pages (2026-11-29, waiting for owner feedback)
+
+Owner asked to rebuild them in the style of the reference site https://rüpal.de/en (scrolling story,
+3D pallet, numbered services, product "chapters", comparison table, "good to know"), with **our own
+information only** (no invented specs such as load capacities). About page work is paused.
+- 3D pallet: `components/PalletScene.tsx` (three.js 0.180, a real 48″ × 40″ stringer pallet built in
+  code with wood-grain textures; redraws only when scroll changes) inside `components/PalletStory.tsx`
+  (pinned, ~3 screens tall: top view + big title → turns to 3/4 view with 48″/40″ labels → cartons land,
+  "Sizes we build 1′ × 2′ → 8′ × 30′"). three.js loads only on pages that use it.
+- Products (`app/custom-pallets-british-columbia/`): PalletStory (H1 inside) → "Choose your pallet"
+  (`components/ProductTabs.tsx`, numbered list + panel; all product text in the page; `#Crates`,
+  `#custom`, `#recycle` links open that product) → comparison table → Good to know (ISPM-15, recycled
+  grades, sizes) → CTA "You have the load. We have the pallet." + Get a Quote.
+- Services (`app/pallet-supplier-british-columbia/`): `components/ServiceRail.tsx` (pinned; 7 numbered
+  photo cards slide sideways while scrolling on computers, swipe row on phones) → Logistics (#delivery,
+  map) → Repair (#repair, 4 steps) → Heat treatment (#heat, "56 °C" figure) → Why choose us (5 columns,
+  line icons) → gallery → testimonials → CTA. Internal links in client components must use next/link
+  (plain <a> misses the /Geo-Pallet base path → SEO check fails).
+- The recycled Grade A/B images have big printed text: don't use them in cards.
+- `components/AnchorTiles` (old photo tiles) was removed — no page uses it now.
+
 ## Forms
 
 - `components/SchemaForm.tsx` renders forms from JSON in `content/forms/*.json` (show/hide rules,

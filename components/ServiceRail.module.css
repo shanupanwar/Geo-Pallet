@@ -1,0 +1,168 @@
+.rail {
+  position: relative;
+}
+
+.stage,
+.stagePinned {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(48px, 6vw, 80px) clamp(40px, 5vw, 64px);
+  background: radial-gradient(55% 60% at 70% 60%, rgba(210, 181, 130, 0.1), transparent 70%);
+}
+
+/* On computers the whole stage stays on screen while the cards slide */
+.stagePinned {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(var(--header-h) + 10px);
+}
+
+/* Big line of words behind everything, moving sideways */
+.words {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  margin: 0;
+  white-space: nowrap;
+  font-size: clamp(80px, 15vw, 240px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.05);
+  text-transform: uppercase;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: end;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.head :global(.bigTitle) {
+  margin: 0;
+  font-size: clamp(48px, 6.8vw, 108px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #f3ece0;
+}
+
+.intro {
+  color: var(--muted);
+}
+
+.intro p {
+  margin: 0 0 10px;
+}
+
+.intro :global(.eyebrow) {
+  margin-bottom: 12px;
+}
+
+.track {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--gutter);
+  display: flex;
+  gap: 18px;
+  will-change: transform;
+}
+
+.track li {
+  flex: 0 0 clamp(260px, 26vw, 360px);
+}
+
+.card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  max-height: 42vh;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.card img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.88) 100%);
+}
+
+.no {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gold-light);
+}
+
+.text {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1;
+  display: grid;
+  gap: 6px;
+}
+
+.text strong {
+  font-size: 20px;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.text span {
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 1024px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .track {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+  }
+
+  .track li {
+    flex-basis: 72vw;
+    scroll-snap-align: start;
+  }
+
+  .card {
+    max-height: none;
+  }
+}
