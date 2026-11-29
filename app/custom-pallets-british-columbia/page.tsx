@@ -374,43 +374,17 @@ const GLANCE: { group: string; rows: GlanceRow[] }[] = [
 ];
 const GLANCE_COLS = ["Common size", "Forklift entry", "Best for", "Heat treated (ISPM 15)"];
 
-/** "Good to know": what managers ask before ordering, answered in full on the page (no links out). */
-const FAQ: { q: string; a: string[] }[] = [
-  {
-    q: "Do my pallets need the ISPM 15 mark?",
-    a: [
-      "Shipping overseas: yes. Wood packaging must be heat-treated and carry the ISPM 15 mark.",
-      "Canada to the continental U.S.: it can be exempt, but only when the pallet was made in Canada or the U.S. from Canadian or U.S. wood, and your shipping documents show it. CFIA may inspect.",
-      "Not sure? Order heat-treated. We build from pre-heat-treated lumber from certified mills (core heated to at least 56 °C for 30 minutes) and apply the ISPM 15 mark after assembly.",
-    ],
-  },
-  {
-    q: "New or recycled: which should I choose?",
-    a: [
-      "New: built to your size and specification.",
-      "Grade A recycled: restored to near-new, with clean boards and few marks. Suits food, pharmaceuticals and retail.",
-      "Grade B recycled: repaired for strength, with more visible wear. The lowest-cost choice for warehouse, logistics and manufacturing.",
-      "Every recycled pallet is inspected and repaired before reuse, is often available faster, and can be heat-treated for export.",
-    ],
-  },
-  {
-    q: "What sizes can you build?",
-    a: [
-      "Common pallet sizes: 48 × 40 in, 42 × 42 in and 36 × 36 in.",
-      "Custom pallets from 1 × 2 ft up to 8 × 30 ft.",
-      "Skids are sized to your equipment; crates are built to your product's length, width and height.",
-    ],
-  },
-  {
-    q: "What do you need for a quote?",
-    a: [
-      "Product type and size (for crates, your product's length, width and height).",
-      "Quantity, and how often you need them.",
-      "What goes on it, and whether you use forklifts or pallet jacks.",
-      "Whether you need heat treatment (ISPM 15).",
-      "Delivery location: we deliver across the Lower Mainland and to U.S. border areas in Washington.",
-    ],
-  },
+/** "Our wood": the wood types and lumber quality we build with (owner's answers, 2026-11-30). */
+const WOODS = [
+  { name: "SPF (spruce-pine-fir)", text: "Light and strong. The most common pallet lumber in Canada, used for most everyday pallets." },
+  { name: "Hem-Fir (hemlock-fir)", text: "BC coastal lumber, a little heavier and stiffer. Good for pallets that carry more weight." },
+  { name: "Douglas fir", text: "One of the strongest BC softwoods. Used for heavy-duty pallets, skids and cribbing." },
+  { name: "Hardwood", text: "Very dense and hard-wearing. Chosen for the heaviest loads and for cribbing." },
+];
+const LUMBER = [
+  { name: "Mill Run", text: "Ungraded boards straight from the mill. They may show knots and bark edges, and keep the price down for everyday use." },
+  { name: "Standard lumber", text: "Graded boards with an even size and fewer defects, for a cleaner look and more consistent strength." },
+  { name: "Heat-treated", text: "For export we build from pre-heat-treated lumber from certified mills and apply the ISPM 15 mark after assembly." },
 ];
 
 export default function ProductsPage() {
@@ -429,6 +403,36 @@ export default function ProductsPage() {
           </header>
         </div>
         <ProductCarousel items={CAROUSEL} />
+      </section>
+
+      <section className={`section ${styles.block}`} aria-labelledby="wood-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Our wood</Eyebrow>
+            <h2 id="wood-title" className={styles.h2}>The wood we build with</h2>
+            <p className={styles.sub}>
+              We match the wood and lumber quality to your load, how it is handled and your budget, for pallets, crates and cribbing.
+            </p>
+          </header>
+          <h3 className={styles.woodLabel}>Wood types</h3>
+          <ul className={`${styles.wood} ${styles.wood4}`}>
+            {WOODS.map((w) => (
+              <li key={w.name} className="reveal">
+                <h4>{w.name}</h4>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </ul>
+          <h3 className={styles.woodLabel}>Lumber quality</h3>
+          <ul className={`${styles.wood} ${styles.wood3}`}>
+            {LUMBER.map((w) => (
+              <li key={w.name} className="reveal">
+                <h4>{w.name}</h4>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className={`section ${styles.block}`} aria-labelledby="compare-title">
@@ -470,32 +474,6 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className={`section ${styles.block}`} aria-labelledby="know-title">
-        <div className="container">
-          <header className={`${styles.header} reveal`}>
-            <Eyebrow>Good to know</Eyebrow>
-            <h2 id="know-title" className={styles.h2}>Before you order</h2>
-          </header>
-          <dl className={styles.faq}>
-            {FAQ.map((f, i) => (
-              <div key={f.q} className={`${styles.faqRow} reveal`}>
-                <dt>
-                  <span className={styles.no}>0{i + 1}</span>
-                  {f.q}
-                </dt>
-                <dd>
-                  <ul>
-                    {f.a.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
       <section className={styles.cta} aria-labelledby="cta-title">
         <div className="container">
           <h2 id="cta-title" className={styles.ctaTitle}>
@@ -511,11 +489,6 @@ export default function ProductsPage() {
       <JsonLd
         data={[
           breadcrumbLd(crumbs),
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.join(" ") } })),
-          },
           {
             "@context": "https://schema.org",
             "@type": "OfferCatalog",
