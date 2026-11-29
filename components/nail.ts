@@ -10,4 +10,4 @@ export function nailGeometry() {
 }
 
 /** Bright steel for nails. */
-export const steelMaterial = () => new THREE.MeshStandardMaterial({ color: 0xdfe2e6, metalness: 0.35, roughness: 0.38 });
+export const steelMaterial = () => new THREE.MeshStandardMaterial({ color: 0xe9ecef, metalness: 0.3, roughness: 0.32 });
