@@ -33,6 +33,10 @@ export type Post = {
   faq: { q: string; a: string }[];
   /** Short bullet list shown near the top. */
   takeaways: string[];
+  /** "Before you order" checklist shown after the article. */
+  checklist: string[];
+  /** Who the article is for, e.g. "Procurement managers". */
+  audience?: string;
   /** YouTube video id from our channel, shown after the article. */
   video?: string;
   videoTitle?: string;
@@ -130,6 +134,8 @@ export function getAllPosts(): Post[] {
         excerpt: plain.split(" ").slice(0, 10).join(" ") + " ...",
         faq: ((data.faq as { q: string; a: string }[]) || []).map((f) => ({ q: String(f.q), a: String(f.a) })),
         takeaways: ((data.takeaways as string[]) || []).map(String),
+        checklist: ((data.checklist as string[]) || []).map(String),
+        audience: data.audience ? String(data.audience) : undefined,
         video: data.video ? String(data.video) : undefined,
         videoTitle: data.videoTitle ? String(data.videoTitle) : undefined,
         toc,

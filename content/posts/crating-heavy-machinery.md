@@ -1,29 +1,62 @@
 ---
 title: A Crate Can Survive the Trip While the Machine Inside Shifts
 seoTitle: Crating Heavy Machinery and High-Value Equipment
-description: Why a crate that arrives intact can still hide machine damage, and what to plan before crating heavy or high-value equipment for shipping and unpacking.
+description: >-
+  Why a crate that arrives intact can still hide machine damage, and what to
+  plan before crating heavy or high-value equipment for shipping and unpacking.
 date: '2026-11-30T04:00:00'
 categorySlug: heavy-machinery-crating
 image: /wp-content/uploads/2026/11/geo-pallet-forklift-lumber-yard.jpeg
 imageAlt: Forklift moving pallet lumber in the Geo Pallet yard
 takeaways:
   - An undamaged crate does not prove the machine inside was protected.
-  - Most hidden damage comes from movement inside the crate, not from the crate breaking.
-  - Plan how the machine is fixed to the base, how the crate is lifted, and how it will be opened.
-  - Repeat crates should use one approved design instead of being re-engineered every time.
+  - >-
+    Most hidden damage comes from movement inside the crate, not from the crate
+    breaking.
+  - >-
+    Plan how the machine is fixed to the base, how the crate is lifted, and how
+    it will be opened.
+  - >-
+    Repeat crates should use one approved design instead of being re-engineered
+    every time.
 video: IPknzpBy6_A
 videoTitle: Unpacking the crate and why these boxes matter
 faq:
   - q: Why was our machine damaged when the crate looked fine?
-    a: The machine probably moved inside the crate. If it is not firmly fixed to the base, braking, turning and vibration can shift it against the walls or loosen parts. The crate survives; the machine does not.
+    a: >-
+      The machine probably moved inside the crate. If it is not firmly fixed to
+      the base, braking, turning and vibration can shift it against the walls or
+      loosen parts. The crate survives; the machine does not.
   - q: What information does a supplier need to crate a machine?
-    a: Machine size and weight, where it can be supported, its centre of gravity if known, fixing or bolt-down points, how the crate will be lifted, how it travels (truck, container, overseas), and any parts that must not take load.
+    a: >-
+      Machine size and weight, where it can be supported, its centre of gravity
+      if known, fixing or bolt-down points, how the crate will be lifted, how it
+      travels (truck, container, overseas), and any parts that must not take
+      load.
   - q: Do wooden crates for export need to be heat-treated?
-    a: Solid wood parts of crates shipped overseas generally need to be heat-treated and carry the ISPM 15 mark. Plywood and other processed wood are usually exempt, but solid-wood skids, blocking and dunnage inside a plywood crate are not.
+    a: >-
+      Solid wood parts of crates shipped overseas generally need to be
+      heat-treated and carry the ISPM 15 mark. Plywood and other processed wood
+      are usually exempt, but solid-wood skids, blocking and dunnage inside a
+      plywood crate are not.
   - q: How can we make crates faster to open at the destination?
-    a: Use panels that come off in a set order, screws or bolts instead of many nails where practical, and clear marking on the crate showing which side to open first and where to lift.
+    a: >-
+      Use panels that come off in a set order, screws or bolts instead of many
+      nails where practical, and clear marking on the crate showing which side
+      to open first and where to lift.
   - q: Should we reuse the same crate design for repeat shipments?
-    a: Yes. One approved drawing for each machine model saves design time, gives the same protection every time and makes pricing predictable.
+    a: >-
+      Yes. One approved drawing for each machine model saves design time, gives
+      the same protection every time and makes pricing predictable.
+audience: 'Shipping, engineering and project managers'
+updated: '2026-11-30T10:00:00'
+checklist:
+  - 'Machine size, weight and centre of gravity.'
+  - Support and bolt-down points on the machine.
+  - 'How the crate will be lifted, and where.'
+  - 'Route: local, long haul, container or overseas.'
+  - Heat-treated solid wood with the ISPM 15 mark for export.
+  - How the crate should be opened at the destination.
 ---
 
 A crate arrives at the customer's site without a mark on it. The machine inside does not work. The carrier blames the packaging, the packaging supplier blames the carrier, and the customer just wants a working machine.
@@ -84,4 +117,4 @@ For overseas shipments, solid wood parts of a crate generally need to be heat-tr
 
 If you ship the same machine models again and again, keep one approved crate drawing for each. It gives you the same protection every time, faster quotes and predictable cost. Only change the design when the machine or the route changes.
 
-At Geo Pallet, we build wooden crates, skids and custom pallets in Surrey and Langley, including heat-treated wood with the ISPM 15 mark for export. Send us your machine's size, weight, support points and how it will travel, and we will quote a crate built around it.
+At Geo Pallet, we build [wooden crates](/wooden-crates-boxes/), [skids](/wooden-skids/) and custom pallets in Surrey and Langley, including heat-treated wood with the ISPM 15 mark for export. Send us your machine's size, weight, support points and how it will travel, and we will quote a crate built around it.

@@ -277,19 +277,26 @@ information only** (no invented specs such as load capacities). About page work 
   pay on account for regular business customers (yes), custom size/load/racking, used grades, ISPM 15, old pallet
   pickup + buy-back, what we need for a quote. Dropped: new/used/custom, wood, export documents, "freight".
 
-## Blog (rebuilt 2026-11-30)
+## Blog (rebuilt 2026-11-30, redesigned again same day)
 
-- Owner's picks: **article layout B** (one centred column, no form), **7 categories** (`lib/blog-categories.ts`:
-  Wooden Pallets & Solutions, Pallet Operations & Management, Procurement & Cost, Logistics & Transportation,
-  Export & Compliance, Technology & Automation, Heavy Machinery & Crating; old `corporate-strategy-safety` forwards
-  to export-compliance), **product posts kept** under Wooden Pallets, first batch of **6 new manager articles**.
-- Post front matter: `categorySlug`, `image`, `imageAlt`, `takeaways` (list), `faq` (q/a list → FAQ section +
-  FAQPage JSON-LD), `video` + `videoTitle` (YouTube id from @GeoPallet, shown after the article). `##` = H2 sections
-  → "In this article" list. Every post has its own FAQ (manager posts 1–5 from owner's "Blog 1-5 Faqs.docx").
-- Pages: `components/BlogIndex.tsx` (blog home + category pages: H1, intro, underline category tabs, featured latest
-  article, 3-column grid, follow-us social icons), `components/PostCard.tsx`, `app/[slug]/page.tsx` (category,
-  H1, description, meta, photo 16:9, contents, key takeaways, article, video, FAQ, one call/quote line, follow
-  icons, related articles). No quote form on articles (owner).
+- Owner rejected the first redesign as "not professional, not organised, too boring". Current design:
+  **blog home = calm list (owner's pick B)**: one row per article (category · date · read time, title, description,
+  "Read article →", photo on the right, thin lines between), underline category tabs, follow icons
+  (`components/BlogIndex.tsx`). **Article page** (`app/[slug]/page.tsx`): gold reading progress bar, header with
+  category, big H1, description and a facts row (Written for / Published / Reading time / By), wide 21:9 photo,
+  then article + sticky right "In this article" rail that highlights the current section (`components/ArticleRail.tsx`;
+  on phones a fold-out list), numbered H2 sections (01, 02…), key takeaways panel, tables, pull quotes, Checklist card
+  with gold checks, video, FAQ cards, author box (logo + call/quote line + social icons), related articles. No form.
+- **7 categories** (`lib/blog-categories.ts`): Wooden Pallets & Solutions, Pallet Operations & Management,
+  Procurement & Cost, Logistics & Transportation, Export & Compliance, Technology & Automation, Heavy Machinery &
+  Crating; old `corporate-strategy-safety` forwards to export-compliance.
+- Post front matter: `categorySlug`, `image`, `imageAlt`, `audience`, `takeaways`, `checklist`, `faq` (→ FAQPage
+  JSON-LD), `video` + `videoTitle`. `##` = numbered H2 sections.
+- **All 21 blog articles rewritten (2026-11-30)** in a clear, practical style (owner's pick), product posts as buyer
+  guides (when to choose / when not / comparison table / checklist). Body text 300–950 words; owner asked for
+  900–1,200 — product guides are shorter, offer to expand. Manager FAQs 1–5 from owner's "Blog 1-5 Faqs.docx".
+- Product poster images (2026/05/*.jpeg) have big printed text; blog uses text-free crops `*-photo.jpeg`
+  (made with sips). Grade A uses `2026/03/Repair.jpg-e1775853615414.jpeg`. Real photos would be better.
 - Topic source: owner's `~/Desktop/Geo Pallet Data/Website/Blogs/knowledgable topics For blogs .docx` (153 manager
   pain points in tiers; validated against trade sources: Swisslog AS/RS, MMH/NWPCA core shortage, TCO articles) and
   "Blog category and topic.docx". Written so far from it: AS/RS tolerances, pallet RFQ, recycled grades, repeated

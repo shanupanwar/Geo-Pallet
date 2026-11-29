@@ -2,12 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Blocks";
 import Icon from "@/components/Icon";
-import PostCard from "@/components/PostCard";
 import { formatDate, getCategories, type Post } from "@/lib/posts";
 import { BUSINESS } from "@/lib/site";
 import styles from "./BlogIndex.module.css";
 
-/** Blog home and category pages: heading, category tabs, one featured article, then the rest in a grid. */
+/** Blog home and category pages (owner's pick B, calm list): heading, category tabs, then one row per article. */
 export default function BlogIndex({
   title,
   intro,
@@ -21,11 +20,10 @@ export default function BlogIndex({
   current?: string;
   crumbs: { name: string; path: string }[];
 }) {
-  const [first, ...rest] = posts;
   return (
     <>
       <section className={styles.head}>
-        <div className="container">
+        <div className={`container ${styles.wrap}`}>
           <Breadcrumbs items={crumbs} />
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.intro}>{intro}</p>
@@ -43,36 +41,34 @@ export default function BlogIndex({
       </section>
 
       <section className={styles.list} aria-label="Articles">
-        <div className="container">
-          {first ? (
-            <article className={styles.featured}>
-              <Link href={`/${first.slug}/`} className={styles.featuredMedia} tabIndex={-1} aria-hidden="true">
-                <Image src={first.image} alt="" width={1200} height={675} sizes="(max-width: 900px) 100vw, 640px" priority className={first.hasImage ? undefined : styles.noImage} />
-              </Link>
-              <div>
-                <p className={styles.kicker}>
-                  <span>Latest</span> {first.category}
-                </p>
-                <h2 className={styles.featuredTitle}>
-                  <Link href={`/${first.slug}/`}>{first.title}</Link>
-                </h2>
-                <p className={styles.desc}>{first.description}</p>
-                <p className={styles.meta}>
-                  <time dateTime={first.date}>{formatDate(first.date)}</time> · {first.readingMinutes} min read
-                </p>
-                <Link href={`/${first.slug}/`} className={styles.read}>
-                  Read article →
-                </Link>
-              </div>
-            </article>
-          ) : null}
-          {rest.length ? (
-            <div className={styles.grid}>
-              {rest.map((p) => (
-                <PostCard key={p.slug} post={p} />
-              ))}
-            </div>
-          ) : null}
+        <div className={`container ${styles.wrap}`}>
+          <ol className={styles.rows}>
+            {posts.map((p) => (
+              <li key={p.slug}>
+                <article className={styles.row}>
+                  <div className={styles.rowText}>
+                    <p className={styles.rowMeta}>
+                      <Link href={`/category/${p.categorySlug}/`} className={styles.rowCat}>
+                        {p.category}
+                      </Link>
+                      <time dateTime={p.date}>{formatDate(p.date)}</time>
+                      <span>{p.readingMinutes} min read</span>
+                    </p>
+                    <h2 className={styles.rowTitle}>
+                      <Link href={`/${p.slug}/`}>{p.title}</Link>
+                    </h2>
+                    <p className={styles.rowDesc}>{p.description}</p>
+                    <Link href={`/${p.slug}/`} className={styles.read} aria-hidden="true" tabIndex={-1}>
+                      Read article →
+                    </Link>
+                  </div>
+                  <Link href={`/${p.slug}/`} className={styles.rowMedia} tabIndex={-1} aria-hidden="true">
+                    <Image src={p.image} alt="" width={480} height={300} sizes="(max-width: 640px) 90vw, 300px" className={p.hasImage ? undefined : styles.noImage} />
+                  </Link>
+                </article>
+              </li>
+            ))}
+          </ol>
           <div className={styles.follow}>
             <span>Follow Geo Pallet for new articles and videos</span>
             <ul>

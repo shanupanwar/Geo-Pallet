@@ -5,6 +5,8 @@ import { Breadcrumbs } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
 import PostCard from "@/components/PostCard";
 import Icon from "@/components/Icon";
+import { Check } from "lucide-react";
+import { ArticleContents, ReadingProgress } from "@/components/ArticleRail";
 import LiteYouTube from "@/components/LiteYouTube";
 import VideoFacade from "@/components/VideoFacade";
 import { formatDate, getAllPosts, getBlogPosts, getCategories, getPost } from "@/lib/posts";
@@ -68,12 +70,17 @@ export default async function PostPage({ params }: PageProps<"/[slug]">) {
     ...(inBlog ? [{ name: post.category, path: `/category/${post.categorySlug}/` }] : []),
     { name: post.title, path: `/${post.slug}/` },
   ];
-  const contents = [...post.toc, ...(post.faq.length ? [{ id: "faq", text: "Frequently asked questions" }] : [])];
+  const contents = [
+    ...post.toc,
+    ...(post.checklist.length ? [{ id: "checklist", text: "Checklist" }] : []),
+    ...(post.faq.length ? [{ id: "faq", text: "Frequently asked questions" }] : []),
+  ];
 
   return (
     <>
+      <ReadingProgress />
       <article className={styles.page}>
-        <header className={`container ${styles.head}`}>
+        <header className={`container ${styles.wrap} ${styles.head}`}>
           <Breadcrumbs items={crumbs} />
           {inBlog ? (
             <Link href={`/category/${post.categorySlug}/`} className={styles.cat}>
@@ -82,90 +89,126 @@ export default async function PostPage({ params }: PageProps<"/[slug]">) {
           ) : null}
           <h1 className={styles.title}>{post.title}</h1>
           <p className={styles.lead}>{post.description}</p>
-          <p className={styles.meta}>
-            <span>By {BUSINESS.name}</span>
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {post.updated.slice(0, 10) !== post.date.slice(0, 10) ? (
-              <span>
-                Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
-              </span>
+          <dl className={styles.facts}>
+            {post.audience ? (
+              <div>
+                <dt>Written for</dt>
+                <dd>{post.audience}</dd>
+              </div>
             ) : null}
-            <span>{post.readingMinutes} min read</span>
-          </p>
+            <div>
+              <dt>Published</dt>
+              <dd>
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+              </dd>
+            </div>
+            <div>
+              <dt>Reading time</dt>
+              <dd>{post.readingMinutes} min</dd>
+            </div>
+            <div>
+              <dt>By</dt>
+              <dd>Geo Pallet team</dd>
+            </div>
+          </dl>
         </header>
 
-        <div className={`container ${styles.body}`}>
-          {post.hasImage ? (
-            <Image src={post.image} alt={post.imageAlt} width={1200} height={675} priority sizes="(max-width: 860px) 100vw, 820px" className={styles.featured} />
-          ) : null}
+        {post.hasImage ? (
+          <div className={`container ${styles.wrap}`}>
+            <Image src={post.image} alt={post.imageAlt} width={1400} height={600} priority sizes="(max-width: 1140px) 100vw, 1100px" className={styles.featured} />
+          </div>
+        ) : null}
+
+        <div className={`container ${styles.wrap} ${styles.layout}`}>
+          <div className={styles.main} id="article-body">
+            {contents.length > 2 ? (
+              <details className={styles.tocMobile}>
+                <summary>In this article</summary>
+                <ArticleContents items={contents} />
+              </details>
+            ) : null}
+
+            {post.takeaways.length ? (
+              <aside className={styles.takeaways} aria-labelledby="takeaways-title">
+                <h2 id="takeaways-title" className={styles.kicker}>Key takeaways</h2>
+                <ol>
+                  {post.takeaways.map((t, i) => (
+                    <li key={t}>
+                      <span>{String(i + 1).padStart(2, "0")}</span>
+                      {t}
+                    </li>
+                  ))}
+                </ol>
+              </aside>
+            ) : null}
+
+            <div className={`prose ${styles.prose}`} dangerouslySetInnerHTML={{ __html: post.html }} />
+            <VideoFacade />
+
+            {post.checklist.length ? (
+              <section className={styles.checklist} id="checklist" aria-labelledby="checklist-title">
+                <h2 id="checklist-title" className={styles.sectionTitle}>Checklist</h2>
+                <ul>
+                  {post.checklist.map((c) => (
+                    <li key={c}>
+                      <Check strokeWidth={2.2} aria-hidden="true" />
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
+            {post.video ? (
+              <section className={styles.video} aria-labelledby="video-title">
+                <h2 id="video-title" className={styles.sectionTitle}>
+                  Watch: {post.videoTitle || "from our YouTube channel"}
+                </h2>
+                <LiteYouTube id={post.video} title={post.videoTitle || post.title} />
+              </section>
+            ) : null}
+
+            {post.faq.length ? (
+              <section className={styles.faq} id="faq" aria-labelledby="faq-heading">
+                <h2 id="faq-heading" className={styles.sectionTitle}>Frequently asked questions</h2>
+                {post.faq.map((f) => (
+                  <details key={f.q}>
+                    <summary>
+                      <h3>{f.q}</h3>
+                    </summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </section>
+            ) : null}
+
+            <aside className={styles.author} aria-label="About Geo Pallet">
+              <Image src={BUSINESS.logo} alt="Geo Pallet Ltd." width={120} height={60} className={styles.authorLogo} />
+              <div>
+                <p className={styles.authorName}>Written by the Geo Pallet team</p>
+                <p>
+                  We build new, recycled and custom pallets, skids and crates in Surrey and Langley, BC. Questions about your own pallets? Call{" "}
+                  <a href={`tel:${BUSINESS.phones[0].tel}`}>{BUSINESS.phones[0].label}</a> or <Link href="/#form">get a quote</Link>.
+                </p>
+                <ul className={styles.social} aria-label="Follow Geo Pallet">
+                  {BUSINESS.social.map((s) => (
+                    <li key={s.name}>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
+                        <Icon name={s.icon} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
+          </div>
 
           {contents.length > 2 ? (
-            <nav className={styles.toc} aria-labelledby="toc-title">
-              <h2 id="toc-title" className={styles.boxTitle}>In this article</h2>
-              <ol>
-                {contents.map((t) => (
-                  <li key={t.id}>
-                    <a href={`#${t.id}`}>{t.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          ) : null}
-
-          {post.takeaways.length ? (
-            <aside className={styles.takeaways} aria-labelledby="takeaways-title">
-              <h2 id="takeaways-title" className={styles.boxTitle}>Key takeaways</h2>
-              <ul>
-                {post.takeaways.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
+            <aside className={styles.rail} aria-label="In this article">
+              <p className={styles.kicker}>In this article</p>
+              <ArticleContents items={contents} />
             </aside>
           ) : null}
-
-          <div className={`prose ${styles.prose}`} dangerouslySetInnerHTML={{ __html: post.html }} />
-          <VideoFacade />
-
-          {post.video ? (
-            <section className={styles.video} aria-labelledby="video-title">
-              <h2 id="video-title" className={styles.sectionTitle}>Watch: {post.videoTitle || "from our YouTube channel"}</h2>
-              <LiteYouTube id={post.video} title={post.videoTitle || post.title} />
-            </section>
-          ) : null}
-
-          {post.faq.length ? (
-            <section className={styles.faq} id="faq" aria-labelledby="faq-heading">
-              <h2 id="faq-heading" className={styles.sectionTitle}>Frequently asked questions</h2>
-              {post.faq.map((f) => (
-                <details key={f.q}>
-                  <summary>
-                    <h3>{f.q}</h3>
-                  </summary>
-                  <p>{f.a}</p>
-                </details>
-              ))}
-            </section>
-          ) : null}
-
-          <aside className={styles.help} aria-label="Talk to Geo Pallet">
-            <p>
-              Questions about your own pallets? Call <a href={`tel:${BUSINESS.phones[0].tel}`}>{BUSINESS.phones[0].label}</a> or{" "}
-              <Link href="/#form">get a quote</Link>.
-            </p>
-          </aside>
-
-          <div className={styles.follow}>
-            <span>Follow Geo Pallet</span>
-            <ul>
-              {BUSINESS.social.map((s) => (
-                <li key={s.name}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
-                    <Icon name={s.icon} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </article>
 

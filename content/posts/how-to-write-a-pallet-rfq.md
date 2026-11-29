@@ -1,29 +1,64 @@
 ---
-title: If Your RFQ Is Unclear, Every Pallet Supplier Is Pricing a Different Pallet
+title: 'If Your RFQ Is Unclear, Every Pallet Supplier Is Pricing a Different Pallet'
 seoTitle: How to Write a Pallet RFQ That Gets Comparable Quotes
-description: A practical guide for procurement managers on what to put in a pallet RFQ, so every supplier quotes the same pallet and the lowest price is a fair comparison.
+description: >-
+  A practical guide for procurement managers on what to put in a pallet RFQ, so
+  every supplier quotes the same pallet and the lowest price is a fair
+  comparison.
 date: '2026-11-30T08:00:00'
 categorySlug: procurement-cost
 image: /wp-content/uploads/2026/04/geo-pallet-team-measuring-lumber.jpeg
 imageAlt: Geo Pallet team measuring lumber boards before building pallets
 takeaways:
-  - A short RFQ such as "48 × 40 pallet, 4-way" lets each supplier quote a different build.
-  - Include the load, how pallets are handled, how they are stored and how often you order.
+  - >-
+    A short RFQ such as "48 × 40 pallet, 4-way" lets each supplier quote a
+    different build.
+  - >-
+    Include the load, how pallets are handled, how they are stored and how often
+    you order.
   - Attach a drawing or a sample whenever the pallet matters to your operation.
-  - Compare quotes on the same specification, delivery terms and quality checks, not price alone.
+  - >-
+    Compare quotes on the same specification, delivery terms and quality checks,
+    not price alone.
 video: UCZpayr3SNk
 videoTitle: Custom pallets built to your size
 faq:
   - q: What is the minimum information a pallet RFQ should include?
-    a: Pallet size, type (2-way, 4-way, block, skid), new or recycled, load weight and how it sits on the pallet, how the pallet is handled and stored, quantity and how often you order, delivery location, and whether you need heat-treated (ISPM 15) pallets.
+    a: >-
+      Pallet size, type (2-way, 4-way, block, skid), new or recycled, load
+      weight and how it sits on the pallet, how the pallet is handled and
+      stored, quantity and how often you order, delivery location, and whether
+      you need heat-treated (ISPM 15) pallets.
   - q: Why are pallet quotes so different for the same size?
-    a: Usually because each supplier assumed a different build. Board thickness, number of boards, lumber grade, nail type and stringer design all change the price. A clear specification removes most of that difference.
+    a: >-
+      Usually because each supplier assumed a different build. Board thickness,
+      number of boards, lumber grade, nail type and stringer design all change
+      the price. A clear specification removes most of that difference.
   - q: Should we send a drawing with a pallet RFQ?
-    a: Yes, whenever the pallet goes into racking, automation, export or carries a heavy or uneven load. A simple drawing with dimensions, board sizes and spacing makes every quote comparable.
+    a: >-
+      Yes, whenever the pallet goes into racking, automation, export or carries
+      a heavy or uneven load. A simple drawing with dimensions, board sizes and
+      spacing makes every quote comparable.
   - q: How can we avoid paying setup costs on small custom pallet orders?
-    a: Keep the same approved drawing for repeat orders, order a predictable quantity on a schedule, and avoid small changes between orders. A supplier can then plan the run instead of starting from zero each time.
+    a: >-
+      Keep the same approved drawing for repeat orders, order a predictable
+      quantity on a schedule, and avoid small changes between orders. A supplier
+      can then plan the run instead of starting from zero each time.
   - q: Is the lowest pallet quote always the best choice?
-    a: Not always. Compare the delivered cost, the rejection rate at your dock, delivery reliability and how the pallet performs in use. A slightly higher price can cost less overall if fewer pallets are rejected or broken.
+    a: >-
+      Not always. Compare the delivered cost, the rejection rate at your dock,
+      delivery reliability and how the pallet performs in use. A slightly higher
+      price can cost less overall if fewer pallets are rejected or broken.
+audience: Procurement and purchasing managers
+updated: '2026-11-30T10:00:00'
+checklist:
+  - 'Size, type, and new or recycled (with grade).'
+  - Load weight and how it sits on the pallet.
+  - 'Handling: forklift, pallet jack, and from which sides.'
+  - 'Storage: floor, racking type or automated system.'
+  - 'Shipping: local, cross-border or overseas (ISPM 15).'
+  - 'Quantity, how often, and delivery location.'
+  - 'A drawing, sample or photo of a pallet that works.'
 ---
 
 Three suppliers quote the same pallet. One is noticeably cheaper. It looks like an easy decision.
@@ -99,6 +134,6 @@ You can lower that cost by:
 
 ## Compare cost per successful shipment, not price per pallet
 
-The quote is only the start. The real cost includes pallets rejected at the dock, pallets broken in use, late deliveries and the time your team spends sorting problems. A clear RFQ makes the price comparison fair. Tracking rejects and breakage afterwards tells you whether the choice was right.
+The quote is only the start. As we explain in [why the cheapest pallet quote can cost the most](/true-pallet-cost/), the real cost includes pallets rejected at the dock, pallets broken in use, late deliveries and the time your team spends sorting problems. A clear RFQ makes the price comparison fair. Tracking rejects and breakage afterwards tells you whether the choice was right.
 
 At Geo Pallet, we quote new, recycled and custom pallets from our yards in Surrey and Langley, and we build any size from 1 × 2 ft up to 8 × 30 ft. If you send us your current pallet, a photo or a drawing along with the details above, we will quote exactly that pallet, and tell you if we see a better option.

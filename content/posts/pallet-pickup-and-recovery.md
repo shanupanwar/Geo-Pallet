@@ -1,34 +1,67 @@
 ---
 title: When Does Pallet Pickup and Recovery Actually Pay Off?
 seoTitle: 'Pallet Pickup and Recovery: When It Pays for Your Business'
-description: How logistics and warehouse managers can tell when pallet pickup, buy-back and recovery save money, and how to choose the right pickup schedule for your dock.
+description: >-
+  How logistics and warehouse managers can tell when pallet pickup, buy-back and
+  recovery save money, and how to choose the right pickup schedule for your
+  dock.
 date: '2026-11-30T05:00:00'
 categorySlug: logistics-transportation
 image: /wp-content/uploads/2026/03/geo-pallet-delivery-truck.jpeg
 imageAlt: Truck loaded with wooden pallets on a delivery run in the Lower Mainland
 takeaways:
-  - Old pallets have value, but only if they are collected before they are damaged or scrapped.
-  - Pickup pays when the value of the pallets is higher than the cost of collecting them.
-  - A pile of empty pallets takes up dock space, truck space and creates safety risks.
-  - Regular, planned pickups usually beat one-off clean-ups.
+  - >-
+    Old pallets have value, but only if they are collected before they are
+    damaged or scrapped.
+  - >-
+    Pickup pays when the value of the pallets is higher than the cost of
+    collecting them.
+  - >-
+    A pile of empty pallets takes up dock space, truck space and creates safety
+    risks.
+  - 'Regular, planned pickups usually beat one-off clean-ups.'
 video: vVBUBcZe_5U
 videoTitle: Why truck types matter for your pallet shipments
 faq:
   - q: Is it worth having old pallets picked up?
-    a: Usually yes, if you have a steady flow of pallets. Standard sizes in good condition have resale value, and removing them frees floor and dock space. Very small quantities or badly damaged pallets may not cover the pickup cost on their own.
+    a: >-
+      Usually yes, if you have a steady flow of pallets. Standard sizes in good
+      condition have resale value, and removing them frees floor and dock space.
+      Very small quantities or badly damaged pallets may not cover the pickup
+      cost on their own.
   - q: Which used pallets are worth the most?
-    a: Standard 48 × 40 pallets in repairable condition are the easiest to reuse and usually have the most value. Odd sizes and heavily damaged pallets are worth less.
+    a: >-
+      Standard 48 × 40 pallets in repairable condition are the easiest to reuse
+      and usually have the most value. Odd sizes and heavily damaged pallets are
+      worth less.
   - q: How often should pallets be picked up?
-    a: Often enough that pallets do not pile up outdoors, get damaged or block your dock. For most businesses that means a regular schedule, such as weekly or every two weeks, based on how fast pallets build up.
+    a: >-
+      Often enough that pallets do not pile up outdoors, get damaged or block
+      your dock. For most businesses that means a regular schedule, such as
+      weekly or every two weeks, based on how fast pallets build up.
   - q: Why do our pallets lose value before they are collected?
-    a: Pallets stored outdoors, stacked badly or driven over by forklifts get damaged. Rain and sun also weaken boards. Keep empty pallets stacked neatly, under cover if possible, and collect them on a schedule.
+    a: >-
+      Pallets stored outdoors, stacked badly or driven over by forklifts get
+      damaged. Rain and sun also weaken boards. Keep empty pallets stacked
+      neatly, under cover if possible, and collect them on a schedule.
   - q: Does Geo Pallet pick up and buy old pallets?
-    a: Yes. We pick up old pallets from your site in the Lower Mainland and buy back standard 48 × 40 pallets.
+    a: >-
+      Yes. We pick up old pallets from your site in the Lower Mainland and buy
+      back standard 48 × 40 pallets.
+audience: 'Logistics, warehouse and facility managers'
+updated: '2026-11-30T10:00:00'
+checklist:
+  - Count how many empty pallets build up each week.
+  - Separate standard 48 × 40 pallets from odd sizes and scrap.
+  - 'Stack empty pallets neatly, under cover if possible.'
+  - Keep one marked area for pallets waiting for pickup.
+  - 'Choose scheduled, on-call or combined delivery-and-pickup.'
+  - Plan pickups for quieter dock times.
 ---
 
 Most warehouses have a corner full of empty pallets. Some are reusable, some are broken, and some belong to nobody in particular. The pile grows until someone asks for it to be cleared.
 
-Those pallets are not just clutter. In good condition, they have value. In a pile that keeps growing, they cost you space, labour and sometimes a safety incident.
+Those pallets are not just clutter, and they are often why plants [run short of usable pallets](/pallet-shortage/). In good condition, they have value. In a pile that keeps growing, they cost you space, labour and sometimes a safety incident.
 
 ## Old pallets still have value
 

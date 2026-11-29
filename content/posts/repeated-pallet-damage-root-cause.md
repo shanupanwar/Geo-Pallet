@@ -1,29 +1,62 @@
 ---
-title: Repeated Pallet Breakage in the Same Spot Is a Pattern, Not Bad Luck
+title: 'Repeated Pallet Breakage in the Same Spot Is a Pattern, Not Bad Luck'
 seoTitle: 'Pallet Damage Root Cause: Forklifts, Handling and Design'
-description: How warehouse and operations managers can find the real cause of repeated pallet damage, from forklift handling and fork entry to load layout and pallet design.
+description: >-
+  How warehouse and operations managers can find the real cause of repeated
+  pallet damage, from forklift handling and fork entry to load layout and pallet
+  design.
 date: '2026-11-30T06:00:00'
 categorySlug: pallet-operations-management
 image: /wp-content/uploads/2026/03/pallet-repair-worker-nail-gun.jpeg
 imageAlt: Damaged wooden pallet being repaired with a nail gun
 takeaways:
-  - When pallets break in the same place again and again, there is usually one cause behind it.
-  - Look at where damage happens, which shift, which forklift and which load before blaming the supplier.
+  - >-
+    When pallets break in the same place again and again, there is usually one
+    cause behind it.
+  - >-
+    Look at where damage happens, which shift, which forklift and which load
+    before blaming the supplier.
   - Lead-board damage almost always points to how forks enter the pallet.
   - Replacing broken pallets without fixing the cause just repeats the cost.
 video: ulknJV8HPG4
 videoTitle: 4-way pallets and full forklift access
 faq:
   - q: Why do our pallets keep breaking on the same board?
-    a: Damage in the same place usually has one cause. The front (lead) board breaking points to fork entry; broken bottom boards often point to pallet jacks or dragging; cracked stringers point to load or lifting problems. Find the pattern before changing the pallet.
+    a: >-
+      Damage in the same place usually has one cause. The front (lead) board
+      breaking points to fork entry; broken bottom boards often point to pallet
+      jacks or dragging; cracked stringers point to load or lifting problems.
+      Find the pattern before changing the pallet.
   - q: How can we tell if the pallet supplier or our handling is the problem?
-    a: Compare damage across shifts, forklifts, areas and loads. If damage is concentrated on one shift, one truck or one dock, handling is the likely cause. If it is spread evenly across all of them, look at the pallet design or quality.
+    a: >-
+      Compare damage across shifts, forklifts, areas and loads. If damage is
+      concentrated on one shift, one truck or one dock, handling is the likely
+      cause. If it is spread evenly across all of them, look at the pallet
+      design or quality.
   - q: Can a new forklift increase pallet damage?
-    a: Yes. Longer forks, different fork thickness or a different driver position can start hitting boards that were never hit before. Check fork length against pallet depth after any equipment change.
+    a: >-
+      Yes. Longer forks, different fork thickness or a different driver position
+      can start hitting boards that were never hit before. Check fork length
+      against pallet depth after any equipment change.
   - q: Are damaged pallets a safety risk?
-    a: Yes. Loose boards, protruding nails and cracked stringers can injure workers and drop loads. Remove damaged pallets from use, keep them in a marked area, and have them repaired or recycled.
+    a: >-
+      Yes. Loose boards, protruding nails and cracked stringers can injure
+      workers and drop loads. Remove damaged pallets from use, keep them in a
+      marked area, and have them repaired or recycled.
   - q: Should we just buy heavier pallets to reduce damage?
-    a: Not first. Extra lumber only helps if it is in the place that is failing. Find the cause, then strengthen that part, such as a thicker lead board or a different bottom-board layout.
+    a: >-
+      Not first. Extra lumber only helps if it is in the place that is failing.
+      Find the cause, then strengthen that part, such as a thicker lead board or
+      a different bottom-board layout.
+audience: 'Warehouse, operations and safety managers'
+updated: '2026-11-30T10:00:00'
+checklist:
+  - Photograph and sort damaged pallets each week.
+  - Note where on the pallet the damage is.
+  - 'Record the shift, area and equipment involved.'
+  - Check fork length and condition after any equipment change.
+  - Fix the most common cause first.
+  - Keep damaged pallets out of walkways until repaired or collected.
 ---
 
 Every warehouse breaks some pallets. That is normal. What is not normal is the same board breaking on pallet after pallet, week after week.
@@ -66,7 +99,7 @@ After any equipment change, check that the fork length suits your pallet depth, 
 
 Sometimes the handling is fine and the pallet is simply not suited to the job. Examples:
 
-- A **2-way pallet** in a tight warehouse, where drivers keep trying to lift from the side.
+- A [2-way pallet](/2-way-pallets/) in a tight warehouse, where drivers keep trying to lift from the side.
 - **Thin lead boards** on pallets that are entered many times a day.
 - A **bottom-board layout** that does not suit your pallet jacks.
 - **Notched 4-way stringers** carrying heavy, concentrated loads that are better suited to solid stringers.

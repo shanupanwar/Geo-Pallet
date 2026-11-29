@@ -1,29 +1,62 @@
 ---
 title: A Grade A Label Doesn't Guarantee Your Receiving Team Will Accept the Load
 seoTitle: 'Buying Recycled Pallets: Grade A vs Grade B Explained'
-description: What Grade A and Grade B recycled pallets really mean, why loads with the same label differ, and how to write a recycled pallet spec your dock can use.
+description: >-
+  What Grade A and Grade B recycled pallets really mean, why loads with the same
+  label differ, and how to write a recycled pallet spec your dock can use.
 date: '2026-11-30T07:00:00'
 categorySlug: wooden-pallets-solutions
 image: /wp-content/uploads/2026/03/Repair-02.jpg.jpeg
 imageAlt: Worker repairing a recycled wooden pallet with a nail gun
 takeaways:
-  - Pallet grades are not an official standard, so "Grade A" can mean different things to different suppliers.
-  - Write down what your dock accepts and rejects, with photos, before you order.
+  - >-
+    Pallet grades are not an official standard, so "Grade A" can mean different
+    things to different suppliers.
+  - >-
+    Write down what your dock accepts and rejects, with photos, before you
+    order.
   - Separate cosmetic marks from structural or functional defects.
-  - Recycled pallets save the most when they match the job; test a load before switching a full program.
+  - >-
+    Recycled pallets save the most when they match the job; test a load before
+    switching a full program.
 video: Bqd7FH8GuN8
 videoTitle: From waste to worth with recycled pallets
 faq:
   - q: What is the difference between Grade A and Grade B recycled pallets?
-    a: Grade A recycled pallets are in close-to-new condition with few repairs and clean boards. Grade B pallets are repaired for strength and show more wear, such as darker boards or more repair pieces, and are the lowest-cost choice for warehouse and shipping use.
+    a: >-
+      Grade A recycled pallets are in close-to-new condition with few repairs
+      and clean boards. Grade B pallets are repaired for strength and show more
+      wear, such as darker boards or more repair pieces, and are the lowest-cost
+      choice for warehouse and shipping use.
   - q: Is there an official standard for pallet grades?
-    a: No. Grade A and Grade B are common industry terms, but each supplier and buyer can define them a little differently. That is why it helps to agree on written acceptance rules with photos.
+    a: >-
+      No. Grade A and Grade B are common industry terms, but each supplier and
+      buyer can define them a little differently. That is why it helps to agree
+      on written acceptance rules with photos.
   - q: Why does our dock reject some recycled pallets marked Grade A?
-    a: Usually because the dock team and the supplier mean different things by the grade. Common reasons are a type of repair, board colour, nail heads, or a size difference. Write down what you accept and share it with the supplier.
+    a: >-
+      Usually because the dock team and the supplier mean different things by
+      the grade. Common reasons are a type of repair, board colour, nail heads,
+      or a size difference. Write down what you accept and share it with the
+      supplier.
   - q: Are recycled pallets strong enough for heavy loads?
-    a: Many are, especially well-repaired standard pallets. For heavy, uneven or racked loads, check the repair quality and board condition, and test a load first. For critical loads, a new or custom pallet may be safer.
+    a: >-
+      Many are, especially well-repaired standard pallets. For heavy, uneven or
+      racked loads, check the repair quality and board condition, and test a
+      load first. For critical loads, a new or custom pallet may be safer.
   - q: Will Geo Pallet buy our used pallets?
-    a: Yes. We pick up old pallets and buy back standard 48 × 40 pallets, which can lower your overall pallet cost and clear space in your warehouse.
+    a: >-
+      Yes. We pick up old pallets and buy back standard 48 × 40 pallets, which
+      can lower your overall pallet cost and clear space in your warehouse.
+audience: 'Receiving, warehouse and procurement managers'
+updated: '2026-11-30T10:00:00'
+checklist:
+  - Write down the size and type you accept.
+  - 'List what is always rejected, with photos.'
+  - 'List what is acceptable (repairs, stains, colour).'
+  - Share the same document with your supplier.
+  - Trial one load and track how many pallets are accepted.
+  - Set up pickup or buy-back for pallets you no longer need.
 ---
 
 Recycled pallets are one of the easiest ways to lower pallet spend. They are also one of the most common sources of arguments at the receiving dock.
@@ -87,4 +120,4 @@ The best way to know is a trial: take a load, track how many pallets are accepte
 
 Recycled pallets work best as a loop. Pallets you no longer need can be picked up, sorted, repaired and returned to use, instead of piling up in the yard.
 
-At Geo Pallet, we supply Grade A and Grade B recycled pallets, pick up old pallets and buy back standard 48 × 40 pallets. If your dock keeps rejecting recycled loads, send us your acceptance rules or a few photos. We can help you write a spec both teams agree on.
+At Geo Pallet, we supply [Grade A](/grade-a-recycled-wooden-pallet-1/) and [Grade B](/grade-b-recycled-wooden-pallet-2/) recycled pallets, pick up old pallets and buy back standard 48 × 40 pallets. If your dock keeps rejecting recycled loads, send us your acceptance rules or a few photos. We can help you write a spec both teams agree on.
