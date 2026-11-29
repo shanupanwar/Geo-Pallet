@@ -150,6 +150,12 @@ information only** (no invented specs such as load capacities). About page work 
   notes, size lines drawn, pallet breaks into 24 pieces that scatter inside the frame and reassemble
   with nails, 5 pallets drop on a stack, zoom in while the HT stamp slams down, scanner sweep + checks +
   blue QC sheet "Approved". ~6 s per step.
+- **Next (2026-11-30):** rebuild the six steps as a real scroll-driven 3D sequence like the reference
+  (reference loads one `palette.glb`; parts move with scroll: wireframe exploded → size lines → wood +
+  nails assemble → stack behind → camera zooms to stamped block → blue QC outline). Owner will send
+  GLB files per pallet type (each board/block/nail a separate piece, wood textures, real size, < ~5 MB).
+  Don't use the reference's model or branding. **Only 6 steps on the Products page — no Transport
+  step** (owner may use transport elsewhere later). Waiting for the GLB files.
 - (older notes) Products: PalletStory (H1 inside) → "Choose your pallet"
   (`components/ProductTabs.tsx`, numbered list + panel; all product text in the page; `#Crates`,
   `#custom`, `#recycle` links open that product). **Replaced (owner, 2026-11-30)** by
