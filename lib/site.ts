@@ -103,7 +103,13 @@ export const NAV: NavItem[] = [
         ],
       },
       { label: "Cribbing", items: [{ label: "Wood Cribbing", href: `${P}#crib` }] },
-      { label: "Crates", items: [{ label: "Wooden Crate", href: `${P}#Crates` }] },
+      {
+        label: "Crates",
+        items: [
+          { label: "Wooden Crate", href: `${P}#Crates` },
+          { label: "Custom Crate", href: `${P}#customcrate` },
+        ],
+      },
     ],
   },
   { label: "Services", href: "/pallet-supplier-british-columbia/" },

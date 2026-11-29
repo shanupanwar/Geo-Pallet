@@ -185,6 +185,16 @@ information only** (no invented specs such as load capacities). About page work 
   Models whose long side runs front-to-back are turned so it faces the viewer. Storage: **crates and cribbing
   are never stacked** (owner) — a second one is set down beside the first on the floor; pallets stack 4 high.
   If no side face fits the mark (cribbing), it goes on the widest top piece and the camera looks down.
+- **At a glance + Good to know (owner's picks, 2026-11-30):** At a glance = spec table, one row per product
+  grouped Pallets / Cribbing / Crates (same as the menu), columns Common size · Forklift entry · Best for ·
+  Heat treated (ISPM 15); product names jump to that product; rows turn into small cards on phones. Only facts
+  the site already states (no load ratings). Good to know = 4 open Q&As with full answers, no blog links
+  (ISPM 15 incl. Canada–U.S. exemption, new vs Grade A/B, sizes, what we need for a quote + delivery area),
+  also FAQPage JSON-LD. Thin dividers, no boxes.
+- **Custom Crate** added (menu Crates → Wooden Crate, Custom Crate; card row, table, site map, own text +
+  six steps, id `customcrate`). Owner will send its own picture / Blender file: **until then it uses the
+  wooden crate's card picture and 3D model** — swap `card`/`model` in the page when the files arrive.
+- Owner dropped the idea of showing only pallet cards first (2026-11-30): all cards stay in the row.
 - **Six steps are now a real scroll-driven 3D sequence (2026-11-30)**, like the reference (which loads
   one `palette.glb`). Owner's Blender files: `~/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`
   (.blend1 = backups). Blender 5.3.0 installed in `~/Applications/Blender.app` (owner asked).
