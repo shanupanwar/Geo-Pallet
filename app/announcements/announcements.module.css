@@ -1,0 +1,160 @@
+.head {
+  padding: 120px 0 0;
+}
+
+.wrap {
+  max-width: 1000px;
+}
+
+.title {
+  font-size: clamp(32px, 4vw, 46px);
+  margin: 10px 0 10px;
+}
+
+.intro {
+  max-width: 640px;
+  font-size: 18px;
+  margin: 0;
+}
+
+.list {
+  padding: 48px 0 60px;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 40px;
+  padding: 36px 0;
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.item + .item {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.when {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.when time {
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.kind {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.itemTitle {
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+.body p {
+  margin: 0 0 12px;
+  line-height: 1.7;
+}
+
+.points {
+  margin: 4px 0 16px;
+  padding-left: 1.2em;
+}
+
+.points li {
+  margin-bottom: 6px;
+}
+
+.points li::marker {
+  color: var(--gold);
+}
+
+.video {
+  max-width: 560px;
+  border-radius: 12px;
+  margin: 8px 0 12px;
+}
+
+.more {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.more:hover {
+  color: var(--gold-light);
+}
+
+.follow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-top: 40px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.follow ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.follow a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.follow a:hover {
+  color: var(--gold-light);
+  border-color: var(--gold);
+}
+
+.follow :global(.icon) {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 1024px) {
+  .head {
+    padding-top: 60px;
+  }
+}
+
+@media (max-width: 700px) {
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .when {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    align-items: baseline;
+  }
+}

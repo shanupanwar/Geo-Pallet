@@ -6,9 +6,9 @@ import { BUSINESS } from "@/lib/site";
 import styles from "./sitemap.module.css";
 
 export const metadata = pageMetadata({
-  title: "Contact Us for Custom Made, Heat Treated, & Recycled Pallets",
+  title: "Site Map | Geo Pallet Ltd.",
   description:
-    "Geo Pallet offers top-tier, customizable service for all your wooden and recycled pallet needs. Contact us for the best solutions.",
+    "Every page on the Geo Pallet website in one list: products, services, pallet guides, announcements and contact pages for wooden pallets in BC.",
   path: "/contact-us_geopallet-site-map/",
 });
 
@@ -52,14 +52,15 @@ export default function SiteMapPage() {
     {
       title: "Contact",
       items: [
-        { label: "Contact Form", href: "/contact-geo-pallet/" },
+        { label: "Contact Us", href: "/contact-geo-pallet/" },
         { label: "Pallet quote request", href: "/pallet-inquiry-forms/" },
       ],
     },
     {
       title: "Additional Pages",
       items: [
-        { label: "Testimonials", href: "/about/" },
+        { label: "Announcements & Updates", href: "/announcements/" },
+        { label: "Customer Reviews", href: "/" },
         { label: "Business Quality Policy", href: "/about/" },
         { label: "FAQ", href: "/contact-geo-pallet/" },
       ],
