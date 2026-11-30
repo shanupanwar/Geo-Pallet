@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
   description:
     "Looking for custom pallets in British Columbia? Geo Pallet provides durable wooden pallets to your exact size, load and shipping requirements across BC.",
   path: "/custom-pallets-british-columbia/",
-  image: "/wp-content/uploads/2026/02/custom-pallet-1.png",
+  image: "/wp-content/uploads/2026/02/custom-pallet-frame-3d.png",
   imageAlt: "Custom wooden pallet",
 });
 
@@ -59,14 +59,14 @@ const PRODUCTS: Product[] = [
   {
     id: "custom",
     order: QUOTE("Custom"),
-    card: `${U}/2025/12/Custom-1.jpg`,
+    card: `/wp-content/uploads/2025/12/custom-wooden-pallet-geo-pallet.jpg`,
     model: "/models/custom-pallet.glb",
     sizes: { a: "Length: 2 ft to 30 ft", b: "Width: 1 ft to 8 ft", note: "From 1 × 2 ft up to 8 × 30 ft" },
     steps: PRODUCT_STEPS["custom"],
     short: "Custom pallets",
     title: "1. Custom Pallets for Every Industry",
     summary: "Custom wooden pallets in any size, from 1’ x 2’ up to 8’ x 30’, including heat treated ISPM 15 export pallets.",
-    image: { src: `${U}/2026/02/custom-pallet-1.png`, alt: "Custom wooden pallet", w: 2560, h: 1280 },
+    image: { src: `/wp-content/uploads/2026/02/custom-pallet-frame-3d.png`, alt: "Custom wooden pallet", w: 2560, h: 1280 },
     readMore: "/custom-pallets-made-to-your-load/",
     body: (
       <>
@@ -109,7 +109,7 @@ const PRODUCTS: Product[] = [
   {
     id: "twoway",
     custom: CUSTOM_PALLET,
-    card: `${U}/2025/12/2-IE-Way.jpg`,
+    card: `/wp-content/uploads/2025/12/2-way-stringer-pallet-geo-pallet.jpg`,
     model: "/models/two-way-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
     steps: PRODUCT_STEPS["twoway"],
@@ -135,7 +135,7 @@ const PRODUCTS: Product[] = [
   {
     id: "4way",
     custom: CUSTOM_PALLET,
-    card: `${U}/2025/12/4-Way-1.jpg`,
+    card: `/wp-content/uploads/2025/12/4-way-stringer-pallet-geo-pallet.jpg`,
     model: "/models/four-way-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
     steps: PRODUCT_STEPS["4way"],
@@ -161,7 +161,7 @@ const PRODUCTS: Product[] = [
   {
     id: "block",
     custom: CUSTOM_PALLET,
-    card: `${U}/2025/12/Blockh.jpg`,
+    card: `/wp-content/uploads/2025/12/block-pallet-geo-pallet.jpg`,
     model: "/models/block-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
     steps: PRODUCT_STEPS["block"],
@@ -184,7 +184,7 @@ const PRODUCTS: Product[] = [
   {
     id: "wing",
     custom: CUSTOM_PALLET,
-    card: `${U}/2025/12/Wing-1.jpg`,
+    card: `/wp-content/uploads/2025/12/wing-pallet-geo-pallet.jpg`,
     model: "/models/wing-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
     steps: PRODUCT_STEPS["wing"],
@@ -207,7 +207,7 @@ const PRODUCTS: Product[] = [
   {
     id: "skid",
     custom: CUSTOM_PALLET,
-    card: `${U}/2025/12/Skid-2.jpg`,
+    card: `/wp-content/uploads/2025/12/wooden-skid-geo-pallet.jpg`,
     model: "/models/wooden-skid.glb",
     sizes: { a: "Length", b: "Width", note: "Sized to your equipment" },
     steps: PRODUCT_STEPS["skid"],
@@ -229,7 +229,7 @@ const PRODUCTS: Product[] = [
   {
     id: "crib",
     custom: CUSTOM_CRIB,
-    card: `${U}/2025/12/Cribing-1.jpg`,
+    card: `/wp-content/uploads/2025/12/wood-cribbing-geo-pallet.jpg`,
     model: "/models/wood-cribbing.glb",
     sizes: { a: "Length", b: "Width", c: "Height", note: "Timber sizes to suit your job" },
     steps: PRODUCT_STEPS["crib"],
@@ -253,7 +253,7 @@ const PRODUCTS: Product[] = [
     id: "Crates",
     order: QUOTE("Crate"),
     custom: CUSTOM_CRATE,
-    card: `${U}/2025/12/Crate-1.jpg`,
+    card: `/wp-content/uploads/2025/12/wooden-crate-geo-pallet.jpg`,
     model: "/models/wooden-crate.glb",
     sizes: { a: "Length", b: "Width", c: "Height", note: "We measure length, width and height to fit your product" },
     steps: PRODUCT_STEPS["Crates"],
@@ -299,7 +299,7 @@ const PRODUCTS: Product[] = [
     id: "grade1",
     order: QUOTE("Grade A recycled"),
     custom: CUSTOM_PALLET,
-    card: `${U}/2025/12/Grade-A-1.jpg`,
+    card: `/wp-content/uploads/2025/12/grade-a-recycled-pallet-geo-pallet.jpg`,
     model: "/models/grade-a-recycled-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in" },
     steps: PRODUCT_STEPS["grade1"],
@@ -320,14 +320,14 @@ const PRODUCTS: Product[] = [
     id: "grade2",
     order: QUOTE("Grade B recycled"),
     custom: CUSTOM_PALLET,
-    card: `${U}/2025/12/Grade-B-1.jpg`,
+    card: `/wp-content/uploads/2025/12/grade-b-recycled-pallet-geo-pallet.jpg`,
     model: "/models/grade-b-recycled-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in" },
     steps: PRODUCT_STEPS["grade2"],
     short: "Grade B recycled",
     title: "Grade B Recycled Wooden Pallet (#2)",
     summary: "Grade B recycled pallets repaired for strength: a cost-effective choice when appearance matters less.",
-    image: { src: `${U}/2025/12/Grade-B-1.jpg`, alt: "Grade B recycled wooden pallet", w: 1280, h: 1814 },
+    image: { src: `/wp-content/uploads/2025/12/grade-b-recycled-pallet-geo-pallet.jpg`, alt: "Grade B recycled wooden pallet", w: 1280, h: 1814 },
     readMore: "/grade-b-recycled-wooden-pallet-2/",
     body: (
       <p>

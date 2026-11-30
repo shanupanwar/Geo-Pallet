@@ -353,6 +353,16 @@ information only** (no invented specs such as load capacities). About page work 
 - Friendlier required messages ("Please enter your full name.", "Please choose an option.").
 - Phones: the homepage Call / Get a Quote bar hides while the quote form or footer is on screen (`HideBarNearForm`).
 
+## Image names (2026-12-01)
+
+- Unclear image names copied to clear SEO names (old files kept so old links still work) and every reference updated:
+  product cards `2025/12/*-geo-pallet.jpg` (were 2-IE-Way, Blockh, Cribing-1…; now go through the optimizer —
+  written as literal paths so `optimize-images.mjs` finds them; ~3 MB saved on Products), logo
+  `2024/04/geo-pallet-logo.png`, `cwpca-member-logo.png`, `nwpca-member-logo.webp`, repair photos
+  `recycled-pallet-repair-sorting.jpeg` / `pallet-repair-nail-gun-closeup.jpeg`, owners `geo-pallet-owners-illustration.jpg`,
+  3D drawings `*-3d.png`, form drawings with typos fixed. Image paths must be written in full
+  ("/wp-content/uploads/…"), not `${U}/…`, or the optimizer skips them.
+
 ## Forms
 
 - `components/SchemaForm.tsx` renders forms from JSON in `content/forms/*.json` (show/hide rules,

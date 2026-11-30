@@ -4,7 +4,7 @@ seoTitle: Recycled Pallet Core Shortages and How to Plan for Them
 description: Why recycled pallets depend on a supply of used "cores", how a tight core market turns a recycled spec into a supply risk, and how to keep supply steady.
 date: '2026-11-30T08:15:00'
 categorySlug: wooden-pallets-solutions
-image: /wp-content/uploads/2026/03/Repair-02.jpg.jpeg
+image: /wp-content/uploads/2026/03/pallet-repair-nail-gun-closeup.jpeg
 imageAlt: Recycled pallet being repaired with a nail gun
 audience: Procurement and supply chain managers
 takeaways:

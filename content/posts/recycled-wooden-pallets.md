@@ -5,7 +5,7 @@ description: 'A buyer''s guide to recycled wooden pallets: how they are repaired
 date: '2026-05-15T03:41:37'
 updated: '2026-11-30T10:00:00'
 categorySlug: wooden-pallets-solutions
-image: /wp-content/uploads/2026/03/Repair-02.jpg.jpeg
+image: /wp-content/uploads/2026/03/pallet-repair-nail-gun-closeup.jpeg
 imageAlt: Recycled wooden pallet being repaired with a nail gun
 audience: Warehouse, logistics and procurement managers
 focusKeyword: Recycled Wooden Pallets

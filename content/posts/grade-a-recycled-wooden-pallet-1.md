@@ -5,7 +5,7 @@ description: 'A buyer''s guide to Grade A recycled pallets: what Grade A means, 
 date: '2026-05-15T05:12:48'
 updated: '2026-11-30T10:00:00'
 categorySlug: wooden-pallets-solutions
-image: /wp-content/uploads/2026/03/Repair.jpg-e1775853615414.jpeg
+image: /wp-content/uploads/2026/03/recycled-pallet-repair-sorting.jpeg
 imageAlt: Worker repairing and sorting recycled wooden pallets
 audience: Warehouse and procurement managers
 focusKeyword: Grade A Recycled Wooden Pallets
