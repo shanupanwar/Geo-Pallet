@@ -283,7 +283,7 @@ information only** (no invented specs such as load capacities). About page work 
   read time, title, description, "Read article →", photo right, thin lines between); right sticky sidebar with
   article search (filters the list, `components/BlogList.tsx`), Topics with counts (replaces the old tabs), "Start
   here" (3 picked guides: true cost, RFQ, ISPM 15 — not "Most read", no visitor stats exist) and follow icons
-  (`components/BlogIndex.tsx`). On phones: search above the list, sidebar boxes after it. **Article page** (`app/[slug]/page.tsx`): gold reading progress bar, header with
+  (`components/BlogIndex.tsx`). On phones: search above the list, sidebar boxes after it. **Article page** (`app/[slug]/page.tsx`): header (owner removed the gold reading progress bar, 2026-11-30) with
   category, big H1, description and a facts row (Written for / Published / Reading time / By), wide 21:9 photo,
   then article + sticky right "In this article" rail that highlights the current section (`components/ArticleRail.tsx`;
   on phones a fold-out list), numbered H2 sections (01, 02…), key takeaways panel, tables, pull quotes, Checklist card
@@ -327,7 +327,7 @@ information only** (no invented specs such as load capacities). About page work 
 - **Site Map page removed (owner, 2026-11-30)**: footer link gone; old address forwards to the homepage via
   `lib/redirects.ts`. `sitemap.xml` (for Google, `app/sitemap.ts`) is kept.
 
-## Website check (2026-11-30) — open items
+## Website check (2026-11-30) — open items (fixes published PR #14)
 
 - Fixed: detailed quote page (`/pallet-inquiry-forms/`) now dark + gold (forms use `variant="dark"`, fold-outs,
   diagram images straight on black — owner rejected white tiles — using light-outline copies `*-dark.png` made by
