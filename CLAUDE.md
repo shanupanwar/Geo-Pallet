@@ -304,7 +304,7 @@ information only** (no invented specs such as load capacities). About page work 
   pallet counts drift, recycled core shortage, repair vs replace, load capacity (floor/forklift/rack), quality reports
   (NCR) patterns, importing into Canada, checking HT suppliers, skid vs crate format, safe uncrating, reusable loops,
   storage, receiving inspection checklist, securing loads, sustainability, **EU PPWR 2026** and **lumber duties 2026**
-  (both with sources; facts hedged). 50 blog articles total. Not yet published.
+  (both with sources; facts hedged). 50 blog articles total. Published 2026-11-30 (PR #12).
 - Product poster images (2026/05/*.jpeg) have big printed text; blog uses text-free crops `*-photo.jpeg`
   (made with sips). Grade A uses `2026/03/Repair.jpg-e1775853615414.jpeg`. Real photos would be better.
 - Topic source: owner's `~/Desktop/Geo Pallet Data/Website/Blogs/knowledgable topics For blogs .docx` (153 manager
@@ -353,6 +353,14 @@ information only** (no invented specs such as load capacities). About page work 
   The owner wants **free** options only ("I don't want to spend a penny").
 
 ## Next steps (status)
+
+0. **Next session (owner, planned Wednesday after 2026-11-30):** Services page + About page — how to design and
+   maintain their content; logistics and packaging topics belong under **Services**. Show options first.
+   Also add (owner, 2026-11-30): **custom crates** content, and the **new automated nailing machine ("Woodpecker")**:
+   how it helps clients (consistent pallets for automation, faster dispatch, high volume), the company and the team
+   (saves time, steadier quality). Facts from owner's post: up to 5 stringers, sizes up to 108″ × 70″, 1,200+/day
+   on the line, ~3,000/day total (confirm before showing). YouTube RznO46fOIYs. Ask where it fits (Services vs About).
+   Blog: all topics from both owner files are now written (59 articles after the last 9 smaller ones, 2026-11-30).
 
 1. **Forms**: connected and live (2026-11-27). GitHub variable `FORM_ENDPOINT` = the owner's Apps Script
    web app (test Gmail for now). Tested live: quote form → email and Sheet row arrived (owner confirmed
