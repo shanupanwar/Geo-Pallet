@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import quoteSchema from "@/content/forms/quote.json";
-import { detailedFormHref, savePrefill } from "@/lib/prefill";
-import { withBase } from "@/lib/site";
+import { detailedFormHref, savePrefill, saveReturn } from "@/lib/prefill";
+import { BASE_PATH, withBase } from "@/lib/site";
 import Icon from "./Icon";
 import SchemaForm, { type FormSchema } from "./SchemaForm";
+
+/** Current page path inside the site (without the /Geo-Pallet test prefix). */
+const sitePath = () => window.location.pathname.slice(BASE_PATH.length) || "/";
 
 /**
  * The short quote form. After sending, it offers the detailed pallet form for the chosen
@@ -62,9 +65,10 @@ export default function QuoteForm({
             <Link
               href={href}
               className="btn btn-gradient"
-              onClick={() =>
-                savePrefill({ name: v.name, email: v.email, phone: v.phone, company: v.company, heat: v.heat })
-              }
+              onClick={() => {
+                savePrefill({ name: v.name, email: v.email, phone: v.phone, company: v.company, heat: v.heat });
+                saveReturn(`${sitePath()}#form`);
+              }}
             >
               Add exact specifications <span className="btn-dot"><Icon name="arrowRight" /></span>
             </Link>

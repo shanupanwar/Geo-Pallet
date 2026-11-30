@@ -2,7 +2,9 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { prefillValues, readPrefill } from "@/lib/prefill";
+import Link from "next/link";
+import { prefillValues, readPrefill, readReturn, returnLabel } from "@/lib/prefill";
+import { BASE_PATH } from "@/lib/site";
 import Dropdown from "./Dropdown";
 import SchemaForm, { type FormSchema } from "./SchemaForm";
 import formStyles from "./SchemaForm.module.css";
@@ -18,6 +20,26 @@ const FORMS: Record<string, { label: string; load: () => Promise<{ default: unkn
   cribbing: { label: "Cribbing", load: () => import("@/content/forms/cribbing.json") },
 };
 
+/** Where "Back", "Cancel" and the thank-you button lead: the page the visitor came from (owner, 2026-12-01). */
+function useReturnPath() {
+  const [path, setPath] = useState("/");
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from this browser tab after loading
+    setPath(readReturn(BASE_PATH));
+  }, []);
+  return path;
+}
+
+/** "← Back to Home" link shown at the top of the detailed quote page. */
+export function ReturnLink({ className }: { className?: string }) {
+  const path = useReturnPath();
+  return (
+    <Link href={path} className={className}>
+      ← Back to {returnLabel(path)}
+    </Link>
+  );
+}
+
 /** "?selected=2+Way+Pallet" -> "2-way-pallet" (same rule as the old site; anything unknown -> 2-way). */
 function toSlug(raw: string | null) {
   const slug = (raw || "").trim().toLowerCase().replace(/[\s_+]+/g, "-");
@@ -28,18 +50,26 @@ export default function InquiryForms() {
   const params = useSearchParams();
   const router = useRouter();
   const slug = toSlug(params.get("selected"));
+  const [failedSlug, setFailedSlug] = useState("");
   const [loaded, setLoaded] = useState<{ slug: string; schema: FormSchema; initial: Record<string, string> } | null>(null);
 
   useEffect(() => {
     let live = true;
-    FORMS[slug].load().then((m) => {
-      const schema = m.default as FormSchema;
-      if (live) setLoaded({ slug, schema, initial: prefillValues(schema.fields, readPrefill()) });
-    });
+    FORMS[slug]
+      .load()
+      .then((m) => {
+        const schema = m.default as FormSchema;
+        if (live) setLoaded({ slug, schema, initial: prefillValues(schema.fields, readPrefill()) });
+      })
+      .catch(() => {
+        if (live) setFailedSlug(slug); // e.g. the connection dropped: never leave "Loading…" forever
+      });
     return () => {
       live = false;
     };
   }, [slug]);
+  const back = useReturnPath();
+  const failed = failedSlug === slug;
   const current = loaded && loaded.slug === slug ? loaded : null;
   const schema = current?.schema ?? null;
 
@@ -55,9 +85,36 @@ export default function InquiryForms() {
         />
       </div>
       {schema ? (
-        <SchemaForm key={slug} schema={schema} initialValues={current?.initial} variant="dark" idPrefix={`inq-${slug}`} cancelHref="/custom-pallets-british-columbia/" />
+        <SchemaForm
+          key={slug}
+          schema={schema}
+          initialValues={current?.initial}
+          variant="dark"
+          idPrefix={`inq-${slug}`}
+          cancelHref={back}
+          onCancel={() => router.push(back)}
+          next={() => (
+            <div className={styles.doneActions}>
+              <Link href={back} className="btn">
+                Back to {returnLabel(back)}
+              </Link>
+              <a href={`?selected=${encodeURIComponent(FORMS[slug].label).replace(/%20/g, "+")}`} className={styles.another}>
+                Request another pallet type
+              </a>
+            </div>
+          )}
+        />
       ) : (
-        <p className={styles.loading} role="status">Loading the {FORMS[slug].label} form…</p>
+        <p className={styles.loading} role="status">
+          {failed ? (
+            <>
+              The form didn&apos;t load. <button type="button" className={styles.retry} onClick={() => window.location.reload()}>Try again</button> or call{" "}
+              <a href="tel:+16045844368">604 584 4368</a>.
+            </>
+          ) : (
+            <>Loading the {FORMS[slug].label} form…</>
+          )}
+        </p>
       )}
     </>
   );

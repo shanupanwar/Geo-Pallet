@@ -340,6 +340,19 @@ information only** (no invented specs such as load capacities). About page work 
   (`BUSINESS.textNumber`); LinkedIn link broken; forms still to the test Gmail + no Turnstile; homepage share
   picture is the old video still (`/video/geo-pallet-hero-poster.jpg`, set in `app/page.tsx`); product panels now link to their buyer guides (small text link "Read the buyer's guide →", `GUIDES` map in the Products page; owner approved). Articles already have the quote button in the About box.
 
+## Bug hunt + form UX (2026-12-01)
+
+- All 76 real pages tested at phone (375) and tablet (820) width in the browser: no sideways overflow, broken
+  images or broken text. Text scan clean except the TEST texting number on the homepage (+91, still waiting).
+- Fixed: "[object Object]" checklist lines; homepage/contact-form reviews intro typo ("On the whole ,").
+- Detailed quote form remembers where the visitor came from (`saveReturn`/`readReturn`/`returnLabel` in
+  `lib/prefill.ts`; set by the short form's "Add exact specifications" and by Products "Order Now"; else the previous
+  page on the site; else Home). Shows "← Back to Home/Products" at the top; Cancel goes there; after sending, the
+  thank-you scrolls into view with "Back to …" + "Request another pallet type". If the form file fails to load it
+  shows "Try again / call" instead of "Loading…" forever.
+- Friendlier required messages ("Please enter your full name.", "Please choose an option.").
+- Phones: the homepage Call / Get a Quote bar hides while the quote form or footer is on screen (`HideBarNearForm`).
+
 ## Forms
 
 - `components/SchemaForm.tsx` renders forms from JSON in `content/forms/*.json` (show/hide rules,

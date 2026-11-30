@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { STEP_NAMES, type Steps } from "@/content/data/product-steps";
 import ProcessScroller, { type Sizes } from "./ProcessScroller";
 import styles from "./ProductCarousel.module.css";
+import { saveReturn } from "@/lib/prefill";
 
 const GAP = 18; // space between cards, same as the CSS
 
@@ -247,7 +248,7 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
                         </dl>
                       ) : null}
                       {p.order ? (
-                        <Link href={p.order} className={`btn ${styles.orderBtn}`}>
+                        <Link href={p.order} className={`btn ${styles.orderBtn}`} onClick={() => saveReturn(`/custom-pallets-british-columbia/#${p.id}`)}>
                           Order Now<span className="sr-only">: {name}</span>
                         </Link>
                       ) : null}

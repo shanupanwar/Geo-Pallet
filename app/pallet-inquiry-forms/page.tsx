@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { Breadcrumbs, Eyebrow } from "@/components/Blocks";
 import { Suspense } from "react";
-import InquiryForms from "@/components/InquiryForms";
+import InquiryForms, { ReturnLink } from "@/components/InquiryForms";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS } from "@/lib/site";
@@ -22,6 +22,7 @@ export default function InquiryPage() {
   return (
     <section className={styles.page}>
       <div className={`container ${styles.wrap}`}>
+        <ReturnLink className={styles.back} />
         <Breadcrumbs items={crumbs} />
         <Eyebrow>Detailed quote</Eyebrow>
         <h1 className={styles.title}>Pallet Quote Request</h1>
