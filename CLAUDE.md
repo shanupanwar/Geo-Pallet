@@ -330,7 +330,8 @@ information only** (no invented specs such as load capacities). About page work 
 ## Website check (2026-11-30) — open items
 
 - Fixed: detailed quote page (`/pallet-inquiry-forms/`) now dark + gold (forms use `variant="dark"`, fold-outs,
-  diagram images on white rounded tiles, file button); quote + contact-form forms got "Under 50" quantity, "Not sure"
+  diagram images straight on black — owner rejected white tiles — using light-outline copies `*-dark.png` made by
+  `scripts/make-dark-diagrams.mjs` (rerun after adding new form diagrams), file button); quote + contact-form forms got "Under 50" quantity, "Not sure"
   pallet type and optional "How often do you need pallets?"; outdated homepage VideoObject data removed.
 - Open (owner): `/contact-form/` old WordPress landing page (unlinked, "1000+ businesses" claim unconfirmed, typo) —
   suggested forwarding to Contact, owner unsure; homepage texting number is still the TEST +91 number

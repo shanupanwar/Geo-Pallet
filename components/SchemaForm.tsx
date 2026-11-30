@@ -313,7 +313,7 @@ export default function SchemaForm({
             return (
               <div key={f.id} className={`${styles.hint} ${styles.full} ${show ? styles.hintOn : ""}`} aria-hidden={!show}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={withBase(f.image || "")} alt={f.alt || ""} loading="lazy" />
+                <img src={withBase(variant === "dark" ? (f.image || "").replace(/\.png$/i, "-dark.png") : f.image || "")} alt={f.alt || ""} loading="lazy" />
               </div>
             );
           }

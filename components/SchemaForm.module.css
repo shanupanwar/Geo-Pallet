@@ -615,10 +615,10 @@
   color: var(--gold);
 }
 
+/* Diagrams have see-through backgrounds: show them straight on the dark page (owner: no white boxes). */
 .dark .hint > img {
-  background: #fff;
-  border-radius: 10px;
-  padding: 10px;
+  background: transparent;
+  padding: 4px 0;
 }
 
 .dark input[type="file"] {
