@@ -14,7 +14,7 @@ takeaways:
   - Badly damaged or odd pallets may be cheaper to replace.
 checklist:
   - Sort damaged pallets into repairable and scrap.
-  - Check what is broken: one board, or the stringers/blocks too.
+  - 'Check what is broken: one board, or the stringers/blocks too.'
   - Compare repair cost with the price of a new or recycled pallet.
   - Set a regular repair or pickup schedule.
   - Track how many new pallets you buy while repair piles grow.

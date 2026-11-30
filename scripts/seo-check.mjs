@@ -99,6 +99,9 @@ for (const file of pages) {
     }
   }
 
+  // Broken data shown as text (e.g. a list line read as code by YAML).
+  if (/\[object Object\]|>undefined<|>NaN</.test(html)) err(page, "page shows broken text such as [object Object]");
+
   if (isRedirect) continue; // forwarding pages only need a working target
 
   const desc = metaContent(html, "name", "description");

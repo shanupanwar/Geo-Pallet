@@ -109,6 +109,15 @@ function renderer(toc: { id: string; text: string }[]) {
   return md;
 }
 
+/** A list from the front matter as plain text. A line like "Route: local" without quotes is read by YAML as
+ * { Route: "local" }; turn it back into text so it never shows as "[object Object]". */
+function listOfText(v: unknown): string[] {
+  if (!Array.isArray(v)) return [];
+  return v.map((x) =>
+    x && typeof x === "object" ? Object.entries(x as Record<string, unknown>).map(([k, val]) => `${k}: ${String(val)}`).join(", ") : String(x),
+  );
+}
+
 let cache: Post[] | null = null;
 
 export function getAllPosts(): Post[] {
@@ -142,8 +151,8 @@ export function getAllPosts(): Post[] {
         readingMinutes: Math.max(1, Math.round(words / 220)),
         excerpt: plain.split(" ").slice(0, 10).join(" ") + " ...",
         faq: ((data.faq as { q: string; a: string }[]) || []).map((f) => ({ q: String(f.q), a: String(f.a) })),
-        takeaways: ((data.takeaways as string[]) || []).map(String),
-        checklist: ((data.checklist as string[]) || []).map(String),
+        takeaways: listOfText(data.takeaways),
+        checklist: listOfText(data.checklist),
         audience: data.audience ? String(data.audience) : undefined,
         video: data.video ? String(data.video) : undefined,
         videoTitle: data.videoTitle ? String(data.videoTitle) : undefined,

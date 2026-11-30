@@ -14,7 +14,7 @@ takeaways:
   - Agree on clear acceptance rules and fix the root cause with your supplier.
 checklist:
   - Record every rejected pallet with the reason and a photo.
-  - Note the time lost: sorting, waiting, re-handling.
+  - 'Note the time lost: sorting, waiting, re-handling.'
   - Look for the most common rejection reason.
   - Check it against the written specification.
   - Agree on a fix with the supplier, not just a replacement.

@@ -291,6 +291,8 @@ information only** (no invented specs such as load capacities). About page work 
 - **7 categories** (`lib/blog-categories.ts`): Wooden Pallets & Solutions, Pallet Operations & Management,
   Procurement & Cost, Logistics & Transportation, Export & Compliance, Technology & Automation, Heavy Machinery &
   Crating; old `corporate-strategy-safety` forwards to export-compliance.
+- YAML gotcha: list lines with ": " (e.g. `- Route: local`) must be quoted, or they become objects. `listOfText()` in
+  `lib/posts.ts` now turns such objects back into text, and the SEO check fails on "[object Object]" (fixed 2026-12-01).
 - Post front matter: `categorySlug`, `image`, `imageAlt`, `audience`, `takeaways`, `checklist`, `faq` (→ FAQPage
   JSON-LD), `video` + `videoTitle`. `##` = numbered H2 sections.
 - **All 22 blog articles rewritten (2026-11-30)** in a clear, practical style (owner's pick), product posts as buyer

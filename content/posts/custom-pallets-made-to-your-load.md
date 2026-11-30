@@ -16,9 +16,9 @@ takeaways:
   - An approved drawing keeps repeat orders consistent and priced the same.
 checklist:
   - Product size and weight, and how it sits on the pallet.
-  - Handling: forklift, pallet jack, and from which sides.
-  - Storage: floor, racking or automated system.
-  - Shipping: local, cross-border or overseas (ISPM 15).
+  - 'Handling: forklift, pallet jack, and from which sides.'
+  - 'Storage: floor, racking or automated system.'
+  - 'Shipping: local, cross-border or overseas (ISPM 15).'
   - Quantity and how often you will reorder.
   - A drawing, sample or photo of what you use now.
 video: UCZpayr3SNk
