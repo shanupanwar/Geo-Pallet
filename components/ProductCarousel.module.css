@@ -328,3 +328,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.guide {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.guide:hover {
+  color: var(--gold-light);
+}

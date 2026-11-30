@@ -45,7 +45,7 @@ export default function InquiryForms() {
 
   return (
     <>
-      <div className={`${styles.picker} ${formStyles.form} ${formStyles.light}`}>
+      <div className={`${styles.picker} ${formStyles.form} ${formStyles.dark}`}>
         <label htmlFor="pallet-type">Pallet Type</label>
         <Dropdown
           id="pallet-type"
@@ -55,7 +55,7 @@ export default function InquiryForms() {
         />
       </div>
       {schema ? (
-        <SchemaForm key={slug} schema={schema} initialValues={current?.initial} variant="light" idPrefix={`inq-${slug}`} cancelHref="/custom-pallets-british-columbia/" />
+        <SchemaForm key={slug} schema={schema} initialValues={current?.initial} variant="dark" idPrefix={`inq-${slug}`} cancelHref="/custom-pallets-british-columbia/" />
       ) : (
         <p className={styles.loading} role="status">Loading the {FORMS[slug].label} form…</p>
       )}

@@ -57,7 +57,8 @@
         "Crate",
         "Custom",
         "Grade A recycled",
-        "Grade B recycled"
+        "Grade B recycled",
+        "Not sure"
       ]
     },
     {
@@ -78,9 +79,24 @@
       "required": true,
       "width": "half",
       "choices": [
+        "Under 50",
         "50-100",
         "100-500",
         "500+"
+      ]
+    },
+    {
+      "id": "often",
+      "type": "select",
+      "label": "How often do you need pallets?",
+      "width": "half",
+      "placeholder": "Choose one",
+      "choices": [
+        "One-time order",
+        "Weekly",
+        "Every 2 weeks",
+        "Monthly",
+        "Not sure yet"
       ]
     },
     {
@@ -88,7 +104,7 @@
       "type": "select",
       "label": "Delivery location",
       "required": true,
-      "width": "half",
+      "width": "full",
       "choices": [
         "Across B.C",
         "Washington USA"
