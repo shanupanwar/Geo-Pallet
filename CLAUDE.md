@@ -353,7 +353,7 @@ information only** (no invented specs such as load capacities). About page work 
 - Friendlier required messages ("Please enter your full name.", "Please choose an option.").
 - Phones: the homepage Call / Get a Quote bar hides while the quote form or footer is on screen (`HideBarNearForm`).
 
-## Image names (2026-12-01)
+## Image names (2026-12-01, published PR #16 with the bug hunt fixes)
 
 - Unclear image names copied to clear SEO names (old files kept so old links still work) and every reference updated:
   product cards `2025/12/*-geo-pallet.jpg` (were 2-IE-Way, Blockh, Cribing-1…; now go through the optimizer —
