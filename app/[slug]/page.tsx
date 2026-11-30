@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import PostCard from "@/components/PostCard";
 import Icon from "@/components/Icon";
 import { Check } from "lucide-react";
-import { ArticleContents, ReadingProgress } from "@/components/ArticleRail";
+import { ArticleContents } from "@/components/ArticleRail";
 import LiteYouTube from "@/components/LiteYouTube";
 import VideoFacade from "@/components/VideoFacade";
 import { formatDate, getAllPosts, getBlogPosts, getCategories, getPost } from "@/lib/posts";
@@ -78,7 +78,6 @@ export default async function PostPage({ params }: PageProps<"/[slug]">) {
 
   return (
     <>
-      <ReadingProgress />
       <article className={styles.page}>
         <header className={`container ${styles.wrap} ${styles.head}`}>
           <Breadcrumbs items={crumbs} />
