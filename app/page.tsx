@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import HeroPallet from "@/components/HeroPallet";
 import ProductTiles from "@/components/ProductTiles";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { BUSINESS, SITE_URL, absoluteUrl } from "@/lib/site";
+import { BUSINESS } from "@/lib/site";
 import styles from "./home.module.css";
 
 // Google title and description approved 2026-11-26.
@@ -136,17 +136,6 @@ export default function HomePage() {
       <JsonLd
         data={[
           breadcrumbLd([{ name: "Home", path: "/" }]),
-          {
-            "@context": "https://schema.org",
-            "@type": "VideoObject",
-            name: "Geo Pallet wooden pallet",
-            description: "3D animation of a Geo Pallet wooden pallet being assembled, board by board.",
-            thumbnailUrl: absoluteUrl("/video/geo-pallet-hero-poster.jpg"),
-            contentUrl: absoluteUrl("/video/geo-pallet-hero.mp4"),
-            uploadDate: "2026-11-26",
-            duration: "PT1M18S",
-            publisher: { "@id": `${SITE_URL}/#business` },
-          },
         ]}
       />
     </div>

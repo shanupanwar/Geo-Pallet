@@ -327,6 +327,17 @@ information only** (no invented specs such as load capacities). About page work 
 - **Site Map page removed (owner, 2026-11-30)**: footer link gone; old address forwards to the homepage via
   `lib/redirects.ts`. `sitemap.xml` (for Google, `app/sitemap.ts`) is kept.
 
+## Website check (2026-11-30) — open items
+
+- Fixed: detailed quote page (`/pallet-inquiry-forms/`) now dark + gold (forms use `variant="dark"`, fold-outs,
+  diagram images on white rounded tiles, file button); quote + contact-form forms got "Under 50" quantity, "Not sure"
+  pallet type and optional "How often do you need pallets?"; outdated homepage VideoObject data removed.
+- Open (owner): `/contact-form/` old WordPress landing page (unlinked, "1000+ businesses" claim unconfirmed, typo) —
+  suggested forwarding to Contact, owner unsure; homepage texting number is still the TEST +91 number
+  (`BUSINESS.textNumber`); LinkedIn link broken; forms still to the test Gmail + no Turnstile; homepage share
+  picture is the old video still (`/video/geo-pallet-hero-poster.jpg`, set in `app/page.tsx`); product cards could
+  link to their buyer guides (owner unsure what this means). Articles already have the quote button in the About box.
+
 ## Forms
 
 - `components/SchemaForm.tsx` renders forms from JSON in `content/forms/*.json` (show/hide rules,

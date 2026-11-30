@@ -1,8 +1,10 @@
-import Image from "next/image";
+import { Check } from "lucide-react";
+import { Breadcrumbs, Eyebrow } from "@/components/Blocks";
 import { Suspense } from "react";
 import InquiryForms from "@/components/InquiryForms";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { BUSINESS } from "@/lib/site";
 import styles from "./inquiry.module.css";
 
 export const metadata = pageMetadata({
@@ -13,26 +15,38 @@ export const metadata = pageMetadata({
 });
 
 export default function InquiryPage() {
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: "Pallet Quote Request", path: "/pallet-inquiry-forms/" },
+  ];
   return (
     <section className={styles.page}>
-      <div className={styles.card}>
-        <div className={styles.head}>
-          <Image src="/wp-content/uploads/2025/04/geo-pallet-logo-red.png" alt="Geo Pallet Ltd. logo" width={261} height={163} />
-          <div>
-            <h1 className={styles.h1}>Pallet Quote Request Form</h1>
-            <p>
-              We are pleased to offer a quotation for high-quality wooden pallets, designed for durability and efficient material handling.
-              Please review the details below and contact us for any further information.
-            </p>
-          </div>
-        </div>
-        <div className={styles.body}>
-          <Suspense fallback={<p className={styles.loading}>Loading the form…</p>}>
-            <InquiryForms />
-          </Suspense>
-        </div>
+      <div className={`container ${styles.wrap}`}>
+        <Breadcrumbs items={crumbs} />
+        <Eyebrow>Detailed quote</Eyebrow>
+        <h1 className={styles.title}>Pallet Quote Request</h1>
+        <p className={styles.intro}>
+          Choose your pallet type and share the exact size, quantity and delivery details. The more we know, the more accurate your quote.
+        </p>
+        <ul className={styles.steps}>
+          <li>
+            <Check strokeWidth={2.2} aria-hidden="true" />
+            One form for each pallet type
+          </li>
+          <li>
+            <Check strokeWidth={2.2} aria-hidden="true" />
+            Add drawings or photos
+          </li>
+          <li>
+            <Check strokeWidth={2.2} aria-hidden="true" />
+            Prefer to talk? Call <a href={`tel:${BUSINESS.phones[0].tel}`}>{BUSINESS.phones[0].label}</a>
+          </li>
+        </ul>
+        <Suspense fallback={<p className={styles.loading}>Loading the form…</p>}>
+          <InquiryForms />
+        </Suspense>
       </div>
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Pallet inquiry forms", path: "/pallet-inquiry-forms/" }])} />
+      <JsonLd data={breadcrumbLd(crumbs)} />
     </section>
   );
 }

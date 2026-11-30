@@ -594,3 +594,52 @@
 .phone:has([aria-invalid="true"]) {
   border-color: var(--f-req);
 }
+
+/* Detailed pallet inquiry forms on the dark site (owner, 2026-11-30: no more white/maroon page). */
+.dark .red .label {
+  color: var(--f-text);
+}
+
+.dark .fold {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--f-border);
+  box-shadow: none;
+}
+
+.dark .fold:hover {
+  border-color: var(--gold);
+}
+
+.dark .foldIcon {
+  color: var(--gold);
+}
+
+.dark .hint > img {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.dark input[type="file"] {
+  color: var(--f-muted);
+  font-size: 14px;
+}
+
+.dark input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 9px 16px;
+  border: 1px solid var(--f-border);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dark .cancel {
+  background: transparent;
+  border: 1px solid var(--f-border);
+  color: #fff;
+}
