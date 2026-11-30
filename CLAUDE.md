@@ -354,6 +354,13 @@ information only** (no invented specs such as load capacities). About page work 
 
 ## Next steps (status)
 
+0. **Next session (owner, planned Wednesday after 2026-11-30):** Services page + About page — how to design and
+   maintain their content; logistics and packaging topics belong under **Services**. Show options first.
+   Not yet written from "Blog category and topic.docx": loading dock best practices, best pallets for LTL, trailer
+   loading optimization, pallet jack vs forklift, material handling equipment, high-volume DC pallet operations,
+   heat treatment process explained, export documentation for wood packaging, what makes a reliable pallet supplier.
+   (Owner's pain-point file is fully covered by the 50 published articles.)
+
 1. **Forms**: connected and live (2026-11-27). GitHub variable `FORM_ENDPOINT` = the owner's Apps Script
    web app (test Gmail for now). Tested live: quote form → email and Sheet row arrived (owner confirmed
    2026-11-28; rows go to one tab per form, e.g. "Quote request", not Sheet1).
