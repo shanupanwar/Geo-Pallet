@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
   description:
     "Discover Geo Pallet, Canada's trusted provider of custom wooden pallet solutions. We prioritize quality, innovation, and exceptional service.",
   path: "/about/",
-  image: "/wp-content/uploads/2026/05/Updated-team-boss.jpg",
+  image: "/wp-content/uploads/2026/05/geo-pallet-owners-illustration.jpg",
   imageAlt: "Geo Pallet Ltd. team",
 });
 
@@ -209,7 +209,7 @@ export default function AboutPage() {
           </header>
           <div className={styles.teamPhoto}>
             <Image
-              src="/wp-content/uploads/2026/05/Updated-team-boss.jpg"
+              src="/wp-content/uploads/2026/05/geo-pallet-owners-illustration.jpg"
               alt="Geo Pallet Ltd. team"
               fill
               sizes="(max-width: 1280px) 100vw, 1240px"

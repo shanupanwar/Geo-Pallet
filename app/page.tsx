@@ -8,6 +8,7 @@ import HeroPallet from "@/components/HeroPallet";
 import ProductTiles from "@/components/ProductTiles";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS } from "@/lib/site";
+import HideBarNearForm from "@/components/HideBarNearForm";
 import styles from "./home.module.css";
 
 // Google title and description approved 2026-11-26.
@@ -111,7 +112,7 @@ export default function HomePage() {
       {/* 7. Reviews: text + gold Google rating left, Google reviews sliding upward right */}
       <Testimonials
         title="What Our Customers Say"
-        intro="Customers drive our commitment to continuous improvement. On the whole , regular process reviews ensure compliance and consistently meet evolving needs with high-quality solutions."
+        intro="Customers drive our commitment to continuous improvement. Regular process reviews help us meet changing needs with consistent, high-quality pallets."
       />
 
       {/* 8. Short quote form (the detailed form is offered after sending) */}
@@ -123,7 +124,8 @@ export default function HomePage() {
       {/* Announcement corner card (testing): slides in once per visitor */}
       <AnnouncementCard />
 
-      {/* Phones: always-visible Call / Get a Quote bar */}
+      {/* Phones: Call / Get a Quote bar (hidden while the quote form or footer is on screen) */}
+      <HideBarNearForm />
       <nav className={styles.actionBar} aria-label="Quick contact">
         <a href={`tel:${BUSINESS.phones[0].tel}`}>
           <Icon name="phone" /> Call

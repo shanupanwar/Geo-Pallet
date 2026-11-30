@@ -66,7 +66,7 @@ export const BUSINESS = {
     { days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "07:00", closes: "16:00" },
     { days: ["Friday"], opens: "07:00", closes: "15:00" },
   ],
-  logo: "/wp-content/uploads/2024/04/GP-logo-without-tagline-removebg-preview.png",
+  logo: "/wp-content/uploads/2024/04/geo-pallet-logo.png",
   shareImage: "/home-hero-poster.jpg",
   social: [
     { name: "Facebook", icon: "facebook", url: "https://www.facebook.com/GeoPallet" },

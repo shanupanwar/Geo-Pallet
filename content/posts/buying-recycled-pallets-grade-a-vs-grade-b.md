@@ -6,7 +6,7 @@ description: >-
   label differ, and how to write a recycled pallet spec your dock can use.
 date: '2026-11-30T07:00:00'
 categorySlug: wooden-pallets-solutions
-image: /wp-content/uploads/2026/03/Repair-02.jpg.jpeg
+image: /wp-content/uploads/2026/03/pallet-repair-nail-gun-closeup.jpeg
 imageAlt: Worker repairing a recycled wooden pallet with a nail gun
 takeaways:
   - >-

@@ -26,7 +26,7 @@ const SERVICES = [
     title: "Pallet Repair",
     text: "Our pallet repair and pallet recycling services deliver prompt, dependable solutions that meet industry standards and help you save on costs.",
     href: "/pallet-supplier-british-columbia/#repair",
-    image: "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun-819x1024.jpeg",
+    image: "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun.jpeg",
     alt: "Worker repairing a wooden pallet",
   },
   {

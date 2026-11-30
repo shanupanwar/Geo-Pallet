@@ -65,7 +65,7 @@ export default function ContactFormPage() {
         </div>
       </section>
 
-      <Testimonials intro="Customers drive our commitment to continuous improvement. On the whole , regular process reviews ensure compliance and consistently meet evolving needs with high-quality solutions." />
+      <Testimonials intro="Customers drive our commitment to continuous improvement. Regular process reviews help us meet changing needs with consistent, high-quality pallets." />
 
       <section className="section">
         <div className="container center reveal">

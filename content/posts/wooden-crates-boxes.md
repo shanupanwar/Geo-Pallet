@@ -19,7 +19,7 @@ checklist:
   - Open or closed crate, and weather protection needed.
   - How the product is fixed or blocked inside.
   - How the crate is lifted (forklift sides, lifting points).
-  - Route: local, cross-border or overseas (ISPM 15).
+  - 'Route: local, cross-border or overseas (ISPM 15).'
   - How it will be opened at the destination.
 video: IPknzpBy6_A
 videoTitle: Unpacking the crate and why these boxes matter

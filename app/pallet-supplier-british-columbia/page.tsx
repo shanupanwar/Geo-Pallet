@@ -23,9 +23,9 @@ const U = "/wp-content/uploads";
 const RAIL: RailItem[] = [
   { href: "/custom-pallets-british-columbia/", title: "Pallet supply", text: "New wooden pallets for shipping, warehousing and everyday use.", image: `${U}/2026/04/new-wooden-pallets-stack-yard.jpeg`, alt: "New wooden pallets stacked in the Geo Pallet yard" },
   { href: "/custom-pallets-british-columbia/#custom", title: "Custom pallets", text: "Built to your size, load and handling, from 1′ × 2′ to 8′ × 30′.", image: `${U}/2026/11/custom-pallets-sized-stack-surrey.jpeg`, alt: "Custom-size wooden pallets marked with their sizes" },
-  { href: "#repair", title: "Pallet repair", text: "Inspect, remove, replace, check: pallets back in service.", image: `${U}/2026/03/Repair.jpg-e1775853615414.jpeg`, alt: "Wooden pallet being repaired" },
+  { href: "#repair", title: "Pallet repair", text: "Inspect, remove, replace, check: pallets back in service.", image: `/wp-content/uploads/2026/03/recycled-pallet-repair-sorting.jpeg`, alt: "Wooden pallet being repaired" },
   { href: "#heat", title: "Heat treatment", text: "ISPM 15 export-ready pallets with the ISPM 15 mark.", image: `${U}/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg`, alt: "ISPM 15 mark being printed on a heat-treated pallet" },
-  { href: "/custom-pallets-british-columbia/#grade1", title: "Recycled pallets", text: "Inspected and repaired Grade A and Grade B pallets.", image: `${U}/2026/03/Repair-02.jpg.jpeg`, alt: "Used wooden pallet being repaired for reuse" },
+  { href: "/custom-pallets-british-columbia/#grade1", title: "Recycled pallets", text: "Inspected and repaired Grade A and Grade B pallets.", image: `/wp-content/uploads/2026/03/pallet-repair-nail-gun-closeup.jpeg`, alt: "Used wooden pallet being repaired for reuse" },
   { href: "#delivery", title: "Delivery", text: "Our own trucks across the Lower Mainland and U.S. border areas.", image: `${U}/2026/03/geo-pallet-delivery-truck.jpeg`, alt: "Geo Pallet delivery truck loaded with pallets" },
   { href: "#delivery", title: "Freight for large orders", text: "Pickup from our yard through trusted logistics partners.", image: `${U}/2026/11/geo-pallet-forklift-lumber-yard.jpeg`, alt: "Forklift moving pallet lumber in the Geo Pallet yard" },
 ];
@@ -176,7 +176,7 @@ export default function ServicesPage() {
             </ol>
           </div>
           <div className={styles.photo}>
-            <Image src={`${U}/2026/03/Repair-02.jpg.jpeg`} alt="Wooden pallet being repaired at Geo Pallet" fill sizes="(max-width: 1024px) 100vw, 560px" />
+            <Image src={`/wp-content/uploads/2026/03/pallet-repair-nail-gun-closeup.jpeg`} alt="Wooden pallet being repaired at Geo Pallet" fill sizes="(max-width: 1024px) 100vw, 560px" />
           </div>
         </div>
       </section>

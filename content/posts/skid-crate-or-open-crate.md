@@ -13,8 +13,8 @@ takeaways:
   - A cheaper crate can move packing work and cost back into your plant.
   - One-way export packaging should not carry the cost of a reusable design.
 checklist:
-  - Map the full route: trucks, terminals, containers, weather.
-  - Decide what the product needs: support only, impact protection or full cover.
+  - 'Map the full route: trucks, terminals, containers, weather.'
+  - 'Decide what the product needs: support only, impact protection or full cover.'
   - Count how many times it will be lifted.
   - Decide if packaging is one-way or reused.
   - Include packing and unpacking time in the comparison.

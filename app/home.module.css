@@ -260,4 +260,14 @@
     background: var(--gold-gradient);
     color: #111;
   }
+
+  .actionBar {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  :global(html[data-hide-quickbar]) .actionBar {
+    transform: translateY(140%);
+    opacity: 0;
+    pointer-events: none;
+  }
 }

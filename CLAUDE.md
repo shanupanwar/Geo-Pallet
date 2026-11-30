@@ -291,6 +291,8 @@ information only** (no invented specs such as load capacities). About page work 
 - **7 categories** (`lib/blog-categories.ts`): Wooden Pallets & Solutions, Pallet Operations & Management,
   Procurement & Cost, Logistics & Transportation, Export & Compliance, Technology & Automation, Heavy Machinery &
   Crating; old `corporate-strategy-safety` forwards to export-compliance.
+- YAML gotcha: list lines with ": " (e.g. `- Route: local`) must be quoted, or they become objects. `listOfText()` in
+  `lib/posts.ts` now turns such objects back into text, and the SEO check fails on "[object Object]" (fixed 2026-12-01).
 - Post front matter: `categorySlug`, `image`, `imageAlt`, `audience`, `takeaways`, `checklist`, `faq` (→ FAQPage
   JSON-LD), `video` + `videoTitle`. `##` = numbered H2 sections.
 - **All 22 blog articles rewritten (2026-11-30)** in a clear, practical style (owner's pick), product posts as buyer
@@ -337,6 +339,29 @@ information only** (no invented specs such as load capacities). About page work 
   suggested forwarding to Contact, owner unsure; homepage texting number is still the TEST +91 number
   (`BUSINESS.textNumber`); LinkedIn link broken; forms still to the test Gmail + no Turnstile; homepage share
   picture is the old video still (`/video/geo-pallet-hero-poster.jpg`, set in `app/page.tsx`); product panels now link to their buyer guides (small text link "Read the buyer's guide →", `GUIDES` map in the Products page; owner approved). Articles already have the quote button in the About box.
+
+## Bug hunt + form UX (2026-12-01)
+
+- All 76 real pages tested at phone (375) and tablet (820) width in the browser: no sideways overflow, broken
+  images or broken text. Text scan clean except the TEST texting number on the homepage (+91, still waiting).
+- Fixed: "[object Object]" checklist lines; homepage/contact-form reviews intro typo ("On the whole ,").
+- Detailed quote form remembers where the visitor came from (`saveReturn`/`readReturn`/`returnLabel` in
+  `lib/prefill.ts`; set by the short form's "Add exact specifications" and by Products "Order Now"; else the previous
+  page on the site; else Home). Shows "← Back to Home/Products" at the top; Cancel goes there; after sending, the
+  thank-you scrolls into view with "Back to …" + "Request another pallet type". If the form file fails to load it
+  shows "Try again / call" instead of "Loading…" forever.
+- Friendlier required messages ("Please enter your full name.", "Please choose an option.").
+- Phones: the homepage Call / Get a Quote bar hides while the quote form or footer is on screen (`HideBarNearForm`).
+
+## Image names (2026-12-01)
+
+- Unclear image names copied to clear SEO names (old files kept so old links still work) and every reference updated:
+  product cards `2025/12/*-geo-pallet.jpg` (were 2-IE-Way, Blockh, Cribing-1…; now go through the optimizer —
+  written as literal paths so `optimize-images.mjs` finds them; ~3 MB saved on Products), logo
+  `2024/04/geo-pallet-logo.png`, `cwpca-member-logo.png`, `nwpca-member-logo.webp`, repair photos
+  `recycled-pallet-repair-sorting.jpeg` / `pallet-repair-nail-gun-closeup.jpeg`, owners `geo-pallet-owners-illustration.jpg`,
+  3D drawings `*-3d.png`, form drawings with typos fixed. Image paths must be written in full
+  ("/wp-content/uploads/…"), not `${U}/…`, or the optimizer skips them.
 
 ## Forms
 

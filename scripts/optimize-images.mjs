@@ -3,7 +3,7 @@
  * Makes small, fast WebP copies of every picture the site uses (runs automatically before
  * "npm run dev" and "npm run build"). GitHub Pages can't resize pictures on the fly, so we do it here.
  *
- *   public/wp-content/uploads/2025/12/2-Way-Pallet.png
+ *   public/wp-content/uploads/2025/12/2-way-pallet-3d.png
  *     -> public/_img/wp-content/uploads/2025/12/2-Way-Pallet-640.webp (and other widths)
  *
  * lib/image-manifest.json records which widths exist; lib/image-loader.ts picks the right one.

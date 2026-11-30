@@ -4,7 +4,7 @@ seoTitle: 'Pallet Quality Issues: Find Patterns in NCRs and Photos'
 description: Why handling pallet quality reports (NCRs) one at a time hides repeated failures, how to take useful failure photos, and how to fix root causes with your supplier.
 date: '2026-11-30T08:00:00'
 categorySlug: pallet-operations-management
-image: /wp-content/uploads/2026/03/Repair.jpg-e1775853615414.jpeg
+image: /wp-content/uploads/2026/03/recycled-pallet-repair-sorting.jpeg
 imageAlt: Worker inspecting and repairing pallets
 audience: Quality, receiving and supplier quality managers
 takeaways:

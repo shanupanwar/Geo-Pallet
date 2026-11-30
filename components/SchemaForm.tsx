@@ -45,6 +45,16 @@ export type FieldDef = {
 
 export type FormSchema = { slug: string; label: string; submit: string; success?: string; fields: FieldDef[] };
 
+/** Friendly "please fill this in" message based on the question (owner, 2026-12-01). */
+function requiredMessage(f: FieldDef): string {
+  const label = (f.label || "").replace(/[*:]/g, "").trim();
+  if (["select", "radio", "checkbox"].includes(f.type) || label.endsWith("?")) return "Please choose an option.";
+  if (f.type === "email") return "Please enter your email address.";
+  if (f.type === "phone") return "Please enter your phone number.";
+  if (!label) return "Please fill in this field.";
+  return `Please enter ${/^(full name|name|company name|company)$/i.test(label) ? "your " : "the "}${label.toLowerCase()}.`;
+}
+
 const DEFAULT_SUCCESS = "Thanks for contacting. Your request has been received. Our team will contact you shortly with details.";
 
 function ruleMatches(rule: Rule, values: Record<string, string>) {
@@ -104,6 +114,7 @@ export default function SchemaForm({
   variant = "dark",
   before,
   cancelHref,
+  onCancel,
   idPrefix = schema.slug,
   initialValues,
   next,
@@ -112,6 +123,8 @@ export default function SchemaForm({
   variant?: "dark" | "light";
   before?: React.ReactNode;
   cancelHref?: string;
+  /** Called instead of following cancelHref (e.g. go back to where the visitor came from). */
+  onCancel?: () => void;
   idPrefix?: string;
   /** Values to start with, e.g. details carried over from the short quote form. */
   initialValues?: Record<string, string>;
@@ -133,6 +146,7 @@ export default function SchemaForm({
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [focus, setFocus] = useState<string | null>(null);
   const [status, setStatus] = useState<{ kind: "idle" | "sending" | "done" | "error"; msg?: string }>({ kind: "idle" });
+  const doneShown = useRef(false);
   const started = useRef(0);
   useEffect(() => {
     started.current = Date.now();
@@ -152,7 +166,7 @@ export default function SchemaForm({
       const v = (values[f.id] ?? "").trim();
       if (f.type === "name") {
         const parts = (f.parts || []).map((p) => (values[`${f.id}.${p.key}`] ?? "").trim());
-        if (f.required && parts.some((p) => !p)) errs[f.id] = "This field is required.";
+        if (f.required && parts.some((p) => !p)) errs[f.id] = "Please enter your first and last name.";
         else {
           const bad = parts.map((p) => (p ? checkName(p) : "")).find(Boolean);
           if (bad) errs[f.id] = bad;
@@ -165,7 +179,7 @@ export default function SchemaForm({
         continue;
       }
       if (f.required && !v) {
-        errs[f.id] = "This field is required.";
+        errs[f.id] = requiredMessage(f);
         continue;
       }
       if (!v) continue;
@@ -253,7 +267,18 @@ export default function SchemaForm({
 
   if (status.kind === "done") {
     return (
-      <div className={`${styles.form} ${styles[variant]} ${styles.done}`} role="status">
+      <div
+        ref={(el) => {
+          // bring the thank-you message into view (long forms are scrolled down when sent)
+          if (el && !doneShown.current) {
+            doneShown.current = true;
+            const top = el.getBoundingClientRect().top;
+            if (top < 80 || top > window.innerHeight - 120) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }}
+        className={`${styles.form} ${styles[variant]} ${styles.done}`}
+        role="status"
+      >
         <p>{status.msg}</p>
         {next ? next(values) : null}
       </div>
@@ -465,8 +490,19 @@ export default function SchemaForm({
         <button type="submit" className={styles.submit} disabled={status.kind === "sending"}>
           {status.kind === "sending" ? "Sending…" : schema.submit}
         </button>
-        {cancelHref ? (
-          <a href={withBase(cancelHref)} className={styles.cancel}>Cancel</a>
+        {cancelHref || onCancel ? (
+          <a
+            href={withBase(cancelHref || "/")}
+            className={styles.cancel}
+            onClick={(e) => {
+              if (onCancel) {
+                e.preventDefault();
+                onCancel();
+              }
+            }}
+          >
+            Cancel
+          </a>
         ) : null}
       </div>
     </form>

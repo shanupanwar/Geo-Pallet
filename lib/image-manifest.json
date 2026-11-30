@@ -11,12 +11,12 @@
   960,
   1080
  ],
- "/wp-content/uploads/2024/04/GP-logo-without-tagline-removebg-preview.png": [
+ "/wp-content/uploads/2024/04/geo-pallet-logo.png": [
   384,
   640,
   814
  ],
- "/wp-content/uploads/2024/05/cwcpa-logo-2.png": [
+ "/wp-content/uploads/2024/05/cwpca-member-logo.png": [
   115
  ],
  "/wp-content/uploads/2025/03/2-way-Top-Leading-boards.png": [
@@ -59,7 +59,7 @@
   1920,
   2560
  ],
- "/wp-content/uploads/2025/03/2-way-middle-stringert.png": [
+ "/wp-content/uploads/2025/03/2-way-middle-stringer.png": [
   384,
   640,
   960,
@@ -129,14 +129,6 @@
   2560
  ],
  "/wp-content/uploads/2025/04/Skid-edge-stringer.png": [
-  384,
-  640,
-  960,
-  1280,
-  1920,
-  2560
- ],
- "/wp-content/uploads/2025/04/Skid-lead-wingss.png": [
   384,
   640,
   960,
@@ -249,9 +241,6 @@
   1920,
   2560
  ],
- "/wp-content/uploads/2025/04/geo-pallet-logo-red.png": [
-  261
- ],
  "/wp-content/uploads/2025/04/lead-top-Boards.png": [
   384,
   640,
@@ -268,6 +257,14 @@
   1920,
   2560
  ],
+ "/wp-content/uploads/2025/04/skid-lead-wings.png": [
+  384,
+  640,
+  960,
+  1280,
+  1920,
+  2560
+ ],
  "/wp-content/uploads/2025/04/top-4-way-same.png": [
   384,
   640,
@@ -277,13 +274,6 @@
   2560
  ],
  "/wp-content/uploads/2025/04/top-lead-wings.png": [
-  384,
-  640,
-  960,
-  1280,
-  1920
- ],
- "/wp-content/uploads/2025/04/top-middle-baords.png": [
   384,
   640,
   960,
@@ -312,6 +302,13 @@
   1280,
   1920
  ],
+ "/wp-content/uploads/2025/04/wing-top-middle-boards.png": [
+  384,
+  640,
+  960,
+  1280,
+  1920
+ ],
  "/wp-content/uploads/2025/07/Bottom-middle-wing-Reversible-Block-Pallet-with-wings.png": [
   384,
   640,
@@ -333,14 +330,21 @@
   1280,
   1920
  ],
- "/wp-content/uploads/2025/12/2-Way-Pallet.png": [
+ "/wp-content/uploads/2025/12/2-way-pallet-3d.png": [
   384,
   534
  ],
- "/wp-content/uploads/2025/12/Crib-1.png": [
+ "/wp-content/uploads/2025/12/2-way-stringer-pallet-geo-pallet.jpg": [
   384,
   640,
-  768
+  960,
+  1280
+ ],
+ "/wp-content/uploads/2025/12/4-way-stringer-pallet-geo-pallet.jpg": [
+  384,
+  640,
+  960,
+  1280
  ],
  "/wp-content/uploads/2025/12/Crib-one-piece.png": [
   384,
@@ -350,14 +354,11 @@
   1920,
   2560
  ],
- "/wp-content/uploads/2025/12/NWPCA-Logo-600x132-1.webp": [
-  384,
-  600
- ],
- "/wp-content/uploads/2025/12/Wing-Pallet-768x432-1.png": [
+ "/wp-content/uploads/2025/12/block-pallet-geo-pallet.jpg": [
   384,
   640,
-  768
+  960,
+  1280
  ],
  "/wp-content/uploads/2025/12/cribbing-highlight.png": [
   384,
@@ -367,16 +368,69 @@
   1920,
   2560
  ],
- "/wp-content/uploads/2026/02/4-Way-Pallet-768x384-1-300x169-1.png": [
+ "/wp-content/uploads/2025/12/custom-wooden-pallet-geo-pallet.jpg": [
+  384,
+  640,
+  960,
+  1280
+ ],
+ "/wp-content/uploads/2025/12/grade-a-recycled-pallet-geo-pallet.jpg": [
+  384,
+  640,
+  960,
+  1280
+ ],
+ "/wp-content/uploads/2025/12/grade-b-recycled-pallet-geo-pallet.jpg": [
+  384,
+  640,
+  960,
+  1280
+ ],
+ "/wp-content/uploads/2025/12/nwpca-member-logo.webp": [
+  384,
+  600
+ ],
+ "/wp-content/uploads/2025/12/wing-pallet-3d.png": [
+  384,
+  640,
+  768
+ ],
+ "/wp-content/uploads/2025/12/wing-pallet-geo-pallet.jpg": [
+  384,
+  640,
+  960,
+  1280
+ ],
+ "/wp-content/uploads/2025/12/wood-cribbing-3d.png": [
+  384,
+  640,
+  768
+ ],
+ "/wp-content/uploads/2025/12/wood-cribbing-geo-pallet.jpg": [
+  384,
+  640,
+  960,
+  1280
+ ],
+ "/wp-content/uploads/2025/12/wooden-crate-geo-pallet.jpg": [
+  384,
+  640,
+  960,
+  1280
+ ],
+ "/wp-content/uploads/2025/12/wooden-skid-geo-pallet.jpg": [
+  384,
+  640,
+  960,
+  1280
+ ],
+ "/wp-content/uploads/2026/02/4-way-pallet-3d.png": [
   300
  ],
- "/wp-content/uploads/2026/02/block-Pallet-768x384-1-300x169-1.png": [
+ "/wp-content/uploads/2026/02/block-pallet-3d.png": [
   300
  ],
- "/wp-content/uploads/2026/02/crate-Pallet-768x384-1-300x169-1.png": [
-  300
- ],
- "/wp-content/uploads/2026/02/custom-pallet-1.png": [
+ "/wp-content/uploads/2026/02/custom-pallet-frame-3d.png": [
   384,
   640,
   960,
@@ -388,25 +442,14 @@
   384,
   630
  ],
- "/wp-content/uploads/2026/02/wooden-skid-pallet-3d-1024x549.png": [
+ "/wp-content/uploads/2026/02/wooden-crate-3d.png": [
+  300
+ ],
+ "/wp-content/uploads/2026/02/wooden-skid-3d.png": [
   384,
   640,
   960,
   1024
- ],
- "/wp-content/uploads/2026/03/Repair-02.jpg.jpeg": [
-  384,
-  640,
-  960,
-  1280,
-  1920
- ],
- "/wp-content/uploads/2026/03/Repair.jpg-e1775853615414.jpeg": [
-  384,
-  640,
-  960,
-  1280,
-  1455
  ],
  "/wp-content/uploads/2026/03/geo-pallet-delivery-truck.jpeg": [
   384,
@@ -428,16 +471,25 @@
   960,
   1080
  ],
- "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun-819x1024.jpeg": [
+ "/wp-content/uploads/2026/03/pallet-repair-nail-gun-closeup.jpeg": [
   384,
   640,
-  819
+  960,
+  1280,
+  1920
  ],
  "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun.jpeg": [
   384,
   640,
   960,
   1080
+ ],
+ "/wp-content/uploads/2026/03/recycled-pallet-repair-sorting.jpeg": [
+  384,
+  640,
+  960,
+  1280,
+  1455
  ],
  "/wp-content/uploads/2026/04/4-way-stringer-pallet-photo.jpeg": [
   384,
@@ -488,18 +540,18 @@
   960,
   1000
  ],
- "/wp-content/uploads/2026/05/Updated-team-boss.jpg": [
-  384,
-  640,
-  960,
-  1280,
-  1512
- ],
  "/wp-content/uploads/2026/05/block-pallet-photo.jpeg": [
   384,
   640,
   960,
   1000
+ ],
+ "/wp-content/uploads/2026/05/geo-pallet-owners-illustration.jpg": [
+  384,
+  640,
+  960,
+  1280,
+  1512
  ],
  "/wp-content/uploads/2026/05/recycled-wooden-pallet-photo.jpeg": [
   384,

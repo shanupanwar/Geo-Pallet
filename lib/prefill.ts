@@ -59,3 +59,48 @@ export function prefillValues(fields: FieldDef[], p: Prefill | null): Record<str
   }
   return v;
 }
+
+/* ---- Where to send the visitor back to from the detailed quote form (owner, 2026-12-01) ---- */
+const RETURN_KEY = "geo-quote-return";
+
+/** Remember the page the visitor came from (path inside the site, e.g. "/" or "/custom-pallets-british-columbia/#block"). */
+export function saveReturn(path: string) {
+  try {
+    sessionStorage.setItem(RETURN_KEY, path);
+  } catch {
+    /* private browsing */
+  }
+}
+
+/** The page to go back to: what was saved, else the previous page on this site, else the homepage. */
+export function readReturn(basePath = ""): string {
+  try {
+    const saved = sessionStorage.getItem(RETURN_KEY);
+    if (saved) return saved;
+  } catch {
+    /* ignore */
+  }
+  try {
+    const ref = document.referrer ? new URL(document.referrer) : null;
+    if (ref && ref.origin === window.location.origin) {
+      let path = ref.pathname + ref.hash;
+      if (basePath && path.startsWith(basePath)) path = path.slice(basePath.length) || "/";
+      if (!path.startsWith("/pallet-inquiry-forms")) return path;
+    }
+  } catch {
+    /* ignore */
+  }
+  return "/";
+}
+
+/** Short name for a return page, used in "Back to …". */
+export function returnLabel(path: string): string {
+  const p = path.split("#")[0];
+  if (p === "/" || p === "") return "Home";
+  if (p.startsWith("/custom-pallets-british-columbia")) return "Products";
+  if (p.startsWith("/pallet-supplier-british-columbia")) return "Services";
+  if (p.startsWith("/contact")) return "Contact";
+  if (p.startsWith("/about")) return "About";
+  if (p.startsWith("/blogs-geopallet") || p.startsWith("/category")) return "Blogs";
+  return "previous page";
+}
