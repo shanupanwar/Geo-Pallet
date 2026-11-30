@@ -356,10 +356,11 @@ information only** (no invented specs such as load capacities). About page work 
 
 0. **Next session (owner, planned Wednesday after 2026-11-30):** Services page + About page — how to design and
    maintain their content; logistics and packaging topics belong under **Services**. Show options first.
-   Not yet written from "Blog category and topic.docx": loading dock best practices, best pallets for LTL, trailer
-   loading optimization, pallet jack vs forklift, material handling equipment, high-volume DC pallet operations,
-   heat treatment process explained, export documentation for wood packaging, what makes a reliable pallet supplier.
-   (Owner's pain-point file is fully covered by the 50 published articles.)
+   Also add (owner, 2026-11-30): **custom crates** content, and the **new automated nailing machine ("Woodpecker")**:
+   how it helps clients (consistent pallets for automation, faster dispatch, high volume), the company and the team
+   (saves time, steadier quality). Facts from owner's post: up to 5 stringers, sizes up to 108″ × 70″, 1,200+/day
+   on the line, ~3,000/day total (confirm before showing). YouTube RznO46fOIYs. Ask where it fits (Services vs About).
+   Blog: all topics from both owner files are now written (59 articles after the last 9 smaller ones, 2026-11-30).
 
 1. **Forms**: connected and live (2026-11-27). GitHub variable `FORM_ENDPOINT` = the owner's Apps Script
    web app (test Gmail for now). Tested live: quote form → email and Sheet row arrived (owner confirmed
