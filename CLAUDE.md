@@ -327,7 +327,7 @@ information only** (no invented specs such as load capacities). About page work 
 - **Site Map page removed (owner, 2026-11-30)**: footer link gone; old address forwards to the homepage via
   `lib/redirects.ts`. `sitemap.xml` (for Google, `app/sitemap.ts`) is kept.
 
-## Website check (2026-11-30) — open items
+## Website check (2026-11-30) — open items (fixes published PR #14)
 
 - Fixed: detailed quote page (`/pallet-inquiry-forms/`) now dark + gold (forms use `variant="dark"`, fold-outs,
   diagram images straight on black — owner rejected white tiles — using light-outline copies `*-dark.png` made by
