@@ -30,7 +30,7 @@ for (const src of images) {
       data[i + 3] = Math.min(255, Math.round(a * 1.6));
     }
   }
-  await sharp(data, { raw: info }).png({ compressionLevel: 9 }).toFile(out);
+  await sharp(data, { raw: info }).resize({ width: 900, withoutEnlargement: true }).png({ compressionLevel: 9, palette: true }).toFile(out);
   n++;
 }
 console.log(`Dark diagrams: ${n} made.`);
