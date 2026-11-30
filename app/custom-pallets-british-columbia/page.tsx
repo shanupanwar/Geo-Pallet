@@ -372,7 +372,20 @@ const GLANCE: { group: string; rows: FactRow[] }[] = [
 ];
 
 const FACTS = new Map(GLANCE.flatMap((g) => g.rows).map((r) => [r.id, { size: r.size, entry: r.entry, best: r.best, export: r.export }]));
-const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id) }));
+/** Each product's buyer's guide in the blog. */
+const GUIDES: Record<string, string> = {
+  twoway: "/2-way-pallets/",
+  "4way": "/4-way-pallets/",
+  skid: "/wooden-skids/",
+  wing: "/wing-pallets/",
+  block: "/block-pallets/",
+  custom: "/custom-pallets-made-to-your-load/",
+  Crates: "/wooden-crates-boxes/",
+  crib: "/wood-cribbing/",
+  grade1: "/grade-a-recycled-wooden-pallet-1/",
+  grade2: "/grade-b-recycled-wooden-pallet-2/",
+};
+const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id), guide: GUIDES[p.id] }));
 
 /** "Our wood": the wood types and lumber we build with (owner's answers, 2026-11-30). `tint` colours the
  *  small real-grain square before each wood name. */

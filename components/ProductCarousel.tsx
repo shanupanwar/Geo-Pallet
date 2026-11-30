@@ -25,6 +25,8 @@ export type CarouselItem = {
   facts?: { size: string; entry: string; best: string; export: string };
   /** Short "Custom …" note at the end of the text. */
   custom?: { title: string; text: string };
+  /** Blog buyer's guide for this product (owner, 2026-11-30): small text link, not a second button. */
+  guide?: string;
 };
 
 /**
@@ -212,6 +214,11 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
                         <H2 className={styles.customTitle}>{p.custom.title}</H2>
                         <p>{p.custom.text}</p>
                       </div>
+                    ) : null}
+                    {p.guide ? (
+                      <Link href={p.guide} className={styles.guide}>
+                        Read the buyer&apos;s guide →
+                      </Link>
                     ) : null}
                   </div>
                   {p.facts || p.order ? (

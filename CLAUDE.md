@@ -208,7 +208,7 @@ information only** (no invented specs such as load capacities). About page work 
   only; owner's pick A "wood sample boards") = 4 boards of real grain (pallet-wood texture tinted per wood)
   with the name printed on the wood, a short use and a gold 4-bar duty scale (SPF light → hardwood heaviest),
   lift on hover; 2 per row on phones; then one "Lumber" line (Mill Run · Standard graded · Heat-treated).
-- **Opened product box (owner's pick A, 2026-11-30), every product:** title + close button in one row; below,
+- **Opened product box (owner's pick A, 2026-11-30), every product** (+ small "Read the buyer's guide →" text link under the text, owner approved later): title + close button in one row; below,
   text (+ custom note) left and a **quick facts card** right (Size, Forklift entry, Best for, Heat treated —
   from `GLANCE` via `facts`) with a full-width Order Now under the facts. Card stacks under text ≤900px.
 - **ISPM 15 stamp** (`stampTexture` in ProcessScene): 1024×512, rounded frame, HT box + two rows
@@ -335,8 +335,7 @@ information only** (no invented specs such as load capacities). About page work 
 - Open (owner): `/contact-form/` old WordPress landing page (unlinked, "1000+ businesses" claim unconfirmed, typo) —
   suggested forwarding to Contact, owner unsure; homepage texting number is still the TEST +91 number
   (`BUSINESS.textNumber`); LinkedIn link broken; forms still to the test Gmail + no Turnstile; homepage share
-  picture is the old video still (`/video/geo-pallet-hero-poster.jpg`, set in `app/page.tsx`); product cards could
-  link to their buyer guides (owner unsure what this means). Articles already have the quote button in the About box.
+  picture is the old video still (`/video/geo-pallet-hero-poster.jpg`, set in `app/page.tsx`); product panels now link to their buyer guides (small text link "Read the buyer's guide →", `GUIDES` map in the Products page; owner approved). Articles already have the quote button in the About box.
 
 ## Forms
 
