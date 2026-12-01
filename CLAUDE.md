@@ -324,7 +324,8 @@ information only** (no invented specs such as load capacities). About page work 
 - Owner: only communities Geo Pallet is linked with, events it takes part in, and company updates. Data in
   `content/data/announcements.ts` (timeline: date, kind Community / Company update / Membership, text, video/link).
 - Items (from Geo Pallet's own Facebook/YouTube): Platinum Sponsor, Shaukat Khanum Memorial Cancer Hospital breast
-  cancer awareness campaign (FB post Oct 28, 2026); new automated nailing line "Woodpecker" (owner's post: up to 5
+  cancer awareness campaign (FB post Oct 28, 2026; shows the campaign poster downloaded from that post with the owner's OK:
+  `2026/10/geo-pallet-shaukat-khanum-breast-cancer-awareness-platinum-sponsor.jpg`; no YouTube/Instagram version found); new automated nailing line "Woodpecker" (owner's post: up to 5
   stringers, 108″ × 70″, 1,200+/day line, ~3,000/day total; date shown as "Fall 2026" — confirm); MP Randeep Sarai
   visit (YouTube, ~2025 — confirm); CWPCA + NWPCA memberships.
 - LinkedIn link in `BUSINESS.social` (linkedin.com/company/geo-pallet-ltd.) showed "company unavailable" — ask owner.

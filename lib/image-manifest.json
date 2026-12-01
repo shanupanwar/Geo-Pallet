@@ -332,7 +332,11 @@
  ],
  "/wp-content/uploads/2025/12/2-way-pallet-3d.png": [
   384,
-  534
+  640,
+  960,
+  1280,
+  1920,
+  2560
  ],
  "/wp-content/uploads/2025/12/2-way-stringer-pallet-geo-pallet.jpg": [
   384,
@@ -425,10 +429,19 @@
   1280
  ],
  "/wp-content/uploads/2026/02/4-way-pallet-3d.png": [
-  300
+  384,
+  640,
+  960,
+  1280,
+  1920,
+  2560
  ],
  "/wp-content/uploads/2026/02/block-pallet-3d.png": [
-  300
+  384,
+  640,
+  960,
+  1280,
+  1920
  ],
  "/wp-content/uploads/2026/02/custom-pallet-frame-3d.png": [
   384,
@@ -438,12 +451,13 @@
   1920,
   2560
  ],
- "/wp-content/uploads/2026/02/custom-wooden-pallet-3d.png": [
-  384,
-  630
- ],
  "/wp-content/uploads/2026/02/wooden-crate-3d.png": [
-  300
+  384,
+  640,
+  960,
+  1280,
+  1920,
+  2000
  ],
  "/wp-content/uploads/2026/02/wooden-skid-3d.png": [
   384,
@@ -582,6 +596,13 @@
   640,
   960,
   1000
+ ],
+ "/wp-content/uploads/2026/10/geo-pallet-shaukat-khanum-breast-cancer-awareness-platinum-sponsor.jpg": [
+  384,
+  640,
+  960,
+  1280,
+  1440
  ],
  "/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg": [
   384,
