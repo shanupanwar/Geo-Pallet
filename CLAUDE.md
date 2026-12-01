@@ -83,6 +83,7 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
 1. 3D hero pallet (was the hero video until 2026-11-30), like the rüpal.de #produkte animation, pallet only
    (no tree shadows, coloured lines or bubbles): `components/HeroPallet.tsx` + `HeroPalletScene.tsx`, pinned
    ~4 screens. **Owner's custom pallet** (`public/models/custom-pallet.glb`; block pallet rejected, 2026-11-30).
+   Label lines on the right are always level and start at the same x (owner, 2026-12-01).
    Starts square to the screen (not tilted) with floor measurement lines "Length 2′ – 30′" / "Width 1′ – 8′"
    and intro "Custom pallets · Built to your size. From 1 × 2 ft up to 8 × 30 ft…" (size labels are plain text,
    no box, written "Length: 2 ft to 30 ft" / "Width: 1 ft to 8 ft" — owner found ′ marks confusing); on scroll it
@@ -362,6 +363,12 @@ information only** (no invented specs such as load capacities). About page work 
   `recycled-pallet-repair-sorting.jpeg` / `pallet-repair-nail-gun-closeup.jpeg`, owners `geo-pallet-owners-illustration.jpg`,
   3D drawings `*-3d.png`, form drawings with typos fixed. Image paths must be written in full
   ("/wp-content/uploads/…"), not `${U}/…`, or the optimizer skips them.
+
+## Homepage product tiles (2026-12-01)
+
+- "Explore Our Wooden Pallet Products" tiles (`content/data/products.ts`): 4-Way, Block and Crate were 300 px (blurry),
+  2-Way 534 px. Replaced with the full-size originals of the same 3D drawings from `2025/02/` (4-Way 2560, Block 1920,
+  Crate 2000, 2-Way 2560); Custom tile now uses `2026/02/custom-pallet-frame-3d.png` (2560). Tiles load 640 px WebP.
 
 ## Forms
 

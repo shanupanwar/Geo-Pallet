@@ -6,6 +6,6 @@ export const PRODUCT_TILES = [
   { title: "Skid Pallet", href: "/wooden-skids/", image: "/wp-content/uploads/2026/02/wooden-skid-3d.png", alt: "Wooden skid pallet" },
   { title: "Wing Pallet", href: "/wing-pallets/", image: "/wp-content/uploads/2025/12/wing-pallet-3d.png", alt: "Wooden wing pallet" },
   { title: "Crate", href: "/wooden-crates-boxes/", image: "/wp-content/uploads/2026/02/wooden-crate-3d.png", alt: "Wooden shipping crate" },
-  { title: "Custom-Pallet", href: "/custom-pallets-british-columbia/#custom", image: "/wp-content/uploads/2026/02/custom-wooden-pallet-3d.png", alt: "Custom wooden pallet" },
+  { title: "Custom-Pallet", href: "/custom-pallets-british-columbia/#custom", image: "/wp-content/uploads/2026/02/custom-pallet-frame-3d.png", alt: "Custom wooden pallet" },
   { title: "Wood-Cribbing", href: "/wood-cribbing/", image: "/wp-content/uploads/2025/12/wood-cribbing-3d.png", alt: "Stacked wood cribbing blocks" },
 ];
