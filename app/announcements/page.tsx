@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Eyebrow } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
 import LiteYouTube from "@/components/LiteYouTube";
@@ -53,6 +54,16 @@ export default function AnnouncementsPage() {
                         <li key={p}>{p}</li>
                       ))}
                     </ul>
+                  ) : null}
+                  {a.image ? (
+                    <Image
+                      src={a.image.src}
+                      alt={a.image.alt}
+                      width={a.image.width}
+                      height={a.image.height}
+                      sizes="(max-width: 700px) 90vw, 420px"
+                      className={styles.poster}
+                    />
                   ) : null}
                   {a.video ? <LiteYouTube id={a.video.id} title={a.video.title} className={styles.video} /> : null}
                   {a.link ? (

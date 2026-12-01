@@ -12,6 +12,8 @@ export type Announcement = {
   text: string[];
   points?: string[];
   video?: { id: string; title: string };
+  /** A picture from the post (e.g. a campaign poster). Write the full /wp-content/uploads/… path so it gets optimized. */
+  image?: { src: string; alt: string; width: number; height: number };
   link?: { href: string; label: string };
 };
 
@@ -26,6 +28,12 @@ export const ANNOUNCEMENTS: Announcement[] = [
       "Geo Pallet Ltd. was honoured to support Shaukat Khanum Memorial Cancer Hospital and Research Centre as a Platinum Sponsor of its breast cancer awareness campaign.",
       "The campaign brings strength, care and hope to patients, survivors and their families. We are grateful to the hospital for giving us the opportunity to be part of something that truly makes a difference.",
     ],
+    image: {
+      src: "/wp-content/uploads/2026/10/geo-pallet-shaukat-khanum-breast-cancer-awareness-platinum-sponsor.jpg",
+      alt: "Together for a Cause That Matters: Geo Pallet Ltd. thanks Shaukat Khanum Memorial Cancer Hospital and Research Centre for the opportunity to be a Platinum Sponsor",
+      width: 1440,
+      height: 1440,
+    },
     link: { href: "https://www.facebook.com/photo/?fbid=1679099240894044", label: "See the post on Facebook" },
   },
   {

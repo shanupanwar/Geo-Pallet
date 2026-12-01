@@ -89,6 +89,15 @@
   margin: 8px 0 12px;
 }
 
+.poster {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border-radius: 12px;
+  margin: 8px 0 14px;
+}
+
 .more {
   color: var(--gold);
   font-weight: 700;
