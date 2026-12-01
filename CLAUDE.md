@@ -83,6 +83,7 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
 1. 3D hero pallet (was the hero video until 2026-11-30), like the rüpal.de #produkte animation, pallet only
    (no tree shadows, coloured lines or bubbles): `components/HeroPallet.tsx` + `HeroPalletScene.tsx`, pinned
    ~4 screens. **Owner's custom pallet** (`public/models/custom-pallet.glb`; block pallet rejected, 2026-11-30).
+   Label lines on the right are always level and start at the same x (owner, 2026-12-01).
    Starts square to the screen (not tilted) with floor measurement lines "Length 2′ – 30′" / "Width 1′ – 8′"
    and intro "Custom pallets · Built to your size. From 1 × 2 ft up to 8 × 30 ft…" (size labels are plain text,
    no box, written "Length: 2 ft to 30 ft" / "Width: 1 ft to 8 ft" — owner found ′ marks confusing); on scroll it
@@ -91,9 +92,10 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
    "26 boards. 130 nails." + labels counted from the model (130 nails, 10 deck boards, 10 stringers,
    6 bottom boards; this model has no blocks). Label lines are fixed on screen (owner: must not follow
    the pallet). One full turn, reassembles, ends square again with the intro; then the headline text below
-2. Trust numbers strip (`TrustStrip`)
+2. Trust numbers strip (`TrustStrip`; clients = **250+**, owner 2026-12-01 — was 1,000+)
 3. About ("Our Story" button)
-4. Products (`ProductTiles`, shadow/spotlight only on hover)
+4. Products (`ProductTiles`, shadow/spotlight only on hover; each tile opens that product on the Products page,
+   e.g. `/custom-pallets-british-columbia/#4way` — owner 2026-12-01; buyer's guides are linked from the opened product)
 5. Services — **three equal cards**, photo on top in natural colours, text below (`ServiceCards` in `components/HomeCards.tsx`)
 6. Why choose us — three columns with thin dividers (`ReasonCards`)
 7. Reviews "What Our Customers Say" — two columns: gold Google rating (Surrey 5.0, Langley 4.9, 50 reviews)
@@ -335,7 +337,7 @@ information only** (no invented specs such as load capacities). About page work 
   diagram images straight on black — owner rejected white tiles — using light-outline copies `*-dark.png` made by
   `scripts/make-dark-diagrams.mjs` (rerun after adding new form diagrams), file button); quote + contact-form forms got "Under 50" quantity, "Not sure"
   pallet type and optional "How often do you need pallets?"; outdated homepage VideoObject data removed.
-- Open (owner): `/contact-form/` old WordPress landing page (unlinked, "1000+ businesses" claim unconfirmed, typo) —
+- Open (owner): `/contact-form/` old WordPress landing page (unlinked; claim now "250+ businesses", owner-confirmed) —
   suggested forwarding to Contact, owner unsure; homepage texting number is still the TEST +91 number
   (`BUSINESS.textNumber`); LinkedIn link broken; forms still to the test Gmail + no Turnstile; homepage share
   picture is the old video still (`/video/geo-pallet-hero-poster.jpg`, set in `app/page.tsx`); product panels now link to their buyer guides (small text link "Read the buyer's guide →", `GUIDES` map in the Products page; owner approved). Articles already have the quote button in the About box.
@@ -351,9 +353,11 @@ information only** (no invented specs such as load capacities). About page work 
   thank-you scrolls into view with "Back to …" + "Request another pallet type". If the form file fails to load it
   shows "Try again / call" instead of "Loading…" forever.
 - Friendlier required messages ("Please enter your full name.", "Please choose an option.").
+- Fade-in (`components/Reveal.tsx`) now also watches elements added later (MutationObserver) + 1.5 s safety net:
+  homepage products stayed invisible after Back from a product (fixed 2026-12-01).
 - Phones: the homepage Call / Get a Quote bar hides while the quote form or footer is on screen (`HideBarNearForm`).
 
-## Image names (2026-12-01)
+## Image names (2026-12-01, published PR #16 with the bug hunt fixes)
 
 - Unclear image names copied to clear SEO names (old files kept so old links still work) and every reference updated:
   product cards `2025/12/*-geo-pallet.jpg` (were 2-IE-Way, Blockh, Cribing-1…; now go through the optimizer —
@@ -362,6 +366,12 @@ information only** (no invented specs such as load capacities). About page work 
   `recycled-pallet-repair-sorting.jpeg` / `pallet-repair-nail-gun-closeup.jpeg`, owners `geo-pallet-owners-illustration.jpg`,
   3D drawings `*-3d.png`, form drawings with typos fixed. Image paths must be written in full
   ("/wp-content/uploads/…"), not `${U}/…`, or the optimizer skips them.
+
+## Homepage product tiles (2026-12-01)
+
+- "Explore Our Wooden Pallet Products" tiles (`content/data/products.ts`): 4-Way, Block and Crate were 300 px (blurry),
+  2-Way 534 px. Replaced with the full-size originals of the same 3D drawings from `2025/02/` (4-Way 2560, Block 1920,
+  Crate 2000, 2-Way 2560); Custom tile now uses `2026/02/custom-pallet-frame-3d.png` (2560). Tiles load 640 px WebP.
 
 ## Forms
 

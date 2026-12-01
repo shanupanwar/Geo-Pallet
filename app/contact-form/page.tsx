@@ -22,7 +22,7 @@ export default function ContactFormPage() {
         <div className={`container ${styles.heroGrid}`}>
           <div>
             <h1 className={styles.h1}>
-              Providing 1000+ Businesses with Sustainable <span className={styles.circled}>Pallet Solutions</span>
+              Providing 250+ Businesses with Sustainable <span className={styles.circled}>Pallet Solutions</span>
             </h1>
             <p className={styles.across}>Across British Columbia</p>
             <p className={styles.heroText}>

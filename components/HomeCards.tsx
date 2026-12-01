@@ -90,7 +90,7 @@ export function ReasonCards() {
 
 const TRUST = [
   { icon: PackageCheck, value: "150k+", label: "Completed projects" },
-  { icon: Users, value: "1,000+", label: "Clients" },
+  { icon: Users, value: "250+", label: "Clients" },
   { icon: CalendarCheck, value: "20+", label: "Years of experience" },
   { icon: Star, value: "99%", label: "Positive reviews" },
 ];

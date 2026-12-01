@@ -123,11 +123,12 @@ export default function HeroPallet() {
         {/* labels on the right, each with a fixed thin line to its layer */}
         {layers && wide ? (
           <svg className={styles.lines} aria-hidden="true" style={{ opacity: show }}>
-            {shown.map((l, i) => {
-              const pt = layers[l.key];
-              if (!pt) return null;
-              return <line key={l.key} x1={Math.min(pt.x + 16, labelX - 60)} y1={pt.y} x2={labelX - 12} y2={labelY(i)} />;
-            })}
+            {(() => {
+              // always perfectly level and all starting at the same point (owner, 2026-12-01: no tilted lines)
+              const xs = shown.map((l) => layers[l.key]?.x).filter((v): v is number => v !== undefined);
+              const x1 = Math.min(Math.max(...xs) + 16, labelX - 60);
+              return shown.map((l, i) => (layers[l.key] ? <line key={l.key} x1={x1} y1={labelY(i)} x2={labelX - 12} y2={labelY(i)} /> : null));
+            })()}
           </svg>
         ) : null}
         <ul className={styles.labels} style={{ opacity: show }} aria-hidden={show < 0.5}>
