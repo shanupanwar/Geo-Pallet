@@ -94,7 +94,8 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
    the pallet). One full turn, reassembles, ends square again with the intro; then the headline text below
 2. Trust numbers strip (`TrustStrip`; clients = **250+**, owner 2026-12-01 — was 1,000+)
 3. About ("Our Story" button)
-4. Products (`ProductTiles`, shadow/spotlight only on hover)
+4. Products (`ProductTiles`, shadow/spotlight only on hover; each tile opens that product on the Products page,
+   e.g. `/custom-pallets-british-columbia/#4way` — owner 2026-12-01; buyer's guides are linked from the opened product)
 5. Services — **three equal cards**, photo on top in natural colours, text below (`ServiceCards` in `components/HomeCards.tsx`)
 6. Why choose us — three columns with thin dividers (`ReasonCards`)
 7. Reviews "What Our Customers Say" — two columns: gold Google rating (Surrey 5.0, Langley 4.9, 50 reviews)
