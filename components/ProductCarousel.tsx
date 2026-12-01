@@ -123,17 +123,54 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
   };
 
   useEffect(() => {
+    // Arriving with #id (e.g. from a homepage product tile): open that product and land exactly on it.
+    // Jump instantly (no smooth slide) and keep it in place while pictures and the 3D steps finish loading,
+    // until the visitor scrolls themselves (owner, 2026-12-01: it used to slide into the steps first).
+    let stop = () => {};
     const fromHash = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
       const i = items.findIndex((p) => p.id === id);
-      if (i >= 0) {
-        setOpen(i);
-        [80, 700].forEach((ms) => window.setTimeout(() => panel.current?.scrollIntoView({ block: "start" }), ms));
-      }
+      if (i < 0) return;
+      setOpen(i);
+      stop();
+      const jump = () => {
+        const el = panel.current;
+        if (!el) return;
+        const top = el.getBoundingClientRect().top + window.scrollY - 90; // under the fixed header
+        if (Math.abs(window.scrollY - top) > 2) window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
+      };
+      // hold the product at the top on every frame until the page has settled (or the visitor scrolls);
+      // the browser's own scroll anchoring is switched off meanwhile, as it drags the page while things load
+      const root = document.documentElement;
+      root.style.overflowAnchor = "none";
+      let raf = 0;
+      let still = 0;
+      let lastH = 0;
+      const tick = () => {
+        jump();
+        const h = document.body.scrollHeight;
+        still = h === lastH ? still + 1 : 0;
+        lastH = h;
+        if (still < 45) raf = requestAnimationFrame(tick); // ~0.75 s with no size change = settled
+        else end();
+      };
+      const end = () => {
+        cancelAnimationFrame(raf);
+        window.clearTimeout(t);
+        root.style.overflowAnchor = "";
+        ["wheel", "touchstart", "keydown", "mousedown"].forEach((ev) => window.removeEventListener(ev, end));
+      };
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach((ev) => window.addEventListener(ev, end, { passive: true }));
+      const t = window.setTimeout(end, 4000);
+      raf = requestAnimationFrame(tick);
+      stop = end;
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
-    return () => window.removeEventListener("hashchange", fromHash);
+    return () => {
+      stop();
+      window.removeEventListener("hashchange", fromHash);
+    };
   }, [items]);
 
   const card = (p: CarouselItem, i: number, copy: boolean) => (
