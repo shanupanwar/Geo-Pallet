@@ -353,6 +353,8 @@ information only** (no invented specs such as load capacities). About page work 
   thank-you scrolls into view with "Back to …" + "Request another pallet type". If the form file fails to load it
   shows "Try again / call" instead of "Loading…" forever.
 - Friendlier required messages ("Please enter your full name.", "Please choose an option.").
+- Fade-in (`components/Reveal.tsx`) now also watches elements added later (MutationObserver) + 1.5 s safety net:
+  homepage products stayed invisible after Back from a product (fixed 2026-12-01).
 - Phones: the homepage Call / Get a Quote bar hides while the quote form or footer is on screen (`HideBarNearForm`).
 
 ## Image names (2026-12-01, published PR #16 with the bug hunt fixes)
