@@ -92,7 +92,7 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
    "26 boards. 130 nails." + labels counted from the model (130 nails, 10 deck boards, 10 stringers,
    6 bottom boards; this model has no blocks). Label lines are fixed on screen (owner: must not follow
    the pallet). One full turn, reassembles, ends square again with the intro; then the headline text below
-2. Trust numbers strip (`TrustStrip`)
+2. Trust numbers strip (`TrustStrip`; clients = **250+**, owner 2026-12-01 — was 1,000+)
 3. About ("Our Story" button)
 4. Products (`ProductTiles`, shadow/spotlight only on hover)
 5. Services — **three equal cards**, photo on top in natural colours, text below (`ServiceCards` in `components/HomeCards.tsx`)
@@ -336,7 +336,7 @@ information only** (no invented specs such as load capacities). About page work 
   diagram images straight on black — owner rejected white tiles — using light-outline copies `*-dark.png` made by
   `scripts/make-dark-diagrams.mjs` (rerun after adding new form diagrams), file button); quote + contact-form forms got "Under 50" quantity, "Not sure"
   pallet type and optional "How often do you need pallets?"; outdated homepage VideoObject data removed.
-- Open (owner): `/contact-form/` old WordPress landing page (unlinked, "1000+ businesses" claim unconfirmed, typo) —
+- Open (owner): `/contact-form/` old WordPress landing page (unlinked; claim now "250+ businesses", owner-confirmed) —
   suggested forwarding to Contact, owner unsure; homepage texting number is still the TEST +91 number
   (`BUSINESS.textNumber`); LinkedIn link broken; forms still to the test Gmail + no Turnstile; homepage share
   picture is the old video still (`/video/geo-pallet-hero-poster.jpg`, set in `app/page.tsx`); product panels now link to their buyer guides (small text link "Read the buyer's guide →", `GUIDES` map in the Products page; owner approved). Articles already have the quote button in the About box.
