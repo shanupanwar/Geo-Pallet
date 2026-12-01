@@ -353,6 +353,9 @@ information only** (no invented specs such as load capacities). About page work 
   thank-you scrolls into view with "Back to …" + "Request another pallet type". If the form file fails to load it
   shows "Try again / call" instead of "Loading…" forever.
 - Friendlier required messages ("Please enter your full name.", "Please choose an option.").
+- Arriving on Products with #id (homepage tiles, menu): `ProductCarousel` opens the product, jumps instantly (no
+  smooth slide) and holds it ~90 px under the header each frame until the page height settles or the visitor scrolls;
+  scroll anchoring off meanwhile (it used to slide into the 3D steps first; fixed 2026-12-02).
 - Fade-in (`components/Reveal.tsx`) now also watches elements added later (MutationObserver) + 1.5 s safety net:
   homepage products stayed invisible after Back from a product (fixed 2026-12-01).
 - Phones: the homepage Call / Get a Quote bar hides while the quote form or footer is on screen (`HideBarNearForm`).
