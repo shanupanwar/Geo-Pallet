@@ -279,12 +279,13 @@ information only** (no invented specs such as load capacities). About page work 
   Google Business profiles** (owner: no Pexels/Unsplash stock), logos cropped off, saved in `uploads/2026/12/`: stock in
   yard → forklift loading trailer → packed tight → strapped on flatbed → Geo Pallet truck → freight pickup) then three
   facts (own trucks / regular deliveries / freight for large orders) → repair → CTA. **Removed by owner:** Why choose us,
-  customer reviews, crates/skids/cribbing list, heat section, map. **Gallery is back** (owner: "that's our product, we need to showcase them") as `YardGallery`: 13 own photos in two rows
-  drifting slowly in opposite directions (pause on hover), click opens a photo viewer (← → Esc). CoverFlow was deleted.
+  customer reviews, crates/skids/cribbing list, heat section, map. **Gallery is back** (owner: "that's our product, we need to showcase them") as `YardGallery` = **mosaic** (owner's pick A after rejecting
+  drifting rows and the old fanned carousel): one big photo + 4 smaller, last tile "+8 photos"; any tile opens a photo
+  viewer through all 13 photos (← → Esc). CoverFlow was deleted.
   Reel follows the scroll with a soft ease (`useSmoothed`). Google profile photos used so far: see `uploads/2026/12/`;
-  many others there are social posts with text or stock/AI images — don't use those. **Repair** (built from the sketch): heading
-  + intro, wide photo of a Geo Pallet worker with a nail gun (Google profile), 4 steps in a plain row, "Recycled pallets"
-  row (Grade A, Grade B, we buy old pallets).
+  many others there are social posts with text or stock/AI images — don't use those. **Repair** = two equal cards (owner's pick A after rejecting
+  plain rows): "Pallet repair" (worker + nail gun photo, 4 numbered steps) and "Recycled pallets" (used-pallet stack photo,
+  Grade A / Grade B / we buy old pallets with gold checks, link to #grade1 on Products).
 - **Products:** the separate heat section (HeatStory) was **removed** (owner, 2026-12-03), and the owner also rejected a
   heat-camera look inside step 05 ("don't make export a big deal"). Step 05 is as before (close-up of the ISPM 15 mark),
   but the mark is **bigger (≈⅓ of the screen), darker, appears as soon as the camera arrives and stays longer**: step 05

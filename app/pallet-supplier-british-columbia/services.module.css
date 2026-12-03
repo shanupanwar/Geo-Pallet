@@ -45,104 +45,117 @@
   padding-top: 5px;
 }
 
-/* Repair: heading left, intro right, wide photo, then plain rows split by thin lines (no boxes) */
-.repairHead {
+/* Repair and recycled pallets: two equal cards, photo on top, text below (owner's pick A) */
+.pair {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 24px 64px;
-  align-items: end;
-  margin-bottom: 36px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
 
-.repairHead .sub {
-  margin: 0;
-}
-
-.wide {
-  position: relative;
-  aspect-ratio: 16 / 8;
-  max-height: 620px;
-  width: 100%;
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   overflow: hidden;
-  background: var(--bg-card);
+  background: rgba(255, 255, 255, 0.015);
 }
 
-.wide img {
+.cardPhoto {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.cardPhoto img {
   object-fit: cover;
-  object-position: 62% 32%;
+  object-position: 60% 35%;
+  transition: transform 0.6s ease;
 }
 
-.row {
+.card:hover .cardPhoto img {
+  transform: scale(1.03);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 28px 30px 32px;
+}
+
+.cardBody h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  color: #fff;
+}
+
+.cardBody > p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.cardList {
   list-style: none;
-  margin: 0;
+  margin: 0 0 20px;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.row3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.row li {
+.cardList li {
   display: grid;
-  align-content: start;
-  gap: 6px;
-  padding: 0 24px;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  grid-template-columns: 28px auto 1fr;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.row li:first-child {
-  padding-left: 0;
-  border-left: 0;
+.cardList li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
-.row strong {
+.cardList strong {
   color: #fff;
-  font-size: 17px;
-}
-
-.row li > span:last-child {
-  color: var(--muted);
   font-size: 15px;
+  white-space: nowrap;
 }
 
-.row + .small,
-.wide + .small {
-  margin-top: 40px;
+.cardList li > span:last-child {
+  color: var(--muted);
+  font-size: 14px;
 }
 
-@media (max-width: 1024px) {
-  .repairHead {
+.check {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+  align-self: center;
+}
+
+.cardBody .textLink {
+  margin-top: auto;
+}
+
+@media (max-width: 860px) {
+  .pair {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .wide {
-    aspect-ratio: 16 / 10;
-  }
-
-  .row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 0;
-  }
-
-  .row li:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
-  }
 }
 
-@media (max-width: 560px) {
-  .row,
-  .row3 {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
+@media (max-width: 480px) {
+  .cardBody {
+    padding: 22px 20px 26px;
   }
 
-  .row li {
-    padding: 0;
-    border-left: 0;
+  .cardList li {
+    grid-template-columns: 28px 1fr;
+  }
+
+  .cardList li > span:last-child {
+    grid-column: 2;
   }
 }
 

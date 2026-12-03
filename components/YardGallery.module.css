@@ -1,73 +1,73 @@
-/* Two slowly drifting rows of photos, full width */
-.gallery {
+/* Mosaic: one big photo (left, two rows tall) + four smaller ones */
+.mosaic {
   display: grid;
-  gap: 16px;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: repeat(2, clamp(180px, 19vw, 270px));
+  gap: 14px;
 }
 
-.row {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-}
-
-.track {
-  display: flex;
-  gap: 16px;
-  width: max-content;
-  animation: drift linear infinite;
-}
-
-.reverse {
-  animation-direction: reverse;
-}
-
-.row:hover .track,
-.row:focus-within .track {
-  animation-play-state: paused;
-}
-
-.item {
+.tile {
   position: relative;
-  flex: none;
-  height: clamp(190px, 22vw, 300px);
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   background: var(--bg-card);
   cursor: zoom-in;
 }
 
-.item img {
+.big {
+  grid-row: span 2;
+}
+
+.tile img {
   object-fit: cover;
   transition: transform 0.6s ease;
 }
 
-.item:hover img {
+.tile:hover img {
   transform: scale(1.04);
 }
 
-.item:focus-visible {
+.tile:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
-@keyframes drift {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-50% - 8px));
-  }
+/* last tile: "+8 photos" over a darkened photo */
+.more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  background: rgba(8, 9, 13, 0.62);
+  color: var(--muted);
+  font-size: 14px;
+  transition: background 0.3s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .row {
-    overflow-x: auto;
+.more strong {
+  font-size: 34px;
+  line-height: 1;
+  color: #fff;
+}
+
+.tile:hover .more {
+  background: rgba(8, 9, 13, 0.5);
+}
+
+@media (max-width: 760px) {
+  .mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 240px repeat(2, 150px);
+    gap: 10px;
   }
 
-  .track {
-    animation: none;
+  .big {
+    grid-column: span 2;
+    grid-row: auto;
   }
 }
 
@@ -155,15 +155,6 @@
 }
 
 @media (max-width: 760px) {
-  .gallery,
-  .track {
-    gap: 10px;
-  }
-
-  .item {
-    height: 170px;
-  }
-
   .boxCaption {
     white-space: normal;
     width: 86vw;

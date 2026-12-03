@@ -1,4 +1,4 @@
-import { Clock, Recycle, Ruler, Stamp, Truck, Weight } from "lucide-react";
+import { Check, Clock, Recycle, Ruler, Stamp, Truck, Weight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow } from "@/components/Blocks";
@@ -47,7 +47,7 @@ const REPAIR_STEPS = [
 /** Same meaning as the Grade A / B products on the Products page. */
 const RECYCLED = [
   { title: "Grade A", text: "Restored to near-new condition, with cleaner boards." },
-  { title: "Grade B", text: "Repaired for strength, with more visible wear. Lower cost for everyday use." },
+  { title: "Grade B", text: "Repaired for strength, more visible wear, lower cost." },
   { title: "Your old pallets", text: "We buy and pick up your used pallets." },
 ];
 
@@ -158,47 +158,60 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Repair and recycled pallets (owner's pick from the sketch): heading + intro, wide photo, 4 steps in a plain row,
-          then the recycled pallets row */}
+      {/* Repair and recycled pallets: two equal cards (owner's pick A, 2026-12-03) */}
       <section className={styles.block} id="repair" aria-labelledby="repair-title">
         <div className="container">
-          <header className={`${styles.repairHead} reveal`}>
-            <div>
-              <Eyebrow>Repair and recycled pallets</Eyebrow>
-              <h2 id="repair-title" className={styles.h2}>Back in service, not in the bin.</h2>
-            </div>
-            <p className={styles.sub}>
-              Fast repairs extend a pallet’s life and cut replacement costs. We also sell Grade A and Grade B recycled pallets, and we buy
-              and pick up your old ones.
-            </p>
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Repair and recycled pallets</Eyebrow>
+            <h2 id="repair-title" className={styles.h2}>Back in service, not in the bin.</h2>
+            <p className={styles.sub}>Fast repairs extend a pallet’s life and cut replacement costs. Recycled pallets save more.</p>
           </header>
-          <div className={styles.wide}>
-            <Image
-              src="/wp-content/uploads/2026/12/pallet-repair-nail-gun-geo-pallet-worker.jpeg"
-              alt="Geo Pallet worker fixing a wooden pallet with a nail gun"
-              fill
-              sizes="(max-width: 1240px) 100vw, 1240px"
-            />
+          <div className={styles.pair}>
+            <article className={`${styles.card} reveal`}>
+              <div className={styles.cardPhoto}>
+                <Image
+                  src="/wp-content/uploads/2026/12/pallet-repair-nail-gun-geo-pallet-worker.jpeg"
+                  alt="Geo Pallet worker fixing a wooden pallet with a nail gun"
+                  fill
+                  sizes="(max-width: 860px) 100vw, 600px"
+                />
+              </div>
+              <div className={styles.cardBody}>
+                <h3>Pallet repair</h3>
+                <p>We fix damaged pallets so they go back into use.</p>
+                <ol className={styles.cardList}>
+                  {REPAIR_STEPS.map((st, i) => (
+                    <li key={st.title}>
+                      <span className={styles.no}>0{i + 1}</span>
+                      <strong>{st.title}</strong>
+                      <span>{st.text}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </article>
+            <article className={`${styles.card} reveal`}>
+              <div className={styles.cardPhoto}>
+                <Image src="/wp-content/uploads/2026/12/recycled-wooden-pallets-stacked.jpeg" alt="Recycled wooden pallets stacked at Geo Pallet" fill sizes="(max-width: 860px) 100vw, 600px" />
+              </div>
+              <div className={styles.cardBody}>
+                <h3>Recycled pallets</h3>
+                <p>Inspected and repaired pallets at a lower price than new.</p>
+                <ul className={styles.cardList}>
+                  {RECYCLED.map((r) => (
+                    <li key={r.title}>
+                      <Check className={styles.check} aria-hidden="true" strokeWidth={2} />
+                      <strong>{r.title}</strong>
+                      <span>{r.text}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/custom-pallets-british-columbia/#grade1" className={styles.textLink}>
+                  See Grade A and Grade B pallets →
+                </Link>
+              </div>
+            </article>
           </div>
-          <h3 className={styles.small}>Our pallet repair process</h3>
-          <ol className={styles.row}>
-            {REPAIR_STEPS.map((st, i) => (
-              <li key={st.title}>
-                <span className={styles.no}>0{i + 1}</span>
-                <strong>{st.title}</strong>
-                <span>{st.text}</span>
-              </li>
-            ))}
-          </ol>
-          <h3 className={styles.small}>Recycled pallets</h3>
-          <ul className={`${styles.row} ${styles.row3}`}>
-            {RECYCLED.map((r) => (
-              <li key={r.title}>
-                <strong>{r.title}</strong>
-                <span>{r.text}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -211,8 +224,8 @@ export default function ServicesPage() {
               Every project at <Link href="/about/">Geo Pallet Ltd</Link> is a chance to show the quality we put into each pallet.
             </p>
           </header>
+          <YardGallery photos={GALLERY} />
         </div>
-        <YardGallery photos={GALLERY} />
       </section>
 
       <section className={styles.cta} aria-labelledby="cta-title">
