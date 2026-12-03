@@ -2,8 +2,8 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/Blocks";
 import YardsMap, { type Yard } from "@/components/YardsMap";
 import JsonLd from "@/components/JsonLd";
-import SchemaForm, { type FormSchema } from "@/components/SchemaForm";
-import contactSchema from "@/content/forms/contact.json";
+import AreaCheck from "@/components/AreaCheck";
+import ContactForms from "@/components/ContactForms";
 import { FAQ } from "@/content/data/faq";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS } from "@/lib/site";
@@ -46,7 +46,7 @@ export default function ContactPage() {
           <div className={styles.info}>
             <Eyebrow>Contact Us</Eyebrow>
             <h1 className="h-xl">Get in Touch</h1>
-            <p className={styles.intro}>Call us any time, 24/7, email us, visit our Surrey or Langley yard, or send us a message.</p>
+            <p className={styles.intro}>Call us any time, 24/7, email us, visit our Surrey or Langley yard, or send us a request below.</p>
             <ul className={styles.list}>
               <li>
                 <Phone strokeWidth={1.5} aria-hidden="true" />
@@ -79,9 +79,9 @@ export default function ContactPage() {
             </ul>
           </div>
           <div className={styles.formWrap}>
-            <h2 className={styles.formTitle}>Send us a message</h2>
-            <p className={styles.formSub}>Our team will get back to you shortly.</p>
-            <SchemaForm schema={contactSchema as FormSchema} idPrefix="contact" />
+            <h2 className={styles.formTitle}>How can we help?</h2>
+            <p className={styles.formSub}>Send a message, book a time at our yard, or ask us to pick up old pallets or deliver regularly.</p>
+            <ContactForms />
           </div>
         </div>
       </section>
@@ -103,6 +103,7 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
+            <AreaCheck />
           </div>
         </div>
       </section>

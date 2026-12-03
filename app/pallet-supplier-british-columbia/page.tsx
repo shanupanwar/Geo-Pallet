@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
-import LogisticsDesk from "@/components/LogisticsDesk";
 import LogisticsReel from "@/components/LogisticsReel";
 import PackagingStory from "@/components/PackagingStory";
 import YardGallery, { type GalleryPhoto } from "@/components/YardGallery";
@@ -156,19 +155,18 @@ export default function ServicesPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* For drivers and customers (owner, 2026-12-04): yard info, delivery area check, appointment / pickup / regular
-          delivery requests. Sits under Logistics. */}
-      <section className={styles.block} id="for-drivers" aria-labelledby="drivers-title">
-        <div className="container">
-          <header className={`${styles.header} reveal`}>
-            <Eyebrow>For drivers and customers</Eyebrow>
-            <h2 id="drivers-title" className={styles.h2}>Book a time at our yard.</h2>
-            <p className={styles.sub}>Pick up or drop off pallets, have us collect your old ones, or set up regular deliveries.</p>
-          </header>
-          <LogisticsDesk />
+          {/* Drivers and regular customers: the forms live on the Contact page (owner, 2026-12-04), linked here */}
+          <div className={`${styles.driverRow} reveal`}>
+            <p>
+              <strong>Drivers and regular customers</strong>
+              Book a time to pick up or drop off pallets, have us collect your old ones, or set up regular deliveries.
+            </p>
+            <ul>
+              <li><Link href="/contact-geo-pallet/#yard-appointment">Book a yard appointment →</Link></li>
+              <li><Link href="/contact-geo-pallet/#old-pallet-pickup">Request an old pallet pickup →</Link></li>
+              <li><Link href="/contact-geo-pallet/#regular-deliveries">Set up regular deliveries →</Link></li>
+            </ul>
+          </div>
         </div>
       </section>
 
