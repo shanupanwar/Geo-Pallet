@@ -263,19 +263,22 @@ information only** (no invented specs such as load capacities). About page work 
 - The recycled Grade A/B images have big printed text: don't use them in cards.
 - `components/AnchorTiles` (old photo tiles) was removed — no page uses it now.
 
-## Services page 3D story (2026-12-03, owner's pick A; not published yet)
+## Services + Products animations (2026-12-03, not published yet)
 
-- Owner liked the rüpal.de/en homepage scenes (warehouse, forklift, nailing, crane, airplane, "approved for export",
-  "carries whatever comes", "to the millimetre" crate) and wanted them on Services + **logistics and wood packaging**.
-- `components/ServiceStory.tsx` (text, pinned 900vh, list 01–07 on the left, H1 in the intro) + `ServiceStoryScene.tsx`
-  (three.js, timeline `T`): uses the **4-way pallet** model (the custom frame pallet has a hole — wrong under forks/load).
-  01 Manufacturing (comes apart, nails go in) · 02 Pallet supply (stack of 4) · 03 Custom pallets (forklift forks lift) ·
-  04 Wood packaging (crate walls fold up, lid, L × W × H) · 05 Heat treatment (warm orange glow instead of rüpal's purple,
-  ISPM 15 mark on the side stringer, "56 °C · 30 min") · 06 Heavy goods (load set down, **no weight numbers**) ·
-  07 Logistics (our truck backs in, forks load it, drives off) · end "Around the clock. Around the world." (phone 24/7).
-- ISPM 15 mark texture moved to `components/stamp.ts` (shared with ProcessScene).
-- ServiceRail (sliding photo cards) removed from Services (component file kept). New `#packaging` section
-  (crates, skids, cribbing, export ready; skid frame photo, taken out of the gallery).
+- Owner rejected the first try (one pallet through every service, incl. a truck): "animation only on packaging",
+  done the way the reference (rüpal.de/en) does it; **no truck**; heat-treatment concept **on Products only**.
+- **Services** (owner's picks): top = numbered list of services (01 Pallet supply … 06 Heat treatment, each jumps to
+  its section/product; H1 "Pallet Supplier and Wood Packaging in British Columbia") → `PackagingStory`
+  (`#packaging`, the page's ONLY animation: load set on a 4-way pallet, crate built round it board by board —
+  wall rows bottom-up, cleats, lid — then Length/Width/Height lines; corner texts + "L × W × H") → `#packaging-types`
+  (crates, skids, cribbing, export ready) → delivery → ordering → repair → short still Heat section (links to the
+  Products heat scene) → why → gallery → testimonials → CTA. ServiceRail component file kept but unused.
+- **Products:** `HeatStory` (`#heat-treatment`, after "Our wood"): pallet turns into a heat-camera picture in
+  **warm orange-gold** (owner's pick, not the reference's purple), warms 20 → 56 °C, holds 0 → 30 min, cools back,
+  ISPM 15 mark appears; heat scale on the right, gold temperature line, "Heat-treated to ISPM 15". Text says the
+  lumber is heat-treated at certified mills and we apply the mark after assembly.
+- Shared: `components/palletModel.ts` (load/normalise pallet + stage), `useScrollProgress.ts`, `SceneStory.module.css`,
+  `stamp.ts` (ISPM 15 mark texture, also used by ProcessScene).
 
 ## Contact page — `app/contact-geo-pallet/`
 

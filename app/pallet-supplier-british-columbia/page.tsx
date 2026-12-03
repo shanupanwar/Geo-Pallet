@@ -5,7 +5,7 @@ import { Eyebrow, Testimonials } from "@/components/Blocks";
 import CoverFlow from "@/components/CoverFlow";
 import { LineIcon } from "@/components/HomeCards";
 import JsonLd from "@/components/JsonLd";
-import ServiceStory from "@/components/ServiceStory";
+import PackagingStory from "@/components/PackagingStory";
 import { breadcrumbLd, pageMetadata, serviceLd } from "@/lib/seo";
 import styles from "./services.module.css";
 
@@ -60,6 +60,16 @@ const ORDERING = [
   { icon: Recycle, title: "Your old pallets", text: "We buy and pick up your used pallets." },
 ];
 
+/** The numbered services list at the top (owner's pick, 2026-12-03): each row jumps to its section or product. */
+const SERVICES = [
+  { title: "Pallet supply", text: "New wooden pallets from stock, ready in 1–2 business days.", href: "/custom-pallets-british-columbia/" },
+  { title: "Custom pallets", text: "Built to your size and load, from 1 × 2 ft up to 8 × 30 ft.", href: "/custom-pallets-british-columbia/#custom" },
+  { title: "Wood packaging", text: "Crates, skids and cribbing built around your product.", href: "#packaging" },
+  { title: "Logistics", text: "Our own trucks across the Lower Mainland and U.S. border areas.", href: "#delivery" },
+  { title: "Repair and recycled pallets", text: "Repairs, Grade A and B recycled pallets, and pickup of your old pallets.", href: "#repair" },
+  { title: "Heat treatment", text: "Export-ready pallets with the ISPM 15 mark.", href: "#heat" },
+];
+
 /** Wood packaging (owner, 2026-12-03: logistics and wood packaging belong on Services). Only what we make. */
 const PACKAGING = [
   { title: "Wooden crates", text: "Built to your product’s length, width and height, for machinery and equipment going by road, sea or air.", href: "/custom-pallets-british-columbia/#Crates" },
@@ -72,17 +82,48 @@ export default function ServicesPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Services", path: "/pallet-supplier-british-columbia/" }];
   return (
     <>
-      <ServiceStory title="Pallet Supplier and Wood Packaging in British Columbia" />
+      <section className={styles.index} aria-labelledby="services-title">
+        <div className={`container ${styles.indexGrid}`}>
+          <div className={styles.indexIntro}>
+            <Eyebrow>Our Services</Eyebrow>
+            <h1 id="services-title" className={styles.indexTitle}>
+              Pallet Supplier and Wood Packaging in British Columbia
+            </h1>
+            <p className={styles.sub}>
+              Wooden pallets, wood packaging, repair and delivery from our yards in Surrey and Langley. We help you choose the right pallet
+              for your load, handling and storage.
+            </p>
+          </div>
+          <ol className={styles.indexList}>
+            {SERVICES.map((sv, i) => (
+              <li key={sv.title}>
+                <Link href={sv.href}>
+                  <span className={styles.no}>0{i + 1}</span>
+                  <span className={styles.indexText}>
+                    <strong>{sv.title}</strong>
+                    <span>{sv.text}</span>
+                  </span>
+                  <span className={styles.indexArrow} aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <PackagingStory id="packaging" />
 
       {/* Wood packaging: crates, skids, cribbing, built to size */}
-      <section className={styles.block} id="packaging" aria-labelledby="packaging-title">
+      <section className={styles.block} id="packaging-types" aria-labelledby="packaging-title">
         <div className={`container ${styles.split} ${styles.flip}`}>
           <div className="reveal">
             <Eyebrow>Wood packaging</Eyebrow>
             <h2 id="packaging-title" className={styles.h2}>
-              Built to fit
+              Crates, skids
               <br />
-              your product.
+              and cribbing.
             </h2>
             <p className={styles.sub}>
               Wood packaging made to your product’s size and weight, so it fits, stays put and arrives the way it left.
@@ -225,19 +266,9 @@ export default function ServicesPage() {
               <strong>Our ISPM 15 process:</strong> we purchase <strong>pre-heat-treated lumber from certified mills</strong> and apply the{" "}
               <strong>ISPM 15 mark after the pallets are assembled</strong>, ensuring pallets are export-ready.
             </p>
-            <h3 className={styles.small}>Approved ISPM 15 treatment options</h3>
-            <ul className={styles.ticks}>
-              <li>
-                <strong>Heat Treatment (HT):</strong> minimum 56 °C core temperature for 30 minutes
-              </li>
-              <li>
-                <strong>Methyl Bromide (MB) fumigation</strong>
-              </li>
-            </ul>
-            <p className={styles.note}>
-              ISPM 15 applies to both <strong>softwood (coniferous)</strong> and <strong>hardwood (non-coniferous)</strong> wood packaging
-              materials.
-            </p>
+            <Link href="/custom-pallets-british-columbia/#heat-treatment" className={styles.textLink}>
+              See how heat treatment works →
+            </Link>
           </div>
         </div>
       </section>
