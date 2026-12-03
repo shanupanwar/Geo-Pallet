@@ -13,6 +13,24 @@ export type Sizes = { a: string; b: string; c?: string; note: string };
 /** Change this whenever the files in public/models are re-exported, so browsers fetch the new ones. */
 const MODEL_VERSION = "2026-11-30d";
 
+/** Share of the scroll each step gets: step 05 (the ISPM 15 mark) stays on screen longer (owner, 2026-12-03). */
+const WEIGHTS = [1, 1, 1, 1, 1.8, 1];
+const TOTAL = WEIGHTS.reduce((a, b) => a + b, 0);
+/** scroll share (0 → 1) → step time (0 → 6) */
+const toT = (p: number) => {
+  let left = p * TOTAL;
+  for (let i = 0; i < 6; i++) {
+    if (left < WEIGHTS[i]) return i + left / WEIGHTS[i];
+    left -= WEIGHTS[i];
+  }
+  return 6;
+};
+/** step time → scroll share */
+const toP = (t: number) => {
+  const k = Math.floor(t);
+  return (WEIGHTS.slice(0, k).reduce((a, b) => a + b, 0) + (t - k) * WEIGHTS[k]) / TOTAL;
+};
+
 /**
  * Pinned, scroll-driven "From consulting to quality control" for one product: while this section
  * scrolls past, the 3D model goes through the six steps. The step list sits on the left (current one
@@ -33,7 +51,7 @@ export default function ProcessScroller({ model, name, sizes, steps }: { model: 
       const r = el.getBoundingClientRect();
       const total = r.height - window.innerHeight;
       const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-      setT(Math.min(5.999, p * 6));
+      setT(Math.min(5.999, toT(p)));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -55,7 +73,7 @@ export default function ProcessScroller({ model, name, sizes, steps }: { model: 
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const total = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + ((i + 0.55) / 6) * total, behavior: "smooth" });
+    window.scrollTo({ top: top + toP(i + 0.55) * total, behavior: "smooth" });
   };
 
   return (
@@ -99,15 +117,6 @@ export default function ProcessScroller({ model, name, sizes, steps }: { model: 
           <p className={styles.cardText}>{steps[step]}</p>
           {step === 1 ? <p className={styles.cardNote}>{sizes.note}</p> : null}
         </div>
-
-        {/* step 05: first "already heat-treated at the mill", then "mark applied in our yard" (owner, 2026-12-03:
-            we don't heat wood ourselves; certified mills heat-treat the lumber, we stamp after assembly) */}
-        {step === 4 ? (
-          <p className={styles.tag} key={t < 4.5 ? "mill" : "yard"}>
-            <span className={styles.tagLabel}>{t < 4.5 ? "Heat-treated at the certified mill" : "Applied in our yard after assembly"}</span>
-            {t < 4.5 ? "56 °C core · 30 min" : "ISPM 15 mark"}
-          </p>
-        ) : null}
 
         <p className={styles.hint} style={{ opacity: t < 0.4 ? 1 : 0 }} aria-hidden="true">
           Keep scrolling

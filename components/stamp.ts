@@ -9,7 +9,7 @@ export function stampTexture() {
   c.width = W;
   c.height = H;
   const g = c.getContext("2d")!;
-  const ink = "rgba(34, 18, 8, 0.9)";
+  const ink = "rgba(28, 14, 6, 0.96)";
   g.strokeStyle = ink;
   g.fillStyle = ink;
   g.lineJoin = "round";
@@ -52,8 +52,8 @@ export function stampTexture() {
   fit("ISPM 15", rx, (H / 2 + H - inner) / 2, rw, rh, 120);
   // light scorch texture so it reads as burned into the wood, without eating the letters
   g.globalCompositeOperation = "destination-out";
-  for (let i = 0; i < 2200; i++) {
-    g.fillStyle = `rgba(0, 0, 0, ${Math.random() * 0.35})`;
+  for (let i = 0; i < 1200; i++) {
+    g.fillStyle = `rgba(0, 0, 0, ${Math.random() * 0.2})`;
     g.fillRect(Math.random() * W, Math.random() * H, 3, 3);
   }
   g.globalCompositeOperation = "source-over";
