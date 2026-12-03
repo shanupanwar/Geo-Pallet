@@ -1,9 +1,7 @@
-import { Award, Clock, Handshake, Headset, PencilRuler, Recycle, Truck, Wallet, Weight, type LucideIcon } from "lucide-react";
+import { Clock, Recycle, Repeat, Ruler, Truck, Weight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Eyebrow, Testimonials } from "@/components/Blocks";
-import CoverFlow from "@/components/CoverFlow";
-import { LineIcon } from "@/components/HomeCards";
+import { Eyebrow } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
 import PackagingStory from "@/components/PackagingStory";
 import { breadcrumbLd, pageMetadata, serviceLd } from "@/lib/seo";
@@ -20,13 +18,6 @@ export const metadata = pageMetadata({
 
 const U = "/wp-content/uploads";
 
-const GALLERY = [
-  `${U}/2026/04/wooden-pallets-stacked-warehouse.jpeg`,
-  `${U}/2026/04/new-wooden-pallets-stack-yard.jpeg`,
-  `${U}/2026/04/geo-pallet-lumber-yard.jpeg`,
-  `${U}/2026/04/new-wooden-pallet-top-view.jpeg`,
-].map((src, i) => ({ src, alt: `Wooden pallets at Geo Pallet Ltd. (photo ${i + 1})` }));
-
 const REPAIR_STEPS = [
   { title: "Inspection", text: "Identify and assess pallet damage." },
   { title: "Removal", text: "Remove broken or weakened components." },
@@ -34,48 +25,24 @@ const REPAIR_STEPS = [
   { title: "Final check", text: "Confirm correct alignment, safety, and performance." },
 ];
 
-const WHY: { icon: LucideIcon; title: string; text: React.ReactNode }[] = [
-  { icon: Wallet, title: "Value for money", text: "Affordable pallets that deliver strength and performance, helping businesses reduce costs without sacrificing durability." },
-  {
-    icon: PencilRuler,
-    title: "Tailor-made strategies",
-    text: (
-      <>
-        <Link href="/custom-pallets-british-columbia/">Custom pallet solutions</Link> aligned with your needs, improving handling efficiency and
-        performance.
-      </>
-    ),
-  },
-  { icon: Handshake, title: "Customer-first approach", text: "Your needs come first. We provide dependable service, quick responses, and pallets built for long-term use." },
-  { icon: Award, title: "Quality assurance", text: "Every pallet is checked to meet high standards, so you receive a reliable wooden pallet supply you can count on." },
-  { icon: Headset, title: "Professional support", text: "Expert support with orders, logistics, and fast issue resolution: exactly what you expect from a trusted pallet supplier." },
-];
-
-/** "Ordering": what buyers ask before they order (owner's answers, 2026-11-30). No load numbers on purpose:
- *  the owner builds to the customer's load. */
-const ORDERING = [
-  { icon: Clock, title: "Lead time", text: "In stock: 1–2 business days. Custom builds: 1–2 weeks." },
+/** "Pallet supply and ordering" (owner's pick, 2026-12-03: one section on this page instead of sending visitors to
+ *  Products). Owner's answers from 2026-11-30. No load numbers on purpose: the owner builds to the customer's load. */
+const SUPPLY = [
+  { icon: Clock, title: "Stock pallets", text: "New wooden pallets from stock, ready in 1–2 business days." },
+  { icon: Ruler, title: "Custom builds", text: "Built to your size, from 1 × 2 ft up to 8 × 30 ft, in 1–2 weeks." },
+  { icon: Recycle, title: "Recycled pallets", text: "Grade A and Grade B recycled pallets when budget matters most." },
   { icon: Truck, title: "Minimum order", text: "No minimum when you pick up at our yard. Delivery has a minimum order; ask us." },
   { icon: Weight, title: "Load capacity", text: "Built for your load. Tell us the weight and if you use racking, and we build to it." },
-  { icon: Recycle, title: "Your old pallets", text: "We buy and pick up your used pallets." },
+  { icon: Repeat, title: "Your old pallets", text: "We buy and pick up your used pallets." },
 ];
 
-/** The numbered services list at the top (owner's pick, 2026-12-03): each row jumps to its section or product. */
+/** The numbered services list at the top (owner's pick, 2026-12-03): each row jumps to its section on this page. */
 const SERVICES = [
-  { title: "Pallet supply", text: "New wooden pallets from stock, ready in 1–2 business days.", href: "/custom-pallets-british-columbia/" },
-  { title: "Custom pallets", text: "Built to your size and load, from 1 × 2 ft up to 8 × 30 ft.", href: "/custom-pallets-british-columbia/#custom" },
-  { title: "Wood packaging", text: "Crates, skids and cribbing built around your product.", href: "#packaging" },
+  { title: "Pallet supply", text: "Stock, custom and recycled pallets, and how ordering works.", href: "#supply" },
+  { title: "Wood packaging", text: "Pallets, skids and crates matched to what you ship.", href: "#packaging" },
   { title: "Logistics", text: "Our own trucks across the Lower Mainland and U.S. border areas.", href: "#delivery" },
   { title: "Repair and recycled pallets", text: "Repairs, Grade A and B recycled pallets, and pickup of your old pallets.", href: "#repair" },
   { title: "Heat treatment", text: "Export-ready pallets with the ISPM 15 mark.", href: "#heat" },
-];
-
-/** Wood packaging (owner, 2026-12-03: logistics and wood packaging belong on Services). Only what we make. */
-const PACKAGING = [
-  { title: "Wooden crates", text: "Built to your product’s length, width and height, for machinery and equipment going by road, sea or air.", href: "/custom-pallets-british-columbia/#Crates" },
-  { title: "Skids", text: "For machinery and long, heavy items that are moved by forklift.", href: "/custom-pallets-british-columbia/#skid" },
-  { title: "Cribbing", text: "Wood cribbing to block and support heavy loads.", href: "/custom-pallets-british-columbia/#crib" },
-  { title: "Export ready", text: "Heat-treated with the ISPM 15 mark when your shipment goes overseas.", href: "#heat" },
 ];
 
 export default function ServicesPage() {
@@ -113,40 +80,32 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <PackagingStory id="packaging" />
-
-      {/* Wood packaging: crates, skids, cribbing, built to size */}
-      <section className={styles.block} id="packaging-types" aria-labelledby="packaging-title">
-        <div className={`container ${styles.split} ${styles.flip}`}>
-          <div className="reveal">
-            <Eyebrow>Wood packaging</Eyebrow>
-            <h2 id="packaging-title" className={styles.h2}>
-              Crates, skids
-              <br />
-              and cribbing.
-            </h2>
-            <p className={styles.sub}>
-              Wood packaging made to your product’s size and weight, so it fits, stays put and arrives the way it left.
-            </p>
-            <ol className={styles.numbered}>
-              {PACKAGING.map((it, i) => (
-                <li key={it.title}>
-                  <span className={styles.no}>0{i + 1}</span>
-                  <div>
-                    <h3 className={styles.itemTitle}>
-                      <Link href={it.href}>{it.title}</Link>
-                    </h3>
-                    <p>{it.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className={styles.photo}>
-            <Image src="/wp-content/uploads/2026/04/wooden-skid-frame-stringers.jpeg" alt="Wooden skid frame built in the Geo Pallet yard" fill sizes="(max-width: 1024px) 100vw, 560px" />
-          </div>
+      {/* Pallet supply and ordering: what buyers ask before they order */}
+      <section className={styles.block} id="supply" aria-labelledby="supply-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Pallet supply</Eyebrow>
+            <h2 id="supply-title" className={styles.h2}>Pallet supply and ordering</h2>
+            <p className={styles.sub}>New, custom and recycled wooden pallets from our yards in Surrey and Langley. What to expect when you order:</p>
+          </header>
+          <ul className={styles.orderList}>
+            {SUPPLY.map(({ icon: I, title, text }) => (
+              <li key={title} className="reveal">
+                <I className={styles.orderIcon} aria-hidden="true" strokeWidth={1.5} />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.supplyFoot}>
+            <Link href="/custom-pallets-british-columbia/" className={styles.textLink}>
+              See all pallet types →
+            </Link>
+          </p>
         </div>
       </section>
+
+      <PackagingStory id="packaging" />
 
       {/* Logistics: map + our own delivery and freight */}
       <section className={styles.block} id="delivery" aria-labelledby="delivery-title">
@@ -191,25 +150,6 @@ export default function ServicesPage() {
               </li>
             </ol>
           </div>
-        </div>
-      </section>
-
-      {/* Repair: four numbered steps */}
-      <section className={styles.block} id="ordering" aria-labelledby="order-title">
-        <div className="container">
-          <header className={`${styles.header} reveal`}>
-            <Eyebrow>Ordering</Eyebrow>
-            <h2 id="order-title" className={styles.h2}>How ordering works</h2>
-          </header>
-          <ul className={styles.orderList}>
-            {ORDERING.map(({ icon: I, title, text }) => (
-              <li key={title} className="reveal">
-                <I className={styles.orderIcon} aria-hidden="true" strokeWidth={1.5} />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -273,47 +213,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Why choose us: five numbered columns */}
-      <section className={styles.block} id="choose" aria-labelledby="choose-title">
-        <div className="container">
-          <header className={`${styles.header} reveal`}>
-            <Eyebrow>Why Choose Us</Eyebrow>
-            <h2 id="choose-title" className={styles.h2}>Built on quality. Backed by service.</h2>
-            <p className={styles.sub}>
-              Quality drives everything we do, from planning to final delivery. As industrial pallet suppliers, we don’t just provide
-              pallets: we deliver consistent support, reliable supply, and long-term value for your business.
-            </p>
-          </header>
-          <ul className={styles.why}>
-            {WHY.map((w, i) => (
-              <li key={w.title} className="reveal">
-                <div className={styles.whyHead}>
-                  <LineIcon icon={w.icon} size="sm" />
-                  <span className={styles.no}>0{i + 1}</span>
-                </div>
-                <h3 className={styles.itemTitle}>{w.title}</h3>
-                <p>{w.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className={styles.block} id="gallery" aria-labelledby="gallery-title">
-        <div className="container">
-          <header className={`${styles.header} reveal`}>
-            <Eyebrow>Pallets Gallery</Eyebrow>
-            <h2 id="gallery-title" className={styles.h2}>From our yard.</h2>
-            <p className={styles.sub}>
-              Every project at <Link href="/about/">Geo Pallet Ltd</Link> is a chance to show the quality we put into each pallet.
-            </p>
-          </header>
-        </div>
-        <CoverFlow images={GALLERY} />
-      </section>
-
-      <Testimonials intro="Customers drive our commitment to continuous improvement. Regular process reviews help us meet changing needs with high-quality solutions." />
-
       <section className={styles.cta} aria-labelledby="cta-title">
         <div className="container">
           <h2 id="cta-title" className={styles.ctaTitle}>
@@ -329,8 +228,9 @@ export default function ServicesPage() {
       <JsonLd
         data={[
           breadcrumbLd(crumbs),
+          serviceLd({ name: "Pallet supply", description: "New, custom (1 × 2 ft up to 8 × 30 ft) and Grade A/B recycled wooden pallets from yards in Surrey and Langley, BC.", path: "/pallet-supplier-british-columbia/#supply" }),
           serviceLd({ name: "Pallet delivery", description: "Pallet delivery across the Lower Mainland and U.S. border areas, plus freight options for large orders.", path: "/pallet-supplier-british-columbia/#delivery" }),
-          serviceLd({ name: "Wood packaging", description: "Wooden crates, skids and cribbing built to the customer's product size, heat-treated with the ISPM 15 mark for export when needed.", path: "/pallet-supplier-british-columbia/#packaging" }),
+          serviceLd({ name: "Wood packaging", description: "Pallets, skids and wooden crates matched to the customer's product, crates built to its length, width and height; ISPM 15 marked for export when needed.", path: "/pallet-supplier-british-columbia/#packaging" }),
           serviceLd({ name: "Pallet repair", description: "Inspection, removal of broken parts, replacement with strong materials and a final safety check.", path: "/pallet-supplier-british-columbia/#repair" }),
           serviceLd({ name: "ISPM 15 heat treated pallets", description: "Export-ready pallets built from pre-heat-treated lumber from certified mills and marked with the ISPM 15 mark after assembly.", path: "/pallet-supplier-british-columbia/#heat" }),
         ]}

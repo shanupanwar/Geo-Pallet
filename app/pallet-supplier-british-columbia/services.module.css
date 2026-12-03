@@ -183,42 +183,6 @@
   color: var(--muted);
 }
 
-/* Why choose us: five columns */
-.why {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.why li {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 24px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-}
-
-.whyHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.why p {
-  margin: 0;
-  font-size: 15px;
-  color: var(--muted);
-}
-
-.why a {
-  color: var(--gold-light);
-}
-
 /* Closing call to action */
 .cta {
   padding-block: clamp(80px, 10vw, 140px);
@@ -252,10 +216,6 @@
   .photo {
     aspect-ratio: 4 / 3;
   }
-
-  .why {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 560px) {
@@ -267,7 +227,8 @@
 /* How ordering works (moved from Products, owner 2026-11-30): four short answers with line icons, thin dividers */
 .orderList {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -278,7 +239,7 @@
   border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.orderList li:first-child {
+.orderList li:nth-child(3n + 1) {
   padding-left: 0;
   border-left: 0;
 }
@@ -308,7 +269,12 @@
     gap: 32px 0;
   }
 
-  .orderList li:nth-child(3) {
+  .orderList li:nth-child(3n + 1) {
+    padding-left: 28px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .orderList li:nth-child(odd) {
     padding-left: 0;
     border-left: 0;
   }
@@ -424,4 +390,8 @@
     grid-template-columns: 36px minmax(0, 1fr) auto;
     padding: 16px 0;
   }
+}
+
+.supplyFoot {
+  margin-top: 44px;
 }

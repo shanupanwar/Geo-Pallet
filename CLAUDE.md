@@ -267,12 +267,17 @@ information only** (no invented specs such as load capacities). About page work 
 
 - Owner rejected the first try (one pallet through every service, incl. a truck): "animation only on packaging",
   done the way the reference (rüpal.de/en) does it; **no truck**; heat-treatment concept **on Products only**.
-- **Services** (owner's picks): top = numbered list of services (01 Pallet supply … 06 Heat treatment, each jumps to
-  its section/product; H1 "Pallet Supplier and Wood Packaging in British Columbia") → `PackagingStory`
-  (`#packaging`, the page's ONLY animation: load set on a 4-way pallet, crate built round it board by board —
-  wall rows bottom-up, cleats, lid — then Length/Width/Height lines; corner texts + "L × W × H") → `#packaging-types`
-  (crates, skids, cribbing, export ready) → delivery → ordering → repair → short still Heat section (links to the
-  Products heat scene) → why → gallery → testimonials → CTA. ServiceRail component file kept but unused.
+- **Services** (owner's picks, second round same day): top = numbered list of 5 services (01 Pallet supply #supply,
+  02 Wood packaging #packaging, 03 Logistics #delivery, 04 Repair and recycled #repair, 05 Heat treatment #heat; all jump
+  within the page, nothing sends visitors to Products except one "See all pallet types →" link). H1 "Pallet Supplier and
+  Wood Packaging in British Columbia" → **#supply "Pallet supply and ordering"** (6 items: stock 1–2 business days, custom
+  1 × 2 ft–8 × 30 ft in 1–2 weeks, recycled Grade A/B, minimum order, load capacity, we buy old pallets; replaces the
+  old #ordering) → `PackagingStory` (`#packaging`, the page's ONLY animation, 420vh: **one load shown on a 4-way pallet,
+  then the pallet slides out and a skid slides in, then a crate is built round it on the skid** — wall rows bottom-up,
+  cleats, lid — then L/W/H lines; stage list 01 Pallets / 02 Skids / 03 Crates, only the current one on phones;
+  lead "One product, the right packaging…") → delivery → repair → short still Heat section (links to the Products heat
+  scene) → CTA. **Removed by owner:** Why choose us, gallery, customer reviews, crates/skids/cribbing list.
+  ServiceRail component file kept but unused.
 - **Products:** `HeatStory` (`#heat-treatment`, after "Our wood"): pallet turns into a heat-camera picture in
   **warm orange-gold** (owner's pick, not the reference's purple), warms 20 → 56 °C, holds 0 → 30 min, cools back,
   ISPM 15 mark appears; heat scale on the right, gold temperature line, "Heat-treated to ISPM 15". Text says the

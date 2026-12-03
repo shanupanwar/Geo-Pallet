@@ -128,9 +128,68 @@
   transition: opacity 0.25s linear;
 }
 
+
+/* packaging stages (pallet → skid → crate), current one in full colour */
+.stages {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.stages li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  opacity: 0.38;
+  transition: opacity 0.3s ease;
+}
+
+.stages li.stageOn {
+  opacity: 1;
+}
+
+.stages strong {
+  display: block;
+  font-size: 15px;
+  color: #f3ece0;
+}
+
+.stageNum {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  color: var(--gold-light);
+}
+
+.stageText {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.long {
+  height: 420vh;
+}
+
 @media (max-width: 1024px) {
   .story {
     height: 280vh;
+  }
+
+  .long {
+    height: 360vh;
+  }
+
+  /* phones: only the current stage */
+  .stages {
+    margin-top: 12px;
+  }
+
+  .stages li:not(.stageOn) {
+    display: none;
   }
 
   .topLeft {
