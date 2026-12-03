@@ -52,6 +52,7 @@
 .thumb {
   position: absolute;
   top: 54%;
+  overflow: hidden;
   left: 50%;
   overflow: hidden;
   will-change: transform, opacity;
@@ -62,22 +63,16 @@
   object-fit: cover;
 }
 
-/* the big photo in the middle, inside a thin dashed frame */
+/* the big photo in the middle: rounded, soft shadow, no frame lines */
 .frame {
   position: absolute;
   top: 54%;
   left: 50%;
   z-index: 2;
-  margin: 0;
+  overflow: hidden;
+  border-radius: 14px;
   transform: translate(-50%, -50%);
-}
-
-.frame::before {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  border: 1px dashed rgba(243, 236, 224, 0.55);
-  pointer-events: none;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
 }
 
 .layer {
@@ -87,26 +82,82 @@
   background: #111;
 }
 
-.layer::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 30%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
-  pointer-events: none;
+.layer img {
+  will-change: transform;
 }
 
-.caption {
+.thumb {
+  border-radius: 10px;
+}
+
+/* number, name and one line under the photo */
+.meta {
   position: absolute;
-  left: 18px;
-  bottom: 16px;
-  z-index: 2;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 13px;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: #fff;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+}
+
+.metaRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.metaText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  animation: metaIn 0.4s ease both;
+}
+
+.metaText strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 17px;
+  color: #f3ece0;
+}
+
+.metaText strong span {
+  margin-right: 6px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--gold-light);
+}
+
+.count {
+  flex: none;
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  display: block;
+  height: 1px;
+  margin-top: 14px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform-origin: left;
+}
+
+@keyframes metaIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .hint {
@@ -137,7 +188,15 @@
 
   .thumb,
   .frame {
-    top: 58%;
+    top: 50%;
+  }
+
+  .metaText {
+    font-size: 13px;
+  }
+
+  .metaText strong {
+    font-size: 15px;
   }
 
   .hint {

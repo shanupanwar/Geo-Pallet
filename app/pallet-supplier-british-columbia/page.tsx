@@ -2,10 +2,10 @@ import { Clock, Recycle, Ruler, Stamp, Truck, Weight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow } from "@/components/Blocks";
-import CoverFlow from "@/components/CoverFlow";
 import JsonLd from "@/components/JsonLd";
 import LogisticsReel from "@/components/LogisticsReel";
 import PackagingStory from "@/components/PackagingStory";
+import YardGallery, { type GalleryPhoto } from "@/components/YardGallery";
 import { breadcrumbLd, pageMetadata, serviceLd } from "@/lib/seo";
 import styles from "./services.module.css";
 
@@ -19,22 +19,36 @@ export const metadata = pageMetadata({
 });
 
 
-/** "From our yard" gallery (owner, 2026-12-03: bring it back, these photos showcase our products).
- *  The four original gallery photos + the skid frame and ISPM 15 marking photos that were on this page before. */
-const GALLERY = [
-  { src: "/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg", alt: "Wooden pallets stacked high in the Geo Pallet warehouse" },
-  { src: "/wp-content/uploads/2026/04/new-wooden-pallets-stack-yard.jpeg", alt: "New wooden pallets stacked in the Geo Pallet yard" },
-  { src: "/wp-content/uploads/2026/04/geo-pallet-lumber-yard.jpeg", alt: "Lumber stacked outside the Geo Pallet building" },
-  { src: "/wp-content/uploads/2026/04/new-wooden-pallet-top-view.jpeg", alt: "New wooden pallet seen from above" },
-  { src: "/wp-content/uploads/2026/04/wooden-skid-frame-stringers.jpeg", alt: "Wooden skid frame built in the Geo Pallet yard" },
-  { src: "/wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg", alt: "ISPM 15 mark being printed on heat-treated pallets" },
+/** "From our yard" gallery (owner, 2026-12-03: bring it back with many more of our own photos; several are from the
+ *  Google Business profiles with the printed logos cropped off). Sizes are the files' real pixel sizes. */
+const GALLERY: GalleryPhoto[] = [
+  { src: "/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg", w: 1350, h: 1350, alt: "Wooden pallets stacked high in the Geo Pallet warehouse" },
+  { src: "/wp-content/uploads/2026/12/wooden-pallet-stacks-covered-storage.jpeg", w: 1547, h: 2000, alt: "Pallet stacks under the covered storage at Geo Pallet" },
+  { src: "/wp-content/uploads/2026/03/geo-pallet-facility-british-columbia.jpeg", w: 1920, h: 2560, alt: "Geo Pallet facility in British Columbia with a stack of new pallets" },
+  { src: "/wp-content/uploads/2026/04/new-wooden-pallets-stack-yard.jpeg", w: 1350, h: 1350, alt: "New wooden pallets stacked in the Geo Pallet yard" },
+  { src: "/wp-content/uploads/2026/12/new-wooden-pallets-stacked-crosswise.jpeg", w: 1350, h: 1161, alt: "New wooden pallets stacked crosswise to dry" },
+  { src: "/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg", w: 2017, h: 2400, alt: "Custom-size pallets stacked in the Surrey yard" },
+  { src: "/wp-content/uploads/2026/04/geo-pallet-lumber-yard.jpeg", w: 1200, h: 1600, alt: "Lumber stacked outside the Geo Pallet building" },
+  { src: "/wp-content/uploads/2026/04/new-wooden-pallet-top-view.jpeg", w: 1347, h: 1600, alt: "New wooden pallet seen from above" },
+  { src: "/wp-content/uploads/2026/04/wooden-skid-frame-stringers.jpeg", w: 1080, h: 1350, alt: "Wooden skid frame built in the Geo Pallet yard" },
+  { src: "/wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg", w: 1080, h: 1350, alt: "ISPM 15 mark being printed on heat-treated pallets" },
+  { src: "/wp-content/uploads/2026/12/pallet-lumber-boards-stacked.jpeg", w: 2000, h: 1600, alt: "Pallet lumber boards stacked in the yard" },
+  { src: "/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg", w: 1800, h: 2400, alt: "Geo Pallet Langley yard with new pallets in front" },
+  { src: "/wp-content/uploads/2026/11/geo-pallet-forklift-lumber-yard.jpeg", w: 1350, h: 1070, alt: "Forklift moving lumber in the Geo Pallet yard" },
 ];
 
 const REPAIR_STEPS = [
-  { title: "Inspection", text: "Identify and assess pallet damage." },
-  { title: "Removal", text: "Remove broken or weakened components." },
-  { title: "Replacement", text: "Install strong materials to restore durability." },
-  { title: "Final check", text: "Confirm correct alignment, safety, and performance." },
+  { title: "Inspection", text: "We find and assess the damage." },
+  { title: "Removal", text: "Broken or weak parts come out." },
+  { title: "Replacement", text: "Strong new boards go in." },
+  { title: "Final check", text: "Size, alignment and safety checked." },
+];
+
+/** Same meaning as the Grade A / B products on the Products page. */
+const RECYCLED = [
+  { title: "Grade A", text: "Restored to near-new condition, with cleaner boards." },
+  { title: "Grade B", text: "Repaired for strength, with more visible wear. Lower cost for everyday use." },
+  { title: "Your old pallets", text: "We buy and pick up your used pallets." },
 ];
 
 /** "Pallet supply and ordering" (owner's pick, 2026-12-03: one section on this page instead of sending visitors to
@@ -144,29 +158,47 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Repair and recycled pallets (owner's pick from the sketch): heading + intro, wide photo, 4 steps in a plain row,
+          then the recycled pallets row */}
       <section className={styles.block} id="repair" aria-labelledby="repair-title">
-        <div className={`container ${styles.split} ${styles.flip}`}>
-          <div className="reveal">
-            <Eyebrow>Pallet repair</Eyebrow>
-            <h2 id="repair-title" className={styles.h2}>Back in service, not in the bin.</h2>
+        <div className="container">
+          <header className={`${styles.repairHead} reveal`}>
+            <div>
+              <Eyebrow>Repair and recycled pallets</Eyebrow>
+              <h2 id="repair-title" className={styles.h2}>Back in service, not in the bin.</h2>
+            </div>
             <p className={styles.sub}>
-              Maintaining wooden pallets properly is essential for any business. Fast repairs extend their lifespan, reduce replacement
-              costs, and keep your operations running smoothly.
+              Fast repairs extend a pallet’s life and cut replacement costs. We also sell Grade A and Grade B recycled pallets, and we buy
+              and pick up your old ones.
             </p>
-            <h3 className={styles.small}>Our pallet repair process</h3>
-            <ol className={styles.steps}>
-              {REPAIR_STEPS.map((s, i) => (
-                <li key={s.title}>
-                  <span className={styles.no}>0{i + 1}</span>
-                  <strong>{s.title}</strong>
-                  <span>{s.text}</span>
-                </li>
-              ))}
-            </ol>
+          </header>
+          <div className={styles.wide}>
+            <Image
+              src="/wp-content/uploads/2026/12/pallet-repair-nail-gun-geo-pallet-worker.jpeg"
+              alt="Geo Pallet worker fixing a wooden pallet with a nail gun"
+              fill
+              sizes="(max-width: 1240px) 100vw, 1240px"
+            />
           </div>
-          <div className={styles.photo}>
-            <Image src={`/wp-content/uploads/2026/03/pallet-repair-nail-gun-closeup.jpeg`} alt="Wooden pallet being repaired at Geo Pallet" fill sizes="(max-width: 1024px) 100vw, 560px" />
-          </div>
+          <h3 className={styles.small}>Our pallet repair process</h3>
+          <ol className={styles.row}>
+            {REPAIR_STEPS.map((st, i) => (
+              <li key={st.title}>
+                <span className={styles.no}>0{i + 1}</span>
+                <strong>{st.title}</strong>
+                <span>{st.text}</span>
+              </li>
+            ))}
+          </ol>
+          <h3 className={styles.small}>Recycled pallets</h3>
+          <ul className={`${styles.row} ${styles.row3}`}>
+            {RECYCLED.map((r) => (
+              <li key={r.title}>
+                <strong>{r.title}</strong>
+                <span>{r.text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -180,7 +212,7 @@ export default function ServicesPage() {
             </p>
           </header>
         </div>
-        <CoverFlow images={GALLERY} />
+        <YardGallery photos={GALLERY} />
       </section>
 
       <section className={styles.cta} aria-labelledby="cta-title">

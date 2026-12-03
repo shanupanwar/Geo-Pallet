@@ -7,17 +7,17 @@ import styles from "./LogisticsReel.module.css";
 
 /**
  * Services page, logistics (owner, 2026-12-03, like the reference site's "Around the clock" filmstrip):
- * pinned while the visitor scrolls; a dashed frame stays in the middle and each next photo wipes in from the
- * right, while a strip of small photos slides past on both sides. Owner's own photos (the old gallery + truck
- * and forklift), in order from yard to customer. Image paths are written in full so the optimizer finds them.
+ * pinned while the visitor scrolls; a rounded photo stays in the middle and each next photo wipes in from the
+ * right, while a strip of small photos slides past on both sides. Owner's own photos from the Google Business profiles
+ * (printed logos cropped off), in order from yard to customer. No dashed frame (owner: more professional). Image paths are written in full so the optimizer finds them.
  */
 const SHOTS = [
-  { src: "/wp-content/uploads/2026/04/geo-pallet-lumber-yard.jpeg", label: "Lumber in", alt: "Lumber stacked at the Geo Pallet yard" },
-  { src: "/wp-content/uploads/2026/04/new-wooden-pallet-top-view.jpeg", label: "Built to order", alt: "New wooden pallet built at Geo Pallet" },
-  { src: "/wp-content/uploads/2026/04/new-wooden-pallets-stack-yard.jpeg", label: "Ready in our yard", alt: "New wooden pallets stacked in the yard" },
-  { src: "/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg", label: "Stock on hand", alt: "Wooden pallets stacked high in the warehouse" },
-  { src: "/wp-content/uploads/2026/11/geo-pallet-forklift-lumber-yard.jpeg", label: "Loaded by forklift", alt: "Forklift moving lumber in the Geo Pallet yard" },
-  { src: "/wp-content/uploads/2026/03/geo-pallet-delivery-truck.jpeg", label: "On the road", alt: "Truck delivering a load from Geo Pallet" },
+  { src: "/wp-content/uploads/2026/12/wooden-pallet-stacks-ready-geo-pallet-yard.jpeg", label: "Stock in our yard", text: "Pallets built and stacked, ready to go.", alt: "Tall stacks of new wooden pallets in the Geo Pallet yard" },
+  { src: "/wp-content/uploads/2026/12/forklift-loading-pallets-into-trailer.jpeg", label: "Loaded by forklift", text: "Full stacks go straight into the trailer.", alt: "Forklift loading wooden pallets into a trailer at Geo Pallet" },
+  { src: "/wp-content/uploads/2026/12/loading-wooden-pallets-into-truck.jpeg", label: "Packed tight", text: "Every load braced so it arrives the way it left.", alt: "Geo Pallet worker bracing pallets inside a truck" },
+  { src: "/wp-content/uploads/2026/12/strapping-pallet-load-flatbed-truck.jpeg", label: "Strapped for the road", text: "Flatbed loads strapped down before they leave.", alt: "Worker strapping a load of pallets on a flatbed truck" },
+  { src: "/wp-content/uploads/2026/12/geo-pallet-truck-loaded-with-pallets.jpeg", label: "Our own trucks", text: "Across the Lower Mainland and U.S. border areas.", alt: "Geo Pallet Ltd. truck loaded with wooden pallets" },
+  { src: "/wp-content/uploads/2026/12/forklift-and-truck-geo-pallet-yard.jpeg", label: "Freight pickup", text: "Large orders picked up from our yard by freight partners.", alt: "Forklift next to a freight truck in the Geo Pallet yard" },
 ];
 
 /** Follows the scroll position with a soft ease, so wheel steps glide instead of jumping. */
@@ -64,10 +64,11 @@ export default function LogisticsReel({ titleId }: { titleId: string }) {
   const i = Math.min(n - 2, Math.floor(raw));
   const f = smooth((raw - i - 0.12) / 0.76);
   const q = i + f;
+  const now = f < 0.5 ? i : i + 1;
 
   const phone = box.w < 768;
-  const fw = phone ? box.w * 0.78 : Math.min(box.w * 0.4, box.h * 0.62, 620); // frame width
-  const fh = phone ? box.h * 0.46 : box.h * 0.7; // frame height
+  const fw = phone ? box.w * 0.84 : Math.min(box.w * 0.38, box.h * 0.58, 600); // frame width
+  const fh = phone ? box.h * 0.44 : box.h * 0.62; // frame height
   const tw = phone ? box.w * 0.3 : Math.min(box.w * 0.15, 260); // thumbnail width
   const th = tw * 1.25;
   const gap = phone ? 12 : 22;
@@ -117,20 +118,35 @@ export default function LogisticsReel({ titleId }: { titleId: string }) {
           })}
         </div>
 
-        <figure className={styles.frame} style={{ width: fw, height: fh }}>
+        <div className={styles.frame} style={{ width: fw, height: fh }}>
           {SHOTS.map((s, k) => {
             const shown = k === i || k === i + 1;
             const clip = k === i + 1 ? `inset(0 0 0 ${(1 - f) * 100}%)` : "none";
             return (
               <div key={s.src} className={styles.layer} style={{ visibility: shown ? "visible" : "hidden", clipPath: clip, zIndex: k === i + 1 ? 2 : 1 }}>
                 <Image src={s.src} alt={s.alt} fill sizes="(max-width: 768px) 80vw, 620px" loading="eager" style={{ transform: `scale(${1.06 - 0.06 * (k === i + 1 ? f : 1)})` }} />
-                <figcaption className={styles.caption} style={{ opacity: k === i ? clamp(1 - f * 2.5) : k === i + 1 ? clamp(f * 2.5 - 1.5) : 1 }}>
-                  {String(k + 1).padStart(2, "0")} · {s.label}
-                </figcaption>
               </div>
             );
           })}
-        </figure>
+        </div>
+
+        {/* under the photo: number, name and one line, then a thin gold progress line */}
+        <div className={styles.meta} style={{ width: fw, top: `calc(${phone ? 50 : 54}% + ${fh / 2 + (phone ? 14 : 20)}px)` }}>
+          <div className={styles.metaRow}>
+            <p className={styles.metaText} key={now}>
+              <strong>
+                <span>{String(now + 1).padStart(2, "0")}</span> {SHOTS[now].label}
+              </strong>
+              {SHOTS[now].text}
+            </p>
+            <span className={styles.count}>
+              {String(now + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+            </span>
+          </div>
+          <span className={styles.progress} aria-hidden="true">
+            <span style={{ transform: `scaleX(${(q + 1) / n})` }} />
+          </span>
+        </div>
 
         <p className={styles.hint} style={{ opacity: p < 0.04 ? 1 : 0 }} aria-hidden="true">
           Keep scrolling

@@ -1,13 +1,6 @@
-/* Services page (below the sliding service cards) */
+/* Services page */
 .block {
   padding-block: clamp(64px, 7vw, 100px);
-}
-
-.h1 {
-  margin: 0 0 12px;
-  font-size: clamp(20px, 1.8vw, 26px);
-  line-height: 1.25;
-  color: #fff;
 }
 
 .h2 {
@@ -41,13 +34,6 @@
   color: var(--gold-light);
 }
 
-.itemTitle {
-  margin: 0 0 6px;
-  font-size: 19px;
-  line-height: 1.3;
-  color: #fff;
-}
-
 .no {
   font-size: 12px;
   font-weight: 700;
@@ -55,132 +41,109 @@
   color: var(--gold);
 }
 
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(40px, 6vw, 96px);
-  align-items: center;
-}
-
-.flip > :first-child {
-  order: 2;
-}
-
-/* Logistics */
-.mapWrap {
-  display: grid;
-  place-items: center;
-}
-
-.map {
-  width: 100%;
-  max-width: 460px;
-  height: auto;
-}
-
-.numbered {
-  list-style: none;
-  margin: 28px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 26px;
-}
-
-.numbered li {
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  gap: 10px;
-}
-
 .numbered .no {
   padding-top: 5px;
 }
 
-.numbered p {
-  margin: 0;
-  color: var(--muted);
+/* Repair: heading left, intro right, wide photo, then plain rows split by thin lines (no boxes) */
+.repairHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px 64px;
+  align-items: end;
+  margin-bottom: 36px;
 }
 
-/* Photos with rounded corners */
-.photo {
+.repairHead .sub {
+  margin: 0;
+}
+
+.wide {
   position: relative;
-  aspect-ratio: 4 / 4.6;
+  aspect-ratio: 16 / 8;
   max-height: 620px;
+  width: 100%;
   border-radius: 16px;
   overflow: hidden;
   background: var(--bg-card);
 }
 
-.photo img {
+.wide img {
   object-fit: cover;
+  object-position: 62% 32%;
 }
 
-/* Repair steps: 2 x 2 numbered */
-.steps {
+.row {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.steps li {
+.row3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.row li {
   display: grid;
-  gap: 4px;
-  padding: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  align-content: start;
+  gap: 6px;
+  padding: 0 24px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.steps strong {
+.row li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.row strong {
   color: #fff;
   font-size: 17px;
 }
 
-.steps span:last-child {
+.row li > span:last-child {
   color: var(--muted);
   font-size: 15px;
 }
 
-/* Heat treatment: the key figure sits on the photo */
-.figure {
-  position: absolute;
-  left: 20px;
-  bottom: 20px;
-  z-index: 1;
-  display: grid;
-  gap: 2px;
-  padding: 16px 20px;
-  border-radius: 12px;
-  background: rgba(2, 2, 5, 0.78);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+.row + .small,
+.wide + .small {
+  margin-top: 40px;
 }
 
-.figure strong {
-  font-size: clamp(34px, 4vw, 52px);
-  line-height: 1;
-  color: var(--gold-light);
+@media (max-width: 1024px) {
+  .repairHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wide {
+    aspect-ratio: 16 / 10;
+  }
+
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 0;
+  }
+
+  .row li:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 
-.figure span {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.8);
-}
+@media (max-width: 560px) {
+  .row,
+  .row3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
 
-.ticks {
-  padding-left: 1.2em;
-  color: var(--muted);
-}
-
-.ticks li::marker {
-  color: var(--gold);
-}
-
-.note {
-  font-size: 15px;
-  color: var(--muted);
+  .row li {
+    padding: 0;
+    border-left: 0;
+  }
 }
 
 /* Closing call to action */
@@ -204,27 +167,7 @@
   color: var(--muted);
 }
 
-@media (max-width: 1024px) {
-  .split {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .flip > :first-child {
-    order: 0;
-  }
-
-  .photo {
-    aspect-ratio: 4 / 3;
-  }
-}
-
-@media (max-width: 560px) {
-  .steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* How ordering works (moved from Products, owner 2026-11-30): four short answers with line icons, thin dividers */
+/* Pallet supply and ordering + logistics facts: short points split by thin dividers */
 .orderList {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -290,15 +233,6 @@
     padding: 0;
     border-left: 0;
   }
-}
-
-.itemTitle a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.itemTitle a:hover {
-  color: var(--gold-light);
 }
 
 /* Top: numbered list of the services (owner's pick, 2026-12-03) */
