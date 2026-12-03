@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
+import LogisticsDesk from "@/components/LogisticsDesk";
 import LogisticsReel from "@/components/LogisticsReel";
 import PackagingStory from "@/components/PackagingStory";
 import YardGallery, { type GalleryPhoto } from "@/components/YardGallery";
@@ -76,7 +77,7 @@ const LOGISTICS = [
 const SERVICES = [
   { title: "Pallet supply", text: "Stock, custom and recycled pallets, and how ordering works.", href: "#supply" },
   { title: "Wood packaging", text: "Pallets, skids and crates matched to what you ship.", href: "#packaging" },
-  { title: "Logistics", text: "Our own trucks across the Lower Mainland and U.S. border areas.", href: "#delivery" },
+  { title: "Logistics", text: "Our own trucks, yard appointments and regular deliveries.", href: "#delivery" },
   { title: "Repair and recycled pallets", text: "Repairs, Grade A and B recycled pallets, and pickup of your old pallets.", href: "#repair" },
 ];
 
@@ -155,6 +156,19 @@ export default function ServicesPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* For drivers and customers (owner, 2026-12-04): yard info, delivery area check, appointment / pickup / regular
+          delivery requests. Sits under Logistics. */}
+      <section className={styles.block} id="for-drivers" aria-labelledby="drivers-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>For drivers and customers</Eyebrow>
+            <h2 id="drivers-title" className={styles.h2}>Book a time at our yard.</h2>
+            <p className={styles.sub}>Pick up or drop off pallets, have us collect your old ones, or set up regular deliveries.</p>
+          </header>
+          <LogisticsDesk />
         </div>
       </section>
 

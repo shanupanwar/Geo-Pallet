@@ -1,0 +1,121 @@
+{
+  "slug": "yard-appointment",
+  "label": "Yard appointment",
+  "submit": "Request appointment",
+  "success": "Thanks, your appointment request was received. Our office will call or text you to confirm the time.",
+  "fields": [
+    {
+      "id": "visit",
+      "type": "radio",
+      "label": "What is the visit for?",
+      "required": true,
+      "width": "half",
+      "choices": [
+        "Pick up pallets",
+        "Drop off pallets"
+      ]
+    },
+    {
+      "id": "yard",
+      "type": "select",
+      "label": "Which yard?",
+      "required": true,
+      "width": "half",
+      "placeholder": "Choose one",
+      "choices": [
+        "Surrey: 11180 120 Street",
+        "Langley: 8910 256 Street"
+      ]
+    },
+    {
+      "id": "date",
+      "type": "text",
+      "label": "Preferred date",
+      "required": true,
+      "width": "half",
+      "placeholder": "e.g. Tuesday, January 13"
+    },
+    {
+      "id": "time",
+      "type": "select",
+      "label": "Preferred time",
+      "required": true,
+      "width": "half",
+      "placeholder": "Choose one",
+      "choices": [
+        "Morning (7 to 11 am)",
+        "Midday (11 am to 1 pm)",
+        "Afternoon (1 pm to closing)"
+      ]
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Driver's full name",
+      "required": true,
+      "width": "half",
+      "autocomplete": "name",
+      "validate": "fullName"
+    },
+    {
+      "id": "phone",
+      "type": "phone",
+      "label": "Phone number",
+      "required": true,
+      "width": "half",
+      "countryCodes": [
+        "CA +1",
+        "US +1"
+      ],
+      "placeholder": "Enter phone number"
+    },
+    {
+      "id": "company",
+      "type": "text",
+      "label": "Company name",
+      "required": true,
+      "width": "half",
+      "autocomplete": "organization"
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "Email address",
+      "required": true,
+      "width": "half",
+      "autocomplete": "email"
+    },
+    {
+      "id": "truck",
+      "type": "select",
+      "label": "Truck type",
+      "width": "half",
+      "placeholder": "Choose one",
+      "choices": [
+        "Pickup truck",
+        "Cube or box truck",
+        "Dry van",
+        "Flatbed",
+        "Other"
+      ]
+    },
+    {
+      "id": "pallets",
+      "type": "text",
+      "label": "Number of pallets",
+      "width": "half"
+    },
+    {
+      "id": "ref",
+      "type": "text",
+      "label": "Pickup or PO number (if you have one)",
+      "width": "full"
+    },
+    {
+      "id": "details",
+      "type": "textarea",
+      "label": "Anything else we should know?",
+      "width": "full"
+    }
+  ]
+}

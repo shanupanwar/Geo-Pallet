@@ -1,0 +1,217 @@
+/* Services → Logistics, "For drivers and customers": info left, request forms right, one thin divider */
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  gap: 0 clamp(36px, 5vw, 72px);
+}
+
+.info {
+  padding-right: clamp(0px, 3vw, 40px);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.small {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.small:not(:first-child) {
+  margin-top: 34px;
+}
+
+.yards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.yards li {
+  display: grid;
+  gap: 2px;
+}
+
+.yards strong {
+  color: #fff;
+  font-size: 16px;
+}
+
+.yards span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.yards a,
+.call a,
+.booking a,
+.note a {
+  color: var(--gold-light);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.hours {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 18px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.hours dt {
+  color: var(--muted);
+}
+
+.hours dd {
+  margin: 0;
+  color: #fff;
+  text-align: right;
+}
+
+.call {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.checkLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.checkInput {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+}
+
+.checkInput:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(210, 181, 130, 0.2);
+}
+
+.answer {
+  margin: 12px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid rgba(255, 255, 255, 0.15);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.yes {
+  border-left-color: var(--gold);
+  color: #f3ece0;
+}
+
+.maybe {
+  border-left-color: rgba(210, 181, 130, 0.5);
+  color: #f3ece0;
+}
+
+/* request choice: plain text with a gold underline on the chosen one (like the header menu) */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tab {
+  position: relative;
+  padding: 0 0 14px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.tab:hover {
+  color: #fff;
+}
+
+.tab[aria-selected="true"] {
+  color: #fff;
+}
+
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.panel {
+  padding-top: 24px;
+}
+
+.panelIntro {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.booking {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.note {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .info {
+    padding-right: 0;
+    border-right: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  /* three equal columns on phones, each name on up to two lines */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+
+  .tab {
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: left;
+  }
+}

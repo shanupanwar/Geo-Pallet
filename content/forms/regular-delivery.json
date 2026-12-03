@@ -1,0 +1,107 @@
+{
+  "slug": "regular-delivery",
+  "label": "Regular deliveries",
+  "submit": "Send request",
+  "success": "Thanks, your request was received. We'll get back to you to set up the schedule.",
+  "fields": [
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Full name",
+      "required": true,
+      "width": "half",
+      "autocomplete": "name",
+      "validate": "fullName"
+    },
+    {
+      "id": "company",
+      "type": "text",
+      "label": "Company name",
+      "required": true,
+      "width": "half",
+      "autocomplete": "organization"
+    },
+    {
+      "id": "phone",
+      "type": "phone",
+      "label": "Phone number",
+      "required": true,
+      "width": "half",
+      "countryCodes": [
+        "CA +1",
+        "US +1"
+      ],
+      "placeholder": "Enter phone number"
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "Email address",
+      "required": true,
+      "width": "half",
+      "autocomplete": "email"
+    },
+    {
+      "id": "address",
+      "type": "text",
+      "label": "Delivery address or city",
+      "required": true,
+      "width": "full",
+      "autocomplete": "street-address"
+    },
+    {
+      "id": "pallet",
+      "type": "select",
+      "label": "Which pallets?",
+      "required": true,
+      "width": "half",
+      "placeholder": "Choose one",
+      "choices": [
+        "2-way pallet",
+        "4-way pallet",
+        "Skid pallet",
+        "Block pallet",
+        "Wing pallet",
+        "Wood cribbing",
+        "Crate",
+        "Custom",
+        "Grade A recycled",
+        "Grade B recycled",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "often",
+      "type": "select",
+      "label": "How often?",
+      "required": true,
+      "width": "half",
+      "placeholder": "Choose one",
+      "choices": [
+        "Every week",
+        "Every 2 weeks",
+        "Every month",
+        "Not sure yet"
+      ]
+    },
+    {
+      "id": "qty",
+      "type": "text",
+      "label": "Pallets per delivery",
+      "width": "half"
+    },
+    {
+      "id": "start",
+      "type": "text",
+      "label": "When would you like to start?",
+      "width": "half",
+      "placeholder": "e.g. early February"
+    },
+    {
+      "id": "details",
+      "type": "textarea",
+      "label": "Anything else we should know?",
+      "width": "full"
+    }
+  ]
+}

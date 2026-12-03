@@ -286,6 +286,13 @@ information only** (no invented specs such as load capacities). About page work 
   many others there are social posts with text or stock/AI images — don't use those. **Repair** = two equal cards (owner's pick A after rejecting
   plain rows): "Pallet repair" (worker + nail gun photo, 4 numbered steps) and "Recycled pallets" (used-pallet stack photo,
   Grade A / Grade B / we buy old pallets with gold checks, link to #grade1 on Products).
+- **For drivers and customers** (`#for-drivers`, after Logistics; owner, 2026-12-04, picked booking "Both", all four extras,
+  both yards): `components/LogisticsDesk.tsx` = left: our yards + directions, yard hours, call line, "Do we deliver to you?"
+  town check (Lower Mainland = yes, Washington border towns = call to confirm, else call); right: three tabs with forms
+  `content/forms/yard-appointment.json` (pick up / drop off, yard, day, time window, driver, truck), `pallet-pickup.json`,
+  `regular-delivery.json`. Submissions go through the Apps Script (names added to `ALLOWED_FORMS` in `Code.gs`, **owner must
+  paste + redeploy** or they get "Unknown form"). `BUSINESS.bookingUrl` in `lib/site.ts` (empty) = the owner's Google Calendar
+  appointment page; the "Pick a time" link shows only once it's set. Don't invent yard rules.
 - **Products:** the separate heat section (HeatStory) was **removed** (owner, 2026-12-03), and the owner also rejected a
   heat-camera look inside step 05 ("don't make export a big deal"). Step 05 is as before (close-up of the ISPM 15 mark),
   but the mark is **bigger (≈⅓ of the screen), darker, appears as soon as the camera arrives and stays longer**: step 05
