@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Eyebrow, Members } from "@/components/Blocks";
-import HeatStory from "@/components/HeatStory";
 import ProductCarousel, { type CarouselItem } from "@/components/ProductCarousel";
 import JsonLd from "@/components/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
@@ -458,7 +457,6 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <HeatStory id="heat-treatment" />
 
       <Members title="Industry Association Memberships" centered />
 

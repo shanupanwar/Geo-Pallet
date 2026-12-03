@@ -100,6 +100,15 @@ export default function ProcessScroller({ model, name, sizes, steps }: { model: 
           {step === 1 ? <p className={styles.cardNote}>{sizes.note}</p> : null}
         </div>
 
+        {/* step 05: first "already heat-treated at the mill", then "mark applied in our yard" (owner, 2026-12-03:
+            we don't heat wood ourselves; certified mills heat-treat the lumber, we stamp after assembly) */}
+        {step === 4 ? (
+          <p className={styles.tag} key={t < 4.5 ? "mill" : "yard"}>
+            <span className={styles.tagLabel}>{t < 4.5 ? "Heat-treated at the certified mill" : "Applied in our yard after assembly"}</span>
+            {t < 4.5 ? "56 °C core · 30 min" : "ISPM 15 mark"}
+          </p>
+        ) : null}
+
         <p className={styles.hint} style={{ opacity: t < 0.4 ? 1 : 0 }} aria-hidden="true">
           Keep scrolling
         </p>

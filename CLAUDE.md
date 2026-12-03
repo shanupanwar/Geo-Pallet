@@ -278,12 +278,14 @@ information only** (no invented specs such as load capacities). About page work 
   lead "One product, the right packaging…") → delivery → repair → short still Heat section (links to the Products heat
   scene) → CTA. **Removed by owner:** Why choose us, gallery, customer reviews, crates/skids/cribbing list.
   ServiceRail component file kept but unused.
-- **Products:** `HeatStory` (`#heat-treatment`, after "Our wood"): pallet turns into a heat-camera picture in
-  **warm orange-gold** (owner's pick, not the reference's purple), warms 20 → 56 °C, holds 0 → 30 min, cools back,
-  ISPM 15 mark appears; heat scale on the right, gold temperature line, "Heat-treated to ISPM 15". Text says the
-  lumber is heat-treated at certified mills and we apply the mark after assembly.
+- **Products:** the separate heat section (HeatStory) was **removed** (owner, 2026-12-03). Heat treatment now lives in
+  **step 05 "Heat Treatment & Certification" of every product's 3D steps** (`ProcessScene`): first the wood shows in
+  warm orange-gold heat-camera colours (`components/thermal.ts`) with the figure "Heat-treated at the certified mill ·
+  56 °C core · 30 min", then the camera moves in and the ISPM 15 mark goes on: "Applied in our yard after assembly ·
+  ISPM 15 mark". **Owner: Geo Pallet never heats wood in its yard** — certified mills heat-treat the lumber (wood core),
+  we only apply the mark. Step-05 texts in `product-steps.ts` say this.
 - Shared: `components/palletModel.ts` (load/normalise pallet + stage), `useScrollProgress.ts`, `SceneStory.module.css`,
-  `stamp.ts` (ISPM 15 mark texture, also used by ProcessScene).
+  `stamp.ts` (ISPM 15 mark texture, also used by ProcessScene), `thermal.ts` (heat-camera look).
 
 ## Contact page — `app/contact-geo-pallet/`
 

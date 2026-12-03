@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { nailGeometry, steelMaterial } from "./nail";
 import { stampTexture } from "./stamp";
+import { thermalMaterial } from "./thermal";
 import { dressWood } from "./wood";
 
 /**
@@ -16,7 +17,9 @@ import { dressWood } from "./wood";
  *  2–3 Manufacturing   the outlines turn into wood, the pieces close together, nails drop in
  *  3–4 Storage         three more of the same pallet settle onto it (a stack of four on the floor);
  *                      crates and cribbing get a second one set down beside it instead
- *  4–5 Heat Treatment & Certification  the camera moves to a side board as the ISPM 15 mark is burned in
+ *  4–5 Heat Treatment & Certification  first the wood shows in heat-camera colours (the lumber came
+ *                      heat-treated from the certified mill; we don't heat it in our yard), then the camera
+ *                      moves to a side board and the ISPM 15 mark is applied
  *  5–6 Quality control a blue sheet and outline appear under the pallet, a scan passes over it
  * The scene only redraws when `t` changes.
  */
@@ -119,6 +122,9 @@ export default function ProcessScene({
     let radius = 2;
     let apartFit = 1.25; // distance factor that fits the exploded view
     let ready = false;
+    // step 05: heat-camera overlay on every board (lumber heat-treated at the mill)
+    const heat = thermalMaterial(1.4);
+    const heatLayers: THREE.Mesh[] = [];
 
     // quality control: blue sheet + outline under the pallet, and a scan plane
     const qcSheet = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x2f6fd1, transparent: true, opacity: 0 }));
@@ -161,21 +167,31 @@ export default function ProcessScene({
         beside
           ? { az: 0, el: 30, d: 1.75, at: new THREE.Vector3(size.x * 0.55, H * 0.5, 0) }
           : { az: 0, el: 30, d: 1.5, at: new THREE.Vector3(0, H * (stackItems.length + 1) * 0.5, 0) },
-        // close enough that the mark fills about a fifth of the screen width, whatever the product's size
-        { az: stampAz, el: stampEl, d: (stampSize * 6.5) / fitDist(), at: decalPoint.clone() },
+        // first the whole piece (heat-treated lumber), then in close enough that the mark fills about a fifth of
+        // the screen width, whatever the product's size
+        { az: -18, el: 26, d: 1.45, at: new THREE.Vector3(0, H * 0.5, 0) },
         { az: 0, el: 34, d: 1.45, at: new THREE.Vector3(0, H * 0.5, 0) },
       ];
       return shots[k];
     };
+    const closeUp = () => ({ az: stampAz, el: stampEl, d: (stampSize * 6.5) / fitDist(), at: decalPoint.clone() });
+    const mix = (a: ReturnType<typeof closeUp>, b: ReturnType<typeof closeUp>, m: number) => ({
+      az: THREE.MathUtils.lerp(a.az, b.az, m),
+      el: THREE.MathUtils.lerp(a.el, b.el, m),
+      d: THREE.MathUtils.lerp(a.d, b.d, m),
+      at: a.at.clone().lerp(b.at, m),
+    });
+    // step 05 moves from the wide heat view to the mark close-up halfway through
+    const shotAt = (k: number, f: number) => (k === 4 ? mix(shot(4), closeUp(), range(f, 0.45, 0.62)) : shot(k));
     // distance that fits a sphere of `radius` in view, widened on narrow screens
     const fitDist = () => radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.min(1, camera.aspect * 0.9);
     const camAt = (t: number) => {
       // each step's shot is held around its middle and blends into the next near the boundary
       const k = clamp(Math.floor(t), 0, 5);
       const f = t - k;
-      const a = shot(k);
-      const b = shot(Math.min(5, k + 1));
-      const m = k < 5 ? range(f, 0.72, 1) : 0;
+      const a = shotAt(k, f);
+      const b = shotAt(Math.min(5, k + 1), 0);
+      const m = k < 5 ? range(f, k === 4 ? 0.86 : 0.72, 1) : 0;
       const az = THREE.MathUtils.degToRad(THREE.MathUtils.lerp(a.az, b.az, m));
       const elv = THREE.MathUtils.degToRad(THREE.MathUtils.lerp(a.el, b.el, m));
       // distance that fits a sphere of `radius` in view, widened on narrow screens
@@ -232,11 +248,15 @@ export default function ProcessScene({
         s.obj.visible = k > 0.001;
       });
 
-      // customization: the stamp is burned in during the close-up
+      // heat treatment: the wood shows as a heat-camera picture (already treated at the mill), then back to wood
+      const hot = range(t, 4.04, 4.16) * (1 - range(t, 4.36, 4.46));
+      heat.uniforms.uMix.value = hot;
+      heatLayers.forEach((o) => (o.visible = hot > 0.001));
+      // certification: the ISPM 15 mark is applied in our yard during the close-up
       if (decal) {
         const m = decal.material as THREE.MeshBasicMaterial;
-        m.opacity = range(t, 4.35, 4.65);
-        decal.visible = t > 4.3;
+        m.opacity = range(t, 4.62, 4.78);
+        decal.visible = t > 4.6;
       }
 
       // quality control
@@ -398,6 +418,16 @@ export default function ProcessScene({
           m.add(lines);
         }
         parts.push({ mesh: m, home, apart, nail, lines });
+      });
+
+      heat.uniforms.uSpan.value = Math.hypot(size.x, size.z) / 2;
+      parts.forEach((p) => {
+        if (p.nail) return;
+        const o = new THREE.Mesh(p.mesh.geometry, heat.material);
+        o.renderOrder = 1;
+        o.visible = false;
+        p.mesh.add(o);
+        heatLayers.push(o);
       });
 
       // how big the exploded view is, so the camera can frame it

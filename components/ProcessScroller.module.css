@@ -164,6 +164,33 @@
   transition: opacity 0.3s ease;
 }
 
+/* step 05 figure, bottom-right: heat-treated at the mill → mark applied in our yard */
+.tag {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 40px;
+  z-index: 2;
+  margin: 0;
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+  color: #f3ece0;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: cardIn 0.45s ease both;
+}
+
+.tagLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
 @keyframes cardIn {
   from {
     opacity: 0;
@@ -176,7 +203,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card {
+  .card,
+  .tag {
     animation: none;
   }
 }
@@ -210,5 +238,14 @@
     right: var(--gutter);
     bottom: 24px;
     max-width: none;
+  }
+
+  /* phones: above the caption card, on the left */
+  .tag {
+    right: auto;
+    left: var(--gutter);
+    bottom: 250px;
+    font-size: 24px;
+    text-align: left;
   }
 }

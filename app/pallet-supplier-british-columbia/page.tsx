@@ -206,8 +206,8 @@ export default function ServicesPage() {
               <strong>Our ISPM 15 process:</strong> we purchase <strong>pre-heat-treated lumber from certified mills</strong> and apply the{" "}
               <strong>ISPM 15 mark after the pallets are assembled</strong>, ensuring pallets are export-ready.
             </p>
-            <Link href="/custom-pallets-british-columbia/#heat-treatment" className={styles.textLink}>
-              See how heat treatment works →
+            <Link href="/custom-pallets-british-columbia/#4way" className={styles.textLink}>
+              See it in our product steps →
             </Link>
           </div>
         </div>
