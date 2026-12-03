@@ -263,6 +263,20 @@ information only** (no invented specs such as load capacities). About page work 
 - The recycled Grade A/B images have big printed text: don't use them in cards.
 - `components/AnchorTiles` (old photo tiles) was removed — no page uses it now.
 
+## Services page 3D story (2026-12-03, owner's pick A; not published yet)
+
+- Owner liked the rüpal.de/en homepage scenes (warehouse, forklift, nailing, crane, airplane, "approved for export",
+  "carries whatever comes", "to the millimetre" crate) and wanted them on Services + **logistics and wood packaging**.
+- `components/ServiceStory.tsx` (text, pinned 900vh, list 01–07 on the left, H1 in the intro) + `ServiceStoryScene.tsx`
+  (three.js, timeline `T`): uses the **4-way pallet** model (the custom frame pallet has a hole — wrong under forks/load).
+  01 Manufacturing (comes apart, nails go in) · 02 Pallet supply (stack of 4) · 03 Custom pallets (forklift forks lift) ·
+  04 Wood packaging (crate walls fold up, lid, L × W × H) · 05 Heat treatment (warm orange glow instead of rüpal's purple,
+  ISPM 15 mark on the side stringer, "56 °C · 30 min") · 06 Heavy goods (load set down, **no weight numbers**) ·
+  07 Logistics (our truck backs in, forks load it, drives off) · end "Around the clock. Around the world." (phone 24/7).
+- ISPM 15 mark texture moved to `components/stamp.ts` (shared with ProcessScene).
+- ServiceRail (sliding photo cards) removed from Services (component file kept). New `#packaging` section
+  (crates, skids, cribbing, export ready; skid frame photo, taken out of the gallery).
+
 ## Contact page — `app/contact-geo-pallet/`
 
 - Current design (owner, 2026-11-30, after rejecting several: split list + form, compact row + small maps,

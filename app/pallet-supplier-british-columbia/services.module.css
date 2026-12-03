@@ -325,3 +325,12 @@
     border-left: 0;
   }
 }
+
+.itemTitle a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.itemTitle a:hover {
+  color: var(--gold-light);
+}

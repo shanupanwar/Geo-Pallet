@@ -5,7 +5,7 @@ import { Eyebrow, Testimonials } from "@/components/Blocks";
 import CoverFlow from "@/components/CoverFlow";
 import { LineIcon } from "@/components/HomeCards";
 import JsonLd from "@/components/JsonLd";
-import ServiceRail, { type RailItem } from "@/components/ServiceRail";
+import ServiceStory from "@/components/ServiceStory";
 import { breadcrumbLd, pageMetadata, serviceLd } from "@/lib/seo";
 import styles from "./services.module.css";
 
@@ -20,22 +20,11 @@ export const metadata = pageMetadata({
 
 const U = "/wp-content/uploads";
 
-const RAIL: RailItem[] = [
-  { href: "/custom-pallets-british-columbia/", title: "Pallet supply", text: "New wooden pallets for shipping, warehousing and everyday use.", image: `${U}/2026/04/new-wooden-pallets-stack-yard.jpeg`, alt: "New wooden pallets stacked in the Geo Pallet yard" },
-  { href: "/custom-pallets-british-columbia/#custom", title: "Custom pallets", text: "Built to your size, load and handling, from 1′ × 2′ to 8′ × 30′.", image: `${U}/2026/11/custom-pallets-sized-stack-surrey.jpeg`, alt: "Custom-size wooden pallets marked with their sizes" },
-  { href: "#repair", title: "Pallet repair", text: "Inspect, remove, replace, check: pallets back in service.", image: `/wp-content/uploads/2026/03/recycled-pallet-repair-sorting.jpeg`, alt: "Wooden pallet being repaired" },
-  { href: "#heat", title: "Heat treatment", text: "ISPM 15 export-ready pallets with the ISPM 15 mark.", image: `${U}/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg`, alt: "ISPM 15 mark being printed on a heat-treated pallet" },
-  { href: "/custom-pallets-british-columbia/#grade1", title: "Recycled pallets", text: "Inspected and repaired Grade A and Grade B pallets.", image: `/wp-content/uploads/2026/03/pallet-repair-nail-gun-closeup.jpeg`, alt: "Used wooden pallet being repaired for reuse" },
-  { href: "#delivery", title: "Delivery", text: "Our own trucks across the Lower Mainland and U.S. border areas.", image: `${U}/2026/03/geo-pallet-delivery-truck.jpeg`, alt: "Geo Pallet delivery truck loaded with pallets" },
-  { href: "#delivery", title: "Freight for large orders", text: "Pickup from our yard through trusted logistics partners.", image: `${U}/2026/11/geo-pallet-forklift-lumber-yard.jpeg`, alt: "Forklift moving pallet lumber in the Geo Pallet yard" },
-];
-
 const GALLERY = [
   `${U}/2026/04/wooden-pallets-stacked-warehouse.jpeg`,
   `${U}/2026/04/new-wooden-pallets-stack-yard.jpeg`,
   `${U}/2026/04/geo-pallet-lumber-yard.jpeg`,
   `${U}/2026/04/new-wooden-pallet-top-view.jpeg`,
-  `${U}/2026/04/wooden-skid-frame-stringers.jpeg`,
 ].map((src, i) => ({ src, alt: `Wooden pallets at Geo Pallet Ltd. (photo ${i + 1})` }));
 
 const REPAIR_STEPS = [
@@ -71,24 +60,52 @@ const ORDERING = [
   { icon: Recycle, title: "Your old pallets", text: "We buy and pick up your used pallets." },
 ];
 
+/** Wood packaging (owner, 2026-12-03: logistics and wood packaging belong on Services). Only what we make. */
+const PACKAGING = [
+  { title: "Wooden crates", text: "Built to your product’s length, width and height, for machinery and equipment going by road, sea or air.", href: "/custom-pallets-british-columbia/#Crates" },
+  { title: "Skids", text: "For machinery and long, heavy items that are moved by forklift.", href: "/custom-pallets-british-columbia/#skid" },
+  { title: "Cribbing", text: "Wood cribbing to block and support heavy loads.", href: "/custom-pallets-british-columbia/#crib" },
+  { title: "Export ready", text: "Heat-treated with the ISPM 15 mark when your shipment goes overseas.", href: "#heat" },
+];
+
 export default function ServicesPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Services", path: "/pallet-supplier-british-columbia/" }];
   return (
     <>
-      <ServiceRail
-        words="Supply · Repair · Heat treatment · Delivery ·"
-        heading={<p className="bigTitle">Our Services</p>}
-        intro={
-          <>
-            <h1 className={styles.h1}>Affordable Pallet Supplier in British Columbia</h1>
-            <p>
-              End-to-end wooden pallet solutions: supply, repair, recovery, and delivery. We help you choose the right pallet for your load,
-              forklift or pallet-jack handling, and storage, so you get the best value without sacrificing durability.
+      <ServiceStory title="Pallet Supplier and Wood Packaging in British Columbia" />
+
+      {/* Wood packaging: crates, skids, cribbing, built to size */}
+      <section className={styles.block} id="packaging" aria-labelledby="packaging-title">
+        <div className={`container ${styles.split} ${styles.flip}`}>
+          <div className="reveal">
+            <Eyebrow>Wood packaging</Eyebrow>
+            <h2 id="packaging-title" className={styles.h2}>
+              Built to fit
+              <br />
+              your product.
+            </h2>
+            <p className={styles.sub}>
+              Wood packaging made to your product’s size and weight, so it fits, stays put and arrives the way it left.
             </p>
-          </>
-        }
-        items={RAIL}
-      />
+            <ol className={styles.numbered}>
+              {PACKAGING.map((it, i) => (
+                <li key={it.title}>
+                  <span className={styles.no}>0{i + 1}</span>
+                  <div>
+                    <h3 className={styles.itemTitle}>
+                      <Link href={it.href}>{it.title}</Link>
+                    </h3>
+                    <p>{it.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className={styles.photo}>
+            <Image src="/wp-content/uploads/2026/04/wooden-skid-frame-stringers.jpeg" alt="Wooden skid frame built in the Geo Pallet yard" fill sizes="(max-width: 1024px) 100vw, 560px" />
+          </div>
+        </div>
+      </section>
 
       {/* Logistics: map + our own delivery and freight */}
       <section className={styles.block} id="delivery" aria-labelledby="delivery-title">
@@ -282,6 +299,7 @@ export default function ServicesPage() {
         data={[
           breadcrumbLd(crumbs),
           serviceLd({ name: "Pallet delivery", description: "Pallet delivery across the Lower Mainland and U.S. border areas, plus freight options for large orders.", path: "/pallet-supplier-british-columbia/#delivery" }),
+          serviceLd({ name: "Wood packaging", description: "Wooden crates, skids and cribbing built to the customer's product size, heat-treated with the ISPM 15 mark for export when needed.", path: "/pallet-supplier-british-columbia/#packaging" }),
           serviceLd({ name: "Pallet repair", description: "Inspection, removal of broken parts, replacement with strong materials and a final safety check.", path: "/pallet-supplier-british-columbia/#repair" }),
           serviceLd({ name: "ISPM 15 heat treated pallets", description: "Export-ready pallets built from pre-heat-treated lumber from certified mills and marked with the ISPM 15 mark after assembly.", path: "/pallet-supplier-british-columbia/#heat" }),
         ]}
