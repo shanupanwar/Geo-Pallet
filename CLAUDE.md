@@ -306,8 +306,10 @@ information only** (no invented specs such as load capacities). About page work 
   appointment / Old pallet pickup / Regular deliveries, 2 × 2 boxes via cssClass `choice-grid`); Yard appointment adds only
   "Which yard?" + "Preferred day and time"; then name, phone, email, company (optional), message. `components/ContactForms.tsx`
   picks the topic from the link (#yard-appointment …). Still one form name "Contact page" (no Apps Script change).
-  "Our Yards" ends with the "Do we deliver to you?" town check (`components/AreaCheck.tsx`: Lower Mainland = yes,
-  Washington border towns = call to confirm, else call).
+  "Our Yards" ends with the "Do we deliver to you?" check (`components/AreaCheck.tsx`): understands towns, provinces/states,
+  Canadian postal codes (Lower Mainland FSAs = yes) and U.S. ZIPs (border towns = call to confirm); anything outside
+  (other provinces/states, other BC towns) = clear "Sorry, we don't deliver there" (owner, 2026-12-04).
+- **No "24/7" anywhere** (owner, 2026-12-04): not open weekends or Fridays after 3 pm. Contact says "Call us during office hours".
 - Current design (owner, 2026-11-30, after rejecting several: split list + form, compact row + small maps,
   split + big Google map, small Google map with gold "Surrey" button box): top = details left (phone 24/7, email,
   hours, Surrey · Langley → #yards; gold lucide icons) + short form right ("Send us a message",

@@ -10,7 +10,7 @@ import { BUSINESS } from "@/lib/site";
 import styles from "./contact.module.css";
 
 export const metadata = pageMetadata({
-  title: "Contact Geo Pallet Ltd. | 24/7 Support and Office Locations",
+  title: "Contact Geo Pallet Ltd. | Surrey and Langley Pallet Yards",
   description:
     "Contact Geo Pallet for all your pallet needs. Visit our Surrey office or contact our Langley team for custom pallets, repairs, and more.",
   path: "/contact-geo-pallet/",
@@ -46,13 +46,13 @@ export default function ContactPage() {
           <div className={styles.info}>
             <Eyebrow>Contact Us</Eyebrow>
             <h1 className="h-xl">Get in Touch</h1>
-            <p className={styles.intro}>Call us any time, 24/7, email us, visit our Surrey or Langley yard, or send us a request below.</p>
+            <p className={styles.intro}>Call or email us during office hours, visit our Surrey or Langley yard, or send us a request below.</p>
             <ul className={styles.list}>
               <li>
                 <Phone strokeWidth={1.5} aria-hidden="true" />
                 <div>
                   <a href={`tel:${BUSINESS.phones[0].tel}`}>+1 (604) 584-4368</a>
-                  <span>Call us, 24/7</span>
+                  <span>Call us during office hours</span>
                 </div>
               </li>
               <li>

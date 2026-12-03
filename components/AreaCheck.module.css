@@ -54,3 +54,14 @@
   border-left-color: rgba(210, 181, 130, 0.5);
   color: #f3ece0;
 }
+
+.info {
+  border-left-color: rgba(255, 255, 255, 0.35);
+  color: #f3ece0;
+}
+
+/* clear "no": soft red line, text stays readable */
+.no {
+  border-left-color: #d9654f;
+  color: #f3ece0;
+}
