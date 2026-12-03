@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import styles from "./YardGallery.module.css";
 
@@ -9,11 +9,47 @@ export type GalleryPhoto = { src: string; alt: string; w: number; h: number };
 
 /**
  * "From our yard" gallery (Services page). Mosaic (owner's pick A, 2026-12-03): one big photo and four smaller
- * ones in a neat grid; the last tile shows "+N photos". Any tile opens the photo viewer, which goes through all
- * photos (keyboard: ← → Esc).
+ * ones in a neat grid. Every few seconds one tile fades to a photo not on screen, so all photos come round
+ * (owner, 2026-12-04: "it should shuffle by itself"); pauses on hover/focus, off-screen, and with reduced motion.
+ * Any tile opens the photo viewer, which goes through all photos (keyboard: ← → Esc).
  */
 export default function YardGallery({ photos }: { photos: GalleryPhoto[] }) {
   const [open, setOpen] = useState<number | null>(null);
+  const tiles = Math.min(5, photos.length);
+  // which photo each tile shows, plus the one it is fading away from
+  const [shown, setShown] = useState(() => Array.from({ length: tiles }, (_, k) => k));
+  const [prev, setPrev] = useState<(number | null)[]>(() => Array(tiles).fill(null));
+  const step = useRef(0);
+  const current = useRef<number[]>(Array.from({ length: tiles }, (_, k) => k));
+  const next = useRef(tiles % photos.length);
+  const paused = useRef(false);
+  const host = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (photos.length <= tiles || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = true;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    if (host.current) io.observe(host.current);
+    // a gentle order: small tiles first, the big one every fifth swap
+    const order = [1, 3, 2, 4, 0];
+    const id = window.setInterval(() => {
+      if (!visible || paused.current || document.hidden) return;
+      const t = order[step.current % order.length];
+      step.current += 1;
+      const cur = current.current;
+      let n = next.current;
+      while (cur.includes(n)) n = (n + 1) % photos.length;
+      next.current = (n + 1) % photos.length;
+      const upd = cur.map((v, k) => (k === t ? n : v));
+      current.current = upd;
+      setPrev(cur.map((v, k) => (k === t ? v : null)));
+      setShown(upd);
+    }, 3200);
+    return () => {
+      window.clearInterval(id);
+      io.disconnect();
+    };
+  }, [photos.length, tiles]);
 
   const go = useCallback((d: number) => setOpen((v) => (v === null ? v : (v + d + photos.length) % photos.length)), [photos.length]);
 
@@ -35,27 +71,42 @@ export default function YardGallery({ photos }: { photos: GalleryPhoto[] }) {
 
   return (
     <>
-      <div className={styles.mosaic}>
-        {photos.slice(0, 5).map((ph, k) => {
-          const more = k === 4 && photos.length > 5 ? photos.length - 5 : 0;
+      <div
+        ref={host}
+        className={styles.mosaic}
+        onMouseEnter={() => (paused.current = true)}
+        onMouseLeave={() => (paused.current = false)}
+        onFocus={() => (paused.current = true)}
+        onBlur={() => (paused.current = false)}
+      >
+        {shown.map((idx, k) => {
+          const ph = photos[idx];
+          const old = prev[k];
           return (
             <button
-              key={ph.src}
+              key={k}
               type="button"
               className={`${styles.tile} ${k === 0 ? styles.big : ""}`}
-              onClick={() => setOpen(k)}
-              aria-label={more ? `See all ${photos.length} photos` : `Open photo: ${ph.alt}`}
+              onClick={() => setOpen(idx)}
+              aria-label={`Open photo: ${ph.alt}`}
             >
-              <Image src={ph.src} alt={ph.alt} fill sizes={k === 0 ? "(max-width: 760px) 100vw, 640px" : "(max-width: 760px) 50vw, 320px"} />
-              {more ? (
-                <span className={styles.more}>
-                  <strong>+{more}</strong> photos
+              {old !== null && old !== idx ? (
+                <span className={styles.layer} aria-hidden="true">
+                  <Image src={photos[old].src} alt="" fill sizes={k === 0 ? "(max-width: 760px) 100vw, 640px" : "(max-width: 760px) 50vw, 320px"} />
                 </span>
               ) : null}
+              <span className={`${styles.layer} ${old !== null ? styles.fadeIn : ""}`} key={idx}>
+                <Image src={ph.src} alt={ph.alt} fill sizes={k === 0 ? "(max-width: 760px) 100vw, 640px" : "(max-width: 760px) 50vw, 320px"} />
+              </span>
             </button>
           );
         })}
       </div>
+      <p className={styles.all}>
+        <button type="button" onClick={() => setOpen(0)}>
+          View all {photos.length} photos →
+        </button>
+      </p>
 
       {open !== null ? (
         <div className={styles.box} role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={() => setOpen(null)}>

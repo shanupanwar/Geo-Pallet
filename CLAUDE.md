@@ -280,7 +280,7 @@ information only** (no invented specs such as load capacities). About page work 
   yard → forklift loading trailer → packed tight → strapped on flatbed → Geo Pallet truck → freight pickup) then three
   facts (own trucks / regular deliveries / freight for large orders) → repair → CTA. **Removed by owner:** Why choose us,
   customer reviews, crates/skids/cribbing list, heat section, map. **Gallery is back** (owner: "that's our product, we need to showcase them") as `YardGallery` = **mosaic** (owner's pick A after rejecting
-  drifting rows and the old fanned carousel): one big photo + 4 smaller, last tile "+8 photos"; any tile opens a photo
+  drifting rows and the old fanned carousel): one big photo + 4 smaller; every 3.2 s one tile fades to a photo not on screen (owner wants it to shuffle by itself), "View all 13 photos →" link; any tile opens a photo
   viewer through all 13 photos (← → Esc). CoverFlow was deleted.
   Reel follows the scroll with a soft ease (`useSmoothed`). Google profile photos used so far: see `uploads/2026/12/`;
   many others there are social posts with text or stock/AI images — don't use those. **Repair** = two equal cards (owner's pick A after rejecting

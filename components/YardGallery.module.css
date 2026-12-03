@@ -34,28 +34,44 @@
   outline-offset: 3px;
 }
 
-/* last tile: "+8 photos" over a darkened photo */
-.more {
+.layer {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 2px;
-  background: rgba(8, 9, 13, 0.62);
-  color: var(--muted);
-  font-size: 14px;
-  transition: background 0.3s ease;
 }
 
-.more strong {
-  font-size: 34px;
-  line-height: 1;
-  color: #fff;
+/* the new photo fades in over the old one */
+.fadeIn {
+  animation: tileIn 1.1s ease both;
 }
 
-.tile:hover .more {
-  background: rgba(8, 9, 13, 0.5);
+@keyframes tileIn {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.all {
+  margin: 18px 0 0;
+  text-align: right;
+}
+
+.all button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold-light);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.all button:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 760px) {
