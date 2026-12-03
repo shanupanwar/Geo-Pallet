@@ -395,3 +395,8 @@
 .supplyFoot {
   margin-top: 44px;
 }
+
+/* the three logistics facts under the photo reel */
+.logistics {
+  padding-block: 56px clamp(64px, 8vw, 100px);
+}

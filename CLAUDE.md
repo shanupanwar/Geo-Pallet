@@ -267,17 +267,18 @@ information only** (no invented specs such as load capacities). About page work 
 
 - Owner rejected the first try (one pallet through every service, incl. a truck): "animation only on packaging",
   done the way the reference (rüpal.de/en) does it; **no truck**; heat-treatment concept **on Products only**.
-- **Services** (owner's picks, second round same day): top = numbered list of 5 services (01 Pallet supply #supply,
-  02 Wood packaging #packaging, 03 Logistics #delivery, 04 Repair and recycled #repair, 05 Heat treatment #heat; all jump
-  within the page, nothing sends visitors to Products except one "See all pallet types →" link). H1 "Pallet Supplier and
-  Wood Packaging in British Columbia" → **#supply "Pallet supply and ordering"** (6 items: stock 1–2 business days, custom
-  1 × 2 ft–8 × 30 ft in 1–2 weeks, recycled Grade A/B, minimum order, load capacity, we buy old pallets; replaces the
-  old #ordering) → `PackagingStory` (`#packaging`, the page's ONLY animation, 420vh: **one load shown on a 4-way pallet,
-  then the pallet slides out and a skid slides in, then a crate is built round it on the skid** — wall rows bottom-up,
-  cleats, lid — then L/W/H lines; stage list 01 Pallets / 02 Skids / 03 Crates, only the current one on phones;
-  lead "One product, the right packaging…") → delivery → repair → short still Heat section (links to the Products heat
-  scene) → CTA. **Removed by owner:** Why choose us, gallery, customer reviews, crates/skids/cribbing list.
-  ServiceRail component file kept but unused.
+- **Services** (owner's picks, 2026-12-03, third round): top = numbered list of **4** services (01 Pallet supply #supply,
+  02 Wood packaging #packaging, 03 Logistics #delivery, 04 Repair and recycled #repair; all jump within the page).
+  H1 "Pallet Supplier and Wood Packaging in British Columbia" → **#supply "Pallet supply and ordering"** (6 points: stock
+  1–2 business days, custom 1 × 2 ft–8 × 30 ft in 1–2 weeks, recycled Grade A/B, minimum order, load capacity, **Export
+  pallets** = heat-treated lumber from certified mills + ISPM 15 mark after assembly; the old Heat section was removed —
+  owner: don't make export a big deal; old #heat links now go to #supply) → `PackagingStory` (#packaging, pallet → skid →
+  crate, 3D) → **#delivery = `LogisticsReel`** (owner asked for the reference site's "Around the clock" filmstrip: pinned,
+  dashed frame in the middle, next photo wipes in from the right, small photos slide past both sides; owner's photos in
+  order lumber in → built → ready in yard → stock → forklift → truck; heading "From our yard. To your dock.") then three
+  facts (own trucks / regular deliveries / freight for large orders) → repair → CTA. **Removed by owner:** Why choose us,
+  gallery, customer reviews, crates/skids/cribbing list, heat section, map. **Pending:** owner to approve a sketch for
+  a new Repair look (wide photo, 4 steps in a plain row, + "Recycled pallets" row: Grade A, Grade B, we buy old pallets).
 - **Products:** the separate heat section (HeatStory) was **removed** (owner, 2026-12-03), and the owner also rejected a
   heat-camera look inside step 05 ("don't make export a big deal"). Step 05 is as before (close-up of the ISPM 15 mark),
   but the mark is **bigger (≈⅓ of the screen), darker, appears as soon as the camera arrives and stays longer**: step 05
