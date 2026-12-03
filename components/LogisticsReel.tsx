@@ -20,6 +20,25 @@ const SHOTS = [
   { src: "/wp-content/uploads/2026/03/geo-pallet-delivery-truck.jpeg", label: "On the road", alt: "Truck delivering a load from Geo Pallet" },
 ];
 
+/** Follows the scroll position with a soft ease, so wheel steps glide instead of jumping. */
+function useSmoothed(target: number) {
+  const [v, setV] = useState(target);
+  const cur = useRef(target);
+  useEffect(() => {
+    const ease = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0.1;
+    let frame = 0;
+    const tick = () => {
+      const d = target - cur.current;
+      cur.current = Math.abs(d) < 0.0005 ? target : cur.current + d * ease;
+      setV(cur.current);
+      if (cur.current !== target) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
+  return v;
+}
+
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (v: number) => {
   const x = clamp(v);
@@ -28,7 +47,8 @@ const smooth = (v: number) => {
 
 export default function LogisticsReel({ titleId }: { titleId: string }) {
   const section = useRef<HTMLDivElement>(null);
-  const p = useScrollProgress(section);
+  const target = useScrollProgress(section);
+  const p = useSmoothed(target);
   const [box, setBox] = useState({ w: 1280, h: 800 });
 
   useEffect(() => {
@@ -42,7 +62,7 @@ export default function LogisticsReel({ titleId }: { titleId: string }) {
   // each photo holds, then the next wipes in
   const raw = p * (n - 1);
   const i = Math.min(n - 2, Math.floor(raw));
-  const f = smooth((raw - i - 0.2) / 0.6);
+  const f = smooth((raw - i - 0.12) / 0.76);
   const q = i + f;
 
   const phone = box.w < 768;
@@ -91,7 +111,7 @@ export default function LogisticsReel({ titleId }: { titleId: string }) {
                   opacity: near ? 0.35 * Math.abs(d) : d < 0 ? 0.55 : 0.9,
                 }}
               >
-                <Image src={s.src} alt="" fill sizes="260px" />
+                <Image src={s.src} alt="" fill sizes="260px" loading="eager" />
               </div>
             );
           })}
@@ -103,7 +123,7 @@ export default function LogisticsReel({ titleId }: { titleId: string }) {
             const clip = k === i + 1 ? `inset(0 0 0 ${(1 - f) * 100}%)` : "none";
             return (
               <div key={s.src} className={styles.layer} style={{ visibility: shown ? "visible" : "hidden", clipPath: clip, zIndex: k === i + 1 ? 2 : 1 }}>
-                <Image src={s.src} alt={s.alt} fill sizes="(max-width: 768px) 80vw, 620px" />
+                <Image src={s.src} alt={s.alt} fill sizes="(max-width: 768px) 80vw, 620px" loading="eager" style={{ transform: `scale(${1.06 - 0.06 * (k === i + 1 ? f : 1)})` }} />
                 <figcaption className={styles.caption} style={{ opacity: k === i ? clamp(1 - f * 2.5) : k === i + 1 ? clamp(f * 2.5 - 1.5) : 1 }}>
                   {String(k + 1).padStart(2, "0")} · {s.label}
                 </figcaption>

@@ -277,7 +277,7 @@ information only** (no invented specs such as load capacities). About page work 
   dashed frame in the middle, next photo wipes in from the right, small photos slide past both sides; owner's photos in
   order lumber in → built → ready in yard → stock → forklift → truck; heading "From our yard. To your dock.") then three
   facts (own trucks / regular deliveries / freight for large orders) → repair → CTA. **Removed by owner:** Why choose us,
-  gallery, customer reviews, crates/skids/cribbing list, heat section, map. **Pending:** owner to approve a sketch for
+  customer reviews, crates/skids/cribbing list, heat section, map. **Gallery is back** (owner, 2026-12-03: "that's our product, we need to showcase them"): `#gallery` CoverFlow after Repair with the 4 gallery photos + skid frame + ISPM 15 printing photo. Reel follows the scroll with a soft ease (`useSmoothed`). Owner disliked the reel photos (gallery photos) — waiting for their choice of new ones. **Pending:** owner to approve a sketch for
   a new Repair look (wide photo, 4 steps in a plain row, + "Recycled pallets" row: Grade A, Grade B, we buy old pallets).
 - **Products:** the separate heat section (HeatStory) was **removed** (owner, 2026-12-03), and the owner also rejected a
   heat-camera look inside step 05 ("don't make export a big deal"). Step 05 is as before (close-up of the ISPM 15 mark),

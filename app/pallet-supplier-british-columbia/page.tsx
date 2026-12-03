@@ -2,6 +2,7 @@ import { Clock, Recycle, Ruler, Stamp, Truck, Weight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow } from "@/components/Blocks";
+import CoverFlow from "@/components/CoverFlow";
 import JsonLd from "@/components/JsonLd";
 import LogisticsReel from "@/components/LogisticsReel";
 import PackagingStory from "@/components/PackagingStory";
@@ -17,6 +18,17 @@ export const metadata = pageMetadata({
   imageAlt: "Pallet delivery service",
 });
 
+
+/** "From our yard" gallery (owner, 2026-12-03: bring it back, these photos showcase our products).
+ *  The four original gallery photos + the skid frame and ISPM 15 marking photos that were on this page before. */
+const GALLERY = [
+  { src: "/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg", alt: "Wooden pallets stacked high in the Geo Pallet warehouse" },
+  { src: "/wp-content/uploads/2026/04/new-wooden-pallets-stack-yard.jpeg", alt: "New wooden pallets stacked in the Geo Pallet yard" },
+  { src: "/wp-content/uploads/2026/04/geo-pallet-lumber-yard.jpeg", alt: "Lumber stacked outside the Geo Pallet building" },
+  { src: "/wp-content/uploads/2026/04/new-wooden-pallet-top-view.jpeg", alt: "New wooden pallet seen from above" },
+  { src: "/wp-content/uploads/2026/04/wooden-skid-frame-stringers.jpeg", alt: "Wooden skid frame built in the Geo Pallet yard" },
+  { src: "/wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg", alt: "ISPM 15 mark being printed on heat-treated pallets" },
+];
 
 const REPAIR_STEPS = [
   { title: "Inspection", text: "Identify and assess pallet damage." },
@@ -156,6 +168,19 @@ export default function ServicesPage() {
             <Image src={`/wp-content/uploads/2026/03/pallet-repair-nail-gun-closeup.jpeg`} alt="Wooden pallet being repaired at Geo Pallet" fill sizes="(max-width: 1024px) 100vw, 560px" />
           </div>
         </div>
+      </section>
+
+      <section className={styles.block} id="gallery" aria-labelledby="gallery-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Pallets Gallery</Eyebrow>
+            <h2 id="gallery-title" className={styles.h2}>From our yard.</h2>
+            <p className={styles.sub}>
+              Every project at <Link href="/about/">Geo Pallet Ltd</Link> is a chance to show the quality we put into each pallet.
+            </p>
+          </header>
+        </div>
+        <CoverFlow images={GALLERY} />
       </section>
 
       <section className={styles.cta} aria-labelledby="cta-title">
