@@ -47,9 +47,6 @@ const ALLOWED_FORMS = [
   "Skid Pallet",
   "Wing Pallet",
   "Cribbing",
-  "Yard appointment",
-  "Old pallet pickup",
-  "Regular deliveries",
 ];
 
 // ---------- Web endpoints ----------

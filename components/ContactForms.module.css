@@ -1,85 +1,20 @@
-/* Contact page: one form area, tabs as plain text with a gold underline on the chosen one (like the header menu) */
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  align-items: end;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.tab {
+.wrap {
   position: relative;
-  padding: 0 0 14px;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: left;
-  cursor: pointer;
-  scroll-margin-top: 110px;
-  transition: color 0.2s ease;
 }
 
-.tab:hover,
-.tab[aria-selected="true"] {
-  color: #fff;
-}
-
-.tab[aria-selected="true"]::after {
-  content: "";
+/* topic link targets: sit at the top of the form, under the sticky header */
+.anchor {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--gold);
-}
-
-.tab:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-}
-
-.panel {
-  padding-top: 22px;
-}
-
-.panelIntro {
-  margin: 0 0 20px;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.booking,
-.note {
-  font-size: 14px;
-  color: var(--muted);
+  top: -110px;
 }
 
 .booking {
-  margin: 0 0 18px;
-}
-
-.note {
   margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--muted);
 }
 
-.booking a,
-.note a {
+.booking a {
   color: var(--gold-light);
   font-weight: 600;
-}
-
-@media (max-width: 480px) {
-  .tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 16px;
-  }
-
-  .tab {
-    font-size: 14px;
-  }
 }

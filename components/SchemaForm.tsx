@@ -460,7 +460,7 @@ export default function SchemaForm({
               );
           }
           return (
-            <div key={f.id} className={`${styles.field} ${w} ${f.cssClass?.includes("red-heading") ? styles.red : ""}`}>
+            <div key={f.id} className={`${styles.field} ${w} ${f.cssClass?.includes("red-heading") ? styles.red : ""} ${f.cssClass?.includes("choice-grid") ? styles.choiceGrid : ""}`}>
               {labelEl}
               {control}
               {f.type === "email" && values[f.id] ? (() => {

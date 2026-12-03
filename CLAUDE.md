@@ -286,13 +286,11 @@ information only** (no invented specs such as load capacities). About page work 
   many others there are social posts with text or stock/AI images — don't use those. **Repair** = two equal cards (owner's pick A after rejecting
   plain rows): "Pallet repair" (worker + nail gun photo, 4 numbered steps) and "Recycled pallets" (used-pallet stack photo,
   Grade A / Grade B / we buy old pallets with gold checks, link to #grade1 on Products).
-- **Driver / customer requests live on the Contact page** (owner, 2026-12-04: "too many forms" on Services). Services →
+- **Driver / customer requests go through the Contact form** (owner, 2026-12-04: "too many forms" on Services). Services →
   Logistics ends with a "Drivers and regular customers" row (`.driverRow`) with three links to
-  `/contact-geo-pallet/#yard-appointment`, `#old-pallet-pickup`, `#regular-deliveries`. Forms: `yard-appointment.json`
-  (pick up / drop off, yard, day, time window, driver, truck), `pallet-pickup.json`, `regular-delivery.json`; names are in
-  `ALLOWED_FORMS` in `Code.gs` (**owner must paste + redeploy** or they get "Unknown form"). `BUSINESS.bookingUrl` in
-  `lib/site.ts` (empty) = the owner's Google Calendar appointment page; "Pick a slot" link shows only once set.
-  Don't invent yard rules.
+  `/contact-geo-pallet/#yard-appointment`, `#old-pallet-pickup`, `#regular-deliveries` (they pre-pick that topic).
+  `BUSINESS.bookingUrl` in `lib/site.ts` (empty) = the owner's Google Calendar appointment page; a "Pick a slot" link
+  under the contact form shows only once set. Don't invent yard rules.
 - **Products:** the separate heat section (HeatStory) was **removed** (owner, 2026-12-03), and the owner also rejected a
   heat-camera look inside step 05 ("don't make export a big deal"). Step 05 is as before (close-up of the ISPM 15 mark),
   but the mark is **bigger (≈⅓ of the screen), darker, appears as soon as the camera arrives and stays longer**: step 05
@@ -303,8 +301,11 @@ information only** (no invented specs such as load capacities). About page work 
 
 ## Contact page — `app/contact-geo-pallet/`
 
-- **Form area = "How can we help?" with four text tabs** (`components/ContactForms.tsx`, 2026-12-04): Send a message
-  (contact.json) / Yard appointment / Old pallet pickup / Regular deliveries; the tab ids are link targets that open the tab.
+- **Form = "How can we help?", one simple form** (owner's pick A, 2026-12-04, after finding four tabs with separate long
+  forms too complicated): `content/forms/contact.json` starts with "What is it about?" (General question / Yard
+  appointment / Old pallet pickup / Regular deliveries, 2 × 2 boxes via cssClass `choice-grid`); Yard appointment adds only
+  "Which yard?" + "Preferred day and time"; then name, phone, email, company (optional), message. `components/ContactForms.tsx`
+  picks the topic from the link (#yard-appointment …). Still one form name "Contact page" (no Apps Script change).
   "Our Yards" ends with the "Do we deliver to you?" town check (`components/AreaCheck.tsx`: Lower Mainland = yes,
   Washington border towns = call to confirm, else call).
 - Current design (owner, 2026-11-30, after rejecting several: split list + form, compact row + small maps,
