@@ -121,11 +121,10 @@ Footer: three aligned columns (brand + social, contact info, newsletter); bottom
      (truck loaded = The Need, worker + nail gun = 2007, forklift loading = Growth, Langley building with sign = Today,
      custom stacks = Our Answer). Don't rewrite the story text without asking. Shown compactly as one **scroll story**
      (`components/StoryScroller.tsx`, owner 2026-12-07): the screen stays put while the chapters change on scroll.
-     Layout = owner's pick A "side list": chapter names down the left (current one gold + larger, click to jump), text in
-     the middle, photo right; ≤900 px = a sideways swipe row of chapter cards. Chapter names (owner's pick "short + clear"):
-     Why We Started · Founded in 2007 · How We Grew · Our Leadership Today · What We Solve. **One heading per chapter** (owner): the short
-     name is the chapter's H3 (hidden on computers, where the side list shows it); the original titles were removed; each
-     chapter's text opens with its gold line (e.g. "Built to Meet a Need in B.C.") then the original story text.
+     **Only two parts (owner, 2026-12-07; rejected a left chapter list): text left, photo right.** Each chapter's heading =
+     its short name (01 Why We Started · 02 Founded in 2007 · 03 How We Grew · 04 Our Leadership Today · 05 What We Solve;
+     original titles removed), then its gold line (e.g. "Built to Meet a Need in B.C.") and the original story text.
+     ≤900 px = a sideways swipe row of chapter cards.
   4. One slim number row, no tiles/gold box (owner, 2026-12-07): 3,000 a day, 1,200+ a day on the nailing line, 8 × 30 ft largest custom, 250+ customers.
   5. Values as staggered tiles with gold icons: Trust, Kindness, Confidence (from the logo story) + Quality.
   Order (owner, 2026-12-07): story → numbers → **Logo video + 3 parts** → values → one CTA line + Get a Quote + phone. ("At a glance" table removed by owner: too basic.)
