@@ -56,6 +56,21 @@ type Answer = { tone: "yes" | "maybe" | "no" | "info"; text: string } | null;
 
 const norm = (s: string) => s.toLowerCase().replace(/[.']/g, "").replace(/\s+/g, " ").trim();
 const has = (text: string, name: string) => new RegExp(`(^|[^a-z])${norm(name)}([^a-z]|$)`).test(text);
+/** How many letters differ between two words (added, removed or changed). */
+function distance(a: string, b: string) {
+  const row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cur = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+  }
+  return row[b.length];
+}
+
 const SORRY_TAIL = "We deliver across the Lower Mainland of BC and to Washington border towns.";
 
 function areaAnswer(input: string): Answer {
@@ -90,6 +105,18 @@ function areaAnswer(input: string): Answer {
   if (lm) return { tone: "yes", text: `Yes, we deliver to ${lm}. The delivery price depends on distance and quantity and is shown in your quote.` };
   const wa = [...WASHINGTON].sort(byLength).find((t) => has(q, t));
   if (wa) return { tone: "maybe", text: `${wa} is in the Washington border area we serve. Call us to confirm your address.` };
+
+  // Small typos ("Langly", "Abbotsfrod"): closest known town, 1 letter off for short names, 2 for longer ones
+  const typed = parts[0];
+  const near = (list: string[]) =>
+    list
+      .map((t) => ({ t, d: distance(typed, norm(t)) }))
+      .filter(({ t, d }) => d <= (t.length >= 7 ? 2 : 1))
+      .sort((x, y) => x.d - y.d)[0]?.t;
+  const lmNear = inUS ? undefined : near(LOWER_MAINLAND);
+  if (lmNear) return { tone: "yes", text: `Did you mean ${lmNear}? Yes, we deliver to ${lmNear}. The delivery price depends on distance and quantity and is shown in your quote.` };
+  const waNear = near(WASHINGTON);
+  if (waNear) return { tone: "maybe", text: `Did you mean ${waNear}? It is in the Washington border area we serve. Call us to confirm your address.` };
 
   // Provinces and states we don't serve (full name anywhere, short code alone or after a comma)
   const outside = OUTSIDE.find(([name, codes]) => has(q, name) || codes.some((c) => parts.includes(c)));

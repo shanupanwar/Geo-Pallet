@@ -649,3 +649,23 @@
   border: 1px solid var(--f-border);
   color: #fff;
 }
+
+/* cssClass "form-note" on an html field: a short note inside the form (thin gold line on the left, no box) */
+.note {
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--gold);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.note p {
+  margin: 0;
+}
+
+.note p + p {
+  margin-top: 6px;
+}
+
+.note strong {
+  color: #fff;
+}

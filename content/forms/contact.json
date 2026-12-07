@@ -32,7 +32,13 @@
       "logic": {
         "actionType": "show",
         "logicType": "all",
-        "rules": [{ "fieldId": "topic", "operator": "is", "value": "Yard appointment" }]
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "Yard appointment"
+          }
+        ]
       }
     },
     {
@@ -45,7 +51,90 @@
       "logic": {
         "actionType": "show",
         "logicType": "all",
-        "rules": [{ "fieldId": "topic", "operator": "is", "value": "Yard appointment" }]
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "Yard appointment"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pickupNote",
+      "type": "html",
+      "cssClass": "form-note",
+      "html": "<p><strong>What we pick up:</strong> standard 48 × 40 in wooden pallets only, such as 2-way, 4-way and recycled pallets.</p><p>We can't take other sizes, custom pallets, crates, skids or plastic pallets.</p>",
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "Old pallet pickup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pickupAddress",
+      "type": "text",
+      "label": "Pickup address",
+      "required": true,
+      "width": "half",
+      "placeholder": "Street and city",
+      "autocomplete": "street-address",
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "Old pallet pickup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pickupCount",
+      "type": "text",
+      "label": "About how many pallets?",
+      "required": true,
+      "width": "half",
+      "placeholder": "e.g. 30",
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "Old pallet pickup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pickupPhotos",
+      "type": "fileupload",
+      "label": "Photos of the pallets (optional)",
+      "width": "full",
+      "maxFiles": 5,
+      "maxMb": 10,
+      "accept": "image/*",
+      "description": "Up to 5 photos. They help us check the size and condition and give you an accurate answer.",
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "Old pallet pickup"
+          }
+        ]
       }
     },
     {

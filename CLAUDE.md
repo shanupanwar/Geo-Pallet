@@ -306,9 +306,15 @@ information only** (no invented specs such as load capacities). About page work 
   appointment / Old pallet pickup / Regular deliveries, 2 × 2 boxes via cssClass `choice-grid`); Yard appointment adds only
   "Which yard?" + "Preferred day and time"; then name, phone, email, company (optional), message. `components/ContactForms.tsx`
   picks the topic from the link (#yard-appointment …). Still one form name "Contact page" (no Apps Script change).
+  **Old pallet pickup** (owner, 2026-12-07) adds: a note (cssClass `form-note`) "What we pick up: standard 48 × 40 in wooden
+  pallets only, such as 2-way, 4-way and recycled pallets. We can't take other sizes, custom pallets, crates, skids or plastic
+  pallets." (owner's rule; nothing about this was on the old site or online), Pickup address, About how many pallets?, and up to
+  5 optional photos (`fileupload` now supports `maxFiles` + `accept`; Apps Script allows 5 files / 30 MB, saved to Drive).
+  Only files of visible fields are sent.
   "Our Yards" ends with the "Do we deliver to you?" check (`components/AreaCheck.tsx`): understands towns, provinces/states,
   Canadian postal codes (Lower Mainland FSAs = yes) and U.S. ZIPs (border towns = call to confirm); anything outside
-  (other provinces/states, other BC towns) = clear "Sorry, we don't deliver there" (owner, 2026-12-04).
+  (other provinces/states, other BC towns) = clear "Sorry, we don't deliver there" (owner, 2026-12-04). Small typos
+  ("Langly") get "Did you mean Langley?" (1 letter off for short names, 2 for longer).
 - **No "24/7" anywhere** (owner, 2026-12-04): not open weekends or Fridays after 3 pm. Contact says "Call us during office hours".
 - Current design (owner, 2026-11-30, after rejecting several: split list + form, compact row + small maps,
   split + big Google map, small Google map with gold "Surrey" button box): top = details left (phone 24/7, email,
