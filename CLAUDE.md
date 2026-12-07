@@ -302,7 +302,7 @@ information only** (no invented specs such as load capacities). About page work 
 ## Contact page — `app/contact-geo-pallet/`
 
 - **Layout (owner's pick A, 2026-12-07, to remove the empty black space under "Get in Touch"):** left column = phone,
-  email, hours, Surrey yard + Langley yard (address + Get directions) and the "Do we deliver to you?" check; right = form
+  email, hours, Surrey yard + Langley yard (address + Get directions) and the "Check your delivery location" check; right = form
   with short boxes in pairs (Pick up or drop off? | Which yard? (Surrey / Langley), Pickup address | How many pallets?,
   Full name | Phone). Form opens on "General question" so it never looks empty. Lower "Our Yards" = heading + map only.
 - **Form = "How can we help?", one column** (owner, 2026-12-07, after a 2 × 2 box version felt long and confusing):
@@ -319,7 +319,7 @@ information only** (no invented specs such as load capacities). About page work 
   Then name, phone, email (+ "Anything else? (optional)" for the two non-general topics). No company field.
   `components/ContactForms.tsx` picks the topic from the link (#yard-appointment, #old-pallet-pickup). One form name
   "Contact page" (no Apps Script change). Only files of visible fields are sent.
-  "Our Yards" ends with the "Do we deliver to you?" check (`components/AreaCheck.tsx`, no suggestion list/arrow): towns,
+  "Our Yards" ends with the "Check your delivery location" check (`components/AreaCheck.tsx`, no suggestion list/arrow): towns,
   provinces/states, Canadian postal codes (Lower Mainland FSAs = yes), U.S. ZIPs (border towns = call to confirm); anything
   outside = "Sorry, we don't deliver there"; spelling mistakes of any known place ("Langly", "Kelowana", "Seatle", "Albrta",
   "Calgery") → "Did you mean …?" + that place's answer. Lists: Lower Mainland (yes), Washington border towns (call), edge BC
@@ -379,6 +379,15 @@ information only** (no invented specs such as load capacities). About page work 
 - YouTube ids: RznO46fOIYs nailing line, vVBUBcZe_5U truck types, oMabaKUuK70 intro, kUUCIp_iPHY lumber,
   rchyMVTqw74 cribbing, Bqd7FH8GuN8 recycle, EU3BEGeYlQE saves money, IPknzpBy6_A crate, UCZpayr3SNk custom,
   mbZnMVIk6xQ block, jMoToT7-rQs wing, d0fhmSXncbc skids, ulknJV8HPG4 4-way, 8p0NnPaCi0c 2-way, dc6iyPsnslM logo.
+
+## Careers — `app/careers/` (owner, 2026-12-07)
+
+- Footer bottom bar: "Announcements & Updates | Careers". Production/yard jobs only: Pallet builder / nailer, Forklift
+  operator, Pallet repair and sorting, Yard helper / general labour (owner's picks). **No set openings** (owner): "apply any
+  time, we contact you when a position opens". Left: jobs + both yards + note; right: form `content/forms/careers.json`
+  ("Job application": name, phone, email, which job, which yard Surrey/Langley/Either, experience optional, resume optional).
+  `Code.gs` has "Job application" in ALLOWED_FORMS + its own confirmation email → **owner must paste + redeploy**.
+  Don't add pay, benefits or requirements unless the owner gives them.
 
 ## Announcements & Updates — `app/announcements/` (live in sitemap since 2026-11-30)
 

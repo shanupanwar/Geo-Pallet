@@ -179,9 +179,9 @@ export default function AreaCheck() {
   const answer = areaAnswer(town);
   return (
     <div className={styles.check}>
-      <h3 className={styles.title}>Do we deliver to you?</h3>
+      <h3 className={styles.title}>Check your delivery location</h3>
       <label className={styles.label} htmlFor="area-town">
-        Type your city, province or postal code
+        Enter your city, postal code or province
       </label>
       <input
         id="area-town"
@@ -189,7 +189,7 @@ export default function AreaCheck() {
         type="text"
         value={town}
         onChange={(e) => setTown(e.target.value)}
-        placeholder="e.g. Abbotsford, Alberta or V3S"
+        placeholder="e.g. Abbotsford, V3S 1A1 or BC"
         autoComplete="off"
       />
       <p className={`${styles.answer} ${answer ? styles[answer.tone] : ""}`} aria-live="polite">

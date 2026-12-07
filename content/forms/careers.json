@@ -1,0 +1,77 @@
+{
+  "slug": "careers",
+  "label": "Job application",
+  "submit": "Send application",
+  "success": "Thanks for applying. We've received your application and will contact you when a position opens that fits.",
+  "fields": [
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Full name",
+      "required": true,
+      "width": "half",
+      "autocomplete": "name",
+      "validate": "fullName"
+    },
+    {
+      "id": "phone",
+      "type": "phone",
+      "label": "Phone number",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "Email address",
+      "required": true,
+      "width": "full",
+      "autocomplete": "email"
+    },
+    {
+      "id": "job",
+      "type": "select",
+      "label": "Which job?",
+      "required": true,
+      "width": "half",
+      "placeholder": "Choose one",
+      "choices": [
+        "Pallet builder / nailer",
+        "Forklift operator",
+        "Pallet repair and sorting",
+        "Yard helper / general labour",
+        "Any of these"
+      ]
+    },
+    {
+      "id": "yard",
+      "type": "radio",
+      "label": "Which yard?",
+      "required": true,
+      "width": "half",
+      "cssClass": "choice-grid",
+      "choices": [
+        "Surrey",
+        "Langley",
+        "Either"
+      ]
+    },
+    {
+      "id": "experience",
+      "type": "textarea",
+      "label": "Your experience (optional)",
+      "width": "full",
+      "placeholder": "A few words: past jobs, forklift certificate, when you can start."
+    },
+    {
+      "id": "resume",
+      "type": "fileupload",
+      "label": "Resume (optional)",
+      "width": "full",
+      "maxFiles": 1,
+      "maxMb": 10,
+      "accept": ".pdf,.doc,.docx,image/*",
+      "description": "PDF, Word or a photo. Max. 10 MB."
+    }
+  ]
+}

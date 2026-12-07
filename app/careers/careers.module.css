@@ -1,0 +1,115 @@
+.head {
+  padding: 120px 0 0;
+}
+
+.title {
+  font-size: clamp(32px, 4vw, 46px);
+  margin: 10px 0 10px;
+}
+
+.intro {
+  max-width: 640px;
+  font-size: 18px;
+  margin: 0;
+}
+
+.body {
+  padding: 48px 0 clamp(64px, 8vw, 100px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 72px;
+  align-items: start;
+}
+
+.h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.h2:not(:first-child) {
+  margin-top: 36px;
+}
+
+.jobs,
+.yards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.jobs li,
+.yards li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.jobs li:last-child,
+.yards li:last-child {
+  border-bottom: 0;
+}
+
+.jobs svg,
+.yards svg {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  color: var(--gold);
+}
+
+.jobs h3 {
+  margin: 0;
+  font-size: 17px;
+  color: #fff;
+}
+
+.jobs p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.yards strong {
+  display: block;
+  color: #fff;
+  font-size: 16px;
+}
+
+.yards span {
+  font-size: 14px;
+}
+
+.note {
+  margin: 24px 0 0;
+  font-size: 14px;
+}
+
+.note a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.formWrap {
+  padding-top: 6px;
+}
+
+.formTitle {
+  font-size: 24px;
+  margin: 0;
+}
+
+.formSub {
+  margin: 6px 0 22px;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+}
