@@ -8,6 +8,7 @@ import Icon from "@/components/Icon";
 import { Check } from "lucide-react";
 import { ArticleContents } from "@/components/ArticleRail";
 import LiteYouTube from "@/components/LiteYouTube";
+import LogoStory from "@/components/LogoStory";
 import VideoFacade from "@/components/VideoFacade";
 import { formatDate, getAllPosts, getBlogPosts, getCategories, getPost } from "@/lib/posts";
 import { REDIRECTS } from "@/lib/redirects";
@@ -75,6 +76,27 @@ export default async function PostPage({ params }: PageProps<"/[slug]">) {
     ...(post.checklist.length ? [{ id: "checklist", text: "Checklist" }] : []),
     ...(post.faq.length ? [{ id: "faq", text: "Frequently asked questions" }] : []),
   ];
+
+  const ld = [
+    articleLd({
+      title: post.title,
+      description: post.description,
+      path: `/${post.slug}/`,
+      image: post.image,
+      published: post.date,
+      modified: post.updated,
+    }),
+    breadcrumbLd(crumbs),
+  ];
+  // The logo story has its own full-width layout (owner's pick A, 2026-12-07)
+  if (post.slug === "geo-pallet-logo") {
+    return (
+      <>
+        <LogoStory title={post.title} crumbs={crumbs} />
+        <JsonLd data={ld} />
+      </>
+    );
+  }
 
   return (
     <>

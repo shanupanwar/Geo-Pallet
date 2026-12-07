@@ -10,7 +10,7 @@ import styles from "./careers.module.css";
 export const metadata = pageMetadata({
   title: "Careers | Pallet Builder and Forklift Jobs in Surrey and Langley | Geo Pallet",
   description:
-    "Work at Geo Pallet Ltd. in Surrey or Langley, BC: pallet builders and nailers, forklift operators, pallet repair and sorting, and yard helpers. Apply online any time.",
+    "Work at Geo Pallet Ltd. in Surrey or Langley, BC: pallet builders and nailers, forklift operators, pallet repair and sorting, and yard helpers. Apply online with your resume.",
   path: "/careers/",
 });
 
@@ -84,7 +84,6 @@ export default function CareersPage() {
 
           <div className={styles.formWrap} id="apply">
             <h2 className={styles.formTitle}>Apply now</h2>
-            <p className={styles.formSub}>No set openings: apply any time. A resume is optional.</p>
             <SchemaForm schema={careersSchema as FormSchema} idPrefix="careers" />
           </div>
         </div>

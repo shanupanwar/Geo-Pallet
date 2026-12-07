@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { submitForm, type FormField } from "@/lib/forms";
+import { checkResume } from "@/lib/resume";
 import { checkEmail, checkName, checkPhone, checkText, formatPhone, recordSend, tooManyRecent } from "@/lib/spam";
 import { withBase } from "@/lib/site";
 import styles from "./SchemaForm.module.css";
@@ -37,7 +38,7 @@ export type FieldDef = {
   parts?: { key: string; placeholder: string; autocomplete?: string }[];
   autocomplete?: string;
   countryCodes?: string[];
-  validate?: "fullName";
+  validate?: "fullName" | "resume";
   maxMb?: number;
   /** fileupload: how many files may be chosen (default 1) and which kinds (default: images, PDF, office and CAD files). */
   maxFiles?: number;
@@ -180,7 +181,7 @@ export default function SchemaForm({
         const chosen = files[f.id] || [];
         if (chosen.length > (f.maxFiles || 1)) errs[f.id] = `Please choose up to ${f.maxFiles || 1} files.`;
         else if (chosen.some((file) => file.size > (f.maxMb || 20) * 1024 * 1024)) errs[f.id] = `A file is too big. Max. file size: ${f.maxMb || 20} MB.`;
-        else if (f.required && !chosen.length) errs[f.id] = "Please add a file.";
+        else if (f.required && !chosen.length) errs[f.id] = f.validate === "resume" ? "Please add your resume." : "Please add a file.";
         continue;
       }
       if (f.required && !v) {
@@ -428,7 +429,20 @@ export default function SchemaForm({
                   type="file"
                   accept={f.accept || "image/*,.pdf,.doc,.docx,.xls,.xlsx,.dwg,.dxf"}
                   multiple={(f.maxFiles || 1) > 1}
-                  onChange={(e) => setFiles((s) => ({ ...s, [f.id]: Array.from(e.target.files || []) }))}
+                  onChange={async (e) => {
+                    const input = e.target;
+                    const chosen = Array.from(input.files || []);
+                    if (f.validate === "resume" && chosen.length) {
+                      const problem = await checkResume(chosen[0]);
+                      setErrors((s) => ({ ...s, [f.id]: problem }));
+                      if (problem) {
+                        input.value = "";
+                        setFiles((s) => ({ ...s, [f.id]: [] }));
+                        return;
+                      }
+                    }
+                    setFiles((s) => ({ ...s, [f.id]: chosen }));
+                  }}
                 />
               );
               break;

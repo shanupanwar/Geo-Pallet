@@ -351,6 +351,14 @@ information only** (no invented specs such as load capacities). About page work 
   then article + sticky right "In this article" rail that highlights the current section (`components/ArticleRail.tsx`;
   on phones a fold-out list), numbered H2 sections (01, 02…), key takeaways panel, tables, pull quotes, Checklist card
   with gold checks, video, FAQ cards, **About Geo Pallet Ltd. box** (logo, one line about the company, Get a Quote + phone, Follow us icons; owner removed "Written by the Geo Pallet team" as unprofessional; header fact reads "Published by Geo Pallet Ltd."), related articles. No form.
+- **Blog list sidebar** (owner, 2026-12-07): scrolls with the page until its last box (Follow icons) is fully on screen,
+  then stays put while the articles continue; both stop before the footer. `BlogList` sets `--side-top` =
+  min(header + 24, window height − sidebar height − 24); static on ≤1024 px.
+- **Logo story** `/geo-pallet-logo/` (uncategorized post, linked from About) has its own full-width layout `components/LogoStory.tsx`
+  (owner's pick A, 2026-12-07; the plain bullet article was "too boring" with an empty right side; then made compact, "too
+  much blank space"): top = title, intro and logo left + video right; three chapters side by side with thin gold dividers
+  (01 Maple Leaf, 02 Growth Graph, 03 Three Peaks); then three gold-framed value boxes (Faith → Trust, Charity → Kindness,
+  Hope → Confidence) and one closing line with the About link. Page ~1,800 px tall on a computer. `[slug]/page.tsx` switches to it for that slug; the Markdown text is no longer shown.
 - **7 categories** (`lib/blog-categories.ts`): Wooden Pallets & Solutions, Pallet Operations & Management,
   Procurement & Cost, Logistics & Transportation, Export & Compliance, Technology & Automation, Heavy Machinery &
   Crating; old `corporate-strategy-safety` forwards to export-compliance.
@@ -386,8 +394,10 @@ information only** (no invented specs such as load capacities). About page work 
   operator, Pallet repair and sorting, Yard helper / general labour (owner's picks). **No set openings** (owner): "apply any
   time, we contact you when a position opens". Left: jobs + both yards + note; right: form `content/forms/careers.json`
   ("Job application": name, phone, email, which job (no "Any of these"), which yard Surrey/Langley (no "Either"), Can you
-  work legally in Canada? Yes/No, forklift certificate Yes/No only for Forklift operator, experience optional, resume
-  optional). **Owner removed** "When can you start?" (decided after the interview, not on the website) and the "How hiring
+  work legally in Canada? Yes/No, forklift certificate Yes/No only for Forklift operator, experience optional, **resume
+  required**). Resume must be a text-based PDF/DOC/DOCX that hiring software (ATS) can read: `lib/resume.ts` (`checkResume`,
+  form field `"validate": "resume"`) rejects photos, scans with no text, empty or other files when chosen. It can't verify the
+  experience itself (that's for the interview). No line under "Apply now"; page top padding 32px (no gap under the header). **Owner removed** "When can you start?" (decided after the interview, not on the website) and the "How hiring
   works" steps. Left ends with the line "Please apply with this form only. Our
   phone number and email are for sales and orders, not for jobs." — **no phone number on the Careers page** (owner).
   `Code.gs` has "Job application" in ALLOWED_FORMS + its own confirmation email → **owner must paste + redeploy**.
