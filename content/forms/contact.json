@@ -5,6 +5,50 @@
   "success": "Thanks, your message was sent. We'll get back to you shortly.",
   "fields": [
     {
+      "id": "topic",
+      "type": "radio",
+      "label": "What is it about?",
+      "required": true,
+      "width": "full",
+      "cssClass": "choice-grid",
+      "choices": [
+        "General question",
+        "Yard appointment",
+        "Old pallet pickup",
+        "Regular deliveries"
+      ]
+    },
+    {
+      "id": "yard",
+      "type": "select",
+      "label": "Which yard?",
+      "required": true,
+      "width": "half",
+      "placeholder": "Choose one",
+      "choices": [
+        "Surrey: 11180 120 Street",
+        "Langley: 8910 256 Street"
+      ],
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [{ "fieldId": "topic", "operator": "is", "value": "Yard appointment" }]
+      }
+    },
+    {
+      "id": "when",
+      "type": "text",
+      "label": "Preferred day and time",
+      "required": true,
+      "width": "half",
+      "placeholder": "e.g. Tuesday morning",
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [{ "fieldId": "topic", "operator": "is", "value": "Yard appointment" }]
+      }
+    },
+    {
       "id": "name",
       "type": "text",
       "label": "Full name",
@@ -29,26 +73,19 @@
       "autocomplete": "email"
     },
     {
-      "id": "topic",
-      "type": "select",
-      "label": "What can we help with?",
-      "required": true,
+      "id": "company",
+      "type": "text",
+      "label": "Company (optional)",
       "width": "half",
-      "placeholder": "Choose one",
-      "choices": [
-        "Pallet quote",
-        "Delivery",
-        "Pallet repair",
-        "Sell us old pallets",
-        "Something else"
-      ]
+      "autocomplete": "organization"
     },
     {
       "id": "details",
       "type": "textarea",
       "label": "Message",
       "required": true,
-      "width": "full"
+      "width": "full",
+      "placeholder": "Tell us what you need, e.g. how many pallets and where."
     }
   ]
 }

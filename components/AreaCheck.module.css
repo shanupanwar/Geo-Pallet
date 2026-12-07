@@ -1,0 +1,67 @@
+.check {
+  margin-top: 26px;
+}
+
+.title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.input {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(210, 181, 130, 0.2);
+}
+
+.answer {
+  margin: 12px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid rgba(255, 255, 255, 0.15);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.yes {
+  border-left-color: var(--gold);
+  color: #f3ece0;
+}
+
+.maybe {
+  border-left-color: rgba(210, 181, 130, 0.5);
+  color: #f3ece0;
+}
+
+.info {
+  border-left-color: rgba(255, 255, 255, 0.35);
+  color: #f3ece0;
+}
+
+/* clear "no": soft red line, text stays readable */
+.no {
+  border-left-color: #d9654f;
+  color: #f3ece0;
+}

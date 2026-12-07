@@ -2,15 +2,15 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/Blocks";
 import YardsMap, { type Yard } from "@/components/YardsMap";
 import JsonLd from "@/components/JsonLd";
-import SchemaForm, { type FormSchema } from "@/components/SchemaForm";
-import contactSchema from "@/content/forms/contact.json";
+import AreaCheck from "@/components/AreaCheck";
+import ContactForms from "@/components/ContactForms";
 import { FAQ } from "@/content/data/faq";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS } from "@/lib/site";
 import styles from "./contact.module.css";
 
 export const metadata = pageMetadata({
-  title: "Contact Geo Pallet Ltd. | 24/7 Support and Office Locations",
+  title: "Contact Geo Pallet Ltd. | Surrey and Langley Pallet Yards",
   description:
     "Contact Geo Pallet for all your pallet needs. Visit our Surrey office or contact our Langley team for custom pallets, repairs, and more.",
   path: "/contact-geo-pallet/",
@@ -46,13 +46,13 @@ export default function ContactPage() {
           <div className={styles.info}>
             <Eyebrow>Contact Us</Eyebrow>
             <h1 className="h-xl">Get in Touch</h1>
-            <p className={styles.intro}>Call us any time, 24/7, email us, visit our Surrey or Langley yard, or send us a message.</p>
+            <p className={styles.intro}>Call or email us during office hours, visit our Surrey or Langley yard, or send us a request below.</p>
             <ul className={styles.list}>
               <li>
                 <Phone strokeWidth={1.5} aria-hidden="true" />
                 <div>
                   <a href={`tel:${BUSINESS.phones[0].tel}`}>+1 (604) 584-4368</a>
-                  <span>Call us, 24/7</span>
+                  <span>Call us during office hours</span>
                 </div>
               </li>
               <li>
@@ -79,9 +79,9 @@ export default function ContactPage() {
             </ul>
           </div>
           <div className={styles.formWrap}>
-            <h2 className={styles.formTitle}>Send us a message</h2>
-            <p className={styles.formSub}>Our team will get back to you shortly.</p>
-            <SchemaForm schema={contactSchema as FormSchema} idPrefix="contact" />
+            <h2 className={styles.formTitle}>How can we help?</h2>
+            <p className={styles.formSub}>Questions, yard appointments, old pallet pickups or regular deliveries. Our team will get back to you shortly.</p>
+            <ContactForms />
           </div>
         </div>
       </section>
@@ -103,6 +103,7 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
+            <AreaCheck />
           </div>
         </div>
       </section>

@@ -263,8 +263,53 @@ information only** (no invented specs such as load capacities). About page work 
 - The recycled Grade A/B images have big printed text: don't use them in cards.
 - `components/AnchorTiles` (old photo tiles) was removed — no page uses it now.
 
+## Services + Products animations (2026-12-03, not published yet)
+
+- Owner rejected the first try (one pallet through every service, incl. a truck): "animation only on packaging",
+  done the way the reference (rüpal.de/en) does it; **no truck**; heat-treatment concept **on Products only**.
+- **Services** (owner's picks, 2026-12-03, third round): top = numbered list of **4** services (01 Pallet supply #supply,
+  02 Wood packaging #packaging, 03 Logistics #delivery, 04 Repair and recycled #repair; all jump within the page).
+  H1 "Pallet Supplier and Wood Packaging in British Columbia" → **#supply "Pallet supply and ordering"** (6 points: stock
+  1–2 business days, custom 1 × 2 ft–8 × 30 ft in 1–2 weeks, recycled Grade A/B, minimum order, load capacity, **Export
+  pallets** = heat-treated lumber from certified mills + ISPM 15 mark after assembly; the old Heat section was removed —
+  owner: don't make export a big deal; old #heat links now go to #supply) → `PackagingStory` (#packaging, pallet → skid →
+  crate, 3D) → **#delivery = `LogisticsReel`** (owner asked for the reference site's "Around the clock" filmstrip: pinned,
+  rounded photo in the middle (**no dashed frame**, owner), next photo wipes in from the right, small photos slide past both
+  sides, under the photo: number + name + one line, "03 / 06" and a thin gold progress line; **real photos from the
+  Google Business profiles** (owner: no Pexels/Unsplash stock), logos cropped off, saved in `uploads/2026/12/`: stock in
+  yard → forklift loading trailer → packed tight → strapped on flatbed → Geo Pallet truck → freight pickup) then three
+  facts (own trucks / regular deliveries / freight for large orders) → repair → CTA. **Removed by owner:** Why choose us,
+  customer reviews, crates/skids/cribbing list, heat section, map. **Gallery is back** (owner: "that's our product, we need to showcase them") as `YardGallery` = **mosaic** (owner's pick A after rejecting
+  drifting rows and the old fanned carousel): one big photo + 4 smaller; every 3.2 s one tile fades to a photo not on screen (owner wants it to shuffle by itself), "View all 13 photos →" link; any tile opens a photo
+  viewer through all 13 photos (← → Esc). CoverFlow was deleted.
+  Reel follows the scroll with a soft ease (`useSmoothed`). Google profile photos used so far: see `uploads/2026/12/`;
+  many others there are social posts with text or stock/AI images — don't use those. **Repair** = two equal cards (owner's pick A after rejecting
+  plain rows): "Pallet repair" (worker + nail gun photo, 4 numbered steps) and "Recycled pallets" (used-pallet stack photo,
+  Grade A / Grade B / we buy old pallets with gold checks, link to #grade1 on Products).
+- **Driver / customer requests go through the Contact form** (owner, 2026-12-04: "too many forms" on Services). Services →
+  Logistics ends with a "Drivers and regular customers" row (`.driverRow`) with three links to
+  `/contact-geo-pallet/#yard-appointment`, `#old-pallet-pickup`, `#regular-deliveries` (they pre-pick that topic).
+  `BUSINESS.bookingUrl` in `lib/site.ts` (empty) = the owner's Google Calendar appointment page; a "Pick a slot" link
+  under the contact form shows only once set. Don't invent yard rules.
+- **Products:** the separate heat section (HeatStory) was **removed** (owner, 2026-12-03), and the owner also rejected a
+  heat-camera look inside step 05 ("don't make export a big deal"). Step 05 is as before (close-up of the ISPM 15 mark),
+  but the mark is **bigger (≈⅓ of the screen), darker, appears as soon as the camera arrives and stays longer**: step 05
+  gets 1.8× the scroll of other steps (`WEIGHTS` in `ProcessScroller.tsx`; section 680vh, 590vh on phones).
+  **Owner: Geo Pallet never heats wood in its yard** — certified mills heat-treat the lumber; we only apply the mark.
+- Shared: `components/palletModel.ts` (load/normalise pallet + stage), `useScrollProgress.ts`, `SceneStory.module.css`,
+  `stamp.ts` (ISPM 15 mark texture, also used by ProcessScene).
+
 ## Contact page — `app/contact-geo-pallet/`
 
+- **Form = "How can we help?", one simple form** (owner's pick A, 2026-12-04, after finding four tabs with separate long
+  forms too complicated): `content/forms/contact.json` starts with "What is it about?" (General question / Yard
+  appointment / Old pallet pickup / Regular deliveries, 2 × 2 boxes via cssClass `choice-grid`); Yard appointment adds only
+  "Which yard?" + "Preferred day and time"; then name, phone, email, company (optional), message. `components/ContactForms.tsx`
+  picks the topic from the link (#yard-appointment …). Still one form name "Contact page" (no Apps Script change).
+  "Our Yards" ends with the "Do we deliver to you?" check (`components/AreaCheck.tsx`): understands towns, provinces/states,
+  Canadian postal codes (Lower Mainland FSAs = yes) and U.S. ZIPs (border towns = call to confirm); anything outside
+  (other provinces/states, other BC towns) = clear "Sorry, we don't deliver there" (owner, 2026-12-04).
+- **No "24/7" anywhere** (owner, 2026-12-04): not open weekends or Fridays after 3 pm. Contact says "Call us during office hours".
 - Current design (owner, 2026-11-30, after rejecting several: split list + form, compact row + small maps,
   split + big Google map, small Google map with gold "Surrey" button box): top = details left (phone 24/7, email,
   hours, Surrey · Langley → #yards; gold lucide icons) + short form right ("Send us a message",

@@ -1,7 +1,7 @@
 /* About six screens tall; the stage stays pinned while it scrolls past */
 .scroller {
   position: relative;
-  height: 600vh;
+  height: 680vh;
   margin-top: 28px;
 }
 
@@ -183,7 +183,7 @@
 
 @media (max-width: 1024px) {
   .scroller {
-    height: 520vh;
+    height: 590vh;
   }
 
   .side {

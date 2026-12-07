@@ -1,0 +1,20 @@
+.wrap {
+  position: relative;
+}
+
+/* topic link targets: sit at the top of the form, under the sticky header */
+.anchor {
+  position: absolute;
+  top: -110px;
+}
+
+.booking {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.booking a {
+  color: var(--gold-light);
+  font-weight: 600;
+}

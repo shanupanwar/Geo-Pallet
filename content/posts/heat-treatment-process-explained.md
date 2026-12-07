@@ -67,7 +67,7 @@ A clear, readable mark is how inspectors confirm compliance. See [common ISPM 15
 
 ## How Geo Pallet does it
 
-We build export pallets from **pre-heat-treated lumber** supplied by certified mills, then apply the **ISPM 15 mark after assembly**. Read more about our [heat treatment service](/pallet-supplier-british-columbia/#heat), or see [whether Canada to U.S. pallets need ISPM 15](/do-canada-to-u-s-wood-pallets-need-ispm-15-stamps/).
+We build export pallets from **pre-heat-treated lumber** supplied by certified mills, then apply the **ISPM 15 mark after assembly**. Read more about our [heat treatment service](/pallet-supplier-british-columbia/#supply), or see [whether Canada to U.S. pallets need ISPM 15](/do-canada-to-u-s-wood-pallets-need-ispm-15-stamps/).
 
 [Get a quote](/#form) for heat-treated pallets, skids or crates.
 

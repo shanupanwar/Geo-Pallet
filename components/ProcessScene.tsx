@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { nailGeometry, steelMaterial } from "./nail";
+import { stampTexture } from "./stamp";
 import { dressWood } from "./wood";
 
 /**
@@ -27,69 +28,6 @@ const smooth = (v: number) => {
   return x * x * (3 - 2 * x);
 };
 const range = (t: number, from: number, to: number) => smooth((t - from) / (to - from));
-
-/** Burned-in ISPM 15 mark (HT = heat treated), drawn once. Every text is measured and fitted inside its
- *  own box, so nothing ever touches the frame or the dividing lines. */
-function stampTexture() {
-  const W = 1024;
-  const H = 512;
-  const c = document.createElement("canvas");
-  c.width = W;
-  c.height = H;
-  const g = c.getContext("2d")!;
-  const ink = "rgba(34, 18, 8, 0.9)";
-  g.strokeStyle = ink;
-  g.fillStyle = ink;
-  g.lineJoin = "round";
-  const pad = 22; // frame inset
-  const line = 18; // frame thickness
-  g.lineWidth = line;
-  g.beginPath();
-  g.roundRect(pad, pad, W - pad * 2, H - pad * 2, 26);
-  g.stroke();
-  // left box: HT, right box: two rows split by a thinner line
-  const split = 372;
-  g.beginPath();
-  g.moveTo(split, pad);
-  g.lineTo(split, H - pad);
-  g.stroke();
-  g.lineWidth = 10;
-  g.beginPath();
-  g.moveTo(split, H / 2);
-  g.lineTo(W - pad, H / 2);
-  g.stroke();
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  /** Largest bold font (up to `max` px) whose text fits in w × h. */
-  const fit = (text: string, cx: number, cy: number, w: number, h: number, max: number) => {
-    let size = max;
-    g.font = `800 ${size}px Arial, Helvetica, sans-serif`;
-    while (size > 10 && (g.measureText(text).width > w || size * 0.74 > h)) {
-      size -= 2;
-      g.font = `800 ${size}px Arial, Helvetica, sans-serif`;
-    }
-    g.fillText(text, cx, cy + size * 0.04);
-  };
-  const inner = pad + line; // inside edge of the frame
-  const gap = 34; // clear space between text and any line
-  fit("HT", (inner + split) / 2, H / 2, split - inner - gap * 2, H - inner * 2 - gap * 2, 260);
-  const rx = (split + W - inner) / 2;
-  const rw = W - inner - split - gap * 2;
-  const rh = H / 2 - inner - gap * 1.6;
-  fit("GEO PALLET", rx, (inner + H / 2) / 2, rw, rh, 110);
-  fit("ISPM 15", rx, (H / 2 + H - inner) / 2, rw, rh, 120);
-  // light scorch texture so it reads as burned into the wood, without eating the letters
-  g.globalCompositeOperation = "destination-out";
-  for (let i = 0; i < 2200; i++) {
-    g.fillStyle = `rgba(0, 0, 0, ${Math.random() * 0.35})`;
-    g.fillRect(Math.random() * W, Math.random() * H, 3, 3);
-  }
-  g.globalCompositeOperation = "source-over";
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  return tex;
-}
 
 type Part = { mesh: THREE.Mesh; home: THREE.Vector3; apart: THREE.Vector3; nail: boolean; lines?: THREE.LineSegments };
 /** Points the parent puts the size labels next to: the middle of the front line and of the side line. */
@@ -223,8 +161,8 @@ export default function ProcessScene({
         beside
           ? { az: 0, el: 30, d: 1.75, at: new THREE.Vector3(size.x * 0.55, H * 0.5, 0) }
           : { az: 0, el: 30, d: 1.5, at: new THREE.Vector3(0, H * (stackItems.length + 1) * 0.5, 0) },
-        // close enough that the mark fills about a fifth of the screen width, whatever the product's size
-        { az: stampAz, el: stampEl, d: (stampSize * 6.5) / fitDist(), at: decalPoint.clone() },
+        // close enough that the mark fills about a third of the screen width, whatever the product's size
+        { az: stampAz, el: stampEl, d: (stampSize * 4.6) / fitDist(), at: decalPoint.clone() },
         { az: 0, el: 34, d: 1.45, at: new THREE.Vector3(0, H * 0.5, 0) },
       ];
       return shots[k];
@@ -237,7 +175,8 @@ export default function ProcessScene({
       const f = t - k;
       const a = shot(k);
       const b = shot(Math.min(5, k + 1));
-      const m = k < 5 ? range(f, 0.72, 1) : 0;
+      // the mark close-up (step 05) is held longer so the stamp can be read
+      const m = k < 5 ? range(f, k === 4 ? 0.9 : 0.72, 1) : 0;
       const az = THREE.MathUtils.degToRad(THREE.MathUtils.lerp(a.az, b.az, m));
       const elv = THREE.MathUtils.degToRad(THREE.MathUtils.lerp(a.el, b.el, m));
       // distance that fits a sphere of `radius` in view, widened on narrow screens
@@ -297,8 +236,8 @@ export default function ProcessScene({
       // customization: the stamp is burned in during the close-up
       if (decal) {
         const m = decal.material as THREE.MeshBasicMaterial;
-        m.opacity = range(t, 4.35, 4.65);
-        decal.visible = t > 4.3;
+        m.opacity = range(t, 4.06, 4.24);
+        decal.visible = t > 4.04;
       }
 
       // quality control

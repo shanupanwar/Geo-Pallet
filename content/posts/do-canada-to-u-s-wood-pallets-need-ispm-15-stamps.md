@@ -88,7 +88,7 @@ Solid wood used to block or brace cargo is wood packaging too. One untreated pie
 
 One sentence like "pallets must be ISPM 15 compliant" leaves room for confusion. Be specific: heat-treated with the ISPM 15 mark, no untreated repairs, and the same rule for blocking and dunnage.
 
-At Geo Pallet, we build pallets from pre-heat-treated lumber supplied by certified mills and apply the ISPM 15 mark after assembly. If you are not sure what your shipment needs, tell us the route and we will help you choose. See also our [heat treatment service](/pallet-supplier-british-columbia/#heat).
+At Geo Pallet, we build pallets from pre-heat-treated lumber supplied by certified mills and apply the ISPM 15 mark after assembly. If you are not sure what your shipment needs, tell us the route and we will help you choose. See also our [heat treatment service](/pallet-supplier-british-columbia/#supply).
 
 ## Sources
 

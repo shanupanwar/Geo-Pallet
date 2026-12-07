@@ -457,6 +457,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
+
       <Members title="Industry Association Memberships" centered />
 
       {/* closing call to action as a contact strip, no photo (owner's pick C, 2026-11-30) */}
