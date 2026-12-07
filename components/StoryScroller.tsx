@@ -23,6 +23,15 @@ export default function StoryScroller({ chapters, heading }: { chapters: StoryCh
   const p = useScrollProgress(ref);
   const n = chapters.length;
   const active = Math.min(n - 1, Math.floor(p * n));
+  const no = (i: number) => String(i + 1).padStart(2, "0");
+
+  /** Dots: scroll to the middle of that chapter's part of the section. */
+  const jump = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const total = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + total * ((i + 0.5) / n), behavior: "smooth" });
+  };
 
   return (
     <div ref={ref} className={styles.wrap} style={{ "--chapters": n } as React.CSSProperties}>
@@ -33,15 +42,30 @@ export default function StoryScroller({ chapters, heading }: { chapters: StoryCh
             {chapters.map((c, i) => (
               <li key={c.mark} className={i === active ? styles.current : undefined}>
                 <div className={styles.photo}>
-                  <Image src={c.image} alt={c.imageAlt} fill sizes="(max-width: 760px) 86vw, 560px" />
+                  <Image src={c.image} alt={c.imageAlt} fill sizes="(max-width: 900px) 86vw, 640px" />
+                  <span className={styles.count} aria-hidden="true">
+                    {no(i)} <em>/ {no(n - 1)}</em>
+                  </span>
                 </div>
                 <div className={styles.text}>
                   {/* One heading per chapter (owner): the short name */}
-                  <h3 className={styles.title}>
-                    <span>{String(i + 1).padStart(2, "0")}</span> {c.mark}
-                  </h3>
+                  <span className={styles.no} aria-hidden="true">{no(i)}</span>
+                  <h3 className={styles.title}>{c.mark}</h3>
                   <p className={styles.lead}>{c.lead}</p>
-                  {c.body}
+                  <div className={styles.body}>{c.body}</div>
+                  <div className={styles.dots}>
+                    {chapters.map((d, j) => (
+                      <button
+                        key={d.mark}
+                        type="button"
+                        tabIndex={i === active ? 0 : -1}
+                        aria-label={`Go to ${d.mark}`}
+                        aria-current={j === i ? "step" : undefined}
+                        className={j === i ? styles.dotOn : undefined}
+                        onClick={() => jump(j)}
+                      />
+                    ))}
+                  </div>
                 </div>
               </li>
             ))}

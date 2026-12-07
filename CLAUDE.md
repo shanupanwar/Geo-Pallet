@@ -121,7 +121,9 @@ Footer: three aligned columns (brand + social, contact info, newsletter); bottom
      (truck loaded = The Need, worker + nail gun = 2007, forklift loading = Growth, Langley building with sign = Today,
      custom stacks = Our Answer). Don't rewrite the story text without asking. Shown compactly as one **scroll story**
      (`components/StoryScroller.tsx`, owner 2026-12-07): the screen stays put while the chapters change on scroll.
-     **Only two parts (owner, 2026-12-07; rejected a left chapter list): text left, photo right.** Each chapter's heading =
+     **Only two parts (owner, 2026-12-07; rejected a left chapter list): photo left, content right**
+     (polished look: photo cross-fades with a slow settle; big outline gold number, heading, gold line, text with gold dots,
+     5 small dots to jump; phones show "01 / 05" on the photo instead). Each chapter's heading =
      its short name (01 Why We Started · 02 Founded in 2007 · 03 How We Grew · 04 Our Leadership Today · 05 What We Solve;
      original titles removed), then its gold line (e.g. "Built to Meet a Need in B.C.") and the original story text.
      ≤900 px = a sideways swipe row of chapter cards.
