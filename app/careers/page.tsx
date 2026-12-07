@@ -77,15 +77,27 @@ export default function CareersPage() {
               ))}
             </ul>
 
+            <h2 className={styles.h2}>How hiring works</h2>
+            <ol className={styles.steps}>
+              <li>
+                <span>01</span>Send the form. It takes about two minutes.
+              </li>
+              <li>
+                <span>02</span>We keep your application and contact you when a position opens that fits.
+              </li>
+              <li>
+                <span>03</span>Meet us at the yard.
+              </li>
+            </ol>
+
             <p className={styles.note}>
-              We don&apos;t list set openings. Send your application any time: we keep it and contact you when a position opens
-              that fits. Questions? Call <a href={`tel:${BUSINESS.phones[0].tel}`}>{BUSINESS.phones[0].label}</a> during office hours.
+              Please apply with this form only. Our phone number and email are for sales and orders, not for jobs.
             </p>
           </div>
 
           <div className={styles.formWrap} id="apply">
             <h2 className={styles.formTitle}>Apply now</h2>
-            <p className={styles.formSub}>It takes about two minutes. A resume is optional.</p>
+            <p className={styles.formSub}>No set openings: apply any time. A resume is optional.</p>
             <SchemaForm schema={careersSchema as FormSchema} idPrefix="careers" />
           </div>
         </div>
