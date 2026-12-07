@@ -1,0 +1,110 @@
+{
+  "slug": "careers",
+  "label": "Job application",
+  "submit": "Send application",
+  "success": "Thanks for applying. We've received your application and will contact you when a position opens that fits.",
+  "fields": [
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Full name",
+      "required": true,
+      "width": "half",
+      "autocomplete": "name",
+      "validate": "fullName"
+    },
+    {
+      "id": "phone",
+      "type": "phone",
+      "label": "Phone number",
+      "required": true,
+      "width": "half"
+    },
+    {
+      "id": "email",
+      "type": "email",
+      "label": "Email address",
+      "required": true,
+      "width": "full",
+      "autocomplete": "email"
+    },
+    {
+      "id": "job",
+      "type": "select",
+      "label": "Which job?",
+      "required": true,
+      "width": "half",
+      "placeholder": "Choose one",
+      "choices": [
+        "Pallet builder / nailer",
+        "Forklift operator",
+        "Pallet repair and sorting",
+        "Yard helper / general labour"
+      ]
+    },
+    {
+      "id": "yard",
+      "type": "radio",
+      "label": "Which yard?",
+      "required": true,
+      "width": "half",
+      "cssClass": "choice-grid",
+      "choices": [
+        "Surrey",
+        "Langley"
+      ]
+    },
+    {
+      "id": "canWork",
+      "type": "radio",
+      "label": "Can you work legally in Canada?",
+      "required": true,
+      "width": "full",
+      "cssClass": "choice-grid",
+      "choices": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "id": "forklift",
+      "type": "radio",
+      "label": "Do you have a forklift certificate?",
+      "required": true,
+      "width": "full",
+      "cssClass": "choice-grid",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "job",
+            "operator": "is",
+            "value": "Forklift operator"
+          }
+        ]
+      }
+    },
+    {
+      "id": "experience",
+      "type": "textarea",
+      "label": "Your experience (optional)",
+      "width": "full",
+      "placeholder": "A few words: past jobs, the work you have done with pallets or in a yard."
+    },
+    {
+      "id": "resume",
+      "type": "fileupload",
+      "label": "Resume (optional)",
+      "width": "full",
+      "maxFiles": 1,
+      "maxMb": 10,
+      "accept": ".pdf,.doc,.docx,image/*",
+      "description": "PDF, Word or a photo. Max. 10 MB."
+    }
+  ]
+}

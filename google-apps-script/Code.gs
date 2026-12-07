@@ -47,6 +47,7 @@ const ALLOWED_FORMS = [
   "Skid Pallet",
   "Wing Pallet",
   "Cribbing",
+  "Job application",
 ];
 
 // ---------- Web endpoints ----------
@@ -285,7 +286,7 @@ function notifyOwner_(props, form, fields, files, flags, page, email) {
   const pallet = findValue_(fields, /type of pallets/i);
   const qty = findValue_(fields, /quantity/i);
   const detail = [pallet, qty ? "(" + qty + ")" : ""].filter(String).join(" ");
-  const what = /request|sign-up/i.test(form) ? form.toLowerCase() : /contact/i.test(form) ? "contact message" : form + " inquiry";
+  const what = form === "Job application" ? "job application" : /request|sign-up/i.test(form) ? form.toLowerCase() : /contact/i.test(form) ? "contact message" : form + " inquiry";
   const subject = (flags.length ? "[Check] " : "") + "New " + what + " – " + name + (detail ? " – " + detail : "");
 
   let rows = fields
@@ -337,10 +338,17 @@ function confirmCustomer_(form, fields, email) {
   if (MailApp.getRemainingDailyQuota() < 10) return; // keep the last emails for your own notifications
   const first = (customerName_(fields).split(/\s+/)[0] || "").replace(/[^\p{L}'-]/gu, "");
   const newsletter = form === "Newsletter sign-up";
-  const subject = newsletter ? "You're subscribed to Geo Pallet updates" : "We received your request – " + BUSINESS_NAME;
+  const job = form === "Job application";
+  const subject = newsletter
+    ? "You're subscribed to Geo Pallet updates"
+    : job
+      ? "We received your application – " + BUSINESS_NAME
+      : "We received your request – " + BUSINESS_NAME;
   const intro = newsletter
     ? "Thanks for subscribing. We'll send you occasional news and updates from " + BUSINESS_NAME + "."
-    : "Thanks for contacting " + BUSINESS_NAME + ". We've received your request and our team will contact you shortly with details.";
+    : job
+      ? "Thanks for applying to " + BUSINESS_NAME + ". We've received your application and will contact you when a position opens that fits."
+      : "Thanks for contacting " + BUSINESS_NAME + ". We've received your request and our team will contact you shortly with details.";
   const summary = newsletter
     ? ""
     : '<table style="border-collapse:collapse;margin-top:12px">' +

@@ -233,7 +233,8 @@
 /* cssClass "choice-grid": choices in two equal columns (Contact page topics) */
 .choiceGrid .choices {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
 }
 
 .dark .choice {
@@ -648,4 +649,39 @@
   background: transparent;
   border: 1px solid var(--f-border);
   color: #fff;
+}
+
+/* cssClass "form-note" on an html field: a small note that pops in (thin gold frame, no grey fill) */
+.note {
+  padding: 14px 16px;
+  border: 1px solid rgba(210, 181, 130, 0.45);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  animation: notePop 0.35s ease both;
+}
+
+.note p {
+  margin: 0;
+}
+
+.note p + p {
+  margin-top: 6px;
+}
+
+.note strong {
+  color: #fff;
+}
+
+@keyframes notePop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note {
+    animation: none;
+  }
 }

@@ -51,6 +51,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} {BUSINESS.name} All rights reserved.</p>
           <nav aria-label="Footer" className={styles.bottomLinks}>
             <Link href="/announcements/">Announcements &amp; Updates</Link>
+            <Link href="/careers/">Careers</Link>
           </nav>
         </div>
       </div>

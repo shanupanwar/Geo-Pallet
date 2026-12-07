@@ -39,6 +39,9 @@ export type FieldDef = {
   countryCodes?: string[];
   validate?: "fullName";
   maxMb?: number;
+  /** fileupload: how many files may be chosen (default 1) and which kinds (default: images, PDF, office and CAD files). */
+  maxFiles?: number;
+  accept?: string;
   cssClass?: string;
   logic?: Logic;
 };
@@ -141,7 +144,7 @@ export default function SchemaForm({
   }, [schema, initialValues]);
 
   const [values, setValues] = useState<Record<string, string>>(initial);
-  const [files, setFiles] = useState<Record<string, File | null>>({});
+  const [files, setFiles] = useState<Record<string, File[]>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [focus, setFocus] = useState<string | null>(null);
@@ -174,8 +177,10 @@ export default function SchemaForm({
         continue;
       }
       if (f.type === "fileupload") {
-        const file = files[f.id];
-        if (file && file.size > (f.maxMb || 20) * 1024 * 1024) errs[f.id] = `The file is too big. Max. file size: ${f.maxMb || 20} MB.`;
+        const chosen = files[f.id] || [];
+        if (chosen.length > (f.maxFiles || 1)) errs[f.id] = `Please choose up to ${f.maxFiles || 1} files.`;
+        else if (chosen.some((file) => file.size > (f.maxMb || 20) * 1024 * 1024)) errs[f.id] = `A file is too big. Max. file size: ${f.maxMb || 20} MB.`;
+        else if (f.required && !chosen.length) errs[f.id] = "Please add a file.";
         continue;
       }
       if (f.required && !v) {
@@ -258,7 +263,7 @@ export default function SchemaForm({
       out.push({ label, value: v.trim() });
     }
     setStatus({ kind: "sending" });
-    const r = await submitForm(schema.label, out, Object.values(files).filter(Boolean) as File[], flags);
+    const r = await submitForm(schema.label, out, schema.fields.filter((f) => f.type === "fileupload" && active[f.id]).flatMap((f) => files[f.id] || []), flags);
     if (r.ok) recordSend();
     if (r.ok) setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS });
     else if (r.notConnected && next) setStatus({ kind: "done", msg: r.error }); // until the forms API exists, still offer the next step
@@ -344,7 +349,7 @@ export default function SchemaForm({
           }
 
           if (f.type === "html") {
-            return <div key={f.id} className={styles.full} dangerouslySetInnerHTML={{ __html: f.html || "" }} />;
+            return <div key={f.id} className={`${styles.full} ${f.cssClass?.includes("form-note") ? styles.note : ""}`} dangerouslySetInnerHTML={{ __html: f.html || "" }} />;
           }
 
           let control: React.ReactNode;
@@ -369,7 +374,7 @@ export default function SchemaForm({
               break;
             case "radio":
               return (
-                <fieldset key={f.id} className={`${styles.field} ${w}`} aria-describedby={err ? `${id}-err` : undefined}>
+                <fieldset key={f.id} className={`${styles.field} ${w} ${f.cssClass?.includes("choice-grid") ? styles.choiceGrid : ""}`} aria-describedby={err ? `${id}-err` : undefined}>
                   <legend className={styles.label}>
                     {f.label}
                     {f.required ? <span className={styles.req} aria-hidden="true"> *</span> : null}
@@ -421,8 +426,9 @@ export default function SchemaForm({
                 <input
                   {...common}
                   type="file"
-                  accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.dwg,.dxf"
-                  onChange={(e) => setFiles((s) => ({ ...s, [f.id]: e.target.files?.[0] || null }))}
+                  accept={f.accept || "image/*,.pdf,.doc,.docx,.xls,.xlsx,.dwg,.dxf"}
+                  multiple={(f.maxFiles || 1) > 1}
+                  onChange={(e) => setFiles((s) => ({ ...s, [f.id]: Array.from(e.target.files || []) }))}
                 />
               );
               break;

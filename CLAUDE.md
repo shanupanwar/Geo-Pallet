@@ -301,14 +301,30 @@ information only** (no invented specs such as load capacities). About page work 
 
 ## Contact page — `app/contact-geo-pallet/`
 
-- **Form = "How can we help?", one simple form** (owner's pick A, 2026-12-04, after finding four tabs with separate long
-  forms too complicated): `content/forms/contact.json` starts with "What is it about?" (General question / Yard
-  appointment / Old pallet pickup / Regular deliveries, 2 × 2 boxes via cssClass `choice-grid`); Yard appointment adds only
-  "Which yard?" + "Preferred day and time"; then name, phone, email, company (optional), message. `components/ContactForms.tsx`
-  picks the topic from the link (#yard-appointment …). Still one form name "Contact page" (no Apps Script change).
-  "Our Yards" ends with the "Do we deliver to you?" check (`components/AreaCheck.tsx`): understands towns, provinces/states,
-  Canadian postal codes (Lower Mainland FSAs = yes) and U.S. ZIPs (border towns = call to confirm); anything outside
-  (other provinces/states, other BC towns) = clear "Sorry, we don't deliver there" (owner, 2026-12-04).
+- **Layout (owner's pick A, 2026-12-07, to remove the empty black space under "Get in Touch"):** left column = phone,
+  email, hours, Surrey yard + Langley yard (address + Get directions) and the "Check your delivery location" check; right = form
+  with short boxes in pairs (Pick up or drop off? | Which yard? (Surrey / Langley), Pickup address | How many pallets?,
+  Full name | Phone). Form opens on "General question" so it never looks empty. Lower "Our Yards" = heading + map only.
+- **Form = "How can we help?", one column** (owner, 2026-12-07, after a 2 × 2 box version felt long and confusing):
+  `content/forms/contact.json` starts with a **dropdown** "What is it about?" with only **General question / Yard appointment /
+  Old pallet pickup** (owner: no Regular deliveries; ordering pallets = homepage quote form, linked under the form as
+  "Want to order pallets? Use our quote form"). General question → Message (required). Yard appointment (drivers, pick up or
+  drop off) → Picking up or dropping off? and Which yard? as **tap boxes side by side** (radio + `choice-grid`, owner: no
+  dropdown every time), Preferred day and time. Old pallet pickup (people who want old pallets
+  gone or want to sell them) → small gold-framed note that pops in ("We only pick up standard 48 × 40 in wooden pallets, such
+  as 2-way, 4-way and recycled. We can't take other sizes, custom pallets, crates, skids or plastic pallets.", cssClass
+  `form-note`; owner's rule, not found online), Pickup address (owner removed "What would you like?": picking up and
+  buying old pallets are the same thing),
+  About how many pallets?, up to 5 optional photos (`fileupload` `maxFiles` + `accept`; Apps Script allows 5 files / 30 MB).
+  Then name, phone, email (+ "Anything else? (optional)" for the two non-general topics). No company field.
+  `components/ContactForms.tsx` picks the topic from the link (#yard-appointment, #old-pallet-pickup). One form name
+  "Contact page" (no Apps Script change). Only files of visible fields are sent.
+  "Our Yards" ends with the "Check your delivery location" check (`components/AreaCheck.tsx`, no suggestion list/arrow): towns,
+  provinces/states, Canadian postal codes (Lower Mainland FSAs = yes), U.S. ZIPs (border towns = call to confirm); anything
+  outside = "Sorry, we don't deliver there"; spelling mistakes of any known place ("Langly", "Kelowana", "Seatle", "Albrta",
+  "Calgery") → "Did you mean …?" + that place's answer. Lists: Lower Mainland (yes), Washington border towns (call), edge BC
+  towns Hope/Agassiz/Harrison/Squamish (call to check), other BC towns, other Washington cities, big Canadian cities,
+  provinces/states (no).
 - **No "24/7" anywhere** (owner, 2026-12-04): not open weekends or Fridays after 3 pm. Contact says "Call us during office hours".
 - Current design (owner, 2026-11-30, after rejecting several: split list + form, compact row + small maps,
   split + big Google map, small Google map with gold "Surrey" button box): top = details left (phone 24/7, email,
@@ -363,6 +379,19 @@ information only** (no invented specs such as load capacities). About page work 
 - YouTube ids: RznO46fOIYs nailing line, vVBUBcZe_5U truck types, oMabaKUuK70 intro, kUUCIp_iPHY lumber,
   rchyMVTqw74 cribbing, Bqd7FH8GuN8 recycle, EU3BEGeYlQE saves money, IPknzpBy6_A crate, UCZpayr3SNk custom,
   mbZnMVIk6xQ block, jMoToT7-rQs wing, d0fhmSXncbc skids, ulknJV8HPG4 4-way, 8p0NnPaCi0c 2-way, dc6iyPsnslM logo.
+
+## Careers — `app/careers/` (owner, 2026-12-07)
+
+- Footer bottom bar: "Announcements & Updates | Careers". Production/yard jobs only: Pallet builder / nailer, Forklift
+  operator, Pallet repair and sorting, Yard helper / general labour (owner's picks). **No set openings** (owner): "apply any
+  time, we contact you when a position opens". Left: jobs + both yards + note; right: form `content/forms/careers.json`
+  ("Job application": name, phone, email, which job (no "Any of these"), which yard Surrey/Langley (no "Either"), Can you
+  work legally in Canada? Yes/No, forklift certificate Yes/No only for Forklift operator, experience optional, resume
+  optional). **Owner removed** "When can you start?" (decided after the interview, not on the website) and the "How hiring
+  works" steps. Left ends with the line "Please apply with this form only. Our
+  phone number and email are for sales and orders, not for jobs." — **no phone number on the Careers page** (owner).
+  `Code.gs` has "Job application" in ALLOWED_FORMS + its own confirmation email → **owner must paste + redeploy**.
+  Don't add pay, benefits or requirements unless the owner gives them.
 
 ## Announcements & Updates — `app/announcements/` (live in sitemap since 2026-11-30)
 

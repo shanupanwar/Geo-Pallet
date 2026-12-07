@@ -155,16 +155,15 @@ export default function ServicesPage() {
               </li>
             ))}
           </ol>
-          {/* Drivers and regular customers: the forms live on the Contact page (owner, 2026-12-04), linked here */}
+          {/* Drivers and old pallets: the form lives on the Contact page (owner, 2026-12-04), linked here */}
           <div className={`${styles.driverRow} reveal`}>
             <p>
-              <strong>Drivers and regular customers</strong>
-              Book a time to pick up or drop off pallets, have us collect your old ones, or set up regular deliveries.
+              <strong>Drivers and old pallets</strong>
+              Book a time to pick up or drop off pallets at our yard, or ask us to pick up or buy your old pallets.
             </p>
             <ul>
               <li><Link href="/contact-geo-pallet/#yard-appointment">Book a yard appointment →</Link></li>
               <li><Link href="/contact-geo-pallet/#old-pallet-pickup">Request an old pallet pickup →</Link></li>
-              <li><Link href="/contact-geo-pallet/#regular-deliveries">Set up regular deliveries →</Link></li>
             </ul>
           </div>
         </div>

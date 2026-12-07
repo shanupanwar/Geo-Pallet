@@ -9,4 +9,5 @@ export const STATIC_PAGES = [
   { path: "/contact-form/", name: "Contact form", priority: 0.5, changeFrequency: "yearly" as const },
   { path: "/pallet-inquiry-forms/", name: "Pallet inquiry forms", priority: 0.6, changeFrequency: "yearly" as const },
   { path: "/announcements/", name: "Announcements & Updates", priority: 0.5, changeFrequency: "monthly" as const },
+  { path: "/careers/", name: "Careers", priority: 0.4, changeFrequency: "monthly" as const },
 ];
