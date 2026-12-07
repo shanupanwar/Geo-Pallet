@@ -301,6 +301,10 @@ information only** (no invented specs such as load capacities). About page work 
 
 ## Contact page — `app/contact-geo-pallet/`
 
+- **Layout (owner's pick A, 2026-12-07, to remove the empty black space under "Get in Touch"):** left column = phone,
+  email, hours, Surrey yard + Langley yard (address + Get directions) and the "Do we deliver to you?" check; right = form
+  with short boxes in pairs (Pick up or drop off? | Which yard? (Surrey / Langley), Pickup address | How many pallets?,
+  Full name | Phone). Form opens on "General question" so it never looks empty. Lower "Our Yards" = heading + map only.
 - **Form = "How can we help?", one column** (owner, 2026-12-07, after a 2 × 2 box version felt long and confusing):
   `content/forms/contact.json` starts with a **dropdown** "What is it about?" with only **General question / Yard appointment /
   Old pallet pickup** (owner: no Regular deliveries; ordering pallets = homepage quote form, linked under the form as

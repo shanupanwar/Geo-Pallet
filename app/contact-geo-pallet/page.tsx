@@ -46,7 +46,7 @@ export default function ContactPage() {
           <div className={styles.info}>
             <Eyebrow>Contact Us</Eyebrow>
             <h1 className="h-xl">Get in Touch</h1>
-            <p className={styles.intro}>Call or email us during office hours, visit our Surrey or Langley yard, or send us a request below.</p>
+            <p className={styles.intro}>Call or email us during office hours, visit our Surrey or Langley yard, or send us a request.</p>
             <ul className={styles.list}>
               <li>
                 <Phone strokeWidth={1.5} aria-hidden="true" />
@@ -69,14 +69,20 @@ export default function ContactPage() {
                   <span>Office hours, closed Sat &amp; Sun</span>
                 </div>
               </li>
-              <li>
-                <MapPin strokeWidth={1.5} aria-hidden="true" />
-                <div>
-                  <a href="#yards">Surrey · Langley</a>
-                  <span>Two yards in the Lower Mainland</span>
-                </div>
-              </li>
+              {YARDS.map((y) => (
+                <li key={y.id}>
+                  <MapPin strokeWidth={1.5} aria-hidden="true" />
+                  <div>
+                    <strong>{y.name} yard</strong>
+                    <span>{y.address}</span>
+                    <a className={styles.directions} href={y.directions} target="_blank" rel="noopener noreferrer">
+                      Get directions →
+                    </a>
+                  </div>
+                </li>
+              ))}
             </ul>
+            <AreaCheck />
           </div>
           <div className={styles.formWrap}>
             <h2 className={styles.formTitle}>How can we help?</h2>
@@ -86,25 +92,12 @@ export default function ContactPage() {
         </div>
       </section>
 
+      {/* Map only: the yard list and delivery check sit in the left column above (owner's pick A, 2026-12-07) */}
       <section className={styles.yards} id="yards" aria-labelledby="yards-title">
-        <div className={`container ${styles.yardsGrid}`}>
+        <div className={`container ${styles.mapWrap}`}>
+          <h2 id="yards-title" className={styles.yardsTitle}>Our Yards</h2>
+          <p className={styles.yardsIntro}>Pick up from either yard, or we deliver across the Lower Mainland and to U.S. border areas.</p>
           <YardsMap yards={YARDS} />
-          <div>
-            <h2 id="yards-title" className={styles.yardsTitle}>Our Yards</h2>
-            <p className={styles.yardsIntro}>Pick up from either yard, or we deliver across the Lower Mainland and to U.S. border areas.</p>
-            <ul className={styles.yardList}>
-              {YARDS.map((y) => (
-                <li key={y.id}>
-                  <strong>{y.name} yard</strong>
-                  <span>{y.address}</span>
-                  <a href={y.directions} target="_blank" rel="noopener noreferrer">
-                    Get directions →
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <AreaCheck />
-          </div>
         </div>
       </section>
 

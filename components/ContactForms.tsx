@@ -41,7 +41,7 @@ export default function ContactForms() {
       {Object.keys(TOPICS).map((id) => (
         <span key={id} id={id} className={styles.anchor} aria-hidden="true" />
       ))}
-      <SchemaForm key={topic || "none"} schema={contact as FormSchema} idPrefix="contact" initialValues={topic ? { topic } : undefined} />
+      <SchemaForm key={topic || "none"} schema={contact as FormSchema} idPrefix="contact" initialValues={{ topic: topic || "General question" }} />
       <p className={styles.booking}>
         Want to order pallets? Use our <Link href="/#form">quote form</Link>.
       </p>

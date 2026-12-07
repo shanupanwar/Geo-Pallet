@@ -39,7 +39,7 @@
       "type": "text",
       "label": "Pickup address",
       "required": true,
-      "width": "full",
+      "width": "half",
       "placeholder": "Street and city",
       "autocomplete": "street-address",
       "logic": {
@@ -59,7 +59,7 @@
       "type": "text",
       "label": "About how many pallets?",
       "required": true,
-      "width": "full",
+      "width": "half",
       "placeholder": "e.g. 30",
       "logic": {
         "actionType": "show",
@@ -97,12 +97,12 @@
     {
       "id": "visit",
       "type": "radio",
-      "label": "Picking up or dropping off?",
+      "label": "Pick up or drop off?",
       "required": true,
-      "width": "full",
+      "width": "half",
       "choices": [
-        "Picking up",
-        "Dropping off"
+        "Pick up",
+        "Drop off"
       ],
       "logic": {
         "actionType": "show",
@@ -122,10 +122,10 @@
       "type": "radio",
       "label": "Which yard?",
       "required": true,
-      "width": "full",
+      "width": "half",
       "choices": [
-        "Surrey: 11180 120 Street",
-        "Langley: 8910 256 Street"
+        "Surrey",
+        "Langley"
       ],
       "logic": {
         "actionType": "show",
@@ -164,7 +164,7 @@
       "type": "text",
       "label": "Full name",
       "required": true,
-      "width": "full",
+      "width": "half",
       "autocomplete": "name",
       "validate": "fullName"
     },
@@ -173,7 +173,7 @@
       "type": "phone",
       "label": "Phone number",
       "required": true,
-      "width": "full"
+      "width": "half"
     },
     {
       "id": "email",
