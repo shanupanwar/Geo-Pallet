@@ -115,9 +115,8 @@
   align-items: start;
 }
 
+/* scrolls with the page (owner, 2026-12-07: a fixed sidebar hid "Start here" and "Follow" on shorter screens) */
 .side {
-  position: sticky;
-  top: calc(var(--header-h) + 24px);
   display: grid;
   gap: 18px;
 }
