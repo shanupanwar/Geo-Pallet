@@ -118,9 +118,9 @@ Footer: three aligned columns (brand + social, contact info, newsletter); bottom
   2. Badge row: Google 5.0 Surrey / 4.9 Langley (stars, from `GOOGLE_PROFILES`), CWPCA + NWPCA logos "Member" (replaces the Members section).
   3. "How we got here": 2 short paragraphs (2007 founders Arshad Latif + Muhammed Ezaz Qazi; today Hammadullah Qazi + Omar Arshad;
      two yards; 2026 automated nailing line) beside a 5-photo collage.
-  4. Number tiles: 3,000 a day (gold tile), 1,200+ a day on the nailing line, 8 × 30 ft largest custom, 250+ customers.
+  4. One slim number row, no tiles/gold box (owner, 2026-12-07): 3,000 a day, 1,200+ a day on the nailing line, 8 × 30 ft largest custom, 250+ customers.
   5. Values as staggered tiles with gold icons: Trust, Kindness, Confidence (from the logo story) + Quality.
-  6. Logo video + 3 parts. 7. "At a glance" quick-facts table (like Toggl's TLDR). 8. One CTA line + Get a Quote + phone.
+  6. Logo video + 3 parts. 7. One CTA line + Get a Quote + phone. ("At a glance" table removed by owner: too basic.)
 - Tiles and table are **outlined, not grey-filled** (owner dislikes grey boxes). No gold lines on this page.
 
 ## Products + Services pages (published 2026-11-30, PR #9)

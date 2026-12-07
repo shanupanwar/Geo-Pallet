@@ -13,7 +13,7 @@ import styles from "./about.module.css";
 export const metadata = pageMetadata({
   title: "About Geo Pallet Ltd. | Wooden Pallet Company in BC Since 2007",
   description:
-    "Geo Pallet Ltd. has built wooden pallets in British Columbia since 2007, from yards in Surrey and Langley. Our story, our values and the facts at a glance.",
+    "Geo Pallet Ltd. has built wooden pallets in British Columbia since 2007, from yards in Surrey and Langley. Our story, our values and what we build.",
   path: "/about/",
   image: "/wp-content/uploads/2026/12/wooden-pallet-stacks-ready-geo-pallet-yard.jpeg",
   imageAlt: "Tall stacks of new wooden pallets in the Geo Pallet yard",
@@ -21,7 +21,7 @@ export const metadata = pageMetadata({
 
 /*
  * About page in the style of toggl.com/about-us (owner's pick A, 2026-12-07): short words, lots of real photos,
- * badges, big number tiles, value tiles and a quick-facts table. Dark and gold. Real facts only; no owners' drawing.
+ * badges, a slim number row and value tiles. Dark and gold. Real facts only; no owners' drawing.
  */
 
 const COLLAGE = [
@@ -33,7 +33,7 @@ const COLLAGE = [
 ];
 
 const NUMBERS = [
-  { value: "3,000", label: "pallets a day across our yards", gold: true },
+  { value: "3,000", label: "pallets a day across our yards" },
   { value: "1,200+", label: "a day on our automated nailing line" },
   { value: "8 × 30 ft", label: "our largest custom pallet size" },
   { value: "250+", label: "business customers" },
@@ -50,20 +50,6 @@ const LOGO_PARTS = [
   { title: "The Maple Leaf", text: "Our Canadian roots and the care we put into our work." },
   { title: "The Upward Graph", text: "The steady growth of our company and our customers." },
   { title: "The Three Sisters Mountains", text: "The values we stand by: trust, kindness, and confidence." },
-];
-
-const FACTS: [string, string][] = [
-  ["Company", "Geo Pallet Ltd."],
-  ["Founded", "2007, British Columbia"],
-  ["Founders", "Arshad Latif and Muhammed Ezaz Qazi"],
-  ["Leading today", "Hammadullah Qazi and Omar Arshad"],
-  ["Yards", "Surrey (11180 120 Street) and Langley (8910 256 Street)"],
-  ["What we build", "New, custom, heat-treated and recycled pallets, skids, crates and wood cribbing"],
-  ["Custom sizes", "From 1 × 2 ft up to 8 × 30 ft"],
-  ["Capacity", "About 3,000 pallets a day, incl. an automated nailing line (2026)"],
-  ["Delivery area", "Lower Mainland and the Washington border area"],
-  ["Memberships", "CWPCA and NWPCA"],
-  ["Our mission", "Making shipping easier, more efficient, and cost-effective for every business"],
 ];
 
 const MEMBERS = [
@@ -153,11 +139,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Big number tiles */}
+      {/* 4. One slim row of numbers, no tiles (owner, 2026-12-07) */}
       <section className={styles.numbersBlock} aria-label="Geo Pallet in numbers">
         <ul className={`container ${styles.numbers}`}>
           {NUMBERS.map((n) => (
-            <li key={n.label} className={`reveal ${n.gold ? styles.goldTile : ""}`}>
+            <li key={n.label}>
               <strong>{n.value}</strong>
               <span>{n.label}</span>
             </li>
@@ -209,22 +195,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 7. At a glance: the quick facts, like Toggl's TLDR table */}
-      <section className={styles.block} id="facts" aria-labelledby="facts-title">
-        <div className={`container ${styles.factsWrap}`}>
-          <h2 id="facts-title" className={`${styles.h2} ${styles.factsTitle}`}>At a glance</h2>
-          <dl className={styles.facts}>
-            {FACTS.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* 8. One action */}
+      {/* 7. One action */}
       <section className={styles.cta} aria-labelledby="cta-title">
         <div className={`container ${styles.ctaInner}`}>
           <h2 id="cta-title" className={styles.ctaTitle}>
