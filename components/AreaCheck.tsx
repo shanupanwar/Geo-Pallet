@@ -18,8 +18,37 @@ const LOWER_MAINLAND = [
   "Pitt Meadows", "Abbotsford", "Clearbrook", "Matsqui", "Mission", "Chilliwack", "Sardis",
 ];
 // Washington border towns: we serve them, call to confirm.
-const WASHINGTON = ["Blaine", "Birch Bay", "Lynden", "Ferndale", "Bellingham", "Sumas", "Everson", "Point Roberts"];
+const WASHINGTON = [
+  "Blaine", "Birch Bay", "Lynden", "Ferndale", "Bellingham", "Sumas", "Everson", "Point Roberts", "Custer", "Nooksack",
+  "Deming", "Maple Falls",
+];
 const REGIONS_YES = ["Lower Mainland", "Metro Vancouver", "Greater Vancouver", "Fraser Valley"];
+// Just past the Lower Mainland: call to confirm.
+const EDGE_BC = ["Hope", "Agassiz", "Harrison Hot Springs", "Squamish"];
+// Other British Columbia places: no.
+const BC_OTHER = [
+  "Whistler", "Pemberton", "Lillooet", "Victoria", "Langford", "Colwood", "Saanich", "Sooke", "Sidney", "Nanaimo", "Duncan",
+  "Ladysmith", "Parksville", "Qualicum Beach", "Port Alberni", "Tofino", "Ucluelet", "Courtenay", "Comox", "Campbell River",
+  "Port Hardy", "Powell River", "Sechelt", "Gibsons", "Bowen Island", "Salt Spring Island", "Kelowna", "West Kelowna",
+  "Lake Country", "Peachland", "Summerland", "Penticton", "Oliver", "Osoyoos", "Keremeos", "Princeton", "Merritt", "Kamloops",
+  "Vernon", "Armstrong", "Salmon Arm", "Sicamous", "Revelstoke", "Golden", "Invermere", "Cranbrook", "Kimberley", "Fernie",
+  "Creston", "Nelson", "Castlegar", "Trail", "Rossland", "Grand Forks", "Williams Lake", "Quesnel", "100 Mile House",
+  "Prince George", "Vanderhoof", "Burns Lake", "Smithers", "Terrace", "Kitimat", "Prince Rupert", "Fort St John",
+  "Dawson Creek", "Fort Nelson", "Haida Gwaii",
+];
+// Other Washington places: no.
+const WA_OTHER = [
+  "Seattle", "Tacoma", "Spokane", "Everett", "Mount Vernon", "Burlington", "Sedro-Woolley", "Anacortes", "Oak Harbor",
+  "Stanwood", "Arlington", "Marysville", "Lynnwood", "Edmonds", "Bothell", "Shoreline", "Bellevue", "Redmond", "Kirkland",
+  "Renton", "Auburn", "Federal Way", "Puyallup", "Olympia", "Bremerton", "Port Angeles", "Port Townsend", "Yakima",
+  "Wenatchee", "Ellensburg", "Kennewick", "Richland", "Pasco", "Walla Walla", "Moses Lake", "Longview", "Friday Harbor",
+];
+// Big cities elsewhere in Canada: no (named with their province).
+const CITY_OUT: [string, string][] = [
+  ["Calgary", "Alberta"], ["Edmonton", "Alberta"], ["Red Deer", "Alberta"], ["Lethbridge", "Alberta"], ["Regina", "Saskatchewan"],
+  ["Saskatoon", "Saskatchewan"], ["Winnipeg", "Manitoba"], ["Toronto", "Ontario"], ["Ottawa", "Ontario"], ["Mississauga", "Ontario"],
+  ["Hamilton", "Ontario"], ["Montreal", "Quebec"], ["Quebec City", "Quebec"], ["Halifax", "Nova Scotia"], ["Whitehorse", "Yukon"],
+];
 
 // Provinces, territories and U.S. states we don't serve: no. (Short codes only count when typed on their own or after a comma.)
 const OUTSIDE: [string, string[]][] = [
@@ -56,19 +85,17 @@ type Answer = { tone: "yes" | "maybe" | "no" | "info"; text: string } | null;
 
 const norm = (s: string) => s.toLowerCase().replace(/[.']/g, "").replace(/\s+/g, " ").trim();
 const has = (text: string, name: string) => new RegExp(`(^|[^a-z])${norm(name)}([^a-z]|$)`).test(text);
-/** How many letters differ between two words (added, removed or changed). */
+/** How many letters differ between two words (added, removed, changed or two swapped letters). */
 function distance(a: string, b: string) {
-  const row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
   for (let i = 1; i <= a.length; i++) {
-    let prev = row[0];
-    row[0] = i;
     for (let j = 1; j <= b.length; j++) {
-      const cur = row[j];
-      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
-      prev = cur;
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
     }
   }
-  return row[b.length];
+  return d[a.length][b.length];
 }
 
 const SORRY_TAIL = "We deliver across the Lower Mainland of BC and to Washington border towns.";
@@ -95,43 +122,52 @@ function areaAnswer(input: string): Answer {
   }
   if (/^\d+$/.test(q)) return null; // still typing a number
 
-  // Known towns (longest names first, so "North Vancouver" wins over "Vancouver")
-  const byLength = (a: string, b: string) => b.length - a.length;
   const parts = q.split(",").map((p) => p.trim());
   const inUS = parts.slice(1).some((p) => ["wa", "washington", "usa", "us"].includes(p)); // e.g. "Vancouver, WA" is not our Vancouver
-  const region = REGIONS_YES.find((t) => has(q, t));
-  if (region) return { tone: "yes", text: `Yes, we deliver across the ${region}. The delivery price depends on distance and quantity and is shown in your quote.` };
-  const lm = inUS ? undefined : [...LOWER_MAINLAND].sort(byLength).find((t) => has(q, t));
-  if (lm) return { tone: "yes", text: `Yes, we deliver to ${lm}. The delivery price depends on distance and quantity and is shown in your quote.` };
-  const wa = [...WASHINGTON].sort(byLength).find((t) => has(q, t));
-  if (wa) return { tone: "maybe", text: `${wa} is in the Washington border area we serve. Call us to confirm your address.` };
 
-  // Small typos ("Langly", "Abbotsfrod"): closest known town, 1 letter off for short names, 2 for longer ones
-  const typed = parts[0];
-  const near = (list: string[]) =>
-    list
-      .map((t) => ({ t, d: distance(typed, norm(t)) }))
-      .filter(({ t, d }) => d <= (t.length >= 7 ? 2 : 1))
-      .sort((x, y) => x.d - y.d)[0]?.t;
-  const lmNear = inUS ? undefined : near(LOWER_MAINLAND);
-  if (lmNear) return { tone: "yes", text: `Did you mean ${lmNear}? Yes, we deliver to ${lmNear}. The delivery price depends on distance and quantity and is shown in your quote.` };
-  const waNear = near(WASHINGTON);
-  if (waNear) return { tone: "maybe", text: `Did you mean ${waNear}? It is in the Washington border area we serve. Call us to confirm your address.` };
+  // Every place we know, with its answer. Longest names first, so "North Vancouver" wins over "Vancouver".
+  const PRICE = "The delivery price depends on distance and quantity and is shown in your quote.";
+  const places: { name: string; answer: (n: string) => NonNullable<Answer> }[] = [
+    ...REGIONS_YES.map((name) => ({ name, answer: (n: string) => ({ tone: "yes" as const, text: `Yes, we deliver across the ${n}. ${PRICE}` }) })),
+    ...(inUS ? [] : LOWER_MAINLAND).map((name) => ({ name, answer: (n: string) => ({ tone: "yes" as const, text: `Yes, we deliver to ${n}. ${PRICE}` }) })),
+    ...WASHINGTON.map((name) => ({ name, answer: (n: string) => ({ tone: "maybe" as const, text: `${n} is in the Washington border area we serve. Call us to confirm your address.` }) })),
+    ...EDGE_BC.map((name) => ({ name, answer: (n: string) => ({ tone: "maybe" as const, text: `${n} is just outside the Lower Mainland. Call us to check if we can deliver.` }) })),
+    ...BC_OTHER.map((name) => ({ name, answer: (n: string) => ({ tone: "no" as const, text: `Sorry, we don't deliver to ${n}. ${SORRY_TAIL}` }) })),
+    ...WA_OTHER.map((name) => ({ name, answer: (n: string) => ({ tone: "no" as const, text: `Sorry, we don't deliver to ${n}. In Washington we only deliver to towns near the border, such as Blaine, Lynden and Bellingham.` }) })),
+    ...CITY_OUT.map(([name, prov]) => ({ name, answer: (n: string) => ({ tone: "no" as const, text: `Sorry, ${n} is in ${prov} and we don't deliver there. ${SORRY_TAIL}` }) })),
+    ...OUTSIDE.map(([name]) => ({ name, answer: (n: string) => ({ tone: "no" as const, text: `Sorry, we don't deliver to ${n}. ${SORRY_TAIL}` }) })),
+  ].sort((x, y) => y.name.length - x.name.length);
 
-  // Provinces and states we don't serve (full name anywhere, short code alone or after a comma)
-  const outside = OUTSIDE.find(([name, codes]) => has(q, name) || codes.some((c) => parts.includes(c)));
-  if (outside) return { tone: "no", text: `Sorry, we don't deliver to ${outside[0]}. ${SORRY_TAIL}` };
+  // 1. Exact place name anywhere in what was typed
+  const exact = places.find((p) => has(q, p.name));
+  if (exact) return exact.answer(exact.name);
+  // Province or state short codes ("Calgary, AB")
+  const code = OUTSIDE.find(([, codes]) => codes.some((c) => parts.includes(c)));
+  if (code) return { tone: "no", text: `Sorry, we don't deliver to ${code[0]}. ${SORRY_TAIL}` };
 
-  const all = [...LOWER_MAINLAND, ...WASHINGTON, ...REGIONS_YES, "British Columbia", "Washington", ...OUTSIDE.map(([n]) => n)];
-  if (all.some((t) => norm(t).startsWith(q) && norm(t) !== q)) return null; // still typing a name we know
-
-  // Only the province or state given
+  // 2. Only the province or state given
   if (parts.every((p) => ["bc", "british columbia", "canada"].includes(p)))
     return { tone: "info", text: "In British Columbia we deliver across the Lower Mainland. Type your city or postal code to check." };
   if (parts.every((p) => ["wa", "washington", "washington state", "usa", "us", "united states"].includes(p)))
     return { tone: "info", text: "In Washington we deliver to towns near the border, such as Blaine, Lynden and Bellingham. Type your town or ZIP code to check." };
 
-  // Anything else (other BC towns such as Kelowna or Victoria, other Washington towns, other places): no
+  // 3. Still typing the start of a name we know: wait
+  const names = [...places.map((p) => p.name), "British Columbia", "Washington"];
+  if (names.some((t) => norm(t).startsWith(q) && norm(t) !== q)) return null;
+
+  // 4. Spelling mistakes ("Langly", "Kelowana", "Seatle", "Albrta"): the closest known place
+  const typed = parts[0];
+  const allowed = (len: number) => (len <= 4 ? 1 : len <= 8 ? 2 : 3);
+  const near = places
+    .map((p) => ({ p, d: distance(typed, norm(p.name)) }))
+    .filter(({ p, d }) => d <= allowed(p.name.length) && d < typed.length / 2)
+    .sort((x, y) => x.d - y.d)[0]?.p;
+  if (near) {
+    const a = near.answer(near.name);
+    return { tone: a.tone, text: `Did you mean ${near.name}? ${a.text}` };
+  }
+
+  // 5. Anything else: no
   return {
     tone: "no",
     text: `Sorry, we don't deliver there. ${SORRY_TAIL} If you are in one of those areas, check the spelling or call us.`,

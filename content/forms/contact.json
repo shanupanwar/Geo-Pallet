@@ -35,30 +35,6 @@
       "html": "<p><strong>We only pick up standard 48 × 40 in wooden pallets</strong>, such as 2-way, 4-way and recycled pallets.</p><p>We can't take other sizes, custom pallets, crates, skids or plastic pallets.</p>"
     },
     {
-      "id": "pickupWant",
-      "type": "select",
-      "label": "What would you like?",
-      "required": true,
-      "width": "full",
-      "placeholder": "Choose one",
-      "choices": [
-        "Pick up my old pallets",
-        "Buy my old pallets",
-        "Not sure"
-      ],
-      "logic": {
-        "actionType": "show",
-        "logicType": "all",
-        "rules": [
-          {
-            "fieldId": "topic",
-            "operator": "is",
-            "value": "Old pallet pickup"
-          }
-        ]
-      }
-    },
-    {
       "id": "pickupAddress",
       "type": "text",
       "label": "Pickup address",
@@ -120,14 +96,13 @@
     },
     {
       "id": "visit",
-      "type": "select",
+      "type": "radio",
       "label": "Picking up or dropping off?",
       "required": true,
       "width": "full",
-      "placeholder": "Choose one",
       "choices": [
-        "Picking up pallets",
-        "Dropping off pallets"
+        "Picking up",
+        "Dropping off"
       ],
       "logic": {
         "actionType": "show",
@@ -139,15 +114,15 @@
             "value": "Yard appointment"
           }
         ]
-      }
+      },
+      "cssClass": "choice-grid"
     },
     {
       "id": "yard",
-      "type": "select",
+      "type": "radio",
       "label": "Which yard?",
       "required": true,
       "width": "full",
-      "placeholder": "Choose one",
       "choices": [
         "Surrey: 11180 120 Street",
         "Langley: 8910 256 Street"
@@ -162,7 +137,8 @@
             "value": "Yard appointment"
           }
         ]
-      }
+      },
+      "cssClass": "choice-grid"
     },
     {
       "id": "when",
