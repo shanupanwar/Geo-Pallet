@@ -650,12 +650,14 @@
   color: #fff;
 }
 
-/* cssClass "form-note" on an html field: a short note inside the form (thin gold line on the left, no box) */
+/* cssClass "form-note" on an html field: a small note that pops in (thin gold frame, no grey fill) */
 .note {
-  padding: 2px 0 2px 14px;
-  border-left: 2px solid var(--gold);
+  padding: 14px 16px;
+  border: 1px solid rgba(210, 181, 130, 0.45);
+  border-radius: 8px;
   font-size: 14px;
   line-height: 1.6;
+  animation: notePop 0.35s ease both;
 }
 
 .note p {
@@ -668,4 +670,17 @@
 
 .note strong {
   color: #fff;
+}
+
+@keyframes notePop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note {
+    animation: none;
+  }
 }

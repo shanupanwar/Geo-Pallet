@@ -6,65 +6,46 @@
   "fields": [
     {
       "id": "topic",
-      "type": "radio",
+      "type": "select",
       "label": "What is it about?",
       "required": true,
       "width": "full",
-      "cssClass": "choice-grid",
+      "placeholder": "Choose one",
       "choices": [
         "General question",
         "Yard appointment",
-        "Old pallet pickup",
-        "Regular deliveries"
+        "Old pallet pickup"
       ]
-    },
-    {
-      "id": "yard",
-      "type": "select",
-      "label": "Which yard?",
-      "required": true,
-      "width": "half",
-      "placeholder": "Choose one",
-      "choices": [
-        "Surrey: 11180 120 Street",
-        "Langley: 8910 256 Street"
-      ],
-      "logic": {
-        "actionType": "show",
-        "logicType": "all",
-        "rules": [
-          {
-            "fieldId": "topic",
-            "operator": "is",
-            "value": "Yard appointment"
-          }
-        ]
-      }
-    },
-    {
-      "id": "when",
-      "type": "text",
-      "label": "Preferred day and time",
-      "required": true,
-      "width": "half",
-      "placeholder": "e.g. Tuesday morning",
-      "logic": {
-        "actionType": "show",
-        "logicType": "all",
-        "rules": [
-          {
-            "fieldId": "topic",
-            "operator": "is",
-            "value": "Yard appointment"
-          }
-        ]
-      }
     },
     {
       "id": "pickupNote",
       "type": "html",
       "cssClass": "form-note",
-      "html": "<p><strong>What we pick up:</strong> standard 48 × 40 in wooden pallets only, such as 2-way, 4-way and recycled pallets.</p><p>We can't take other sizes, custom pallets, crates, skids or plastic pallets.</p>",
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "Old pallet pickup"
+          }
+        ]
+      },
+      "html": "<p><strong>We only pick up standard 48 × 40 in wooden pallets</strong>, such as 2-way, 4-way and recycled pallets.</p><p>We can't take other sizes, custom pallets, crates, skids or plastic pallets.</p>"
+    },
+    {
+      "id": "pickupWant",
+      "type": "select",
+      "label": "What would you like?",
+      "required": true,
+      "width": "full",
+      "placeholder": "Choose one",
+      "choices": [
+        "Pick up my old pallets",
+        "Buy my old pallets",
+        "Not sure"
+      ],
       "logic": {
         "actionType": "show",
         "logicType": "all",
@@ -82,7 +63,7 @@
       "type": "text",
       "label": "Pickup address",
       "required": true,
-      "width": "half",
+      "width": "full",
       "placeholder": "Street and city",
       "autocomplete": "street-address",
       "logic": {
@@ -102,7 +83,7 @@
       "type": "text",
       "label": "About how many pallets?",
       "required": true,
-      "width": "half",
+      "width": "full",
       "placeholder": "e.g. 30",
       "logic": {
         "actionType": "show",
@@ -138,11 +119,76 @@
       }
     },
     {
+      "id": "visit",
+      "type": "select",
+      "label": "Picking up or dropping off?",
+      "required": true,
+      "width": "full",
+      "placeholder": "Choose one",
+      "choices": [
+        "Picking up pallets",
+        "Dropping off pallets"
+      ],
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "Yard appointment"
+          }
+        ]
+      }
+    },
+    {
+      "id": "yard",
+      "type": "select",
+      "label": "Which yard?",
+      "required": true,
+      "width": "full",
+      "placeholder": "Choose one",
+      "choices": [
+        "Surrey: 11180 120 Street",
+        "Langley: 8910 256 Street"
+      ],
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "Yard appointment"
+          }
+        ]
+      }
+    },
+    {
+      "id": "when",
+      "type": "text",
+      "label": "Preferred day and time",
+      "required": true,
+      "width": "full",
+      "placeholder": "e.g. Tuesday morning",
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "Yard appointment"
+          }
+        ]
+      }
+    },
+    {
       "id": "name",
       "type": "text",
       "label": "Full name",
       "required": true,
-      "width": "half",
+      "width": "full",
       "autocomplete": "name",
       "validate": "fullName"
     },
@@ -151,22 +197,15 @@
       "type": "phone",
       "label": "Phone number",
       "required": true,
-      "width": "half"
+      "width": "full"
     },
     {
       "id": "email",
       "type": "email",
       "label": "Email address",
       "required": true,
-      "width": "half",
+      "width": "full",
       "autocomplete": "email"
-    },
-    {
-      "id": "company",
-      "type": "text",
-      "label": "Company (optional)",
-      "width": "half",
-      "autocomplete": "organization"
     },
     {
       "id": "details",
@@ -174,7 +213,40 @@
       "label": "Message",
       "required": true,
       "width": "full",
-      "placeholder": "Tell us what you need, e.g. how many pallets and where."
+      "placeholder": "How can we help?",
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "General question"
+          }
+        ]
+      }
+    },
+    {
+      "id": "notes",
+      "type": "textarea",
+      "label": "Anything else? (optional)",
+      "width": "full",
+      "logic": {
+        "actionType": "hide",
+        "logicType": "any",
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "General question"
+          },
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": ""
+          }
+        ]
+      }
     }
   ]
 }

@@ -151,17 +151,11 @@ export default function AreaCheck() {
         id="area-town"
         className={styles.input}
         type="text"
-        list="area-towns"
         value={town}
         onChange={(e) => setTown(e.target.value)}
         placeholder="e.g. Abbotsford, Alberta or V3S"
         autoComplete="off"
       />
-      <datalist id="area-towns">
-        {[...LOWER_MAINLAND, ...WASHINGTON].map((t) => (
-          <option key={t} value={t} />
-        ))}
-      </datalist>
       <p className={`${styles.answer} ${answer ? styles[answer.tone] : ""}`} aria-live="polite">
         {answer?.text ?? "We deliver across the Lower Mainland of BC and to Washington border towns."}
       </p>
