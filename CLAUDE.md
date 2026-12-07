@@ -119,10 +119,12 @@ Footer: three aligned columns (brand + social, contact info, newsletter); bottom
   3. **"Our Story" = the original five chapters, text word for word** (owner, 2026-12-07: "keep the original text with
      design"): The Need, 2007, Growth, Today, Our Answer. Each is a row with a photo that fits its text, sides alternating
      (truck loaded = The Need, worker + nail gun = 2007, forklift loading = Growth, Langley building with sign = Today,
-     custom stacks = Our Answer). Don't rewrite this text without asking.
+     custom stacks = Our Answer). Don't rewrite this text without asking. Shown compactly as one **scroll story**
+     (`components/StoryScroller.tsx`, owner 2026-12-07): the screen stays put while the chapters change on scroll, chapter
+     names on top (click to jump); ≤900 px = a sideways swipe row of chapter cards.
   4. One slim number row, no tiles/gold box (owner, 2026-12-07): 3,000 a day, 1,200+ a day on the nailing line, 8 × 30 ft largest custom, 250+ customers.
   5. Values as staggered tiles with gold icons: Trust, Kindness, Confidence (from the logo story) + Quality.
-  6. Logo video + 3 parts. 7. One CTA line + Get a Quote + phone. ("At a glance" table removed by owner: too basic.)
+  Order (owner, 2026-12-07): story → numbers → **Logo video + 3 parts** → values → one CTA line + Get a Quote + phone. ("At a glance" table removed by owner: too basic.)
 - Tiles and table are **outlined, not grey-filled** (owner dislikes grey boxes). No gold lines on this page.
 
 ## Products + Services pages (published 2026-11-30, PR #9)
@@ -293,7 +295,7 @@ information only** (no invented specs such as load capacities). About page work 
   dropdown every time), Preferred day and time. Old pallet pickup (people who want old pallets
   gone or want to sell them) → small gold-framed note that pops in ("We only pick up standard 48 × 40 in wooden pallets, such
   as 2-way, 4-way and recycled. We can't take other sizes, custom pallets, crates, skids or plastic pallets.", cssClass
-  `form-note`; owner's rule, not found online), Pickup address (owner removed "What would you like?": picking up and
+  `form-note` = small italic muted text with a gold "i", no frame (owner, 2026-12-07: must look like a message, not form content); owner's rule, not found online), Pickup address (owner removed "What would you like?": picking up and
   buying old pallets are the same thing),
   About how many pallets?, up to 5 optional photos (`fileupload` `maxFiles` + `accept`; Apps Script allows 5 files / 30 MB).
   Then name, phone, email (+ "Anything else? (optional)" for the two non-general topics). No company field.

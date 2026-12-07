@@ -5,6 +5,7 @@ import { Eyebrow } from "@/components/Blocks";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import LiteYouTube from "@/components/LiteYouTube";
+import StoryScroller, { type StoryChapter } from "@/components/StoryScroller";
 import { GOOGLE_PROFILES, googleLinks } from "@/content/data/testimonials";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS, absoluteUrl } from "@/lib/site";
@@ -25,7 +26,7 @@ export const metadata = pageMetadata({
  */
 
 /** Our story: the original text, word for word (owner, 2026-12-07); each chapter has a photo that fits it. */
-const STORY = [
+const STORY: StoryChapter[] = [
   {
     mark: "The Need",
     title: "Why Geo Pallet Began",
@@ -201,29 +202,17 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      {/* 3. Our story: the original five chapters, photo and text side by side, alternating */}
-      <section className={styles.block} id="story" aria-labelledby="story-title">
-        <div className="container">
-          <Eyebrow>Our Story</Eyebrow>
-          <h2 id="story-title" className={styles.h2}>Built in British Columbia Since 2007</h2>
-          <ol className={styles.chapters}>
-            {STORY.map((c, i) => (
-              <li key={c.title} className="reveal">
-                <div className={styles.chapterPhoto}>
-                  <Image src={c.image} alt={c.imageAlt} fill sizes="(max-width: 1024px) 100vw, 560px" />
-                </div>
-                <div className={styles.chapterText}>
-                  <span className={styles.mark}>
-                    {String(i + 1).padStart(2, "0")} · {c.mark}
-                  </span>
-                  <h3 className={styles.chapterTitle}>{c.title}</h3>
-                  <p className={styles.chapterLead}>{c.lead}</p>
-                  {c.body}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+      {/* 3. Our story: the original five chapters, changing on scroll in one compact screen (owner, 2026-12-07) */}
+      <section id="story" aria-labelledby="story-title">
+        <StoryScroller
+          chapters={STORY}
+          heading={
+            <>
+              <Eyebrow>Our Story</Eyebrow>
+              <h2 id="story-title" className={styles.h2}>Built in British Columbia Since 2007</h2>
+            </>
+          }
+        />
       </section>
 
       {/* 4. One slim row of numbers, no tiles (owner, 2026-12-07) */}
@@ -238,24 +227,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      {/* 5. Values as staggered tiles */}
-      <section className={styles.block} id="values" aria-labelledby="values-title">
-        <div className="container">
-          <Eyebrow>What we stand for</Eyebrow>
-          <h2 id="values-title" className={styles.h2}>Our values</h2>
-          <ul className={styles.values}>
-            {VALUES.map((v) => (
-              <li key={v.name} className="reveal">
-                <v.icon strokeWidth={1.5} aria-hidden="true" />
-                <strong>{v.name}</strong>
-                <p>{v.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 6. Logo: video and the three parts side by side (one section, owner) */}
+      {/* 5. Logo (above the values, owner 2026-12-07): video and the three parts side by side (one section, owner) */}
       <section className={styles.block} id="logo" aria-labelledby="logo-title">
         <div className="container">
           <Eyebrow>Our Logo</Eyebrow>
@@ -279,6 +251,23 @@ export default function AboutPage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 6. Values as staggered tiles */}
+      <section className={styles.block} id="values" aria-labelledby="values-title">
+        <div className="container">
+          <Eyebrow>What we stand for</Eyebrow>
+          <h2 id="values-title" className={styles.h2}>Our values</h2>
+          <ul className={styles.values}>
+            {VALUES.map((v) => (
+              <li key={v.name} className="reveal">
+                <v.icon strokeWidth={1.5} aria-hidden="true" />
+                <strong>{v.name}</strong>
+                <p>{v.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -122,87 +122,7 @@
   object-fit: contain;
 }
 
-/* 3. Our story: the original five chapters, photo beside text, sides alternating */
-.chapters {
-  list-style: none;
-  margin: 24px 0 0;
-  padding: 0;
-  display: grid;
-  gap: clamp(48px, 6vw, 80px);
-}
-
-.chapters > li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
-}
-
-.chapters > li:nth-child(even) .chapterPhoto {
-  order: 2;
-}
-
-.chapterPhoto {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--bg-card);
-}
-
-.chapterPhoto img {
-  object-fit: cover;
-}
-
-.mark {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.chapterTitle {
-  margin: 0 0 8px;
-  font-size: clamp(24px, 2.4vw, 32px);
-  line-height: 1.25;
-  color: #fff;
-}
-
-.chapterLead {
-  margin: 0 0 14px;
-  font-weight: 600;
-  color: var(--gold-light);
-}
-
-.chapterText p,
-.chapterText li {
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.chapterText p {
-  margin: 0 0 12px;
-}
-
-.chapterText strong {
-  color: #fff;
-}
-
-.chapterText ul {
-  margin: 0 0 12px;
-  padding-left: 1.2em;
-}
-
-.chapterText li + li {
-  margin-top: 4px;
-}
-
-.chapterText li::marker {
-  color: var(--gold);
-}
+/* 3. Our story lives in components/StoryScroller.module.css */
 
 /* 4. One slim row of numbers: no tiles, no gold box (owner, 2026-12-07) */
 .numbersBlock {
@@ -409,7 +329,6 @@
 
 @media (max-width: 1024px) {
   .topGrid,
-  .chapters > li,
   .logoGrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
@@ -422,10 +341,6 @@
 
   .values li:nth-child(even) {
     margin-top: 0;
-  }
-
-  .chapters > li:nth-child(even) .chapterPhoto {
-    order: 0;
   }
 
   .numbers {
