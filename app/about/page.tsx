@@ -198,16 +198,8 @@ export default function AboutPage() {
       </section>
 
       {/* 3. Our story: the original five chapters, changing on scroll in one compact screen (owner, 2026-12-07) */}
-      <section id="story" aria-labelledby="story-title">
-        <StoryScroller
-          chapters={STORY}
-          heading={
-            <>
-              <Eyebrow>Our Story</Eyebrow>
-              <h2 id="story-title" className={styles.h2}>Built in British Columbia Since 2007</h2>
-            </>
-          }
-        />
+      <section id="story" aria-label="Our story">
+        <StoryScroller chapters={STORY} heading={<Eyebrow>Our Story</Eyebrow>} />
       </section>
 
       {/* 4. One slim row of numbers, no tiles (owner, 2026-12-07) */}
