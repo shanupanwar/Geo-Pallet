@@ -386,9 +386,9 @@ information only** (no invented specs such as load capacities). About page work 
   operator, Pallet repair and sorting, Yard helper / general labour (owner's picks). **No set openings** (owner): "apply any
   time, we contact you when a position opens". Left: jobs + both yards + note; right: form `content/forms/careers.json`
   ("Job application": name, phone, email, which job (no "Any of these"), which yard Surrey/Langley (no "Either"), Can you
-  work legally in Canada? Yes/No, When can you start? Right away / In 2 weeks / Later, forklift certificate Yes/No only for
-  Forklift operator (from how other pallet companies hire: work eligibility, start date, forklift experience), experience
-  optional, resume optional). Left also has "How hiring works" (3 steps) and the line "Please apply with this form only. Our
+  work legally in Canada? Yes/No, forklift certificate Yes/No only for Forklift operator, experience optional, resume
+  optional). **Owner removed** "When can you start?" (decided after the interview, not on the website) and the "How hiring
+  works" steps. Left ends with the line "Please apply with this form only. Our
   phone number and email are for sales and orders, not for jobs." — **no phone number on the Careers page** (owner).
   `Code.gs` has "Job application" in ALLOWED_FORMS + its own confirmation email → **owner must paste + redeploy**.
   Don't add pay, benefits or requirements unless the owner gives them.

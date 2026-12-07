@@ -67,19 +67,6 @@
       ]
     },
     {
-      "id": "start",
-      "type": "radio",
-      "label": "When can you start?",
-      "required": true,
-      "width": "full",
-      "cssClass": "choice-grid",
-      "choices": [
-        "Right away",
-        "In 2 weeks",
-        "Later"
-      ]
-    },
-    {
       "id": "forklift",
       "type": "radio",
       "label": "Do you have a forklift certificate?",
