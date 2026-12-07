@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Eyebrow, Members } from "@/components/Blocks";
+import { BadgeCheck, HeartHandshake, ShieldCheck, Sprout, Star } from "lucide-react";
+import { Eyebrow } from "@/components/Blocks";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import LiteYouTube from "@/components/LiteYouTube";
+import { GOOGLE_PROFILES, googleLinks } from "@/content/data/testimonials";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS, absoluteUrl } from "@/lib/site";
 import styles from "./about.module.css";
@@ -11,55 +13,37 @@ import styles from "./about.module.css";
 export const metadata = pageMetadata({
   title: "About Geo Pallet Ltd. | Wooden Pallet Company in BC Since 2007",
   description:
-    "Geo Pallet Ltd. has built wooden pallets in British Columbia since 2007, from yards in Surrey and Langley. Meet the people, story and values behind the company.",
+    "Geo Pallet Ltd. has built wooden pallets in British Columbia since 2007, from yards in Surrey and Langley. Our story, our values and the facts at a glance.",
   path: "/about/",
-  image: "/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg",
-  imageAlt: "Geo Pallet Ltd. building with its sign and new wooden pallets in front",
+  image: "/wp-content/uploads/2026/12/wooden-pallet-stacks-ready-geo-pallet-yard.jpeg",
+  imageAlt: "Tall stacks of new wooden pallets in the Geo Pallet yard",
 });
 
-/** Real facts only (owner, 2026-12-07). */
-const FACTS = [
-  { value: "2007", label: "Founded in British Columbia" },
-  { value: "2", label: "Yards, in Surrey and Langley" },
-  { value: "250+", label: "Business customers" },
-  { value: "CWPCA · NWPCA", label: "Association member" },
+/*
+ * About page in the style of toggl.com/about-us (owner's pick A, 2026-12-07): short words, lots of real photos,
+ * badges, big number tiles, value tiles and a quick-facts table. Dark and gold. Real facts only; no owners' drawing.
+ */
+
+const COLLAGE = [
+  { src: "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun.jpeg", alt: "Geo Pallet worker building a wooden pallet with a nail gun" },
+  { src: "/wp-content/uploads/2026/04/geo-pallet-team-measuring-lumber.jpeg", alt: "Geo Pallet team measuring pallet lumber" },
+  { src: "/wp-content/uploads/2026/12/forklift-loading-pallets-into-trailer.jpeg", alt: "Forklift loading wooden pallets into a trailer" },
+  { src: "/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg", alt: "Custom-size wooden pallets marked with their sizes in the Surrey yard" },
+  { src: "/wp-content/uploads/2026/12/geo-pallet-truck-loaded-with-pallets.jpeg", alt: "Geo Pallet truck loaded with wooden pallets" },
 ];
 
-/** Our story: four dated, factual milestones (owner, 2026-12-07; replaces The Need / Growth / Our Answer). */
-const STORY = [
-  {
-    when: "2007",
-    title: "Founded in British Columbia",
-    text: "Arshad Latif and Muhammed Ezaz Qazi started Geo Pallet Ltd. Mr. Latif had already owned a pallet company in B.C., so the business began with years of hands-on pallet experience.",
-    image: "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun.jpeg",
-    imageAlt: "Geo Pallet worker building a wooden pallet with a nail gun",
-  },
-  {
-    when: "Surrey · Langley",
-    title: "Two yards",
-    text: "We build, store and ship pallets from two yards, in Surrey and in Langley, for businesses across the Lower Mainland and the Washington border area.",
-    image: "/wp-content/uploads/2026/12/wooden-pallet-stacks-ready-geo-pallet-yard.jpeg",
-    imageAlt: "Tall stacks of new wooden pallets ready in the Geo Pallet yard",
-  },
-  {
-    when: "2026",
-    title: "Automated nailing line",
-    text: "Our new automated line builds pallets with up to 5 stringers and up to 108 × 70 in: more than 1,200 a day on the line, and about 3,000 a day across our operation.",
-    image: "/wp-content/uploads/2026/12/new-wooden-pallets-stacked-crosswise.jpeg",
-    imageAlt: "New wooden pallets stacked crosswise after assembly",
-  },
-  {
-    when: "Today",
-    title: "The next generation leads",
-    text: "Hammadullah Qazi and Omar Arshad now run the company and are involved every day, from planning and production to our customers.",
-    image: "/wp-content/uploads/2026/04/geo-pallet-team-measuring-lumber.jpeg",
-    imageAlt: "Geo Pallet team measuring pallet lumber in the yard",
-  },
+const NUMBERS = [
+  { value: "3,000", label: "pallets a day across our yards", gold: true },
+  { value: "1,200+", label: "a day on our automated nailing line" },
+  { value: "8 × 30 ft", label: "our largest custom pallet size" },
+  { value: "250+", label: "business customers" },
 ];
 
-const LEADERS = [
-  { group: "Founders, 2007", names: ["Arshad Latif", "Muhammed Ezaz Qazi"] },
-  { group: "Leading today", names: ["Hammadullah Qazi", "Omar Arshad"] },
+const VALUES = [
+  { icon: ShieldCheck, name: "Trust", text: "In the strength of the Canadian pallet industry and in every pallet we ship." },
+  { icon: HeartHandshake, name: "Kindness", text: "Giving back to the community we work in." },
+  { icon: Sprout, name: "Confidence", text: "In a greener, more responsible future for our industry." },
+  { icon: BadgeCheck, name: "Quality", text: "Pallets are checked throughout production, not just at the end." },
 ];
 
 const LOGO_PARTS = [
@@ -68,47 +52,45 @@ const LOGO_PARTS = [
   { title: "The Three Sisters Mountains", text: "The values we stand by: trust, kindness, and confidence." },
 ];
 
-const MVG = [
-  { title: "Mission", text: "Making shipping easier, more efficient, and cost-effective for every business." },
-  { title: "Vision", text: "To be the leading wooden pallet provider across North America, recognized for quality and innovation." },
-  { title: "Goal", text: "Consistently supplying the best wooden pallets at the greatest value." },
+const FACTS: [string, string][] = [
+  ["Company", "Geo Pallet Ltd."],
+  ["Founded", "2007, British Columbia"],
+  ["Founders", "Arshad Latif and Muhammed Ezaz Qazi"],
+  ["Leading today", "Hammadullah Qazi and Omar Arshad"],
+  ["Yards", "Surrey (11180 120 Street) and Langley (8910 256 Street)"],
+  ["What we build", "New, custom, heat-treated and recycled pallets, skids, crates and wood cribbing"],
+  ["Custom sizes", "From 1 × 2 ft up to 8 × 30 ft"],
+  ["Capacity", "About 3,000 pallets a day, incl. an automated nailing line (2026)"],
+  ["Delivery area", "Lower Mainland and the Washington border area"],
+  ["Memberships", "CWPCA and NWPCA"],
+  ["Our mission", "Making shipping easier, more efficient, and cost-effective for every business"],
 ];
 
-
-const POLICY = [
-  { title: "Customers come first", text: "Every order is built to meet the standards our customers expect." },
-  { title: "Regular training", text: "Our team keeps learning so the work keeps getting better." },
-  { title: "Careful checks", text: "Pallets are inspected throughout production, not just at the end." },
-  { title: "Always improving", text: "We learn from experience and review our process regularly." },
+const MEMBERS = [
+  { name: "Canadian Wood Pallet & Container Association", logo: "/wp-content/uploads/2024/05/cwpca-member-logo.png", w: 115, h: 121, url: "https://www.canadianpallets.com" },
+  { name: "National Wooden Pallet & Container Association", logo: "/wp-content/uploads/2025/12/nwpca-member-logo.webp", w: 600, h: 132, url: "https://www.palletcentral.com/page/AboutPalletDesign" },
 ];
 
 export default function AboutPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "About", path: "/about/" }];
   return (
     <>
-      {/* 1. Top: text + facts left, building photo right (same calm layout as Contact and Careers) */}
+      {/* 1. Big headline beside one strong photo */}
       <section className={styles.top} aria-labelledby="about-title">
         <div className={`container ${styles.topGrid}`}>
-          <div>
+          <div className={styles.topText}>
             <Eyebrow>About Geo Pallet</Eyebrow>
-            <h1 id="about-title" className="h-xl">About Us</h1>
+            <h1 id="about-title" className={styles.topTitle}>
+              Wooden pallets, built in British Columbia <span>since 2007.</span>
+            </h1>
             <p className={styles.topLead}>
-              Geo Pallet Ltd. builds new, custom and heat-treated wooden pallets in British Columbia. We have done it since 2007, from our
-              yards in Surrey and Langley.
+              From our yards in Surrey and Langley we build new, custom and heat-treated pallets for businesses across the Lower Mainland.
             </p>
-            <ul className={styles.facts}>
-              {FACTS.map((f) => (
-                <li key={f.label}>
-                  <strong>{f.value}</strong>
-                  <span>{f.label}</span>
-                </li>
-              ))}
-            </ul>
           </div>
           <div className={styles.topPhoto}>
             <Image
-              src="/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg"
-              alt="Geo Pallet Ltd. building with its sign and new wooden pallets in front"
+              src="/wp-content/uploads/2026/12/wooden-pallet-stacks-ready-geo-pallet-yard.jpeg"
+              alt="Tall stacks of new wooden pallets in the Geo Pallet yard"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 640px"
@@ -117,78 +99,94 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 2. Our story: four dated milestones side by side */}
+      {/* 2. Badges: Google ratings and association memberships */}
+      <section className={styles.badges} aria-label="Ratings and memberships">
+        <ul className="container">
+          {(["Surrey", "Langley"] as const).map((loc) => (
+            <li key={loc}>
+              <a href={googleLinks(loc).reviews} target="_blank" rel="noopener" className={styles.badge}>
+                <span className={styles.stars} aria-hidden="true">
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <Star key={i} fill="currentColor" strokeWidth={0} />
+                  ))}
+                </span>
+                <strong>{GOOGLE_PROFILES[loc].rating.toFixed(1)}</strong>
+                <span>Google rating · {loc}</span>
+              </a>
+            </li>
+          ))}
+          {MEMBERS.map((m) => (
+            <li key={m.name}>
+              <a href={m.url} target="_blank" rel="noopener" className={styles.badge}>
+                <span className={styles.memberLogo}>
+                  <Image src={m.logo} alt={`${m.name} logo`} width={m.w} height={m.h} />
+                </span>
+                <span>Member</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 3. How we got here: two short paragraphs beside a collage of real photos */}
       <section className={styles.block} id="story" aria-labelledby="story-title">
-        <div className="container">
-          <header className={`${styles.headerLeft} reveal`}>
+        <div className={`container ${styles.story}`}>
+          <div className="reveal">
             <Eyebrow>Our Story</Eyebrow>
-            <h2 id="story-title" className={styles.h2}>Built in British Columbia Since 2007</h2>
-          </header>
-          <ol className={styles.story}>
-            {STORY.map((m) => (
-              <li key={m.title} className="reveal">
-                <div className={styles.storyPhoto}>
-                  <Image src={m.image} alt={m.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 300px" />
-                </div>
-                <span className={styles.when}>{m.when}</span>
-                <h3 className={styles.itemTitle}>{m.title}</h3>
-                <p className={styles.itemText}>{m.text}</p>
-              </li>
+            <h2 id="story-title" className={styles.h2}>How we got here</h2>
+            <p className={styles.storyText}>
+              Arshad Latif and Muhammed Ezaz Qazi started Geo Pallet Ltd. in 2007. Mr. Latif had already owned a pallet company in B.C.,
+              so we began with years of hands-on experience.
+            </p>
+            <p className={styles.storyText}>
+              Today Hammadullah Qazi and Omar Arshad lead the company. We work from two yards, and in 2026 we added an automated nailing
+              line for steady, high-volume orders.
+            </p>
+          </div>
+          <div className={styles.collage}>
+            {COLLAGE.map((p) => (
+              <div key={p.src} className={styles.collagePhoto}>
+                <Image src={p.src} alt={p.alt} fill sizes="(max-width: 1024px) 50vw, 340px" />
+              </div>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
-      {/* 3. People: founders and today's leaders, then mission / vision / goal in three columns */}
-      <section className={styles.block} id="team" aria-labelledby="team-title">
+      {/* 4. Big number tiles */}
+      <section className={styles.numbersBlock} aria-label="Geo Pallet in numbers">
+        <ul className={`container ${styles.numbers}`}>
+          {NUMBERS.map((n) => (
+            <li key={n.label} className={`reveal ${n.gold ? styles.goldTile : ""}`}>
+              <strong>{n.value}</strong>
+              <span>{n.label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 5. Values as staggered tiles */}
+      <section className={styles.block} id="values" aria-labelledby="values-title">
         <div className="container">
-          <div className={styles.people}>
-            <div className={styles.peoplePhoto}>
-              <Image
-                src="/wp-content/uploads/2026/05/geo-pallet-owners-illustration.jpg"
-                alt="Illustration of the Geo Pallet Ltd. owners"
-                fill
-                sizes="(max-width: 1024px) 100vw, 560px"
-              />
-            </div>
-            <div className="reveal">
-              <Eyebrow>Our Team</Eyebrow>
-              <h2 id="team-title" className={styles.h2}>The People Behind Geo Pallet</h2>
-              <p className={styles.sub}>
-                The people at Geo Pallet are reliable, easy to work with, and take real pride in what they do. Everyone works together,
-                which makes Geo Pallet a place built on trust, teamwork, and good work every day.
-              </p>
-              <dl className={styles.leaders}>
-                {LEADERS.map((g) => (
-                  <div key={g.group}>
-                    <dt>{g.group}</dt>
-                    {g.names.map((n) => (
-                      <dd key={n}>{n}</dd>
-                    ))}
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-          <ul className={styles.mvg}>
-            {MVG.map((m) => (
-              <li key={m.title} className="reveal">
-                <h3 className={styles.itemTitle}>Our {m.title}</h3>
-                <p className={styles.itemText}>{m.text}</p>
+          <Eyebrow>What we stand for</Eyebrow>
+          <h2 id="values-title" className={styles.h2}>Our values</h2>
+          <ul className={styles.values}>
+            {VALUES.map((v) => (
+              <li key={v.name} className="reveal">
+                <v.icon strokeWidth={1.5} aria-hidden="true" />
+                <strong>{v.name}</strong>
+                <p>{v.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* 4. Logo: heading on top; below it the video and the three parts side by side, same height */}
+      {/* 6. Logo: video and the three parts side by side (one section, owner) */}
       <section className={styles.block} id="logo" aria-labelledby="logo-title">
         <div className="container">
-          <header className={`${styles.headerLeft} reveal`}>
-            <Eyebrow>Our Logo</Eyebrow>
-            <h2 id="logo-title" className={styles.h2}>The Story Behind Our Logo</h2>
-            <p className={styles.sub}>It might look like a simple mark on a leaf, but every part of it stands for something we believe in.</p>
-          </header>
+          <Eyebrow>Our Logo</Eyebrow>
+          <h2 id="logo-title" className={styles.h2}>The story behind our logo</h2>
           <div className={styles.logoGrid}>
             <LiteYouTube id="dc6iyPsnslM" title="The story behind the Geo Pallet logo" className={styles.video} />
             <div className={styles.logoSide}>
@@ -211,34 +209,35 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Quality policy (trust), ending with the one action: get a quote */}
-      <section className={styles.block} id="quality" aria-labelledby="policy-title">
-        <div className={`container ${styles.policy}`}>
-          <div className="reveal">
-            <Eyebrow>Our Commitment</Eyebrow>
-            <h2 id="policy-title" className={styles.h2}>Business Quality Policy</h2>
-            <p className={styles.sub}>
-              Our customers are at the center of everything we do. We care about delivering quality work and making sure every order meets
-              the standards our customers expect.
-            </p>
-            <Link href="/#form" className="btn">Get a Quote</Link>
-          </div>
-          <ul className={styles.policyList}>
-            {POLICY.map((p) => (
-              <li key={p.title} className="reveal">
-                <Icon name="circleCheck" className={styles.check} />
-                <div>
-                  <h3 className={styles.itemTitle}>{p.title}</h3>
-                  <p className={styles.itemText}>{p.text}</p>
-                </div>
-              </li>
+      {/* 7. At a glance: the quick facts, like Toggl's TLDR table */}
+      <section className={styles.block} id="facts" aria-labelledby="facts-title">
+        <div className={`container ${styles.factsWrap}`}>
+          <h2 id="facts-title" className={`${styles.h2} ${styles.factsTitle}`}>At a glance</h2>
+          <dl className={styles.facts}>
+            {FACTS.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
       </section>
 
-      {/* 6. Industry associations, same as the homepage */}
-      <Members title="Industry Association Memberships" centered />
+      {/* 8. One action */}
+      <section className={styles.cta} aria-labelledby="cta-title">
+        <div className={`container ${styles.ctaInner}`}>
+          <h2 id="cta-title" className={styles.ctaTitle}>
+            Need pallets? <span>Tell us your size and quantity.</span>
+          </h2>
+          <div className={styles.ctaActions}>
+            <Link href="/#form" className="btn">Get a Quote</Link>
+            <a href={`tel:${BUSINESS.phones[0].tel}`} className={styles.ctaPhone}>
+              <Icon name="phone" /> {BUSINESS.phones[0].label}
+            </a>
+          </div>
+        </div>
+      </section>
 
       <JsonLd
         data={[

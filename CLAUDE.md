@@ -109,19 +109,19 @@ number, one gold "Get a Quote →" link; see-through over the video, dark glass 
 Footer: three aligned columns (brand + social, contact info, newsletter); bottom bar with © and
 "Announcements & Updates" (Site Map page removed 2026-11-30). `/announcements/` is a real page now (see Announcements section).
 
-## About page — `app/about/page.tsx` (redesigned 2026-12-07, owner's pick A "company profile")
+## About page — `app/about/page.tsx` (redesigned 2026-12-07 in the style of toggl.com/about-us, owner's pick A)
 
-- Owner disliked the old page (full-width forklift photo, sliding story with vague tabs "The Need / Growth / Our Answer",
-  logo cut off in a photo). New layout, same calm style as Contact/Careers:
-  1. Top: "About Us" + one factual line + 2 × 2 facts (2007 founded · 2 yards Surrey and Langley · 250+ business customers ·
-     CWPCA · NWPCA) left; **photo 2 = Langley building with the GEO PALLET sign** (`2026/11/geo-pallet-langley-facility.jpeg`) right.
-  2. Our story: 4 dated milestones side by side (owner approved all four facts): 2007 founded by Arshad Latif + Muhammed Ezaz Qazi
-     (Mr. Latif owned a pallet company before) · Surrey · Langley two yards · 2026 automated nailing line (5 stringers, 108 × 70 in,
-     1,200+/day line, ~3,000/day total) · Today the next generation (Hammadullah Qazi, Omar Arshad). Small photo each; compact rows on phones.
-     Photos must not cut a sign/logo, and must not repeat the top photo.
-  3. People: owners' illustration + team text + names (Founders 2007 / Leading today), then Mission · Vision · Goal in 3 columns (thin neutral dividers).
-  4. Logo (video + 3 parts, one section) → 5. Quality policy + Get a Quote → 6. Members.
-- No gold lines on the About page (owner, 2026-11-29). `StoryTabs` was deleted.
+- Owner rejected the "company profile" version (too plain, too much text, wrong photos, wrong layout) and sent
+  https://toggl.com/about-us as the example. Current page, dark + gold, short words, real photos only (**no owners' drawing**):
+  1. Big headline "Wooden pallets, built in British Columbia since 2007." (H1, "since 2007." gold) + one line, beside a big photo
+     (`2026/12/wooden-pallet-stacks-ready-geo-pallet-yard.jpeg`).
+  2. Badge row: Google 5.0 Surrey / 4.9 Langley (stars, from `GOOGLE_PROFILES`), CWPCA + NWPCA logos "Member" (replaces the Members section).
+  3. "How we got here": 2 short paragraphs (2007 founders Arshad Latif + Muhammed Ezaz Qazi; today Hammadullah Qazi + Omar Arshad;
+     two yards; 2026 automated nailing line) beside a 5-photo collage.
+  4. Number tiles: 3,000 a day (gold tile), 1,200+ a day on the nailing line, 8 × 30 ft largest custom, 250+ customers.
+  5. Values as staggered tiles with gold icons: Trust, Kindness, Confidence (from the logo story) + Quality.
+  6. Logo video + 3 parts. 7. "At a glance" quick-facts table (like Toggl's TLDR). 8. One CTA line + Get a Quote + phone.
+- Tiles and table are **outlined, not grey-filled** (owner dislikes grey boxes). No gold lines on this page.
 
 ## Products + Services pages (published 2026-11-30, PR #9)
 
