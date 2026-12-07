@@ -109,41 +109,19 @@ number, one gold "Get a Quote →" link; see-through over the video, dark glass 
 Footer: three aligned columns (brand + social, contact info, newsletter); bottom bar with © and
 "Announcements & Updates" (Site Map page removed 2026-11-30). `/announcements/` is a real page now (see Announcements section).
 
-## About page (in progress, section by section) — `app/about/page.tsx`
+## About page — `app/about/page.tsx` (redesigned 2026-12-07, owner's pick A "company profile")
 
-- **Lesson:** after many rejected redesigns, the owner picked these directions from previews
-  (2026-11-29). For further About-page design changes, show options with previews first.
-  Owner wants it to look like a professional **B2B wooden pallet company**, dark + gold theme kept.
-- Owner wants it **short and clean** (2026-11-29). Removed as repeats of other pages: Key Benefits,
-  Testimonials. Order: hero → Our Story → Logo + video → Team → Quality Policy → Associations.
-  Sections use `.block` (64–100px padding).
-- Hero (owner's pick): full-width photo — **forklift moving pallet lumber in the yard, blue sky**
-  (`2026/11/geo-pallet-forklift-lumber-yard.jpeg`, 1350 px, from the owner's Google Business photos,
-  printed logo strip cropped off; owner picked it from 8 side-by-side choices). Rejected: warehouse
-  stacks ("colourless"), Langley lumber stack, yellow delivery truck.
-  Many owner photos on Google are stock/AI warehouse images or social posts with text — use only
-  real Geo Pallet photos without printed text.
-  darkened only on the left third (evenly on phones), "About Geo Pallet" label, "About Us" H1, tagline, short gold line. No numbers/buttons.
-  Rejected: side-fading photo + numbers; photo growing on scroll; homepage-style wide photo with
-  charcoal bands; Services-style title + photo tiles; split text-left/rounded-photo-right.
-- Our Story (`components/StoryTabs.tsx`): sliding carousel — each slide is photo + text and the
-  **whole slide moves sideways** every 7 s (owner: no zoom/fade on the photo alone). Numbered
-  milestone buttons (01 The Need … 05 Our Answer, current one has a soft gold-tint background) and
-  ← → arrow buttons; pauses on hover/focus/off-screen; no auto-play for reduced motion.
-  Rejected: tall timeline, sticky scrolling photo, photo-only fade/zoom.
-  For "Inheritance" use a work photo, **not** the illustrated picture of the two men.
-- Logo: **one section** — heading + one-line intro on top; below, video (left, ~1.7 : 1) and the three
-  numbered parts + "Read the full logo story →" (right) stretched to exactly the video's height. Owner said logo and video are the same thing: never split them.
-- Team: centred heading + text, wide rounded photo, then three Mission / Vision / Goal cards (thin
-  neutral border) overlapping the photo's lower edge; stacked under the photo on phones.
-  The stray word "Text" on the owners' illustration (blue shirt sleeve) was painted out (2026-11-29).
-- **No gold lines on the About page** except the Associations divider and the line above the footer
-  (owner, 2026-11-29). Gold is fine for text, numbers and buttons.
-- Quality Policy: statement + "Get a Quote" button (the page's one action) left, four commitments
-  with gold checks right (no frame lines). Then `<Members ... centered />` as on homepage.
-- Photos from the Google profiles: most are social posts with text/logos, so only three clean ones
-  were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.
-- Waiting for owner feedback on the forklift photo at the top (2026-11-29).
+- Owner disliked the old page (full-width forklift photo, sliding story with vague tabs "The Need / Growth / Our Answer",
+  logo cut off in a photo). New layout, same calm style as Contact/Careers:
+  1. Top: "About Us" + one factual line + 2 × 2 facts (2007 founded · 2 yards Surrey and Langley · 250+ business customers ·
+     CWPCA · NWPCA) left; **photo 2 = Langley building with the GEO PALLET sign** (`2026/11/geo-pallet-langley-facility.jpeg`) right.
+  2. Our story: 4 dated milestones side by side (owner approved all four facts): 2007 founded by Arshad Latif + Muhammed Ezaz Qazi
+     (Mr. Latif owned a pallet company before) · Surrey · Langley two yards · 2026 automated nailing line (5 stringers, 108 × 70 in,
+     1,200+/day line, ~3,000/day total) · Today the next generation (Hammadullah Qazi, Omar Arshad). Small photo each; compact rows on phones.
+     Photos must not cut a sign/logo, and must not repeat the top photo.
+  3. People: owners' illustration + team text + names (Founders 2007 / Leading today), then Mission · Vision · Goal in 3 columns (thin neutral dividers).
+  4. Logo (video + 3 parts, one section) → 5. Quality policy + Get a Quote → 6. Members.
+- No gold lines on the About page (owner, 2026-11-29). `StoryTabs` was deleted.
 
 ## Products + Services pages (published 2026-11-30, PR #9)
 

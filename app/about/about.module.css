@@ -3,177 +3,68 @@
   padding-block: clamp(64px, 7vw, 100px);
 }
 
-.center {
-  margin: 0;
-  text-align: center;
-}
-
-/* Hero: full-width photo, darkened from the left so the text reads */
-.hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  min-height: clamp(420px, 68vh, 640px);
-  overflow: hidden;
-}
-
-.heroBg {
-  z-index: -2;
-  object-fit: cover;
-  object-position: 50% 88%;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, rgba(2, 2, 5, 0.86) 0%, rgba(2, 2, 5, 0.6) 34%, rgba(2, 2, 5, 0) 62%),
-    linear-gradient(180deg, rgba(2, 2, 5, 0) 72%, var(--bg) 100%);
-}
-
-.heroText {
-  padding-block: 80px;
-}
-
-.heroTitle {
-  color: #fff;
-  font-weight: 800;
-  font-size: clamp(48px, 6.4vw, 88px);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  margin: 0 0 22px;
-}
-
-.heroLead {
-  max-width: 500px;
-  margin: 0;
-  font-size: clamp(17px, 1.5vw, 19px);
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-/* Our story: a sliding carousel — each slide is a photo + its text, moving sideways */
+/* Section headings on the left (story) */
 .headerLeft {
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
 
 .headerLeft .h2 {
   margin: 0;
 }
 
-.headerLeft .sub {
-  margin: 12px 0 0;
+/* Top: text and facts left, building photo right (same calm layout as Contact and Careers) */
+.top {
+  padding: 48px 0 0;
 }
 
-.storyNav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 32px;
-}
-
-.tabList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.tab {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 10px 16px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.tab:first-child {
-  margin-left: -16px;
-}
-
-.tabNo {
-  font-size: 12px;
-  color: var(--gold);
-}
-
-.tab:hover {
-  color: #fff;
-}
-
-.tab[aria-selected="true"] {
-  color: #fff;
-  background: rgba(210, 181, 130, 0.12);
-}
-
-.tab:focus-visible,
-.arrow:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-
-.arrows {
-  display: flex;
-  gap: 10px;
-  flex: none;
-}
-
-.arrow {
+.topGrid {
   display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 8px;
-  background: none;
-  color: #fff;
-  cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
 }
 
-.arrow:hover {
-  border-color: var(--gold);
+.topLead {
+  max-width: 520px;
+  margin: 0 0 32px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 520px;
+}
+
+.facts li {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.facts li:nth-child(even) {
+  padding-left: 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.facts strong {
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.2;
   color: var(--gold-light);
 }
 
-.arrow svg {
-  width: 14px;
+.facts span {
+  font-size: 14px;
+  color: var(--muted);
 }
 
-.flip {
-  transform: scaleX(-1);
-}
-
-.viewport {
-  overflow: hidden;
-}
-
-.track {
-  display: flex;
-  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-.slide {
-  flex: 0 0 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(40px, 6vw, 90px);
-  align-items: center;
-}
-
-.panelPhoto {
+.topPhoto {
   position: relative;
   aspect-ratio: 4 / 3;
   border-radius: 16px;
@@ -181,18 +72,73 @@
   background: var(--bg-card);
 }
 
-.panelPhoto img {
+.topPhoto img {
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+/* Our story: four dated milestones side by side, a small photo on each */
+.story {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 32px);
+}
+
+.storyPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.storyPhoto img {
   object-fit: cover;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    transition: none;
-  }
+.when {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--gold);
 }
 
-.msLead {
-  margin: 0 0 8px;
+/* People: owners picture left, text and names right; then mission / vision / goal */
+.people {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+}
+
+.peoplePhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.peoplePhoto img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.leaders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+
+.leaders dt {
+  margin-bottom: 8px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -200,29 +146,29 @@
   color: var(--gold);
 }
 
-.msTitle {
-  margin: 0 0 14px;
-  font-size: clamp(22px, 2.2vw, 28px);
-  line-height: 1.25;
+.leaders dd {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 600;
   color: #fff;
 }
 
-.panelText p,
-.panelText li {
-  color: var(--muted);
+.mvg {
+  list-style: none;
+  margin: clamp(48px, 6vw, 72px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.panelText ul {
-  margin: 10px 0 14px;
-  padding-left: 1.2em;
+.mvg li {
+  padding: 4px clamp(20px, 3vw, 40px);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.panelText li + li {
-  margin-top: 4px;
-}
-
-.panelText li::marker {
-  color: var(--gold);
+.mvg li:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 
 /* Logo: video and the three parts side by side, same height */
@@ -276,18 +222,6 @@
   margin: 0 0 28px;
 }
 
-.header {
-  max-width: 720px;
-  margin: 0 auto 48px;
-  display: grid;
-  justify-items: center;
-  text-align: center;
-}
-
-.header .sub {
-  margin-bottom: 0;
-}
-
 .itemTitle {
   margin: 0 0 6px;
   font-size: 19px;
@@ -322,52 +256,6 @@
 
 .textLink:hover svg {
   transform: translateX(4px);
-}
-
-/* Team: wide photo with mission / vision / goal cards resting on its lower edge */
-.teamPhoto {
-  position: relative;
-  aspect-ratio: 21 / 9;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--bg-card);
-}
-
-.teamPhoto img {
-  object-fit: cover;
-  object-position: 50% 30%;
-}
-
-.mvgCards {
-  position: relative;
-  z-index: 1;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin: -70px 0 0;
-  padding: 0 clamp(16px, 4vw, 48px);
-}
-
-.mvgCards li {
-  padding: 28px 28px 30px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  background: var(--bg);
-}
-
-.mvgCards .no {
-  display: block;
-  margin-bottom: 10px;
-}
-
-.no {
-  margin: 0;
-}
-
-.video {
-  border-radius: 16px;
-  overflow: hidden;
 }
 
 .no {
@@ -409,49 +297,52 @@
 }
 
 @media (max-width: 1024px) {
-  .hero::before {
-    background:
-      linear-gradient(180deg, rgba(2, 2, 5, 0.35) 0%, rgba(2, 2, 5, 0.7) 55%, var(--bg) 100%);
-  }
-
-  .heroBg {
-    object-position: 38% 70%;
-  }
-
+  .topGrid,
+  .people,
   .logoGrid,
   .policy {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 
-  .tabList {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+  .story {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
   }
+}
 
-  .tab {
-    flex: none;
-  }
-
-  .arrows {
-    display: none;
-  }
-
-  .slide {
+@media (max-width: 700px) {
+  .story,
+  .mvg {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+  }
+
+  .story {
+    row-gap: 28px;
+  }
+
+  /* phones: small photo beside each milestone, so the story stays short */
+  .story li {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: 16px;
     align-items: start;
-    align-content: start;
   }
 
-  .teamPhoto {
-    aspect-ratio: 4 / 3;
+  .storyPhoto {
+    grid-row: span 3;
+    aspect-ratio: 1;
+    margin: 0;
   }
 
-  .mvgCards {
-    grid-template-columns: minmax(0, 1fr);
+  .mvg li,
+  .mvg li:first-child {
+    padding: 20px 0 0;
+    border-left: 0;
+  }
+
+  .mvg li + li {
     margin-top: 20px;
-    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
 }
