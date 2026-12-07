@@ -1,5 +1,5 @@
 .hero {
-  padding: 110px 0 40px;
+  padding: var(--hero-top) 0 40px;
 }
 
 .heroGrid {
@@ -75,10 +75,6 @@
 }
 
 @media (max-width: 1024px) {
-  .hero {
-    padding-top: 60px;
-  }
-
   .heroGrid {
     grid-template-columns: minmax(0, 1fr);
   }

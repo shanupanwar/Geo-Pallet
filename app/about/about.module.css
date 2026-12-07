@@ -14,7 +14,7 @@
 
 /* 1. Big headline beside one strong photo */
 .top {
-  padding: 40px 0 0;
+  padding: var(--hero-top) 0 0;
 }
 
 .topGrid {

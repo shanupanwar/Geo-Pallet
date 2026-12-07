@@ -1,5 +1,5 @@
 .head {
-  padding: 120px 0 0;
+  padding: var(--hero-top) 0 0;
 }
 
 .wrap {
@@ -146,12 +146,6 @@
 .follow :global(.icon) {
   width: 16px;
   height: 16px;
-}
-
-@media (max-width: 1024px) {
-  .head {
-    padding-top: 60px;
-  }
 }
 
 @media (max-width: 700px) {

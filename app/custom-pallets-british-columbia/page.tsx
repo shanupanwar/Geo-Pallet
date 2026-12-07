@@ -408,7 +408,7 @@ export default function ProductsPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Products", path: "/custom-pallets-british-columbia/" }];
   return (
     <>
-      <section className={`section ${styles.block}`} id="products" aria-labelledby="choose-title">
+      <section className={`section ${styles.block} ${styles.pageTop}`} id="products" aria-labelledby="choose-title">
         <div className="container">
           <header className={styles.header}>
             <Eyebrow>Explore our Products</Eyebrow>

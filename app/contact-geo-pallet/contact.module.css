@@ -1,5 +1,5 @@
 .top {
-  padding: 120px 0 20px;
+  padding: var(--hero-top) 0 20px;
 }
 
 .topGrid {
@@ -153,10 +153,6 @@
 }
 
 @media (max-width: 1024px) {
-  .top {
-    padding-top: 60px;
-  }
-
   .topGrid,
   .yardsGrid {
     grid-template-columns: minmax(0, 1fr);

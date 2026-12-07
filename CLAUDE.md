@@ -74,6 +74,9 @@ _Last updated: 2026-11-30._
 - Fonts: Manrope (main, `--font-main`) + Poppins. Icons: lucide-react line icons (homepage cards,
   section labels via `components/Eyebrow.tsx`) and Font Awesome SVGs in `components/Icon.tsx`.
 - Buttons (`app/globals.css`): gold rectangles (radius 8px, min-height 48px); outline variant; no capsules.
+- **Space under the header (owner, 2026-12-07):** every page's top section starts the same distance below the header,
+  set in ONE place: `--hero-top` in `app/globals.css` (40px on computers, 32px at ≤1024 px). Each page's first
+  section uses `padding-top: var(--hero-top)` (Products: `.pageTop`; 404: inline style). Don't add per-page top padding.
 
 ## Homepage (approved) — `app/page.tsx`
 

@@ -1,6 +1,6 @@
 /* Logo story (/geo-pallet-logo/): compact version, owner 2026-12-07 ("attractive but a lot of blank space") */
 .page {
-  padding: 32px 0 clamp(56px, 7vw, 88px);
+  padding: var(--hero-top) 0 clamp(56px, 7vw, 88px);
 }
 
 .top {

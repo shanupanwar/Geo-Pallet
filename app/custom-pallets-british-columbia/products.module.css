@@ -3,6 +3,11 @@
   padding-block: clamp(64px, 7vw, 100px);
 }
 
+/* the first section starts the shared space under the header */
+.pageTop {
+  padding-top: var(--hero-top);
+}
+
 .header {
   max-width: 720px;
   margin: 0 0 44px;
