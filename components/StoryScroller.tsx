@@ -7,7 +7,6 @@ import styles from "./StoryScroller.module.css";
 
 export type StoryChapter = {
   mark: string;
-  title: string;
   lead: string;
   image: string;
   imageAlt: string;
@@ -51,15 +50,16 @@ export default function StoryScroller({ chapters, heading }: { chapters: StoryCh
           </ol>
           <ol className={styles.chapters}>
             {chapters.map((c, i) => (
-              <li key={c.title} className={i === active ? styles.current : undefined}>
+              <li key={c.mark} className={i === active ? styles.current : undefined}>
                 <div className={styles.photo}>
                   <Image src={c.image} alt={c.imageAlt} fill sizes="(max-width: 760px) 86vw, 560px" />
                 </div>
                 <div className={styles.text}>
-                  <span className={styles.mark}>
-                    {String(i + 1).padStart(2, "0")} · {c.mark}
-                  </span>
-                  <h3 className={styles.title}>{c.title}</h3>
+                  {/* One heading per chapter (owner): the short name. The side list shows it on computers, so here it is
+                      only seen on phones (still read by Google and screen readers). */}
+                  <h3 className={styles.title}>
+                    <span>{String(i + 1).padStart(2, "0")}</span> {c.mark}
+                  </h3>
                   <p className={styles.lead}>{c.lead}</p>
                   {c.body}
                 </div>

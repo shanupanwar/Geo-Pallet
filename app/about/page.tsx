@@ -29,7 +29,6 @@ export const metadata = pageMetadata({
 const STORY: StoryChapter[] = [
   {
     mark: "Why We Started",
-    title: "Why Geo Pallet Began",
     lead: "Built to Meet a Need in B.C.",
     image: "/wp-content/uploads/2026/12/geo-pallet-truck-loaded-with-pallets.jpeg",
     imageAlt: "Geo Pallet truck loaded with wooden pallets for delivery in British Columbia",
@@ -42,7 +41,6 @@ const STORY: StoryChapter[] = [
   },
   {
     mark: "Founded in 2007",
-    title: "Founding of Geo Pallet Ltd. (2007)",
     lead: "Founded by Industry Leaders",
     image: "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun.jpeg",
     imageAlt: "Geo Pallet worker building a wooden pallet with a nail gun",
@@ -61,7 +59,6 @@ const STORY: StoryChapter[] = [
   },
   {
     mark: "How We Grew",
-    title: "Building the Foundation",
     lead: "How We Built Trust and Strengthened Operations",
     image: "/wp-content/uploads/2026/12/forklift-loading-pallets-into-trailer.jpeg",
     imageAlt: "Forklift loading Geo Pallet pallets into a trailer for a customer",
@@ -78,7 +75,6 @@ const STORY: StoryChapter[] = [
   },
   {
     mark: "Our Leadership Today",
-    title: "Inheritance and Active Involvement",
     lead: "Continuing the Legacy Leading Today",
     image: "/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg",
     imageAlt: "Geo Pallet Ltd. building with its sign and new pallets in front",
@@ -98,7 +94,6 @@ const STORY: StoryChapter[] = [
   },
   {
     mark: "What We Solve",
-    title: "The Gaps We Solved",
     lead: "From Industry Gaps to Engineered Solutions",
     image: "/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg",
     imageAlt: "Stack of custom-size wooden pallets marked with their sizes at Geo Pallet in Surrey",

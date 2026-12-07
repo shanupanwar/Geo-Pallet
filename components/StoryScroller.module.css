@@ -115,16 +115,6 @@
   object-fit: cover;
 }
 
-.mark {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
 .title {
   margin: 0 0 8px;
   font-size: clamp(24px, 2.4vw, 32px);
@@ -132,9 +122,19 @@
   color: #fff;
 }
 
-.lead {
+.title span {
+  margin-right: 6px;
+  font-size: 0.6em;
+  letter-spacing: 1px;
+  color: var(--gold);
+  vertical-align: middle;
+}
+
+.text .lead {
   margin: 0 0 14px;
-  font-weight: 600;
+  font-size: clamp(18px, 1.6vw, 21px);
+  font-weight: 700;
+  line-height: 1.35;
   color: var(--gold-light);
 }
 
@@ -234,9 +234,14 @@
   }
 }
 
-/* The side list already names the chapter on computers; the small label is only needed on the phone cards */
+/* The side list already names the chapter on computers; the heading is only shown on the phone cards */
 @media (min-width: 901px) {
-  .mark {
-    display: none;
+  .title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
