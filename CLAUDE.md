@@ -386,8 +386,10 @@ information only** (no invented specs such as load capacities). About page work 
   operator, Pallet repair and sorting, Yard helper / general labour (owner's picks). **No set openings** (owner): "apply any
   time, we contact you when a position opens". Left: jobs + both yards + note; right: form `content/forms/careers.json`
   ("Job application": name, phone, email, which job (no "Any of these"), which yard Surrey/Langley (no "Either"), Can you
-  work legally in Canada? Yes/No, forklift certificate Yes/No only for Forklift operator, experience optional, resume
-  optional). **Owner removed** "When can you start?" (decided after the interview, not on the website) and the "How hiring
+  work legally in Canada? Yes/No, forklift certificate Yes/No only for Forklift operator, experience optional, **resume
+  required**). Resume must be a text-based PDF/DOC/DOCX that hiring software (ATS) can read: `lib/resume.ts` (`checkResume`,
+  form field `"validate": "resume"`) rejects photos, scans with no text, empty or other files when chosen. It can't verify the
+  experience itself (that's for the interview). No line under "Apply now"; page top padding 32px (no gap under the header). **Owner removed** "When can you start?" (decided after the interview, not on the website) and the "How hiring
   works" steps. Left ends with the line "Please apply with this form only. Our
   phone number and email are for sales and orders, not for jobs." — **no phone number on the Careers page** (owner).
   `Code.gs` has "Job application" in ALLOWED_FORMS + its own confirmation email → **owner must paste + redeploy**.
