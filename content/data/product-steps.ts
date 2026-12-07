@@ -15,7 +15,7 @@ export type Steps = [string, string, string, string, string, string];
 export const PRODUCT_STEPS = {
   custom: [
     "We talk through your product, load weight, forklift or pallet-jack handling, and where the pallets will be stored or shipped.",
-    "We agree the size, lumber, board spacing and strength, from small 1′ × 2′ pallets up to large 8′ × 30′ builds.",
+    "We agree the size, lumber, board spacing and strength, from small 1 × 2 ft pallets up to large 8 × 30 ft builds.",
     "Your pallets are built at our Surrey and Langley yards to the agreed specification.",
     "We can keep your pallets in stock at our yard and deliver them when you need them.",
     "For export, we build from pre-heat-treated lumber from certified mills and apply the ISPM 15 mark after assembly, on any size we build.",

@@ -21,7 +21,10 @@ export default function MobileMenu({ nav, phone }: { nav: NavItem[]; phone: { la
     document.documentElement.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenOn(null);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = "";
+    };
   }, [open]);
 
   return (
@@ -48,7 +51,7 @@ export default function MobileMenu({ nav, phone }: { nav: NavItem[]; phone: { la
                   {sub ? (
                     <ul className={styles.panelSub}>
                       <li>
-                        <Link href={item.href}>All products</Link>
+                        <Link href={item.href} onClick={() => setOpen(false)}>All products</Link>
                       </li>
                       {item.children.map((g) =>
                         g.items ? (
@@ -72,7 +75,7 @@ export default function MobileMenu({ nav, phone }: { nav: NavItem[]; phone: { la
                   ) : null}
                 </>
               ) : (
-                <Link href={item.href} className={styles.panelLink}>{item.label}</Link>
+                <Link href={item.href} className={styles.panelLink} onClick={() => setOpen(false)}>{item.label}</Link>
               )}
             </li>
           ))}

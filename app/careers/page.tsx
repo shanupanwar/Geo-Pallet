@@ -8,9 +8,9 @@ import { BUSINESS } from "@/lib/site";
 import styles from "./careers.module.css";
 
 export const metadata = pageMetadata({
-  title: "Careers | Pallet Builder and Forklift Jobs in Surrey and Langley | Geo Pallet",
+  title: "Careers: Pallet Jobs in Surrey and Langley | Geo Pallet",
   description:
-    "Work at Geo Pallet Ltd. in Surrey or Langley, BC: pallet builders and nailers, forklift operators, pallet repair and sorting, and yard helpers. Apply online with your resume.",
+    "Pallet builder, forklift, pallet repair and yard jobs at Geo Pallet Ltd. in Surrey and Langley, BC. Apply online with your resume.",
   path: "/careers/",
 });
 

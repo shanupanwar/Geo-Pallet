@@ -106,7 +106,8 @@ export function checkName(raw: string, { full = false } = {}): string {
 export function checkText(raw: string, max = 2000): string {
   const v = raw.trim();
   if (v.length > max) return `Please keep this under ${max} characters.`;
-  if (LINK.test(v)) return "Please remove web links. If you need to share a file, use the upload box or email us.";
+  // email addresses in a message are fine ("reach me at john@acme.com"); only web links are blocked
+  if (LINK.test(v.replace(/[^\s@]+@[^\s@]+\.[a-z]{2,24}/gi, " "))) return "Please remove web links. If you need to share a file, use the upload box or email us.";
   if (/(.)\1{9,}/.test(v)) return "Please check this text.";
   return "";
 }

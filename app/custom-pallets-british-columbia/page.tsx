@@ -65,7 +65,7 @@ const PRODUCTS: Product[] = [
     steps: PRODUCT_STEPS["custom"],
     short: "Custom pallets",
     title: "1. Custom Pallets for Every Industry",
-    summary: "Custom wooden pallets in any size, from 1’ x 2’ up to 8’ x 30’, including heat treated ISPM 15 export pallets.",
+    summary: "Custom wooden pallets in any size, from 1 × 2 ft up to 8 × 30 ft, including heat-treated export pallets with the ISPM 15 mark.",
     image: { src: `/wp-content/uploads/2026/02/custom-pallet-frame-3d.png`, alt: "Custom wooden pallet", w: 2560, h: 1280 },
     readMore: "/custom-pallets-made-to-your-load/",
     body: (
@@ -77,8 +77,8 @@ const PRODUCTS: Product[] = [
         </p>
         <p>Common sizes include 48” x 40”, 42” x 42” and 36” x 36”, and we build any size in between:</p>
         <ul className={styles.ticks}>
-          <li>Large wooden pallets up to 8’ x 30’</li>
-          <li>Small wooden pallets as compact as 1’ x 2’</li>
+          <li>Large wooden pallets up to 8 × 30 ft</li>
+          <li>Small wooden pallets as compact as 1 × 2 ft</li>
         </ul>
         <p>We also build heat treated custom pallets, ISPM 15 pallets, export skids, heat-treated crates, boxes, and export pallets for international shipping.</p>
       </>

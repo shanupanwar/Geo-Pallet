@@ -31,8 +31,8 @@ const SERVICES = [
   },
   {
     icon: Flame,
-    title: "Heat Treated Pallets",
-    text: "Our heat treated pallets are ISPM 15 pallets compliant, offering reliable protection for your export needs.",
+    title: "Heat-Treated Pallets",
+    text: "Built from certified heat-treated lumber and marked with the ISPM 15 mark, ready for export.",
     href: "/pallet-supplier-british-columbia/#supply",
     image: "/images/heat-treated-pallets-ispm-15-ht-stamp.webp",
     alt: "ISPM 15 mark being printed on heat-treated wooden pallets",
@@ -65,9 +65,9 @@ export function ServiceCards() {
 }
 
 const REASONS = [
-  { icon: BadgeDollarSign, title: "Competitive Pricing", text: "We provide affordable, high-quality wooden pallets to ensure exceptional value for your business in Richmond." },
+  { icon: BadgeDollarSign, title: "Competitive Pricing", text: "We provide affordable, high-quality wooden pallets to ensure real value for your business across the Lower Mainland." },
   { icon: Ruler, title: "Tailored Custom Builds", text: "Our expert team uses a hands-on approach to build new pallets that fit your specific warehouse and shipping dimensions." },
-  { icon: HeartHandshake, title: "Customer-First Focus", text: "Your needs come first, which is why we offer durable, custom-designed wooden pallets British Columbia built to last." },
+  { icon: HeartHandshake, title: "Customer-First Focus", text: "Your needs come first, which is why we offer durable, custom-designed wooden pallets built to last." },
 ];
 
 /** "Why choose us": three columns in one row (icon + number, title, text), fine dividers, no boxes. */

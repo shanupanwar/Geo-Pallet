@@ -51,7 +51,7 @@ export default function ContactPage() {
               <li>
                 <Phone strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <a href={`tel:${BUSINESS.phones[0].tel}`}>+1 (604) 584-4368</a>
+                  <a href={`tel:${BUSINESS.phones[0].tel}`}>{BUSINESS.phones[0].label}</a>
                   <span>Call us during office hours</span>
                 </div>
               </li>

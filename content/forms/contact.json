@@ -80,7 +80,7 @@
       "width": "full",
       "maxFiles": 5,
       "maxMb": 10,
-      "accept": "image/*",
+      "accept": "image/jpeg,image/png,image/webp,image/heic,.jpg,.jpeg,.png,.webp,.heic",
       "description": "Up to 5 photos. They help us check the size and condition and give you an accurate answer.",
       "logic": {
         "actionType": "show",
