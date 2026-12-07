@@ -28,8 +28,7 @@ export const metadata = pageMetadata({
 /** Our story: the original text, word for word (owner, 2026-12-07); each chapter has a photo that fits it. */
 const STORY: StoryChapter[] = [
   {
-    mark: "The Need",
-    title: "Why Geo Pallet Began",
+    mark: "Why We Started",
     lead: "Built to Meet a Need in B.C.",
     image: "/wp-content/uploads/2026/12/geo-pallet-truck-loaded-with-pallets.jpeg",
     imageAlt: "Geo Pallet truck loaded with wooden pallets for delivery in British Columbia",
@@ -41,8 +40,7 @@ const STORY: StoryChapter[] = [
     ),
   },
   {
-    mark: "2007",
-    title: "Founding of Geo Pallet Ltd. (2007)",
+    mark: "Founded in 2007",
     lead: "Founded by Industry Leaders",
     image: "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun.jpeg",
     imageAlt: "Geo Pallet worker building a wooden pallet with a nail gun",
@@ -60,8 +58,7 @@ const STORY: StoryChapter[] = [
     ),
   },
   {
-    mark: "Growth",
-    title: "Building the Foundation",
+    mark: "How We Grew",
     lead: "How We Built Trust and Strengthened Operations",
     image: "/wp-content/uploads/2026/12/forklift-loading-pallets-into-trailer.jpeg",
     imageAlt: "Forklift loading Geo Pallet pallets into a trailer for a customer",
@@ -77,8 +74,7 @@ const STORY: StoryChapter[] = [
     ),
   },
   {
-    mark: "Today",
-    title: "Inheritance and Active Involvement",
+    mark: "Our Leadership Today",
     lead: "Continuing the Legacy Leading Today",
     image: "/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg",
     imageAlt: "Geo Pallet Ltd. building with its sign and new pallets in front",
@@ -97,8 +93,7 @@ const STORY: StoryChapter[] = [
     ),
   },
   {
-    mark: "Our Answer",
-    title: "The Gaps We Solved",
+    mark: "What We Solve",
     lead: "From Industry Gaps to Engineered Solutions",
     image: "/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg",
     imageAlt: "Stack of custom-size wooden pallets marked with their sizes at Geo Pallet in Surrey",
@@ -203,16 +198,8 @@ export default function AboutPage() {
       </section>
 
       {/* 3. Our story: the original five chapters, changing on scroll in one compact screen (owner, 2026-12-07) */}
-      <section id="story" aria-labelledby="story-title">
-        <StoryScroller
-          chapters={STORY}
-          heading={
-            <>
-              <Eyebrow>Our Story</Eyebrow>
-              <h2 id="story-title" className={styles.h2}>Built in British Columbia Since 2007</h2>
-            </>
-          }
-        />
+      <section id="story" aria-label="Our story">
+        <StoryScroller chapters={STORY} heading={<Eyebrow>Our Story</Eyebrow>} />
       </section>
 
       {/* 4. One slim row of numbers, no tiles (owner, 2026-12-07) */}

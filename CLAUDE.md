@@ -119,9 +119,15 @@ Footer: three aligned columns (brand + social, contact info, newsletter); bottom
   3. **"Our Story" = the original five chapters, text word for word** (owner, 2026-12-07: "keep the original text with
      design"): The Need, 2007, Growth, Today, Our Answer. Each is a row with a photo that fits its text, sides alternating
      (truck loaded = The Need, worker + nail gun = 2007, forklift loading = Growth, Langley building with sign = Today,
-     custom stacks = Our Answer). Don't rewrite this text without asking. Shown compactly as one **scroll story**
-     (`components/StoryScroller.tsx`, owner 2026-12-07): the screen stays put while the chapters change on scroll, chapter
-     names on top (click to jump); ≤900 px = a sideways swipe row of chapter cards.
+     custom stacks = Our Answer). Don't rewrite the story text without asking. Shown compactly as one **scroll story**
+     (`components/StoryScroller.tsx`, owner 2026-12-07): the screen stays put while the chapters change on scroll.
+     **Only two parts (owner, 2026-12-07; rejected a left chapter list): photo left, content right**
+     (big outline gold number, heading, gold line, text with gold dots, 5 small dots to jump; phones show "01 / 05" on the
+     photo instead). **No animation** (owner): photo and text simply change with the scroll. No H2 line above the story
+     (owner removed "Built in British Columbia Since 2007"); only the "Our Story" label. Each chapter's heading =
+     its short name (01 Why We Started · 02 Founded in 2007 · 03 How We Grew · 04 Our Leadership Today · 05 What We Solve;
+     original titles removed), then its gold line (e.g. "Built to Meet a Need in B.C.") and the original story text.
+     ≤900 px = a sideways swipe row of chapter cards.
   4. One slim number row, no tiles/gold box (owner, 2026-12-07): 3,000 a day, 1,200+ a day on the nailing line, 8 × 30 ft largest custom, 250+ customers.
   5. Values as staggered tiles with gold icons: Trust, Kindness, Confidence (from the logo story) + Quality.
   Order (owner, 2026-12-07): story → numbers → **Logo video + 3 parts** → values → one CTA line + Get a Quote + phone. ("At a glance" table removed by owner: too basic.)
