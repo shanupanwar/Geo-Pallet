@@ -38,11 +38,13 @@ export default function StoryScroller({ chapters, heading }: { chapters: StoryCh
       <div className={styles.stage}>
         <div className="container">
           {heading}
+          <div className={styles.layout}>
           <ol className={styles.marks} aria-label="Chapters">
             {chapters.map((c, i) => (
               <li key={c.mark}>
                 <button type="button" onClick={() => jump(i)} className={i === active ? styles.on : undefined} aria-current={i === active ? "step" : undefined}>
-                  <span>{String(i + 1).padStart(2, "0")}</span> {c.mark}
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  {c.mark}
                 </button>
               </li>
             ))}
@@ -64,6 +66,7 @@ export default function StoryScroller({ chapters, heading }: { chapters: StoryCh
               </li>
             ))}
           </ol>
+          </div>
         </div>
       </div>
     </div>
