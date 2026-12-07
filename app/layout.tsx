@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-CA" className={`${manrope.variable} ${poppins.variable}`} suppressHydrationWarning>
+    <html lang="en-CA" data-scroll-behavior="smooth" className={`${manrope.variable} ${poppins.variable}`} suppressHydrationWarning>
       <head>
         {/* Lets the fade-in effect hide sections only when JavaScript is running. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
