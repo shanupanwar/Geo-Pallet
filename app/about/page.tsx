@@ -24,13 +24,100 @@ export const metadata = pageMetadata({
  * badges, a slim number row and value tiles. Dark and gold. Real facts only; no owners' drawing.
  */
 
-const COLLAGE = [
-  { src: "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun.jpeg", alt: "Geo Pallet worker building a wooden pallet with a nail gun" },
-  { src: "/wp-content/uploads/2026/04/geo-pallet-team-measuring-lumber.jpeg", alt: "Geo Pallet team measuring pallet lumber" },
-  { src: "/wp-content/uploads/2026/12/forklift-loading-pallets-into-trailer.jpeg", alt: "Forklift loading wooden pallets into a trailer" },
-  { src: "/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg", alt: "Custom-size wooden pallets marked with their sizes in the Surrey yard" },
-  { src: "/wp-content/uploads/2026/12/geo-pallet-truck-loaded-with-pallets.jpeg", alt: "Geo Pallet truck loaded with wooden pallets" },
+/** Our story: the original text, word for word (owner, 2026-12-07); each chapter has a photo that fits it. */
+const STORY = [
+  {
+    mark: "The Need",
+    title: "Why Geo Pallet Began",
+    lead: "Built to Meet a Need in B.C.",
+    image: "/wp-content/uploads/2026/12/geo-pallet-truck-loaded-with-pallets.jpeg",
+    imageAlt: "Geo Pallet truck loaded with wooden pallets for delivery in British Columbia",
+    body: (
+      <p>
+        Geo Pallet Ltd. was created to solve a common challenge across British Columbia: businesses needed strong, reliable, custom
+        wooden pallets delivered on time and built with consistent quality.
+      </p>
+    ),
+  },
+  {
+    mark: "2007",
+    title: "Founding of Geo Pallet Ltd. (2007)",
+    lead: "Founded by Industry Leaders",
+    image: "/wp-content/uploads/2026/03/pallet-repair-worker-nail-gun.jpeg",
+    imageAlt: "Geo Pallet worker building a wooden pallet with a nail gun",
+    body: (
+      <>
+        <p>
+          Geo Pallet Ltd. was established in 2007 by <strong>Arshad Latif</strong> and <strong>Muhammed Ezaz Qazi,</strong> combining
+          extensive hands-on experience in pallet manufacturing.
+        </p>
+        <p>
+          <strong>Mr. Latif</strong> previously owned a well-known pallet making company in British Columbia. Together they built Geo
+          Pallet with a focus on quality, dependability, and long-term customer trust.
+        </p>
+      </>
+    ),
+  },
+  {
+    mark: "Growth",
+    title: "Building the Foundation",
+    lead: "How We Built Trust and Strengthened Operations",
+    image: "/wp-content/uploads/2026/12/forklift-loading-pallets-into-trailer.jpeg",
+    imageAlt: "Forklift loading Geo Pallet pallets into a trailer for a customer",
+    body: (
+      <>
+        <p>With years of experience behind them, the founders grew Geo Pallet through:</p>
+        <ul>
+          <li>Hands-on operations and strong shop-floor discipline</li>
+          <li>Long-term relationships with customers and suppliers</li>
+          <li>Continuous improvements in production, quality control, and delivery planning</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    mark: "Today",
+    title: "Inheritance and Active Involvement",
+    lead: "Continuing the Legacy Leading Today",
+    image: "/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg",
+    imageAlt: "Geo Pallet Ltd. building with its sign and new pallets in front",
+    body: (
+      <>
+        <p>
+          Hammadullah Qazi and Omar Arshad inherited both the company and the industry expertise behind it. Today, they are actively
+          involved in:
+        </p>
+        <ul>
+          <li>Company direction and strategic decisions</li>
+          <li>Daily management and operational oversight</li>
+          <li>Maintaining high standards across B.C. facilities</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    mark: "Our Answer",
+    title: "The Gaps We Solved",
+    lead: "From Industry Gaps to Engineered Solutions",
+    image: "/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg",
+    imageAlt: "Stack of custom-size wooden pallets marked with their sizes at Geo Pallet in Surrey",
+    body: (
+      <>
+        <p>Geo Pallet was built to fix the everyday problems businesses faced with pallets:</p>
+        <ul>
+          <li>Inconsistent pallet quality</li>
+          <li>Unreliable timelines and late deliveries</li>
+          <li>Limited custom pallet solutions</li>
+          <li>Weak customer support and slow responses</li>
+        </ul>
+        <p>
+          Our answer: engineered product development, automation, better waste control, and smart manufacturing.
+        </p>
+      </>
+    ),
+  },
 ];
+
 
 const NUMBERS = [
   { value: "3,000", label: "pallets a day across our yards" },
@@ -114,28 +201,28 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      {/* 3. How we got here: two short paragraphs beside a collage of real photos */}
+      {/* 3. Our story: the original five chapters, photo and text side by side, alternating */}
       <section className={styles.block} id="story" aria-labelledby="story-title">
-        <div className={`container ${styles.story}`}>
-          <div className="reveal">
-            <Eyebrow>Our Story</Eyebrow>
-            <h2 id="story-title" className={styles.h2}>How we got here</h2>
-            <p className={styles.storyText}>
-              Arshad Latif and Muhammed Ezaz Qazi started Geo Pallet Ltd. in 2007. Mr. Latif had already owned a pallet company in B.C.,
-              so we began with years of hands-on experience.
-            </p>
-            <p className={styles.storyText}>
-              Today Hammadullah Qazi and Omar Arshad lead the company. We work from two yards, and in 2026 we added an automated nailing
-              line for steady, high-volume orders.
-            </p>
-          </div>
-          <div className={styles.collage}>
-            {COLLAGE.map((p) => (
-              <div key={p.src} className={styles.collagePhoto}>
-                <Image src={p.src} alt={p.alt} fill sizes="(max-width: 1024px) 50vw, 340px" />
-              </div>
+        <div className="container">
+          <Eyebrow>Our Story</Eyebrow>
+          <h2 id="story-title" className={styles.h2}>Built in British Columbia Since 2007</h2>
+          <ol className={styles.chapters}>
+            {STORY.map((c, i) => (
+              <li key={c.title} className="reveal">
+                <div className={styles.chapterPhoto}>
+                  <Image src={c.image} alt={c.imageAlt} fill sizes="(max-width: 1024px) 100vw, 560px" />
+                </div>
+                <div className={styles.chapterText}>
+                  <span className={styles.mark}>
+                    {String(i + 1).padStart(2, "0")} · {c.mark}
+                  </span>
+                  <h3 className={styles.chapterTitle}>{c.title}</h3>
+                  <p className={styles.chapterLead}>{c.lead}</p>
+                  {c.body}
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

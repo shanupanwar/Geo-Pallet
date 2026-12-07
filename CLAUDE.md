@@ -116,8 +116,10 @@ Footer: three aligned columns (brand + social, contact info, newsletter); bottom
   1. Big headline "Wooden pallets, built in British Columbia since 2007." (H1, "since 2007." gold) + one line, beside a big photo
      (`2026/12/wooden-pallet-stacks-ready-geo-pallet-yard.jpeg`).
   2. Badge row: Google 5.0 Surrey / 4.9 Langley (stars, from `GOOGLE_PROFILES`), CWPCA + NWPCA logos "Member" (replaces the Members section).
-  3. "How we got here": 2 short paragraphs (2007 founders Arshad Latif + Muhammed Ezaz Qazi; today Hammadullah Qazi + Omar Arshad;
-     two yards; 2026 automated nailing line) beside a 5-photo collage.
+  3. **"Our Story" = the original five chapters, text word for word** (owner, 2026-12-07: "keep the original text with
+     design"): The Need, 2007, Growth, Today, Our Answer. Each is a row with a photo that fits its text, sides alternating
+     (truck loaded = The Need, worker + nail gun = 2007, forklift loading = Growth, Langley building with sign = Today,
+     custom stacks = Our Answer). Don't rewrite this text without asking.
   4. One slim number row, no tiles/gold box (owner, 2026-12-07): 3,000 a day, 1,200+ a day on the nailing line, 8 × 30 ft largest custom, 250+ customers.
   5. Values as staggered tiles with gold icons: Trust, Kindness, Confidence (from the logo story) + Quality.
   6. Logo video + 3 parts. 7. One CTA line + Get a Quote + phone. ("At a glance" table removed by owner: too basic.)
