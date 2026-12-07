@@ -1,0 +1,203 @@
+/* Our Story: one screen that stays in place while the five chapters change on scroll. No gold lines (About page rule). */
+
+.wrap {
+  position: relative;
+  height: calc(100vh + var(--chapters) * 55vh);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 72px;
+  overflow: hidden;
+}
+
+.stage > :global(.container) {
+  width: 100%;
+}
+
+/* Chapter names: a quiet row, the current one in gold */
+.marks {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+}
+
+.marks button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.marks button span {
+  margin-right: 4px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.marks button:hover,
+.marks .on {
+  color: var(--gold-light);
+}
+
+/* All chapters sit in the same spot; only the current one shows */
+.chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.chapters > li {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.chapters > li.current {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s;
+}
+
+.photo {
+  position: relative;
+  height: min(50vh, 420px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.mark {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.25;
+  color: #fff;
+}
+
+.lead {
+  margin: 0 0 14px;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.text p,
+.text li {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.text p {
+  margin: 0 0 12px;
+}
+
+.text strong {
+  color: #fff;
+}
+
+.text ul {
+  margin: 0 0 12px;
+  padding-left: 1.2em;
+}
+
+.text li + li {
+  margin-top: 4px;
+}
+
+.text li::marker {
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapters > li,
+  .chapters > li.current {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Phones and small tablets: no pinning, the chapters become one sideways swipe row */
+@media (max-width: 900px) {
+  .wrap {
+    height: auto;
+  }
+
+  .stage {
+    position: static;
+    height: auto;
+    display: block;
+    padding: clamp(64px, 7vw, 100px) 0;
+    overflow: visible;
+  }
+
+  .marks {
+    display: none;
+  }
+
+  .chapters {
+    display: flex;
+    gap: 16px;
+    margin: 8px calc(-1 * var(--gutter, 20px)) 0;
+    padding: 0 var(--gutter, 20px) 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter, 20px);
+    scrollbar-width: none;
+  }
+
+  .chapters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chapters > li,
+  .chapters > li.current {
+    flex: 0 0 min(86%, 420px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+    align-content: start;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+    scroll-snap-align: start;
+  }
+
+  .photo {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}

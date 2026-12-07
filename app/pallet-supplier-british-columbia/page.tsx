@@ -232,7 +232,7 @@ export default function ServicesPage() {
             <Eyebrow>Pallets Gallery</Eyebrow>
             <h2 id="gallery-title" className={styles.h2}>From our yard.</h2>
             <p className={styles.sub}>
-              Every project at <Link href="/about/">Geo Pallet Ltd</Link> is a chance to show the quality we put into each pallet.
+              Every project at <Link href="/about/">Geo Pallet Ltd.</Link> is a chance to show the quality we put into each pallet.
             </p>
           </header>
           <YardGallery photos={GALLERY} />

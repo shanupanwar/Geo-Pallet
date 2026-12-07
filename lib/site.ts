@@ -64,7 +64,7 @@ export const BUSINESS = {
   /** Google Calendar booking page for yard appointments (owner creates it; Services → "For drivers"). Empty = the
    *  "Pick a time" link is hidden and drivers use the request form only. */
   bookingUrl: "",
-  hoursText: "Mon-Thur: 7:00am - 4:00pm | Fri: 7:00 am to 3:00 pm | Sat & Sun: Closed",
+  hoursText: "Mon–Thu: 7 am – 4 pm | Fri: 7 am – 3 pm | Sat & Sun: Closed",
   hours: [
     { days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "07:00", closes: "16:00" },
     { days: ["Friday"], opens: "07:00", closes: "15:00" },

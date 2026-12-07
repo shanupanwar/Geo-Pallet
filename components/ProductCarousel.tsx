@@ -70,10 +70,23 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
       }
       if (period > 0 && target.current === null) offset.current = ((offset.current % period) + period) % period;
       tr.style.transform = `translate3d(${-offset.current}px, 0, 0)`;
-      frame = requestAnimationFrame(tick);
+      frame = onScreen ? requestAnimationFrame(tick) : 0;
     };
+    // only animate while the row is on screen (saves battery on phones)
+    let onScreen = true;
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      if (onScreen && !frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    });
+    io.observe(tr);
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      io.disconnect();
+    };
   }, []);
 
   const step = (dir: 1 | -1) => {

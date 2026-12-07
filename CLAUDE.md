@@ -109,41 +109,23 @@ number, one gold "Get a Quote →" link; see-through over the video, dark glass 
 Footer: three aligned columns (brand + social, contact info, newsletter); bottom bar with © and
 "Announcements & Updates" (Site Map page removed 2026-11-30). `/announcements/` is a real page now (see Announcements section).
 
-## About page (in progress, section by section) — `app/about/page.tsx`
+## About page — `app/about/page.tsx` (redesigned 2026-12-07 in the style of toggl.com/about-us, owner's pick A)
 
-- **Lesson:** after many rejected redesigns, the owner picked these directions from previews
-  (2026-11-29). For further About-page design changes, show options with previews first.
-  Owner wants it to look like a professional **B2B wooden pallet company**, dark + gold theme kept.
-- Owner wants it **short and clean** (2026-11-29). Removed as repeats of other pages: Key Benefits,
-  Testimonials. Order: hero → Our Story → Logo + video → Team → Quality Policy → Associations.
-  Sections use `.block` (64–100px padding).
-- Hero (owner's pick): full-width photo — **forklift moving pallet lumber in the yard, blue sky**
-  (`2026/11/geo-pallet-forklift-lumber-yard.jpeg`, 1350 px, from the owner's Google Business photos,
-  printed logo strip cropped off; owner picked it from 8 side-by-side choices). Rejected: warehouse
-  stacks ("colourless"), Langley lumber stack, yellow delivery truck.
-  Many owner photos on Google are stock/AI warehouse images or social posts with text — use only
-  real Geo Pallet photos without printed text.
-  darkened only on the left third (evenly on phones), "About Geo Pallet" label, "About Us" H1, tagline, short gold line. No numbers/buttons.
-  Rejected: side-fading photo + numbers; photo growing on scroll; homepage-style wide photo with
-  charcoal bands; Services-style title + photo tiles; split text-left/rounded-photo-right.
-- Our Story (`components/StoryTabs.tsx`): sliding carousel — each slide is photo + text and the
-  **whole slide moves sideways** every 7 s (owner: no zoom/fade on the photo alone). Numbered
-  milestone buttons (01 The Need … 05 Our Answer, current one has a soft gold-tint background) and
-  ← → arrow buttons; pauses on hover/focus/off-screen; no auto-play for reduced motion.
-  Rejected: tall timeline, sticky scrolling photo, photo-only fade/zoom.
-  For "Inheritance" use a work photo, **not** the illustrated picture of the two men.
-- Logo: **one section** — heading + one-line intro on top; below, video (left, ~1.7 : 1) and the three
-  numbered parts + "Read the full logo story →" (right) stretched to exactly the video's height. Owner said logo and video are the same thing: never split them.
-- Team: centred heading + text, wide rounded photo, then three Mission / Vision / Goal cards (thin
-  neutral border) overlapping the photo's lower edge; stacked under the photo on phones.
-  The stray word "Text" on the owners' illustration (blue shirt sleeve) was painted out (2026-11-29).
-- **No gold lines on the About page** except the Associations divider and the line above the footer
-  (owner, 2026-11-29). Gold is fine for text, numbers and buttons.
-- Quality Policy: statement + "Get a Quote" button (the page's one action) left, four commitments
-  with gold checks right (no frame lines). Then `<Members ... centered />` as on homepage.
-- Photos from the Google profiles: most are social posts with text/logos, so only three clean ones
-  were used (owner approved), saved in `public/wp-content/uploads/2026/11/`.
-- Waiting for owner feedback on the forklift photo at the top (2026-11-29).
+- Owner rejected the "company profile" version (too plain, too much text, wrong photos, wrong layout) and sent
+  https://toggl.com/about-us as the example. Current page, dark + gold, short words, real photos only (**no owners' drawing**):
+  1. Big headline "Wooden pallets, built in British Columbia since 2007." (H1, "since 2007." gold) + one line, beside a big photo
+     (`2026/12/wooden-pallet-stacks-ready-geo-pallet-yard.jpeg`).
+  2. Badge row: Google 5.0 Surrey / 4.9 Langley (stars, from `GOOGLE_PROFILES`), CWPCA + NWPCA logos "Member" (replaces the Members section).
+  3. **"Our Story" = the original five chapters, text word for word** (owner, 2026-12-07: "keep the original text with
+     design"): The Need, 2007, Growth, Today, Our Answer. Each is a row with a photo that fits its text, sides alternating
+     (truck loaded = The Need, worker + nail gun = 2007, forklift loading = Growth, Langley building with sign = Today,
+     custom stacks = Our Answer). Don't rewrite this text without asking. Shown compactly as one **scroll story**
+     (`components/StoryScroller.tsx`, owner 2026-12-07): the screen stays put while the chapters change on scroll, chapter
+     names on top (click to jump); ≤900 px = a sideways swipe row of chapter cards.
+  4. One slim number row, no tiles/gold box (owner, 2026-12-07): 3,000 a day, 1,200+ a day on the nailing line, 8 × 30 ft largest custom, 250+ customers.
+  5. Values as staggered tiles with gold icons: Trust, Kindness, Confidence (from the logo story) + Quality.
+  Order (owner, 2026-12-07): story → numbers → **Logo video + 3 parts** → values → one CTA line + Get a Quote + phone. ("At a glance" table removed by owner: too basic.)
+- Tiles and table are **outlined, not grey-filled** (owner dislikes grey boxes). No gold lines on this page.
 
 ## Products + Services pages (published 2026-11-30, PR #9)
 
@@ -313,7 +295,7 @@ information only** (no invented specs such as load capacities). About page work 
   dropdown every time), Preferred day and time. Old pallet pickup (people who want old pallets
   gone or want to sell them) → small gold-framed note that pops in ("We only pick up standard 48 × 40 in wooden pallets, such
   as 2-way, 4-way and recycled. We can't take other sizes, custom pallets, crates, skids or plastic pallets.", cssClass
-  `form-note`; owner's rule, not found online), Pickup address (owner removed "What would you like?": picking up and
+  `form-note` = small italic muted text with a gold "i", no frame (owner, 2026-12-07: must look like a message, not form content); owner's rule, not found online), Pickup address (owner removed "What would you like?": picking up and
   buying old pallets are the same thing),
   About how many pallets?, up to 5 optional photos (`fileupload` `maxFiles` + `accept`; Apps Script allows 5 files / 30 MB).
   Then name, phone, email (+ "Anything else? (optional)" for the two non-general topics). No company field.

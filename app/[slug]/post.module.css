@@ -173,8 +173,9 @@
 }
 
 .prose :global(blockquote) {
-  margin: 1.8em 0;
-  padding: 0 0 0 0;
+  margin: 2em 0;
+  padding: 0;
+  border: 0; /* no side line: it touched the quote mark and the text (owner, 2026-12-07) */
   font-size: 22px;
   line-height: 1.5;
   font-weight: 600;
@@ -190,8 +191,9 @@
   display: block;
   color: var(--gold);
   font-size: 54px;
-  line-height: 0.6;
-  margin-bottom: 8px;
+  line-height: 1;
+  height: 30px;
+  margin-bottom: 10px;
 }
 
 .prose :global(ul li)::marker,

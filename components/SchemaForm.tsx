@@ -180,6 +180,9 @@ export default function SchemaForm({
       if (f.type === "fileupload") {
         const chosen = files[f.id] || [];
         if (chosen.length > (f.maxFiles || 1)) errs[f.id] = `Please choose up to ${f.maxFiles || 1} files.`;
+        // same file types the receiving script accepts (saveFiles_ in Code.gs)
+        else if (chosen.some((file) => !/\.(pdf|jpe?g|png|gif|webp|heic|docx?|xlsx?|csv|dwg|dxf)$/i.test(file.name)))
+          errs[f.id] = "Please use JPG, PNG, HEIC, PDF, Word, Excel or CAD (DWG/DXF) files.";
         else if (chosen.some((file) => file.size > (f.maxMb || 20) * 1024 * 1024)) errs[f.id] = `A file is too big. Max. file size: ${f.maxMb || 20} MB.`;
         else if (f.required && !chosen.length) errs[f.id] = f.validate === "resume" ? "Please add your resume." : "Please add a file.";
         continue;
@@ -209,6 +212,11 @@ export default function SchemaForm({
       }
       if (!errs[f.id]) delete errs[f.id];
     }
+    // the receiving script takes at most 30 MB of files per message (MAX_TOTAL_FILE_MB in Code.gs)
+    const uploads = schema.fields.filter((f) => f.type === "fileupload" && active[f.id]);
+    const totalMb = uploads.flatMap((f) => files[f.id] || []).reduce((n, file) => n + file.size, 0) / 1024 / 1024;
+    const lastUpload = uploads[uploads.length - 1];
+    if (totalMb > 30 && lastUpload && !errs[lastUpload.id]) errs[lastUpload.id] = "These files are too big together (max. 30 MB). Please choose fewer or smaller files.";
     return errs;
   }
 
@@ -226,13 +234,15 @@ export default function SchemaForm({
       setTimeout(() => document.getElementById(fid(first))?.focus(), 50);
       return;
     }
-    if (Date.now() - started.current < 3000) return; // a complete form sent within 3 seconds is a robot
     if (tooManyRecent()) {
       setStatus({ kind: "error", msg: "You've sent several requests in the last hour. Please call 604 584 4368 or email sales@geopalletltd.com." });
       return;
     }
     // Reasons a submission looks suspicious (sent along; never shown to the visitor).
     const flags: string[] = [];
+    // a complete form sent within 3 seconds is usually a robot, but browser autofill can be that fast too:
+    // send it anyway, marked for checking, so a real customer is never silently lost
+    if (Date.now() - started.current < 3000) flags.push("Form was filled and sent within 3 seconds");
     for (const f of schema.fields) {
       if (!active[f.id]) continue;
       const v = (values[f.id] ?? "").trim();
