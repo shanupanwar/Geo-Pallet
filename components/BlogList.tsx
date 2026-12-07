@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import styles from "./BlogIndex.module.css";
 
@@ -35,6 +35,27 @@ export function SearchBox({ value, onChange, id }: { value: string; onChange: (v
 /** The article rows, filtered by the search box. */
 export default function BlogList({ rows, aside }: { rows: Row[]; aside: React.ReactNode }) {
   const [q, setQ] = useState("");
+  const side = useRef<HTMLElement>(null);
+
+  // Sidebar (owner, 2026-12-07): scrolls with the page until its last box (Follow icons) is on screen, then stays put while
+  // the articles continue, and both stop together before the footer. Short sidebars stick right under the header.
+  useEffect(() => {
+    const el = side.current;
+    if (!el) return;
+    const place = () => {
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 88;
+      const top = Math.min(header + 24, window.innerHeight - el.offsetHeight - 24);
+      el.style.setProperty("--side-top", `${Math.round(top)}px`);
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(el);
+    window.addEventListener("resize", place);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", place);
+    };
+  }, []);
   const shown = useMemo(() => {
     const t = q.trim().toLowerCase();
     if (!t) return rows;
@@ -80,7 +101,7 @@ export default function BlogList({ rows, aside }: { rows: Row[]; aside: React.Re
           </p>
         )}
       </div>
-      <aside className={styles.side} aria-label="Blog sidebar">
+      <aside ref={side} className={styles.side} aria-label="Blog sidebar">
         <div className={styles.searchDesktop}>
           <SearchBox value={q} onChange={setQ} id="blog-search" />
         </div>

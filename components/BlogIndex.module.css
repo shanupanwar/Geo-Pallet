@@ -115,8 +115,10 @@
   align-items: start;
 }
 
-/* scrolls with the page (owner, 2026-12-07: a fixed sidebar hid "Start here" and "Follow" on shorter screens) */
+/* Scrolls with the page until the Follow icons are on screen, then stays (top set by BlogList, owner 2026-12-07) */
 .side {
+  position: sticky;
+  top: var(--side-top, calc(var(--header-h) + 24px));
   display: grid;
   gap: 18px;
 }

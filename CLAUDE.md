@@ -351,12 +351,14 @@ information only** (no invented specs such as load capacities). About page work 
   then article + sticky right "In this article" rail that highlights the current section (`components/ArticleRail.tsx`;
   on phones a fold-out list), numbered H2 sections (01, 02…), key takeaways panel, tables, pull quotes, Checklist card
   with gold checks, video, FAQ cards, **About Geo Pallet Ltd. box** (logo, one line about the company, Get a Quote + phone, Follow us icons; owner removed "Written by the Geo Pallet team" as unprofessional; header fact reads "Published by Geo Pallet Ltd."), related articles. No form.
-- **Blog list sidebar is no longer sticky** (owner, 2026-12-07): it scrolls with the page so "Start here", Topics and Follow
-  are always reachable.
+- **Blog list sidebar** (owner, 2026-12-07): scrolls with the page until its last box (Follow icons) is fully on screen,
+  then stays put while the articles continue; both stop before the footer. `BlogList` sets `--side-top` =
+  min(header + 24, window height − sidebar height − 24); static on ≤1024 px.
 - **Logo story** `/geo-pallet-logo/` (uncategorized post, linked from About) has its own full-width layout `components/LogoStory.tsx`
-  (owner's pick A, 2026-12-07; the plain bullet article was "too boring" with an empty right side): logo + video, three chapters
-  in alternating rows (01 Maple Leaf, 02 Growth Graph, 03 Three Peaks with Faith→Trust, Charity→Kindness, Hope→Confidence),
-  then the three values and a link to About. `[slug]/page.tsx` switches to it for that slug; the Markdown text is no longer shown.
+  (owner's pick A, 2026-12-07; the plain bullet article was "too boring" with an empty right side; then made compact, "too
+  much blank space"): top = title, intro and logo left + video right; three chapters side by side with thin gold dividers
+  (01 Maple Leaf, 02 Growth Graph, 03 Three Peaks); then three gold-framed value boxes (Faith → Trust, Charity → Kindness,
+  Hope → Confidence) and one closing line with the About link. Page ~1,800 px tall on a computer. `[slug]/page.tsx` switches to it for that slug; the Markdown text is no longer shown.
 - **7 categories** (`lib/blog-categories.ts`): Wooden Pallets & Solutions, Pallet Operations & Management,
   Procurement & Cost, Logistics & Transportation, Export & Compliance, Technology & Automation, Heavy Machinery &
   Crating; old `corporate-strategy-safety` forwards to export-compliance.
