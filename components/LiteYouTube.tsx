@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { withBase } from "@/lib/site";
 
 /** YouTube video that loads only when clicked (a picture until then, so the page stays fast). */
 export default function LiteYouTube({ id, title, className }: { id: string; title: string; className?: string }) {
@@ -12,7 +11,10 @@ export default function LiteYouTube({ id, title, className }: { id: string; titl
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
           title={title}
-          allow="autoplay; encrypted-media; picture-in-picture"
+          // Same permissions as YouTube's own embed code: full screen, "Copy link" (clipboard), Share, and the
+          // YouTube logo opening youtube.com all need these (owner found them not working, 2026-12-08).
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
       ) : (
@@ -23,7 +25,7 @@ export default function LiteYouTube({ id, title, className }: { id: string; titl
         </button>
       )}
       <noscript>
-        <a href={withBase(`https://www.youtube.com/watch?v=${id}`)}>{title}</a>
+        <a href={`https://www.youtube.com/watch?v=${id}`}>{title}</a>
       </noscript>
     </div>
   );
