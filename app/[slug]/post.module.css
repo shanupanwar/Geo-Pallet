@@ -1,6 +1,6 @@
 /* Article page (2026-11-30): header, wide photo, article + "In this article" rail, numbered sections. */
 .page {
-  padding: 120px 0 10px;
+  padding: var(--hero-top) 0 10px;
 }
 
 .wrap {
@@ -475,10 +475,6 @@
 }
 
 @media (max-width: 1024px) {
-  .page {
-    padding-top: 60px;
-  }
-
   .layout {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 36px;

@@ -86,7 +86,7 @@ export default function ContactPage() {
           </div>
           <div className={styles.formWrap}>
             <h2 className={styles.formTitle}>How can we help?</h2>
-            <p className={styles.formSub}>Questions, yard appointments for drivers, or old pallets you want picked up or sold. Our team will get back to you shortly.</p>
+            <p className={styles.formSub}>Questions, yard appointments for drivers, or old pallets you want to sell. Our team will get back to you shortly.</p>
             <ContactForms />
           </div>
         </div>

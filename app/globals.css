@@ -20,6 +20,7 @@
   --container: 1280px;
   --gutter: 20px;
   --header-h: 88px;
+  --hero-top: 40px; /* one shared space between the header and the top of every page (owner, 2026-12-07) */
   --font: var(--font-main), "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-alt: var(--font-poppins), Poppins, system-ui, sans-serif;
 }
@@ -426,6 +427,7 @@ p {
 @media (max-width: 1024px) {
   :root {
     --header-h: 68px;
+    --hero-top: 32px;
   }
 
   .section {

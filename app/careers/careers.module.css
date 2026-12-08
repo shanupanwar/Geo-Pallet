@@ -1,5 +1,5 @@
 .head {
-  padding: 32px 0 0;
+  padding: var(--hero-top) 0 0;
 }
 
 .title {

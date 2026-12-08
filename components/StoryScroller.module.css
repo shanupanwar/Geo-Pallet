@@ -34,14 +34,26 @@
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: clamp(36px, 5.5vw, 80px);
   align-items: center;
+  opacity: 0;
   visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
 }
 
+/* A soft cross-fade between chapters only (owner, 2026-12-08: "a little bit smooth"); no zoom or sliding */
 .chapters > li.current {
+  opacity: 1;
   visibility: visible;
+  transition: opacity 0.6s ease, visibility 0s;
 }
 
-/* Photo: no animation (owner); it simply changes with the chapter */
+@media (prefers-reduced-motion: reduce) {
+  .chapters > li,
+  .chapters > li.current {
+    transition: none;
+  }
+}
+
+/* Photo: no zoom or movement (owner); it only fades with its chapter */
 .photo {
   position: relative;
   height: min(58vh, 500px);

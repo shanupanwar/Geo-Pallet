@@ -42,7 +42,7 @@ export default function StoryScroller({ chapters, heading }: { chapters: StoryCh
             {chapters.map((c, i) => (
               <li key={c.mark} className={i === active ? styles.current : undefined}>
                 <div className={styles.photo}>
-                  <Image src={c.image} alt={c.imageAlt} fill sizes="(max-width: 900px) 86vw, 640px" />
+                  <Image src={c.image} alt={c.imageAlt} fill loading="eager" sizes="(max-width: 900px) 86vw, 640px" />
                   <span className={styles.count} aria-hidden="true">
                     {no(i)} <em>/ {no(n - 1)}</em>
                   </span>

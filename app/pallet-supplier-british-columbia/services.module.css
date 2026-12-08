@@ -250,7 +250,7 @@
 
 /* Top: numbered list of the services (owner's pick, 2026-12-03) */
 .index {
-  padding-block: calc(var(--header-h) + clamp(40px, 6vw, 80px)) clamp(48px, 6vw, 80px);
+  padding-block: var(--hero-top) clamp(48px, 6vw, 80px);
 }
 
 .indexGrid {
