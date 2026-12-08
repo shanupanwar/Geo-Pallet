@@ -25,6 +25,19 @@ export default function YardGallery({ photos }: { photos: GalleryPhoto[] }) {
   const paused = useRef(false);
   const host = useRef<HTMLDivElement>(null);
 
+  // a different starting set on every visit, so the page looks fresh each time (owner, 2026-12-08)
+  useEffect(() => {
+    if (photos.length <= tiles) return;
+    const id = requestAnimationFrame(() => {
+      const s = Math.floor(Math.random() * photos.length);
+      const start = Array.from({ length: tiles }, (_, k) => (s + k) % photos.length);
+      current.current = start;
+      next.current = (s + tiles) % photos.length;
+      setShown(start);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [photos.length, tiles]);
+
   useEffect(() => {
     if (photos.length <= tiles || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let visible = true;
@@ -50,6 +63,12 @@ export default function YardGallery({ photos }: { photos: GalleryPhoto[] }) {
       io.disconnect();
     };
   }, [photos.length, tiles]);
+
+  const unseen = () => {
+    let n = next.current;
+    for (let i = 0; i < photos.length && current.current.includes(n); i++) n = (n + 1) % photos.length;
+    return n;
+  };
 
   const go = useCallback((d: number) => setOpen((v) => (v === null ? v : (v + d + photos.length) % photos.length)), [photos.length]);
 
@@ -103,7 +122,8 @@ export default function YardGallery({ photos }: { photos: GalleryPhoto[] }) {
         })}
       </div>
       <p className={styles.all}>
-        <button type="button" onClick={() => setOpen(0)}>
+        {/* opens on the photo after the ones in the grid right now, not a repeat of what is on screen */}
+        <button type="button" onClick={() => setOpen(unseen())}>
           View all {photos.length} photos →
         </button>
       </p>

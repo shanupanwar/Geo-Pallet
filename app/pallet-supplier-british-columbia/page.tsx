@@ -22,19 +22,20 @@ export const metadata = pageMetadata({
 /** "From our yard" gallery (owner, 2026-12-03: bring it back with many more of our own photos; several are from the
  *  Google Business profiles with the printed logos cropped off). Sizes are the files' real pixel sizes. */
 const GALLERY: GalleryPhoto[] = [
+  // mixed so photos that look alike (pallet stacks, lumber) never sit next to each other (owner, 2026-12-08)
   { src: "/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg", w: 1350, h: 1350, alt: "Wooden pallets stacked high in the Geo Pallet warehouse" },
-  { src: "/wp-content/uploads/2026/12/wooden-pallet-stacks-covered-storage.jpeg", w: 1547, h: 2000, alt: "Pallet stacks under the covered storage at Geo Pallet" },
-  { src: "/wp-content/uploads/2026/03/geo-pallet-facility-british-columbia.jpeg", w: 1920, h: 2560, alt: "Geo Pallet facility in British Columbia with a stack of new pallets" },
-  { src: "/wp-content/uploads/2026/04/new-wooden-pallets-stack-yard.jpeg", w: 1350, h: 1350, alt: "New wooden pallets stacked in the Geo Pallet yard" },
-  { src: "/wp-content/uploads/2026/12/new-wooden-pallets-stacked-crosswise.jpeg", w: 1350, h: 1161, alt: "New wooden pallets stacked crosswise to dry" },
-  { src: "/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg", w: 2017, h: 2400, alt: "Custom-size pallets stacked in the Surrey yard" },
-  { src: "/wp-content/uploads/2026/04/geo-pallet-lumber-yard.jpeg", w: 1200, h: 1600, alt: "Lumber stacked outside the Geo Pallet building" },
-  { src: "/wp-content/uploads/2026/04/new-wooden-pallet-top-view.jpeg", w: 1347, h: 1600, alt: "New wooden pallet seen from above" },
-  { src: "/wp-content/uploads/2026/04/wooden-skid-frame-stringers.jpeg", w: 1080, h: 1350, alt: "Wooden skid frame built in the Geo Pallet yard" },
-  { src: "/wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg", w: 1080, h: 1350, alt: "ISPM 15 mark being printed on heat-treated pallets" },
-  { src: "/wp-content/uploads/2026/12/pallet-lumber-boards-stacked.jpeg", w: 2000, h: 1600, alt: "Pallet lumber boards stacked in the yard" },
-  { src: "/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg", w: 1800, h: 2400, alt: "Geo Pallet Langley yard with new pallets in front" },
   { src: "/wp-content/uploads/2026/11/geo-pallet-forklift-lumber-yard.jpeg", w: 1350, h: 1070, alt: "Forklift moving lumber in the Geo Pallet yard" },
+  { src: "/wp-content/uploads/2026/04/new-wooden-pallet-top-view.jpeg", w: 1347, h: 1600, alt: "New wooden pallet seen from above" },
+  { src: "/wp-content/uploads/2026/03/geo-pallet-facility-british-columbia.jpeg", w: 1920, h: 2560, alt: "Geo Pallet facility in British Columbia with a stack of new pallets" },
+  { src: "/wp-content/uploads/2026/03/heat-treated-pallets-ht-stamp-printing.jpeg", w: 1080, h: 1350, alt: "ISPM 15 mark being printed on heat-treated pallets" },
+  { src: "/wp-content/uploads/2026/12/wooden-pallet-stacks-covered-storage.jpeg", w: 1547, h: 2000, alt: "Pallet stacks under the covered storage at Geo Pallet" },
+  { src: "/wp-content/uploads/2026/04/wooden-skid-frame-stringers.jpeg", w: 1080, h: 1350, alt: "Wooden skid frame built in the Geo Pallet yard" },
+  { src: "/wp-content/uploads/2026/04/geo-pallet-lumber-yard.jpeg", w: 1200, h: 1600, alt: "Lumber stacked outside the Geo Pallet building" },
+  { src: "/wp-content/uploads/2026/11/custom-pallets-sized-stack-surrey.jpeg", w: 2017, h: 2400, alt: "Custom-size pallets stacked in the Surrey yard" },
+  { src: "/wp-content/uploads/2026/12/pallet-lumber-boards-stacked.jpeg", w: 2000, h: 1600, alt: "Pallet lumber boards stacked in the yard" },
+  { src: "/wp-content/uploads/2026/12/new-wooden-pallets-stacked-crosswise.jpeg", w: 1350, h: 1161, alt: "New wooden pallets stacked crosswise to dry" },
+  { src: "/wp-content/uploads/2026/11/geo-pallet-langley-facility.jpeg", w: 1800, h: 2400, alt: "Geo Pallet Langley yard with new pallets in front" },
+  { src: "/wp-content/uploads/2026/04/new-wooden-pallets-stack-yard.jpeg", w: 1350, h: 1350, alt: "New wooden pallets stacked in the Geo Pallet yard" },
 ];
 
 const REPAIR_STEPS = [
