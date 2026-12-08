@@ -3,33 +3,18 @@
  * Written for buyers: procurement, logistics and warehouse managers (owner-approved facts, 2026-11-30).
  */
 export const FAQ = [
-  {
-    q: "How quickly can you deliver?",
-    a: "Pallets we have in stock usually go out in 1–2 business days, and urgent orders can often go out the same or next day. Custom pallets take about 1–2 weeks, depending on size and quantity.",
-  },
-  {
-    q: "Is there a minimum order?",
-    a: "There is no minimum when you pick up from our Surrey or Langley yard. Delivered orders have a minimum quantity, which we confirm in your quote.",
-  },
+  // Delivery questions merged into three (owner, 2026-12-09: several gave the same answer)
   {
     q: "Where do you deliver, and what does delivery cost?",
-    a: "We deliver across the Lower Mainland and to U.S. border areas in Washington. The delivery price depends on distance and quantity, larger orders can qualify for free delivery, and the cost is always shown in your quote.",
+    a: "We deliver across the Lower Mainland, including Surrey, Langley, Abbotsford, Delta, Richmond, Vancouver, Burnaby, New Westminster, Coquitlam, Maple Ridge, Mission, Chilliwack and White Rock. We also serve U.S. border towns in Washington such as Blaine, Lynden, Sumas and Bellingham: please call to confirm. The delivery price depends on distance and quantity, larger orders can qualify for free delivery, and the cost is always shown in your quote.",
   },
   {
-    q: "Do you deliver to Abbotsford, Delta and Richmond?",
-    a: "Yes. Abbotsford, Delta and Richmond are all in our delivery area, together with Surrey, Langley, Vancouver, Burnaby, New Westminster, Coquitlam, Maple Ridge, Mission, Chilliwack and White Rock. Type your town or postal code in the delivery check on this page to be sure.",
+    q: "How quickly can you deliver, and can you deliver regularly?",
+    a: "Pallets we have in stock usually go out in 1–2 business days, and urgent orders can often go out the same or next day. Custom pallets take about 1–2 weeks, depending on size and quantity. We can also set up weekly or monthly deliveries on a schedule that suits you, so you always have pallets on hand.",
   },
   {
-    q: "Which yard is closest to me for pickup?",
-    a: "Our Surrey yard is closest for Surrey, Delta, Richmond, Vancouver, Burnaby, New Westminster and White Rock. Our Langley yard is closest for Langley, Abbotsford, Maple Ridge, Mission and Chilliwack. There is no minimum order when you pick up.",
-  },
-  {
-    q: "Do you deliver to Washington State?",
-    a: "We serve U.S. border towns in Washington, such as Blaine, Lynden, Sumas and Bellingham. Please call us to confirm your location before you order.",
-  },
-  {
-    q: "Can you set up regular weekly or monthly deliveries?",
-    a: "Yes. Tell us the pallet type, quantity and how often you need them, and we’ll set up a repeat delivery schedule so you always have pallets on hand without reordering each time.",
+    q: "Is there a minimum order, and can we pick up ourselves?",
+    a: "There is no minimum when you pick up. Our Surrey yard is closest for Surrey, Delta, Richmond, Vancouver, Burnaby, New Westminster and White Rock; our Langley yard is closest for Langley, Abbotsford, Maple Ridge, Mission and Chilliwack. Delivered orders have a minimum quantity, which we confirm in your quote.",
   },
   {
     q: "Can we pay on account?",
