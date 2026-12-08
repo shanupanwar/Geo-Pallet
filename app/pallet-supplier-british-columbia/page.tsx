@@ -21,6 +21,12 @@ export const metadata = pageMetadata({
 
 /** "From our yard" gallery (owner, 2026-12-03: bring it back with many more of our own photos; several are from the
  *  Google Business profiles with the printed logos cropped off). Sizes are the files' real pixel sizes. */
+/** Towns in "Areas we deliver to" (all on the Lower Mainland "yes" list in components/AreaCheck.tsx). */
+const AREAS = [
+  "Surrey", "Langley", "Abbotsford", "Delta", "Richmond", "Vancouver", "Burnaby", "New Westminster", "Coquitlam",
+  "Maple Ridge", "Mission", "Chilliwack", "White Rock",
+];
+
 const GALLERY: GalleryPhoto[] = [
   // mixed so photos that look alike (pallet stacks, lumber) never sit next to each other (owner, 2026-12-08)
   { src: "/wp-content/uploads/2026/04/wooden-pallets-stacked-warehouse.jpeg", w: 1350, h: 1350, alt: "Wooden pallets stacked high in the Geo Pallet warehouse" },
@@ -156,6 +162,18 @@ export default function ServicesPage() {
               </li>
             ))}
           </ol>
+          {/* Areas we deliver to: one compact row instead of separate city pages (owner's pick A, 2026-12-09) */}
+          <div className={`${styles.driverRow} ${styles.areasRow} reveal`}>
+            <p>
+              <strong>Areas we deliver to</strong>
+              From our Surrey and Langley yards, with our own trucks. In-stock pallets in 1–2 business days, custom pallets in
+              about 1–2 weeks.
+            </p>
+            <div>
+              <p className={styles.towns}>{AREAS.join(" · ")}</p>
+              <p className={styles.townsNote}>U.S. border towns in Washington: call us to confirm.</p>
+            </div>
+          </div>
           {/* Drivers and old pallets: the form lives on the Contact page (owner, 2026-12-04), linked here */}
           <div className={`${styles.driverRow} reveal`}>
             <p>

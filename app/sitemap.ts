@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { AREAS } from "@/content/data/areas";
 import { STATIC_PAGES } from "@/lib/pages";
 import { getAllPosts, getCategories } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/site";
@@ -17,8 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: p.changeFrequency,
       priority: p.priority,
     })),
-    // city pages
-    ...AREAS.map((a) => ({ url: absoluteUrl(`/${a.slug}/`), changeFrequency: "monthly" as const, priority: 0.7 })),
     ...posts.map((p) => ({
       url: absoluteUrl(`/${p.slug}/`),
       lastModified: new Date(p.updated),

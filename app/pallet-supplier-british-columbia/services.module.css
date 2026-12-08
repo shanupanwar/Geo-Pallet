@@ -386,6 +386,22 @@
   color: var(--gold-light);
 }
 
+/* Areas row: same two-part layout as the drivers row below it, towns in one line split by dots */
+.areasRow + .driverRow {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.driverRow .towns {
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.driverRow .townsNote {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
 @media (max-width: 760px) {
   .driverRow {
     grid-template-columns: minmax(0, 1fr);
