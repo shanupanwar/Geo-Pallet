@@ -16,6 +16,9 @@ export default function MobileMenu({ nav, phone }: { nav: NavItem[]; phone: { la
   const setOpen = (v: boolean | ((o: boolean) => boolean)) =>
     setOpenOn(typeof v === "function" ? (v(open) ? pathname : null) : v ? pathname : null);
   const [sub, setSub] = useState(false);
+  // Second level (owner, 2026-12-08): Products shows the same three categories as the computer menu;
+  // Pallets opens its own list, Cribbing and Crates are direct links.
+  const [group, setGroup] = useState<string | null>(null);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
@@ -56,18 +59,27 @@ export default function MobileMenu({ nav, phone }: { nav: NavItem[]; phone: { la
                       {item.children.map((g) =>
                         g.items ? (
                           <li key={g.label}>
-                            <span className={styles.panelGroup}>{g.label}</span>
-                            <ul>
-                              {g.items.map((it) => (
-                                <li key={it.href}>
-                                  <Link href={it.href} onClick={() => setOpen(false)}>{it.label}</Link>
-                                </li>
-                              ))}
-                            </ul>
+                            <button
+                              type="button"
+                              className={styles.panelCat}
+                              aria-expanded={group === g.label}
+                              onClick={() => setGroup((v) => (v === g.label ? null : g.label))}
+                            >
+                              {g.label} <Icon name="chevronDown" className={group === g.label ? styles.flip : undefined} />
+                            </button>
+                            {group === g.label ? (
+                              <ul className={styles.panelItems}>
+                                {g.items.map((it) => (
+                                  <li key={it.href}>
+                                    <Link href={it.href} onClick={() => setOpen(false)}>{it.label}</Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : null}
                           </li>
                         ) : (
                           <li key={g.label}>
-                            <Link href={g.href!} onClick={() => setOpen(false)}>{g.label}</Link>
+                            <Link href={g.href!} className={styles.panelCat} onClick={() => setOpen(false)}>{g.label}</Link>
                           </li>
                         ),
                       )}

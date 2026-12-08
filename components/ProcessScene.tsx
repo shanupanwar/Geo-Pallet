@@ -66,12 +66,15 @@ export default function ProcessScene({
       return;
     }
     let alive = true;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // phones and tablets (owner, 2026-12-08: the steps stuttered there): draw a little less sharp and with
+    // lighter shadows, so every frame keeps up with the finger
+    const light = window.matchMedia("(pointer: coarse), (max-width: 1024px)").matches;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, light ? 1.5 : 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = light ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     renderer.domElement.setAttribute("aria-hidden", "true");
     el.appendChild(renderer.domElement);
 
@@ -81,7 +84,7 @@ export default function ProcessScene({
     const sun = new THREE.DirectionalLight(0xffe4bd, 2.6);
     sun.position.set(-5, 9, 6);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.setScalar(light ? 1024 : 2048);
     Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 0.5, far: 40 });
     sun.shadow.radius = 4;
     sun.shadow.bias = -0.0005;
@@ -583,7 +586,32 @@ export default function ProcessScene({
       qcEdge.geometry.setAttribute("position", new THREE.Float32BufferAttribute([-ex, 0.004, -ez, ex, 0.004, -ez, ex, 0.004, ez, -ex, 0.004, ez], 3));
 
       ready = true;
+      warmUp();
       render(latest.current);
+    };
+
+    /**
+     * Prepare everything that only appears later (nails, stacked copies, the ISPM 15 mark, see-through and solid
+     * wood, shadows) once, right after loading. Otherwise the phone does this work the first time each part shows
+     * up while scrolling, and the animation freezes for a second or two (owner, 2026-12-08). Nobody sees these
+     * frames: the real frame is drawn straight after.
+     */
+    const warmUp = () => {
+      render(latest.current); // materials in their real state for this spot first
+      stack.visible = true;
+      stackItems.forEach((s) => (s.obj.visible = true));
+      if (decal) decal.visible = true;
+      parts.forEach((p) => {
+        p.mesh.visible = true;
+        if (p.lines) p.lines.visible = true;
+      });
+      pallet.traverse((o) => {
+        if (o instanceof THREE.Mesh) o.castShadow = true;
+      });
+      renderer.compile(scene, camera); // also parts that are off screen right now
+      const mark = decal && (decal.material as THREE.MeshBasicMaterial).map;
+      if (mark) renderer.initTexture(mark);
+      renderer.render(scene, camera); // shadows
     };
 
     new GLTFLoader().load(

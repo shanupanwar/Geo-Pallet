@@ -442,6 +442,13 @@ information only** (no invented specs such as load capacities). About page work 
   straight there with a short fade-in, never a smooth scroll through the sections in between, and work on a second
   click too. Back/Forward restore the spot in one step. All in `components/HeaderScroll.tsx` (one capture click handler).
 - Header turns "scrolled" after 48 px and back only under 8 px (it used to flicker when a page stopped near 24 px).
+- **Phone/iPad menu (owner, 2026-12-08):** Products shows the same three categories as the computer menu: Pallets (tap to
+  open its list of pallet types), Cribbing, Crates (plus "All products" on top). `components/MobileMenu.tsx`.
+- **3D steps on phones (owner, 2026-12-08: froze 1–2 s while scrolling):** `ProcessScene` prepares everything once after
+  loading (`warmUp`: nails, stack copies, ISPM 15 mark, shadows) and draws lighter on phones/tablets (sharpness 1.5×,
+  1024 shadow map, plain PCF shadows).
+- **Yard gallery (owner, 2026-12-08):** photo order mixed so look-alike stacks aren't side by side; the grid starts at a
+  random photo on every visit; "View all" opens on the first photo not already in the grid.
 - Services → Contact links use `?topic=yard-appointment` / `?topic=old-pallet-pickup`: Contact opens at the top with
   that topic chosen (no section jump). `ContactForms` still accepts the old #topic links.
 

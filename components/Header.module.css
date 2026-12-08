@@ -289,22 +289,35 @@ a.groupLabel {
     padding: 0;
   }
 
-  /* Pallets / Cribbing / Crates headings in the phone menu */
-  .panelGroup {
-    display: block;
-    padding: 14px 18px 6px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: var(--gold-light);
-  }
-
   .panelSub a {
     display: block;
     padding: 12px 18px;
     color: var(--muted);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* The three categories under Products in the phone menu: Pallets (opens its list), Cribbing, Crates */
+  .panelSub .panelCat {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 4px 13px 18px;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: none;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  /* The pallet types under Pallets: indented, quieter */
+  .panelItems a {
+    padding-left: 34px;
+    font-size: 14px;
   }
 
   .flip {
