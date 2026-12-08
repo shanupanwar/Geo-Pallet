@@ -10,7 +10,7 @@ import styles from "./ContactForms.module.css";
 /**
  * Contact page form (owner's pick A, 2026-12-04: one simple form instead of four tabs). The visitor taps what it's
  * about (dropdown: General question / Yard appointment / Old pallet pickup; owner 2026-12-07, one column).
- * Ordering pallets is NOT here: that is the homepage quote form (linked under the form). Links like /contact-geo-pallet/#yard-appointment (Services → Logistics)
+ * Ordering pallets is NOT here: that is the homepage quote form (linked under the form). Links like /contact-geo-pallet/?topic=yard-appointment (Services → Logistics) open the page at the top (no jump, owner 2026-12-08)
  * open the form with that topic already chosen. One form name ("Contact page") in the Apps Script.
  */
 const TOPICS: Record<string, string> = {
@@ -24,7 +24,9 @@ export default function ContactForms() {
   // Choose the topic named in the address (#yard-appointment …), on arrival and when the hash changes.
   useEffect(() => {
     const apply = () => {
-      const t = TOPICS[decodeURIComponent(location.hash.slice(1))];
+      // ?topic=old-pallet-pickup (used by our links: the page opens at the top) or an old #old-pallet-pickup link
+      const key = new URLSearchParams(location.search).get("topic") || decodeURIComponent(location.hash.slice(1));
+      const t = TOPICS[key];
       if (t) setTopic(t);
     };
     const raf = requestAnimationFrame(apply);
@@ -37,10 +39,6 @@ export default function ContactForms() {
 
   return (
     <div className={styles.wrap}>
-      {/* link targets for the topics (the page scrolls here, the topic is picked above) */}
-      {Object.keys(TOPICS).map((id) => (
-        <span key={id} id={id} className={styles.anchor} aria-hidden="true" />
-      ))}
       <SchemaForm key={topic || "none"} schema={contact as FormSchema} idPrefix="contact" initialValues={{ topic: topic || "General question" }} />
       <p className={styles.booking}>
         Want to order pallets? Use our <Link href="/#form">quote form</Link>.

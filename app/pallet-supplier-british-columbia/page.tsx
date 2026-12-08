@@ -1,7 +1,6 @@
 import { Check, Clock, Recycle, Ruler, Stamp, Truck, Weight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import JumpLink from "@/components/JumpLink";
 import { Eyebrow } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
 import LogisticsReel from "@/components/LogisticsReel";
@@ -75,10 +74,10 @@ const LOGISTICS = [
 
 /** The numbered services list at the top (owner's pick, 2026-12-03): each row jumps to its section on this page. */
 const SERVICES = [
-  { title: "Pallet supply", text: "Stock, custom and recycled pallets, and how ordering works.", href: "#supply" as const },
-  { title: "Wood packaging", text: "Pallets, skids and crates matched to what you ship.", href: "#packaging" as const },
-  { title: "Logistics", text: "Our own trucks, yard appointments and regular deliveries.", href: "#delivery" as const },
-  { title: "Repair and recycled pallets", text: "Repairs, Grade A and B recycled pallets, and pickup of your old pallets.", href: "#repair" as const },
+  { title: "Pallet supply", text: "Stock, custom and recycled pallets, and how ordering works.", href: "#supply" },
+  { title: "Wood packaging", text: "Pallets, skids and crates matched to what you ship.", href: "#packaging" },
+  { title: "Logistics", text: "Our own trucks, yard appointments and regular deliveries.", href: "#delivery" },
+  { title: "Repair and recycled pallets", text: "Repairs, Grade A and B recycled pallets, and pickup of your old pallets.", href: "#repair" },
 ];
 
 export default function ServicesPage() {
@@ -100,7 +99,7 @@ export default function ServicesPage() {
           <ol className={styles.indexList}>
             {SERVICES.map((sv, i) => (
               <li key={sv.title}>
-                <JumpLink href={sv.href}>
+                <a href={sv.href}>
                   <span className={styles.no}>0{i + 1}</span>
                   <span className={styles.indexText}>
                     <strong>{sv.title}</strong>
@@ -109,7 +108,7 @@ export default function ServicesPage() {
                   <span className={styles.indexArrow} aria-hidden="true">
                     →
                   </span>
-                </JumpLink>
+                </a>
               </li>
             ))}
           </ol>
@@ -163,8 +162,8 @@ export default function ServicesPage() {
               Book a time to pick up or drop off pallets at our yard, or ask us to pick up or buy your old pallets.
             </p>
             <ul>
-              <li><Link href="/contact-geo-pallet/#yard-appointment">Book a yard appointment →</Link></li>
-              <li><Link href="/contact-geo-pallet/#old-pallet-pickup">Request an old pallet pickup →</Link></li>
+              <li><Link href="/contact-geo-pallet/?topic=yard-appointment">Book a yard appointment →</Link></li>
+              <li><Link href="/contact-geo-pallet/?topic=old-pallet-pickup">Request an old pallet pickup →</Link></li>
             </ul>
           </div>
         </div>

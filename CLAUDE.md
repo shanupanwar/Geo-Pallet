@@ -436,6 +436,15 @@ information only** (no invented specs such as load capacities). About page work 
   homepage products stayed invisible after Back from a product (fixed 2026-12-01).
 - Phones: the homepage Call / Get a Quote bar hides while the quote form or footer is on screen (`HideBarNearForm`).
 
+## Links and scrolling (owner, 2026-12-08)
+
+- Links to a section of the SAME page (Services list, Get a Quote on the homepage, Products menu on Products) jump
+  straight there with a short fade-in, never a smooth scroll through the sections in between, and work on a second
+  click too. Back/Forward restore the spot in one step. All in `components/HeaderScroll.tsx` (one capture click handler).
+- Header turns "scrolled" after 48 px and back only under 8 px (it used to flicker when a page stopped near 24 px).
+- Services → Contact links use `?topic=yard-appointment` / `?topic=old-pallet-pickup`: Contact opens at the top with
+  that topic chosen (no section jump). `ContactForms` still accepts the old #topic links.
+
 ## Image names (2026-12-01, published PR #16 with the bug hunt fixes)
 
 - Unclear image names copied to clear SEO names (old files kept so old links still work) and every reference updated:
