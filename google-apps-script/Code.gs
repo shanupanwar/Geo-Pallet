@@ -173,7 +173,7 @@ function sendTestRequest() {
           { label: "What type of pallets do you need?", value: "4-way pallet" },
           { label: "Heat-treated pallets", value: "Yes" },
           { label: "Estimated quantity", value: "100-500" },
-          { label: "Delivery location", value: "Across B.C" },
+          { label: "Delivery location", value: "Lower Mainland, B.C." },
         ],
         flags: [],
       }),

@@ -16,7 +16,7 @@ const SERVICES = [
   {
     icon: Truck,
     title: "Delivery Solutions",
-    text: "We provide reliable pallet delivery and pallet pickup to ensure your wooden pallets reach you on time across BC.",
+    text: "We provide reliable pallet delivery and pallet pickup to ensure your wooden pallets reach you on time across the Lower Mainland and Washington border towns.",
     href: "/pallet-supplier-british-columbia/#delivery",
     image: "/wp-content/uploads/2026/03/geo-pallet-delivery-truck.jpeg",
     alt: "Geo Pallet truck delivering wooden pallets",

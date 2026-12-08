@@ -106,8 +106,9 @@
       "required": true,
       "width": "full",
       "choices": [
-        "Across B.C",
-        "Washington USA"
+        "Lower Mainland, B.C.",
+        "Elsewhere in B.C. (we'll confirm)",
+        "Washington border towns, USA"
       ]
     }
   ]
