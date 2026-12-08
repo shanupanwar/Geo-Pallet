@@ -379,6 +379,15 @@ information only** (no invented specs such as load capacities). About page work 
   rchyMVTqw74 cribbing, Bqd7FH8GuN8 recycle, EU3BEGeYlQE saves money, IPknzpBy6_A crate, UCZpayr3SNk custom,
   mbZnMVIk6xQ block, jMoToT7-rQs wing, d0fhmSXncbc skids, ulknJV8HPG4 4-way, 8p0NnPaCi0c 2-way, dc6iyPsnslM logo.
 
+## City pages (owner, 2026-12-09, from an SEO report: Abbotsford, Delta, Richmond)
+
+- Data `content/data/areas.ts` (facts already approved only; local lines describe kinds of businesses, never claimed
+  customers), layout `components/AreaPage.tsx`, one folder per city (`app/wooden-pallets-abbotsford-bc/`), sitemap reads
+  `AREAS`. **Abbotsford built first for the owner's approval**; Delta and Richmond follow the same layout once approved.
+  Not linked from menus/footer yet (ask the owner where: e.g. an "Areas we serve" line in the footer or Contact).
+- Still open from that report (need the owner's facts): industry pages, heavy-duty/oversized page with a load chart
+  (no load numbers exist), case studies, CFIA heat-treatment registration number.
+
 ## Careers — `app/careers/` (owner, 2026-12-07)
 
 - Footer bottom bar: "Announcements & Updates | Careers". Production/yard jobs only: Pallet builder / nailer, Forklift
