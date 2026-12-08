@@ -16,6 +16,18 @@ export const FAQ = [
     a: "We deliver across the Lower Mainland and to U.S. border areas in Washington. The delivery price depends on distance and quantity, larger orders can qualify for free delivery, and the cost is always shown in your quote.",
   },
   {
+    q: "Do you deliver to Abbotsford, Delta and Richmond?",
+    a: "Yes. Abbotsford, Delta and Richmond are all in our delivery area, together with Surrey, Langley, Vancouver, Burnaby, New Westminster, Coquitlam, Maple Ridge, Mission, Chilliwack and White Rock. Type your town or postal code in the delivery check on this page to be sure.",
+  },
+  {
+    q: "Which yard is closest to me for pickup?",
+    a: "Our Surrey yard is closest for Surrey, Delta, Richmond, Vancouver, Burnaby, New Westminster and White Rock. Our Langley yard is closest for Langley, Abbotsford, Maple Ridge, Mission and Chilliwack. There is no minimum order when you pick up.",
+  },
+  {
+    q: "Do you deliver to Washington State?",
+    a: "We serve U.S. border towns in Washington, such as Blaine, Lynden, Sumas and Bellingham. Please call us to confirm your location before you order.",
+  },
+  {
     q: "Can you set up regular weekly or monthly deliveries?",
     a: "Yes. Tell us the pallet type, quantity and how often you need them, and we’ll set up a repeat delivery schedule so you always have pallets on hand without reordering each time.",
   },

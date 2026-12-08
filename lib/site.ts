@@ -79,7 +79,7 @@ export const BUSINESS = {
     { name: "X (Twitter)", icon: "twitter", url: "https://x.com/geopalletltd" },
     { name: "YouTube", icon: "youtube", url: "https://www.youtube.com/@GeoPallet" },
   ],
-  areaServed: ["Surrey", "Langley", "Vancouver", "Richmond", "Coquitlam", "British Columbia"],
+  areaServed: ["Surrey", "Langley", "Abbotsford", "Delta", "Richmond", "Vancouver", "Burnaby", "Coquitlam", "British Columbia"],
 } as const;
 
 export type NavItem = { label: string; href: string; children?: { label: string; href?: string; items?: { label: string; href: string }[] }[] };

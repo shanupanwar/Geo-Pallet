@@ -37,6 +37,12 @@ const YARDS: Yard[] = [
   },
 ];
 
+/** Towns under the map (all on the Lower Mainland "yes" list in components/AreaCheck.tsx). */
+const DELIVERY_TOWNS = [
+  "Surrey", "Langley", "Abbotsford", "Delta", "Richmond", "Vancouver", "Burnaby", "New Westminster", "Coquitlam",
+  "Maple Ridge", "Mission", "Chilliwack", "White Rock",
+];
+
 export default function ContactPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact-geo-pallet/" }];
   return (
@@ -98,6 +104,11 @@ export default function ContactPage() {
           <h2 id="yards-title" className={styles.yardsTitle}>Our Yards</h2>
           <p className={styles.yardsIntro}>Pick up from either yard, or we deliver across the Lower Mainland and to U.S. border areas.</p>
           <YardsMap yards={YARDS} />
+          {/* Delivery towns (owner, 2026-12-09: here with the map and the delivery check, not on Services) */}
+          <p className={styles.towns}>
+            <strong>We deliver to</strong> {DELIVERY_TOWNS.join(" · ")}
+          </p>
+          <p className={styles.townsNote}>U.S. border towns in Washington: call us to confirm. Not sure? Use the delivery check above.</p>
         </div>
       </section>
 

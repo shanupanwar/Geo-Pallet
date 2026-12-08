@@ -379,6 +379,19 @@ information only** (no invented specs such as load capacities). About page work 
   rchyMVTqw74 cribbing, Bqd7FH8GuN8 recycle, EU3BEGeYlQE saves money, IPknzpBy6_A crate, UCZpayr3SNk custom,
   mbZnMVIk6xQ block, jMoToT7-rQs wing, d0fhmSXncbc skids, ulknJV8HPG4 4-way, 8p0NnPaCi0c 2-way, dc6iyPsnslM logo.
 
+## Delivery areas (owner, 2026-12-09)
+
+- Owner rejected separate city pages and then moved the towns off Services: delivery towns now sit on the **Contact
+  page** under the "Our Yards" map ("We deliver to Surrey · Langley · Abbotsford · …" + "U.S. border towns in Washington:
+  call us to confirm"), next to the delivery check, plus 3 FAQ entries (Abbotsford/Delta/Richmond, closest yard for pickup,
+  Washington). `BUSINESS.areaServed` also lists Abbotsford, Delta and Burnaby for Google.
+- Services → Logistics part (own trucks / regular deliveries / freight + drivers row): owner finds it boring and wants a
+  more attractive, professional design — options not shown yet (2026-12-09).
+- Case studies: owner does **not** want customers shown or named. Agreed: **unnamed job examples** only, and only from
+  real jobs the owner describes (not written yet).
+- Still open from the SEO report (need owner facts): industry pages, heavy-duty/oversized page with a load chart (no load
+  numbers exist), CFIA heat-treatment registration number.
+
 ## Careers — `app/careers/` (owner, 2026-12-07)
 
 - Footer bottom bar: "Announcements & Updates | Careers". Production/yard jobs only: Pallet builder / nailer, Forklift
