@@ -328,6 +328,11 @@
 }
 
 @media (max-width: 1024px) {
+  /* Text sits on top here, so no extra space above it: the page starts at --hero-top like every other page */
+  .topText {
+    padding-top: 0;
+  }
+
   .topGrid,
   .logoGrid {
     grid-template-columns: minmax(0, 1fr);
