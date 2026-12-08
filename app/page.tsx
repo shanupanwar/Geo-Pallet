@@ -15,7 +15,7 @@ import styles from "./home.module.css";
 export const metadata = pageMetadata({
   title: "Wooden Pallets in BC | Custom & Heat-Treated | Geo Pallet",
   description:
-    "Wooden pallet manufacturer in Surrey & Langley, BC. New, custom, ISPM 15 heat-treated and recycled pallets, skids and crates, delivered across BC.",
+    "Wooden pallet manufacturer in Surrey & Langley, BC. New, custom, ISPM 15 heat-treated and recycled pallets, skids and crates, delivered across the Lower Mainland.",
   path: "/",
   image: "/video/geo-pallet-hero-poster.jpg",
   imageAlt: "3D wooden pallet by Geo Pallet Ltd.",
@@ -62,7 +62,7 @@ export default function HomePage() {
             <p className={styles.sub}>
               We deliver high-quality <strong>new pallets</strong> and <strong>custom wooden pallets</strong> designed to handle your
               specific load requirements. Based in <strong>Surrey</strong>, our <strong>wooden pallet company</strong> focuses on the
-              small details to ensure your freight moves safely across BC.
+              small details to ensure your freight moves safely, across the Lower Mainland and beyond.
             </p>
           </header>
           <Link href="/about/" className="btn btn-ghost">Our Story</Link>

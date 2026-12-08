@@ -10,7 +10,7 @@ import styles from "./products.module.css";
 export const metadata = pageMetadata({
   title: "Custom Pallets in British Columbia | Built for Your Load",
   description:
-    "Looking for custom pallets in British Columbia? Geo Pallet provides durable wooden pallets to your exact size, load and shipping requirements across BC.",
+    "Looking for custom pallets in British Columbia? Geo Pallet provides durable wooden pallets to your exact size, load and shipping needs, from our Surrey and Langley yards.",
   path: "/custom-pallets-british-columbia/",
   image: "/wp-content/uploads/2026/02/custom-pallet-frame-3d.png",
   imageAlt: "Custom wooden pallet",

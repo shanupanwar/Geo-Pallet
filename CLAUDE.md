@@ -97,8 +97,8 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
    the pallet). One full turn, reassembles, ends square again with the intro; then the headline text below
 2. Trust numbers strip (`TrustStrip`; clients = **250+**, owner 2026-12-01 — was 1,000+)
 3. About ("Our Story" button)
-4. Products (`ProductTiles`, shadow/spotlight only on hover; each tile opens that product on the Products page,
-   e.g. `/custom-pallets-british-columbia/#4way` — owner 2026-12-01; buyer's guides are linked from the opened product)
+4. Products (`ProductTiles`, shadow/spotlight only on hover; **each tile opens that product's buyer's guide page**, e.g.
+   `/4-way-pallets/` — owner 2026-12-09 after an SEO report; before that the tiles opened the Products page section)
 5. Services — **three equal cards**, photo on top in natural colours, text below (`ServiceCards` in `components/HomeCards.tsx`)
 6. Why choose us — three columns with thin dividers (`ReasonCards`)
 7. Reviews "What Our Customers Say" — two columns: gold Google rating (Surrey 5.0, Langley 4.9, 50 reviews)
@@ -390,8 +390,13 @@ information only** (no invented specs such as load capacities). About page work 
   more attractive, professional design — options not shown yet (2026-12-09).
 - Case studies: owner does **not** want customers shown or named. Agreed: **unnamed job examples** only, and only from
   real jobs the owner describes (not written yet).
-- Still open from the SEO report (need owner facts): industry pages, heavy-duty/oversized page with a load chart (no load
-  numbers exist), CFIA heat-treatment registration number.
+- Delivery wording matches the real area everywhere (owner, 2026-12-09): no "across BC"; quote form delivery choices =
+  Lower Mainland, B.C. / Elsewhere in B.C. (we'll confirm) / Washington border towns, USA. Contact Google description
+  mentions yards, Lower Mainland delivery and 1–2 day stock.
+- **Planned new pages (owner picked all three, 2026-12-09; show design options first):** heat-treated / export pallets
+  page, one Industries page (food, building materials, equipment/metal, warehouses/3PL, agriculture; unnamed job
+  examples could go here), heavy-duty / custom pallets page (1 × 2 ft to 8 × 30 ft; load chart only with real numbers
+  from the owner). Still missing: CFIA heat-treatment registration number.
 
 ## Careers — `app/careers/` (owner, 2026-12-07)
 
