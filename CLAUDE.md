@@ -126,7 +126,7 @@ Footer: three aligned columns (brand + social, contact info, newsletter); bottom
      (`components/StoryScroller.tsx`, owner 2026-12-07): the screen stays put while the chapters change on scroll.
      **Only two parts (owner, 2026-12-07; rejected a left chapter list): photo left, content right**
      (big outline gold number, heading, gold line, text with gold dots, 5 small dots to jump; phones show "01 / 05" on the
-     photo instead). **No animation** (owner): photo and text simply change with the scroll. No H2 line above the story
+     photo instead). **No zoom/slide** (owner); chapters change with a soft 0.6 s cross-fade (owner asked for smoother, 2026-12-08), photos load early. No H2 line above the story
      (owner removed "Built in British Columbia Since 2007"); only the "Our Story" label. Each chapter's heading =
      its short name (01 Why We Started · 02 Founded in 2007 · 03 How We Grew · 04 Our Leadership Today · 05 What We Solve;
      original titles removed), then its gold line (e.g. "Built to Meet a Need in B.C.") and the original story text.
