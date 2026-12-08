@@ -233,9 +233,16 @@ export default function AboutPage() {
                   </li>
                 ))}
               </ol>
-              <Link href="/geo-pallet-logo/" className={styles.textLink}>
-                Read the full logo story <Icon name="arrowRight" />
-              </Link>
+              <div className={styles.logoLinks}>
+                <Link href="/geo-pallet-logo/" className={styles.textLink}>
+                  Read the full logo story <Icon name="arrowRight" />
+                </Link>
+                {/* Plain link that always opens the video on YouTube (owner, 2026-12-08), even where a browser blocks the
+                    buttons inside the video window */}
+                <a href="https://www.youtube.com/watch?v=dc6iyPsnslM" target="_blank" rel="noopener" className={styles.textLink}>
+                  Watch on YouTube <Icon name="youtube" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -262,7 +269,7 @@ export default function AboutPage() {
       <section className={styles.cta} aria-labelledby="cta-title">
         <div className={`container ${styles.ctaInner}`}>
           <h2 id="cta-title" className={styles.ctaTitle}>
-            Need pallets? <span>Tell us your size and quantity.</span>
+            Need pallets? <span>Tell us your pallet size and quantity.</span>
           </h2>
           <div className={styles.ctaActions}>
             <Link href="/#form" className="btn">Get a Quote</Link>
