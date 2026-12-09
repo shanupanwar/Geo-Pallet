@@ -1,6 +1,7 @@
 /**
  * Announcements & Updates page (owner, 2026-11-30): only communities Geo Pallet is linked with, events it takes
- * part in, and company updates. Facts come from Geo Pallet's own Facebook/YouTube posts. Newest first.
+ * part in, and company updates. Facts come from Geo Pallet's own Facebook/YouTube posts. Shown by `priority` (owner,
+ * 2026-12-09: business news first: nailing line, MP visit, memberships, then community sponsorships), then newest first.
  * kind: "Community" | "Company update" | "Membership"
  */
 export type Announcement = {
@@ -15,11 +16,14 @@ export type Announcement = {
   /** A picture from the post (e.g. a campaign poster). Write the full /wp-content/uploads/… path so it gets optimized. */
   image?: { src: string; alt: string; width: number; height: number };
   link?: { href: string; label: string };
+  /** order on the page: 1 comes first */
+  priority: number;
 };
 
 export const ANNOUNCEMENTS: Announcement[] = [
   {
     id: "shaukat-khanum-2026",
+    priority: 4,
     date: "2026-10-28",
     dateLabel: "October 28, 2026",
     kind: "Community",
@@ -38,6 +42,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
   },
   {
     id: "automated-nailing-line-2026",
+    priority: 1,
     date: "2026-10-15",
     dateLabel: "Fall 2026",
     kind: "Company update",
@@ -54,6 +59,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
   },
   {
     id: "mp-visit-2025",
+    priority: 2,
     date: "2025-06-01",
     dateLabel: "2025",
     kind: "Community",
@@ -63,6 +69,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
   },
   {
     id: "memberships",
+    priority: 3,
     date: "2025-01-01",
     dateLabel: "Ongoing",
     kind: "Membership",

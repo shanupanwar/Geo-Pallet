@@ -216,6 +216,57 @@
   border-left: 1px solid rgba(255, 255, 255, 0.09);
 }
 
+/* Capacity line under the numbers: three short facts split by thin gold dots */
+.capacity {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 0;
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.capacity > span {
+  padding: 0 14px;
+}
+
+.capacity > span + span {
+  border-left: 1px solid rgba(210, 181, 130, 0.35);
+}
+
+.capacity a {
+  color: var(--gold);
+}
+
+.capacity a:hover {
+  color: var(--gold-light);
+}
+
+@media (max-width: 760px) {
+  .capacity {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .capacity > span + span {
+    border-left: 0;
+  }
+}
+
+.trustLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.trustLink:hover strong {
+  color: var(--gold-light);
+}
+
 .trustText {
   display: grid;
   text-align: left;

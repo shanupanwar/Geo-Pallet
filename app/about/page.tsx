@@ -8,7 +8,7 @@ import LiteYouTube from "@/components/LiteYouTube";
 import StoryScroller, { type StoryChapter } from "@/components/StoryScroller";
 import { GOOGLE_PROFILES, googleLinks } from "@/content/data/testimonials";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { BUSINESS, absoluteUrl } from "@/lib/site";
+import { BUSINESS, COMPANY, absoluteUrl, fmt } from "@/lib/site";
 import styles from "./about.module.css";
 
 export const metadata = pageMetadata({
@@ -116,10 +116,10 @@ const STORY: StoryChapter[] = [
 
 
 const NUMBERS = [
-  { value: "3,000", label: "pallets a day across our yards" },
-  { value: "1,200+", label: "a day on our automated nailing line" },
-  { value: "8 × 30 ft", label: "our largest custom pallet size" },
-  { value: "250+", label: "business customers" },
+  { value: fmt(COMPANY.dailyCapacity), label: "pallets a day across our yards" },
+  { value: `${fmt(COMPANY.automatedLineCapacity)}+`, label: "a day on our automated nailing line" },
+  { value: COMPANY.largestCustomSize, label: "our largest custom pallet size" },
+  { value: `${COMPANY.businessCustomers}+`, label: "business customers" },
 ];
 
 const VALUES = [

@@ -22,7 +22,7 @@ export default function AnnouncementsPage() {
     { name: "Home", path: "/" },
     { name: "Announcements & Updates", path: "/announcements/" },
   ];
-  const items = [...ANNOUNCEMENTS].sort((a, b) => (a.date < b.date ? 1 : -1));
+  const items = [...ANNOUNCEMENTS].sort((a, b) => a.priority - b.priority || (a.date < b.date ? 1 : -1));
   return (
     <>
       <section className={styles.head}>

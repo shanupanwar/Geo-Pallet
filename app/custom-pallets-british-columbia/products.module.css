@@ -276,3 +276,41 @@
     grid-column: 2;
   }
 }
+
+/* One "Need a custom size?" box under the product row: text left, one link right, thin gold frame (no grey fill) */
+.customBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 40px;
+  margin-top: 36px;
+  padding: 26px 30px;
+  border: 1px solid rgba(210, 181, 130, 0.35);
+  border-radius: 14px;
+}
+
+.customBox > div {
+  flex: 1 1 420px;
+}
+
+.customBoxTitle {
+  margin: 0 0 6px;
+  font-size: clamp(20px, 1.8vw, 24px);
+}
+
+.customBox p {
+  margin: 0;
+  max-width: 720px;
+  color: var(--muted);
+}
+
+.customBoxLink {
+  color: var(--gold);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.customBoxLink:hover {
+  color: var(--gold-light);
+}

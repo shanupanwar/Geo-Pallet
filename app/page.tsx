@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Eyebrow, Members, QuoteSection, Testimonials } from "@/components/Blocks";
 import AnnouncementCard from "@/components/AnnouncementCard";
-import { ReasonCards, ServiceCards, TrustStrip } from "@/components/HomeCards";
+import { CapacityLine, ReasonCards, ServiceCards, TrustStrip } from "@/components/HomeCards";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import HeroPallet from "@/components/HeroPallet";
@@ -50,6 +50,7 @@ export default function HomePage() {
       <section className={styles.trustBand} aria-label="Geo Pallet in numbers">
         <div className="container">
           <TrustStrip />
+          <CapacityLine />
         </div>
       </section>
 

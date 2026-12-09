@@ -42,7 +42,7 @@ export default function Footer() {
 
         <div>
           <h2 className={styles.title}>Newsletter</h2>
-          <p className={styles.small}>Sign up for my newsletter to get latest updates. Do not worry, we will never spam you.</p>
+          <p className={styles.small}>Get pallet price updates and new guides from our team. No spam, unsubscribe anytime.</p>
           <NewsletterForm />
         </div>
       </div>

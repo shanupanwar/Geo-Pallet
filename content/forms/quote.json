@@ -100,6 +100,86 @@
       ]
     },
     {
+      "id": "sizeStart",
+      "type": "section",
+      "width": "full",
+      "title": "Size, load and drawing (optional)",
+      "collapsible": "start"
+    },
+    {
+      "id": "length",
+      "type": "number",
+      "label": "Pallet length",
+      "width": "third",
+      "min": 1,
+      "placeholder": "e.g. 48"
+    },
+    {
+      "id": "widthSize",
+      "type": "number",
+      "label": "Pallet width",
+      "width": "third",
+      "min": 1,
+      "placeholder": "e.g. 40"
+    },
+    {
+      "id": "sizeUnit",
+      "type": "select",
+      "label": "Size unit",
+      "width": "third",
+      "choices": [
+        "in",
+        "ft"
+      ]
+    },
+    {
+      "id": "load",
+      "type": "number",
+      "label": "Load weight per pallet",
+      "width": "third",
+      "min": 1,
+      "placeholder": "e.g. 1500"
+    },
+    {
+      "id": "loadUnit",
+      "type": "select",
+      "label": "Weight unit",
+      "width": "third",
+      "choices": [
+        "lb",
+        "kg"
+      ]
+    },
+    {
+      "id": "racking",
+      "type": "radio",
+      "label": "Will pallets go into racking?",
+      "width": "full",
+      "choices": [
+        "Yes",
+        "No",
+        "Not sure"
+      ]
+    },
+    {
+      "id": "drawing",
+      "type": "fileupload",
+      "label": "Drawing or photo of your product or pallet",
+      "width": "full",
+      "maxFiles": 3,
+      "maxMb": 10,
+      "accept": "application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png",
+      "description": "PDF, JPG or PNG, up to 3 files, 10 MB each."
+    },
+    {
+      "id": "sizeEnd",
+      "type": "section",
+      "width": "full",
+      "cssClass": "no-style-section",
+      "title": "",
+      "collapsible": "end"
+    },
+    {
       "id": "location",
       "type": "select",
       "label": "Delivery location",

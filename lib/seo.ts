@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { googleLinks } from "@/content/data/testimonials";
-import { BUSINESS, INDEXABLE, SITE_URL, absoluteUrl } from "./site";
+import { BUSINESS, COMPANY, INDEXABLE, SITE_URL, absoluteUrl } from "./site";
 
 type PageSeo = {
   /** Google title (shown as-is; keep under ~60 characters). */
@@ -120,7 +120,10 @@ export function articleLd(a: { title: string; description: string; path: string;
     dateModified: a.modified,
     mainEntityOfPage: absoluteUrl(a.path),
     articleSection: a.category,
-    author: { "@type": "Organization", name: BUSINESS.name, url: absoluteUrl("/") },
+    // a named person once the owner gives one (COMPANY.author), otherwise the company
+    author: COMPANY.author.name
+      ? { "@type": "Person", name: COMPANY.author.name, ...(COMPANY.author.bio ? { description: COMPANY.author.bio } : {}), worksFor: { "@id": ORG_ID } }
+      : { "@type": "Organization", name: BUSINESS.name, url: absoluteUrl("/") },
     publisher: { "@id": ORG_ID },
     inLanguage: "en-CA",
   };

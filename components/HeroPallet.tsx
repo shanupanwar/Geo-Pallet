@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { COMPANY } from "@/lib/site";
 import type { LayerKey, LayerPoints } from "./HeroPalletScene";
 import styles from "./HeroPallet.module.css";
 
@@ -11,7 +12,7 @@ const MODEL = "/models/custom-pallet.glb?v=2026-11-30d";
 
 /** Sizes we build custom pallets in (same as the Products page). */
 const SIZE_MIN = "1 × 2 ft";
-const SIZE_MAX = "8 × 30 ft";
+const SIZE_MAX = COMPANY.largestCustomSize;
 const LENGTH = "Length: 2 ft to 30 ft";
 const WIDTH = "Width: 1 ft to 8 ft";
 

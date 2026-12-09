@@ -25,6 +25,19 @@ const toT = (p: number) => {
   }
   return 6;
 };
+/** Stock products show three steps (owner, 2026-12-09): which of the six they are, and the part of the animation each
+ *  plays. Manufacturing glides straight into quality control (no storage, no mark close-up). */
+export const SHORT_STEP_INDEX = [0, 2, 5] as const;
+const SHORT_SEGMENTS: [number, number][] = [
+  [0, 2],
+  [2, 3],
+  [5, 6],
+];
+const shortT = (p: number) => {
+  const i = Math.min(2, Math.floor(p * 3));
+  const [a, b] = SHORT_SEGMENTS[i];
+  return a + (p * 3 - i) * (b - a);
+};
 /** step time → scroll share */
 const toP = (t: number) => {
   const k = Math.floor(t);
@@ -36,7 +49,9 @@ const toP = (t: number) => {
  * scrolls past, the 3D model goes through the six steps. The step list sits on the left (current one
  * highlighted) and a caption card shows that step's text. Clicking a step scrolls to it.
  */
-export default function ProcessScroller({ model, name, sizes, steps }: { model: string; name: string; sizes: Sizes; steps: Steps }) {
+export default function ProcessScroller({ model, name, sizes, steps, short = false }: { model: string; name: string; sizes: Sizes; steps: Steps; short?: boolean }) {
+  // the steps shown: all six, or three for stock products
+  const shown: number[] = short ? [...SHORT_STEP_INDEX] : [0, 1, 2, 3, 4, 5];
   const section = useRef<HTMLElement>(null);
   const [t, setT] = useState(0);
   const [labels, setLabels] = useState({ a: { x: 0, y: 0 }, b: { x: 0, y: 0 }, c: { x: 0, y: 0 }, show: 0 });
@@ -51,7 +66,7 @@ export default function ProcessScroller({ model, name, sizes, steps }: { model: 
       const r = el.getBoundingClientRect();
       const total = r.height - window.innerHeight;
       const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-      setT(Math.min(5.999, toT(p)));
+      setT(Math.min(5.999, short ? shortT(p) : toT(p)));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -64,22 +79,24 @@ export default function ProcessScroller({ model, name, sizes, steps }: { model: 
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [short]);
 
-  const step = Math.min(5, Math.floor(t));
+  // which of the shown steps is current (in short mode, t 3–5 is never reached)
+  const six = Math.min(5, Math.floor(t));
+  const step = short ? (six < 2 ? 0 : six < 5 ? 1 : 2) : six;
 
   const goTo = (i: number) => {
     const el = section.current;
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const total = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + toP(i + 0.55) * total, behavior: "smooth" });
+    window.scrollTo({ top: top + (short ? (i + 0.55) / 3 : toP(i + 0.55)) * total, behavior: "smooth" });
   };
 
   return (
-    <section ref={section} className={styles.scroller} aria-label={`How we make: ${name}`}>
+    <section ref={section} className={`${styles.scroller} ${short ? styles.short : ""}`} aria-label={`How we make: ${name}`}>
       <div className={styles.stage}>
-        <ProcessScene model={`${base}${model}?v=${MODEL_VERSION}`} t={t} className={styles.canvas} onLabels={setLabels} height={!!sizes.c} />
+        <ProcessScene model={`${base}${model}?v=${MODEL_VERSION}`} t={t} className={styles.canvas} onLabels={setLabels} height={!!sizes.c} short={short} />
 
         {/* size labels sit just off their lines: below the front line, to the right of the side line */}
         <span className={styles.dim} style={{ left: labels.a.x, top: labels.a.y + 14, opacity: labels.show }} aria-hidden="true">
@@ -96,14 +113,14 @@ export default function ProcessScroller({ model, name, sizes, steps }: { model: 
 
         <div className={styles.side}>
           <p className={styles.kicker}>
-            From consulting to quality control <span>( {String(step + 1).padStart(2, "0")} / 06 )</span>
+            From consulting to quality control <span>( {String(step + 1).padStart(2, "0")} / {String(shown.length).padStart(2, "0")} )</span>
           </p>
           <ol className={styles.list}>
-            {STEP_NAMES.map((n, i) => (
-              <li key={n}>
+            {shown.map((k, i) => (
+              <li key={k}>
                 <button type="button" className={styles.item} aria-current={i === step ? "step" : undefined} onClick={() => goTo(i)}>
                   <span className={styles.no}>0{i + 1}</span>
-                  {n}
+                  {STEP_NAMES[k]}
                 </button>
               </li>
             ))}
@@ -112,10 +129,11 @@ export default function ProcessScroller({ model, name, sizes, steps }: { model: 
 
         <div className={styles.card} key={step}>
           <p className={styles.cardNo}>
-            0{step + 1} · {STEP_NAMES[step]}
+            0{step + 1} · {STEP_NAMES[shown[step]]}
           </p>
-          <p className={styles.cardText}>{steps[step]}</p>
-          {step === 1 ? <p className={styles.cardNote}>{sizes.note}</p> : null}
+          <p className={styles.cardText}>{steps[shown[step]]}</p>
+          {/* the size note goes with planning (in short mode, step 01 covers consulting and planning) */}
+          {(short ? step === 0 && six >= 1 : step === 1) ? <p className={styles.cardNote}>{sizes.note}</p> : null}
         </div>
 
         <p className={styles.hint} style={{ opacity: t < 0.4 ? 1 : 0 }} aria-hidden="true">
