@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Eyebrow } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
 import CfiaLine from "@/components/CfiaLine";
-import { IndustryColumns } from "@/components/Industries";
+import { IndustryCards } from "@/components/Industries";
 import LogisticsReel from "@/components/LogisticsReel";
 import PackagingStory from "@/components/PackagingStory";
 import YardGallery, { type GalleryPhoto } from "@/components/YardGallery";
@@ -146,19 +146,15 @@ export default function ServicesPage() {
 
       <PackagingStory id="packaging" />
 
-      {/* Industries we serve (owner's pick A, 2026-12-09): heading left, five big numbered rows right; each row has its
-          own #industry-… link. No button (owner). */}
+      {/* Industries we serve (owner, 2026-12-09): five outlined cards, each with its own #industry-… link. No button. */}
       <section className={styles.block} id="industries" aria-labelledby="industries-title">
         <div className="container">
-          <IndustryColumns
-            head={
-              <header className="reveal">
-                <Eyebrow>Industries</Eyebrow>
-                <h2 id="industries-title" className={styles.h2}>Industries we serve</h2>
-                <p className={styles.sub}>Pallets, skids and crates for the way your business ships.</p>
-              </header>
-            }
-          />
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Industries</Eyebrow>
+            <h2 id="industries-title" className={styles.h2}>Industries we serve</h2>
+            <p className={styles.sub}>Pallets, skids and crates for the way your business ships.</p>
+          </header>
+          <IndustryCards />
         </div>
       </section>
 

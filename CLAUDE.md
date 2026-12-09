@@ -425,9 +425,9 @@ information only** (no invented specs such as load capacities). About page work 
 - Homepage wording (owner, 2026-12-09): small line "Wooden pallet manufacturer in Surrey and Langley, BC", tagline
   "New and custom pallets, built in Surrey and Langley since {foundedYear}", "Pallet Services in British Columbia".
   Load table / per-product load numbers: skipped until the owner has real numbers.
-- **Industries we serve** (owner's pick A, 2026-12-09): Services page `#industries` after Wood packaging = heading left
-  (sticky) + five big numbered rows right (owner's pick A after the 5-column version; no Get a Quote, no links); first
-  row open, hover opens another row's line and turns it gold; phones/touch show all lines, each with its own id (`#industry-food`,
+- **Industries we serve** (owner's pick A, 2026-12-09): Services page `#industries` after Wood packaging = five outlined
+  cards in one row (gold icon in a thin circle, small number, name, one line; hover lifts + gold outline; 3 + 2 on
+  tablets, 1 per row on phones). Owner rejected plain columns and a numbered split list (empty left side). No buttons/links, each with its own id (`#industry-food`,
   `-building`, `-equipment`, `-3pl`, `-agriculture`); homepage row of 5 names between Services and Why choose us that
   jump there. Data `content/data/industries.ts`, `components/Industries.tsx`.
 - **Waiting for the owner:** `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog
