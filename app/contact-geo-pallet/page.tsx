@@ -5,7 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import AreaCheck from "@/components/AreaCheck";
 import ContactForms from "@/components/ContactForms";
 import { FAQ } from "@/content/data/faq";
-import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbLd, pageMetadata, yardsLd } from "@/lib/seo";
 import { BUSINESS } from "@/lib/site";
 import styles from "./contact.module.css";
 
@@ -134,6 +134,7 @@ export default function ContactPage() {
       <JsonLd
         data={[
           breadcrumbLd(crumbs),
+          ...yardsLd(),
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",

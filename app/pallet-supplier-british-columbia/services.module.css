@@ -3,6 +3,12 @@
   padding-block: clamp(64px, 7vw, 100px);
 }
 
+/* Industries sits right above the Logistics reel, whose heading already starts ~130 px down (below the header):
+   a small bottom space keeps the gap between them like the others (owner, 2026-12-09: too much space) */
+.industries {
+  padding-bottom: clamp(8px, 1.5vw, 24px);
+}
+
 .h2 {
   margin: 0 0 16px;
   font-size: clamp(30px, 3.8vw, 52px);

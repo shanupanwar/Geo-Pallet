@@ -415,9 +415,24 @@ information only** (no invented specs such as load capacities). About page work 
   and "Will pallets go into racking?" (Yes/No/Not sure) are in the **detailed** forms (2-way, 4-way, block, skid, wing),
   right after Heat Treated; their upload reads "Upload a drawing or photo (optional)" (PDF or photo, 20 MB). Size was
   already there.
+- **Thank-you page `/thank-you/`** (owner, 2026-12-09): the short quote form goes there after a successful send
+  (`onSent` in `SchemaForm`, data handed over in sessionStorage `gp-thanks`); shows the "Add exact specifications" offer
+  + checklist PDF (`ThanksNext`), Back to home, Browse pallet guides. noindex + not in sitemap. Fires GA4
+  `generate_lead` / GTM `quote_submitted` only if those are installed (none yet). No reply-time promise.
+- **JSON-LD:** `organizationLd()` on every page (@id `/#business`, foundingDate, social links); `yardsLd()` = Surrey +
+  Langley LocalBusiness with `parentOrganization`, on homepage + Contact (areaServed incl. Lower Mainland + Washington).
+  No review stars markup.
+- Homepage wording (owner, 2026-12-09): small line "Wooden pallet manufacturer in Surrey and Langley, BC", tagline
+  "New and custom pallets, built in Surrey and Langley since {foundedYear}", "Pallet Services in British Columbia".
+  Load table / per-product load numbers: skipped until the owner has real numbers.
+- **Industries we serve** (owner's pick A, 2026-12-09): Services page `#industries` after Wood packaging = five outlined
+  cards always in ONE row (gold icon in a thin circle, small number, name, one line; sizes shrink with the screen;
+  phones = sideways swipe row). **Still: no hover effects, nothing clickable** (owner). Owner rejected plain columns and a numbered split list (empty left side). No buttons/links, each with its own id (`#industry-food`,
+  `-building`, `-equipment`, `-3pl`, `-agriculture`); homepage row of 5 names between Services and Why choose us that
+  jump there. Data `content/data/industries.ts`, `components/Industries.tsx`.
 - **Waiting for the owner:** `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog
   articles; hidden while empty) and `COMPANY.author` name + bio (articles say "Published by Geo Pallet Ltd." until
-  set). Industries section on Services: show design options first.
+  set). 
 - Not done (owner didn't pick): customer stories on the homepage, team photos, blog scheduling.
 
 ## Careers — `app/careers/` (owner, 2026-12-07)

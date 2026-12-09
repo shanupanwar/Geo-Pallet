@@ -2,12 +2,13 @@ import Link from "next/link";
 import { Eyebrow, Members, QuoteSection, Testimonials } from "@/components/Blocks";
 import AnnouncementCard from "@/components/AnnouncementCard";
 import { CapacityLine, ReasonCards, ServiceCards, TrustStrip } from "@/components/HomeCards";
+import { IndustryTiles } from "@/components/Industries";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import HeroPallet from "@/components/HeroPallet";
 import ProductTiles from "@/components/ProductTiles";
-import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { BUSINESS } from "@/lib/site";
+import { breadcrumbLd, pageMetadata, yardsLd } from "@/lib/seo";
+import { BUSINESS, COMPANY } from "@/lib/site";
 import HideBarNearForm from "@/components/HideBarNearForm";
 import styles from "./home.module.css";
 
@@ -28,9 +29,9 @@ export default function HomePage() {
       <section className={styles.hero} aria-labelledby="home-title">
         <HeroPallet />
         <div className={`container ${styles.heroText}`}>
-          <p className={styles.pre}>Trusted Source for a Wooden Pallet in British Columbia.</p>
+          <p className={styles.pre}>Wooden pallet manufacturer in Surrey and Langley, BC</p>
           <h1 id="home-title" className={styles.h1}>High-Performance Wooden Pallets in British Columbia</h1>
-          <p className={styles.tagline}>Durability at a competitive price</p>
+          <p className={styles.tagline}>New and custom pallets, built in Surrey and Langley since {COMPANY.foundedYear}</p>
           <p className={styles.heroLead}>
             Operating out of Surrey and Langley, we build new and custom solutions tailored to your needs. As a local wooden pallet
             company, we obsess over the details so that your freight stays safe across British Columbia.
@@ -86,12 +87,23 @@ export default function HomePage() {
         <div className={`container ${styles.section}`}>
           <header className={`${styles.header} reveal`}>
             <Eyebrow>Our Services</Eyebrow>
-            <h2 id="services-title" className={styles.h2}>Pallet Services Across British Columbia</h2>
+            <h2 id="services-title" className={styles.h2}>Pallet Services in British Columbia</h2>
             <p className={styles.sub}>
-              We customize our work to best serve you, offering reliable wooden pallets British Columbia tailored to your supply chain.
+              We customize our work to best serve you, offering reliable wooden pallets in British Columbia, tailored to your supply chain.
             </p>
           </header>
           <ServiceCards />
+        </div>
+      </section>
+
+      {/* 5b. Industries we serve (owner, 2026-12-09): five names that jump to the Services page */}
+      <section className={styles.block} aria-labelledby="industries-title">
+        <div className={`container ${styles.section}`}>
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Industries</Eyebrow>
+            <h2 id="industries-title" className={styles.h2}>Industries We Serve</h2>
+          </header>
+          <IndustryTiles />
         </div>
       </section>
 
@@ -103,7 +115,7 @@ export default function HomePage() {
             <h2 id="why-title" className={styles.h2}>Why Businesses Choose Geo Pallet</h2>
             <p className={styles.sub}>
               We build custom wooden pallets that give your business a competitive edge. Our clients rely on our pallet manufacturer
-              expertise for consistent quality, durable skids, and dependable support across Vancouver and Langley.
+              expertise for consistent quality, durable skids, and dependable support across Vancouver, Surrey and Langley.
             </p>
           </header>
           <ReasonCards />
@@ -139,6 +151,7 @@ export default function HomePage() {
       <JsonLd
         data={[
           breadcrumbLd([{ name: "Home", path: "/" }]),
+          ...yardsLd(),
         ]}
       />
     </div>

@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
-import { localBusinessLd, websiteLd } from "@/lib/seo";
+import { organizationLd, websiteLd } from "@/lib/seo";
 import { BUSINESS, INDEXABLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <Reveal />
-        <JsonLd data={[localBusinessLd(), websiteLd()]} />
+        <JsonLd data={[organizationLd(), websiteLd()]} />
       </body>
     </html>
   );

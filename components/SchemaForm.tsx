@@ -122,6 +122,7 @@ export default function SchemaForm({
   idPrefix = schema.slug,
   initialValues,
   next,
+  onSent,
 }: {
   schema: FormSchema;
   variant?: "dark" | "light";
@@ -134,6 +135,8 @@ export default function SchemaForm({
   initialValues?: Record<string, string>;
   /** Extra content shown after sending (e.g. a button to the detailed form). Gets the values sent. */
   next?: (values: Record<string, string>) => React.ReactNode;
+  /** Called after a successful send instead of showing the thank-you here (e.g. go to the /thank-you/ page). */
+  onSent?: (values: Record<string, string>) => void;
 }) {
   const initial = useMemo(() => {
     const v: Record<string, string> = {};
@@ -276,6 +279,11 @@ export default function SchemaForm({
     setStatus({ kind: "sending" });
     const r = await submitForm(schema.label, out, schema.fields.filter((f) => f.type === "fileupload" && active[f.id]).flatMap((f) => files[f.id] || []), flags);
     if (r.ok) recordSend();
+    if (r.ok && onSent) {
+      setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS });
+      onSent(values);
+      return;
+    }
     if (r.ok) setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS });
     else if (r.notConnected && next) setStatus({ kind: "done", msg: r.error }); // until the forms API exists, still offer the next step
     else setStatus({ kind: "error", msg: r.error });
