@@ -147,7 +147,7 @@ export default function ServicesPage() {
       <PackagingStory id="packaging" />
 
       {/* Industries we serve (owner, 2026-12-09): five outlined cards, each with its own #industry-… link. No button. */}
-      <section className={styles.block} id="industries" aria-labelledby="industries-title">
+      <section className={`${styles.block} ${styles.industries}`} id="industries" aria-labelledby="industries-title">
         <div className="container">
           <header className={`${styles.header} reveal`}>
             <Eyebrow>Industries</Eyebrow>
