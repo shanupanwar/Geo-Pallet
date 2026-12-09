@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Eyebrow, Members, QuoteSection, Testimonials } from "@/components/Blocks";
 import AnnouncementCard from "@/components/AnnouncementCard";
 import { CapacityLine, ReasonCards, ServiceCards, TrustStrip } from "@/components/HomeCards";
+import { IndustryTiles } from "@/components/Industries";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import HeroPallet from "@/components/HeroPallet";
@@ -92,6 +93,17 @@ export default function HomePage() {
             </p>
           </header>
           <ServiceCards />
+        </div>
+      </section>
+
+      {/* 5b. Industries we serve (owner, 2026-12-09): five names that jump to the Services page */}
+      <section className={styles.block} aria-labelledby="industries-title">
+        <div className={`container ${styles.section}`}>
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Industries</Eyebrow>
+            <h2 id="industries-title" className={styles.h2}>Industries We Serve</h2>
+          </header>
+          <IndustryTiles />
         </div>
       </section>
 

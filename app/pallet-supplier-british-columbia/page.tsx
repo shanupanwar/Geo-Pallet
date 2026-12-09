@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Eyebrow } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
 import CfiaLine from "@/components/CfiaLine";
+import { IndustryColumns } from "@/components/Industries";
 import LogisticsReel from "@/components/LogisticsReel";
 import PackagingStory from "@/components/PackagingStory";
 import YardGallery, { type GalleryPhoto } from "@/components/YardGallery";
@@ -144,6 +145,18 @@ export default function ServicesPage() {
       </section>
 
       <PackagingStory id="packaging" />
+
+      {/* Industries we serve (owner's pick A, 2026-12-09): five columns, each with its own #industry-… link */}
+      <section className={styles.block} id="industries" aria-labelledby="industries-title">
+        <div className="container">
+          <header className={`${styles.header} reveal`}>
+            <Eyebrow>Industries</Eyebrow>
+            <h2 id="industries-title" className={styles.h2}>Industries we serve</h2>
+            <p className={styles.sub}>Pallets, skids and crates for the way your business ships.</p>
+          </header>
+          <IndustryColumns />
+        </div>
+      </section>
 
       {/* Logistics: pinned photo reel (owner, 2026-12-03, like the reference site), then the three facts */}
       <section id="delivery" aria-labelledby="delivery-title">
