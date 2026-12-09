@@ -430,7 +430,14 @@ information only** (no invented specs such as load capacities). About page work 
   phones = sideways swipe row). **Still: no hover effects, nothing clickable** (owner). Owner rejected plain columns and a numbered split list (empty left side). No buttons/links, each with its own id (`#industry-food`,
   `-building`, `-equipment`, `-3pl`, `-agriculture`); homepage row of 5 names between Services and Why choose us that
   jump there. Data `content/data/industries.ts`, `components/Industries.tsx`.
-- **Waiting for the owner:** `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog
+  **Update (owner, 2026-12-09):** the homepage shows the SAME five cards (`IndustryCards`) as Services; the name row is gone.
+- About → logo section: the three parts sit close together beside the video (thin lines between); "Watch on YouTube"
+  link removed (owner).
+- **CFIA / ISPM 15 mark (owner, 2026-12-09, read from their own stamp photo `2026/03/heat-treated-pallets-ht-stamp-printing.jpeg`):**
+  `CA-01102 HT` + agency box `CMSA 385` (`COMPANY.cfiaNumber`, `COMPANY.htAgency`); `CfiaLine` now shows. Not a membership number.
+  The 3D mark on the Products page (`components/stamp.ts`) now copies the real stamp: wheat-ear symbol | CA-01102 over HT |
+  maple leaf, CMSA, 385 (was HT · GEO PALLET · ISPM 15).
+- **Waiting for the owner:** (CFIA done) `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog
   articles; hidden while empty) and `COMPANY.author` name + bio (articles say "Published by Geo Pallet Ltd." until
   set). 
 - Not done (owner didn't pick): customer stories on the homepage, team photos, blog scheduling.
