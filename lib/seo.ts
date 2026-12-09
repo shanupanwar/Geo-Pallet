@@ -58,35 +58,53 @@ function address(i: number) {
   return { "@type": "PostalAddress", streetAddress: l.street, addressLocality: l.city, addressRegion: l.region, postalCode: l.postalCode, addressCountry: l.country };
 }
 
-/** The business "card" Google uses for local search and the knowledge panel. */
-export function localBusinessLd() {
+/**
+ * The company itself (every page). Its @id stays "/#business" so articles, services and the About page keep pointing
+ * at it. The two yards are separate LocalBusiness entries (`yardsLd`, homepage + Contact; owner, 2026-12-09).
+ */
+export function organizationLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "Organization",
     "@id": ORG_ID,
     name: BUSINESS.name,
     description: BUSINESS.description,
     url: absoluteUrl("/"),
     logo: absoluteUrl(BUSINESS.logo),
     image: absoluteUrl(BUSINESS.shareImage),
+    foundingDate: String(COMPANY.foundedYear),
     telephone: BUSINESS.phones[0].tel,
     email: BUSINESS.email,
-    address: address(0),
-    areaServed: BUSINESS.areaServed.map((name) => ({ "@type": "Place", name })),
-    openingHoursSpecification: hoursSpec(),
-    department: {
-      "@type": "LocalBusiness",
-      "@id": `${SITE_URL}/#langley`,
-      name: `${BUSINESS.name} – Langley`,
-      telephone: BUSINESS.phones[0].tel,
-      address: address(1),
-      openingHoursSpecification: hoursSpec(),
-      hasMap: googleLinks("Langley").map,
-      sameAs: [googleLinks("Langley").map],
-    },
-    hasMap: googleLinks("Surrey").map,
-    sameAs: [googleLinks("Surrey").map, ...BUSINESS.social.map((s) => s.url).filter(Boolean)],
+    sameAs: BUSINESS.social.map((s) => s.url).filter(Boolean),
   };
+}
+
+/** One LocalBusiness per yard (Surrey, Langley), each part of the company. No review stars (reviews live on Google). */
+export function yardsLd() {
+  const area = [
+    ...BUSINESS.areaServed.map((name) => ({ "@type": "Place", name })),
+    { "@type": "AdministrativeArea", name: "Lower Mainland, British Columbia" },
+    { "@type": "AdministrativeArea", name: "Washington, USA" },
+  ];
+  return BUSINESS.locations.map((l, i) => {
+    const g = googleLinks(l.label as "Surrey" | "Langley");
+    return {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "@id": `${SITE_URL}/#${l.label.toLowerCase()}`,
+      name: `${BUSINESS.name} – ${l.label}`,
+      parentOrganization: { "@id": ORG_ID },
+      url: absoluteUrl("/contact-geo-pallet/"),
+      image: absoluteUrl(BUSINESS.shareImage),
+      telephone: BUSINESS.phones[0].tel,
+      email: BUSINESS.email,
+      address: address(i),
+      openingHoursSpecification: hoursSpec(),
+      areaServed: area,
+      hasMap: g.map,
+      sameAs: [g.map],
+    };
+  });
 }
 
 export function websiteLd() {

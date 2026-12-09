@@ -415,6 +415,16 @@ information only** (no invented specs such as load capacities). About page work 
   and "Will pallets go into racking?" (Yes/No/Not sure) are in the **detailed** forms (2-way, 4-way, block, skid, wing),
   right after Heat Treated; their upload reads "Upload a drawing or photo (optional)" (PDF or photo, 20 MB). Size was
   already there.
+- **Thank-you page `/thank-you/`** (owner, 2026-12-09): the short quote form goes there after a successful send
+  (`onSent` in `SchemaForm`, data handed over in sessionStorage `gp-thanks`); shows the "Add exact specifications" offer
+  + checklist PDF (`ThanksNext`), Back to home, Browse pallet guides. noindex + not in sitemap. Fires GA4
+  `generate_lead` / GTM `quote_submitted` only if those are installed (none yet). No reply-time promise.
+- **JSON-LD:** `organizationLd()` on every page (@id `/#business`, foundingDate, social links); `yardsLd()` = Surrey +
+  Langley LocalBusiness with `parentOrganization`, on homepage + Contact (areaServed incl. Lower Mainland + Washington).
+  No review stars markup.
+- Homepage wording (owner, 2026-12-09): small line "Wooden pallet manufacturer in Surrey and Langley, BC", tagline
+  "New and custom pallets, built in Surrey and Langley since {foundedYear}", "Pallet Services in British Columbia".
+  Load table / per-product load numbers: skipped until the owner has real numbers.
 - **Waiting for the owner:** `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog
   articles; hidden while empty) and `COMPANY.author` name + bio (articles say "Published by Geo Pallet Ltd." until
   set). Industries section on Services: show design options first.
