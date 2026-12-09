@@ -411,8 +411,10 @@ information only** (no invented specs such as load capacities). About page work 
   Quality control; `fewSteps` → `ProcessScroller short`, camera glides from the built pallet to QC, no stack);
   custom, wing, skid, crates, cribbing keep all 6.
 - Announcements sorted by `priority`: Woodpecker, MP visit, memberships, then community sponsorships.
-- Quote form: optional fold-out "Size, load and drawing" (length, width, unit, load + unit, racking Yes/No/Not sure,
-  up to 3 PDF/JPG/PNG files, 10 MB). Required fields unchanged.
+- **Homepage quote form stays minimal** (owner, 2026-12-09: long forms make people skip them). Load weight (optional text)
+  and "Will pallets go into racking?" (Yes/No/Not sure) are in the **detailed** forms (2-way, 4-way, block, skid, wing),
+  right after Heat Treated; their upload reads "Upload a drawing or photo (optional)" (PDF or photo, 20 MB). Size was
+  already there.
 - **Waiting for the owner:** `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog
   articles; hidden while empty) and `COMPANY.author` name + bio (articles say "Published by Geo Pallet Ltd." until
   set). Industries section on Services: show design options first.

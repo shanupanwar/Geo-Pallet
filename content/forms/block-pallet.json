@@ -126,6 +126,24 @@
       ]
     },
     {
+      "id": "loadWeight",
+      "type": "text",
+      "label": "Load weight per pallet (optional)",
+      "width": "half",
+      "placeholder": "e.g. 1,500 lb or 700 kg"
+    },
+    {
+      "id": "racking",
+      "type": "radio",
+      "label": "Will pallets go into racking? (optional)",
+      "width": "half",
+      "choices": [
+        "Yes",
+        "No",
+        "Not sure"
+      ]
+    },
+    {
       "id": "21",
       "type": "select",
       "width": "half",
@@ -2165,9 +2183,9 @@
       "id": "48",
       "type": "fileupload",
       "width": "full",
-      "label": "Upload/Drag Any image",
+      "label": "Upload a drawing or photo (optional)",
       "maxMb": 20,
-      "description": "Max. file size: 20 MB."
+      "description": "A drawing (PDF) or photo of your product or pallet helps us quote accurately. Max. file size: 20 MB."
     }
   ]
 }
