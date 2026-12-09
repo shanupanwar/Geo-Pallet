@@ -433,7 +433,9 @@ information only** (no invented specs such as load capacities). About page work 
   **Update (owner, 2026-12-09):** the homepage shows the SAME five cards (`IndustryCards`) as Services; the name row is gone.
 - About → logo section: the three parts sit close together beside the video (thin lines between); "Watch on YouTube"
   link removed (owner).
-- **Waiting for the owner:** `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog
+- **CFIA / ISPM 15 mark (owner, 2026-12-09, read from their own stamp photo `2026/03/heat-treated-pallets-ht-stamp-printing.jpeg`):**
+  `CA-01102 HT` + agency box `CMSA 385` (`COMPANY.cfiaNumber`, `COMPANY.htAgency`); `CfiaLine` now shows. Not a membership number.
+- **Waiting for the owner:** (CFIA done) `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog
   articles; hidden while empty) and `COMPANY.author` name + bio (articles say "Published by Geo Pallet Ltd." until
   set). 
 - Not done (owner didn't pick): customer stories on the homepage, team photos, blog scheduling.

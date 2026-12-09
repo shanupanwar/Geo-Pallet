@@ -99,7 +99,9 @@ export const COMPANY = {
   largestCustomSize: "8 × 30 ft",
   deliveryArea: "the Lower Mainland and U.S. border towns in Washington",
   /** CFIA heat-treated wood program registration number. Empty = the CFIA line is hidden everywhere. */
-  cfiaNumber: "",
+  /** Facility number on our ISPM 15 mark, as printed on our own stamp photo (owner, 2026-12-09): "CA-01102 HT", agency box "CMSA 385". */
+  cfiaNumber: "CA-01102",
+  htAgency: "CMSA 385",
   /** Blog author shown on every article. Empty name = articles show "Published by Geo Pallet Ltd." as before. */
   author: { name: "", bio: "" },
 } as const;
