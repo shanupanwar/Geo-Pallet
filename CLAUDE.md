@@ -435,6 +435,8 @@ information only** (no invented specs such as load capacities). About page work 
   link removed (owner).
 - **CFIA / ISPM 15 mark (owner, 2026-12-09, read from their own stamp photo `2026/03/heat-treated-pallets-ht-stamp-printing.jpeg`):**
   `CA-01102 HT` + agency box `CMSA 385` (`COMPANY.cfiaNumber`, `COMPANY.htAgency`); `CfiaLine` now shows. Not a membership number.
+  The 3D mark on the Products page (`components/stamp.ts`) now copies the real stamp: wheat-ear symbol | CA-01102 over HT |
+  maple leaf, CMSA, 385 (was HT · GEO PALLET · ISPM 15).
 - **Waiting for the owner:** (CFIA done) `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog
   articles; hidden while empty) and `COMPANY.author` name + bio (articles say "Published by Geo Pallet Ltd." until
   set). 
