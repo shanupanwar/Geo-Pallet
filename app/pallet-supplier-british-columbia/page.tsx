@@ -146,18 +146,19 @@ export default function ServicesPage() {
 
       <PackagingStory id="packaging" />
 
-      {/* Industries we serve (owner's pick A, 2026-12-09): five columns, each with its own #industry-… link */}
+      {/* Industries we serve (owner's pick A, 2026-12-09): heading left, five big numbered rows right; each row has its
+          own #industry-… link. No button (owner). */}
       <section className={styles.block} id="industries" aria-labelledby="industries-title">
         <div className="container">
-          <header className={`${styles.header} reveal`}>
-            <Eyebrow>Industries</Eyebrow>
-            <h2 id="industries-title" className={styles.h2}>Industries we serve</h2>
-            <p className={styles.sub}>Pallets, skids and crates for the way your business ships.</p>
-          </header>
-          <IndustryColumns />
-          <p className={styles.supplyFoot}>
-            <Link href="/#form" className="btn">Get a Quote</Link>
-          </p>
+          <IndustryColumns
+            head={
+              <header className="reveal">
+                <Eyebrow>Industries</Eyebrow>
+                <h2 id="industries-title" className={styles.h2}>Industries we serve</h2>
+                <p className={styles.sub}>Pallets, skids and crates for the way your business ships.</p>
+              </header>
+            }
+          />
         </div>
       </section>
 

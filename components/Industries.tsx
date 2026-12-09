@@ -4,19 +4,30 @@ import styles from "./Industries.module.css";
 
 const SERVICES = "/pallet-supplier-british-columbia/";
 
-/** Services page: five columns split by thin lines (gold line icon, name, one line). One Get a Quote sits under them
- *  on the page (owner, 2026-12-09: no link in every column). */
-export function IndustryColumns() {
+/**
+ * Services page (owner's pick A, 2026-12-09): heading on the left (stays put while the list scrolls), the five
+ * industries as big numbered rows on the right. On computers the first row is open; hovering another opens its line
+ * and turns its name gold. Touch screens show every line. No links (owner).
+ */
+export function IndustryColumns({ head }: { head: React.ReactNode }) {
   return (
-    <ul className={styles.columns}>
-      {INDUSTRIES.map(({ id, title, text, icon: I }) => (
-        <li key={id} id={id} className={`${styles.column} reveal`}>
-          <I className={styles.icon} aria-hidden="true" strokeWidth={1.5} />
-          <h3 className={styles.title}>{title}</h3>
-          <p className={styles.text}>{text}</p>
-        </li>
-      ))}
-    </ul>
+    <div className={styles.split}>
+      <div className={styles.splitHead}>{head}</div>
+      <ol className={styles.rows}>
+        {INDUSTRIES.map(({ id, title, text, icon: I }, i) => (
+          <li key={id} id={id} className={`${styles.row} reveal`} tabIndex={0}>
+            <span className={styles.no} aria-hidden="true">0{i + 1}</span>
+            <div className={styles.body}>
+              <h3 className={styles.title}>{title}</h3>
+              <div className={styles.more}>
+                <p className={styles.text}>{text}</p>
+              </div>
+            </div>
+            <I className={styles.icon} aria-hidden="true" strokeWidth={1.5} />
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 

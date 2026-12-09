@@ -1,100 +1,125 @@
-/* ---------- Services: five columns, thin dividers, no boxes ---------- */
-.columns {
+/* ---------- Services: heading left, big numbered rows right (owner's pick A) ---------- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.splitHead {
+  position: sticky;
+  top: 120px;
+}
+
+.rows {
   list-style: none;
   margin: 0;
   padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.row {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-block: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.column {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 34px 26px;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 20px;
+  padding: 26px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   scroll-margin-top: 120px;
+  outline: none;
+  cursor: default;
 }
 
-.column + .column {
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+.no {
+  padding-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gold);
 }
 
-.column:first-child {
-  padding-left: 0;
+.title {
+  margin: 0;
+  font-size: clamp(22px, 2.3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease;
 }
 
-.column:last-child {
-  padding-right: 0;
+/* the line under the name opens smoothly (grid 0fr → 1fr) */
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.4s ease, opacity 0.4s ease;
+}
+
+.more > .text {
+  overflow: hidden;
+}
+
+.text {
+  margin: 0;
+  padding-top: 10px;
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 .icon {
   width: 30px;
   height: 30px;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.35);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* open row: first one by default, otherwise the hovered/focused one */
+.rows:not(:hover):not(:focus-within) .row:first-child .more,
+.row:hover .more,
+.row:focus .more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.rows:not(:hover):not(:focus-within) .row:first-child .title,
+.row:hover .title,
+.row:focus .title {
   color: var(--gold);
 }
 
-.title {
-  margin: 6px 0 0;
-  font-size: 18px;
-  line-height: 1.3;
+.rows:not(:hover):not(:focus-within) .row:first-child .icon,
+.row:hover .icon,
+.row:focus .icon {
+  color: var(--gold);
+  transform: translateX(-4px);
 }
 
-.text {
-  margin: 0;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.6;
-  flex: 1;
-}
-
-/* computers narrower than 1200: 3 + 2 */
-@media (max-width: 1200px) {
-  .columns {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    border-bottom: 0;
-  }
-  .column {
-    grid-column: span 2;
-    padding: 30px 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .column:nth-child(4) {
-    grid-column: 1 / span 3;
-    border-left: 0;
-    padding-left: 0;
-  }
-  .column:nth-child(5) {
-    grid-column: span 3;
-  }
-  .column:nth-child(3) {
-    padding-right: 0;
+/* touch screens: no hover, so every line shows */
+@media (hover: none) {
+  .more {
+    grid-template-rows: 1fr;
+    opacity: 1;
   }
 }
 
-/* phones: 2 per row, the last one full width */
-@media (max-width: 700px) {
-  .columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
-  .column,
-  .column + .column,
-  .column:nth-child(4),
-  .column:nth-child(5) {
-    grid-column: auto;
-    padding: 24px 16px;
-    border-left: 0;
+  .splitHead {
+    position: static;
   }
-  .column:nth-child(odd) {
-    padding-left: 0;
+  .row {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 6px 14px;
+    padding: 22px 0;
   }
-  .column:nth-child(even),
-  .column + .column:nth-child(even) {
-    border-left: 1px solid rgba(255, 255, 255, 0.08);
-    padding-right: 0;
-  }
-  .column:last-child {
-    grid-column: 1 / -1;
+  .more {
+    grid-template-rows: 1fr;
+    opacity: 1;
   }
 }
 
