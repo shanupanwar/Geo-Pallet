@@ -155,6 +155,9 @@ export default function ServicesPage() {
             <p className={styles.sub}>Pallets, skids and crates for the way your business ships.</p>
           </header>
           <IndustryColumns />
+          <p className={styles.supplyFoot}>
+            <Link href="/#form" className="btn">Get a Quote</Link>
+          </p>
         </div>
       </section>
 

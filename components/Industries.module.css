@@ -48,29 +48,6 @@
   flex: 1;
 }
 
-.quote {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  color: var(--gold);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-.quote svg {
-  width: 15px;
-  height: 15px;
-  transition: transform 0.2s ease;
-}
-
-.quote:hover svg {
-  transform: translateX(3px);
-}
-
 /* computers narrower than 1200: 3 + 2 */
 @media (max-width: 1200px) {
   .columns {

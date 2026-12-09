@@ -426,7 +426,7 @@ information only** (no invented specs such as load capacities). About page work 
   "New and custom pallets, built in Surrey and Langley since {foundedYear}", "Pallet Services in British Columbia".
   Load table / per-product load numbers: skipped until the owner has real numbers.
 - **Industries we serve** (owner's pick A, 2026-12-09): Services page `#industries` after Wood packaging = five columns
-  with thin dividers (gold icon, name, one line, Get a quote → `/#form`), each with its own id (`#industry-food`,
+  with thin dividers (gold icon, name, one line) and ONE Get a Quote button under them (owner: no link per column), each with its own id (`#industry-food`,
   `-building`, `-equipment`, `-3pl`, `-agriculture`); homepage row of 5 names between Services and Why choose us that
   jump there. Data `content/data/industries.ts`, `components/Industries.tsx`.
 - **Waiting for the owner:** `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog

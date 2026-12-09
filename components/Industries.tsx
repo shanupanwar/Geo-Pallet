@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { INDUSTRIES } from "@/content/data/industries";
 import styles from "./Industries.module.css";
 
 const SERVICES = "/pallet-supplier-british-columbia/";
 
-/** Services page: five columns split by thin lines (gold line icon, name, one line, Get a quote). */
+/** Services page: five columns split by thin lines (gold line icon, name, one line). One Get a Quote sits under them
+ *  on the page (owner, 2026-12-09: no link in every column). */
 export function IndustryColumns() {
   return (
     <ul className={styles.columns}>
@@ -14,9 +14,6 @@ export function IndustryColumns() {
           <I className={styles.icon} aria-hidden="true" strokeWidth={1.5} />
           <h3 className={styles.title}>{title}</h3>
           <p className={styles.text}>{text}</p>
-          <Link href="/#form" className={styles.quote}>
-            Get a quote <ArrowRight aria-hidden="true" strokeWidth={1.75} />
-          </Link>
         </li>
       ))}
     </ul>
