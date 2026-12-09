@@ -237,11 +237,6 @@ export default function AboutPage() {
                 <Link href="/geo-pallet-logo/" className={styles.textLink}>
                   Read the full logo story <Icon name="arrowRight" />
                 </Link>
-                {/* Plain link that always opens the video on YouTube (owner, 2026-12-08), even where a browser blocks the
-                    buttons inside the video window */}
-                <a href="https://www.youtube.com/watch?v=dc6iyPsnslM" target="_blank" rel="noopener" className={styles.textLink}>
-                  Watch on YouTube <Icon name="youtube" />
-                </a>
               </div>
             </div>
           </div>

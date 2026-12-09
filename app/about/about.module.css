@@ -216,11 +216,12 @@
   overflow: hidden;
 }
 
+/* the three parts sit close together, centred beside the video (owner, 2026-12-09: too much space between them) */
 .logoSide {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
+  justify-content: center;
+  gap: 24px;
 }
 
 .logoParts {
@@ -228,16 +229,22 @@
   margin: 0;
   padding: 0;
   display: flex;
-  flex: 1;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
 }
 
 .logoParts li {
   display: flex;
   gap: 16px;
   align-items: baseline;
+  padding: 18px 0;
+}
+
+.logoParts li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logoParts li:first-child {
+  padding-top: 0;
 }
 
 .no {

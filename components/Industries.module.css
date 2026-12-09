@@ -3,6 +3,8 @@
   list-style: none;
   margin: 0;
   padding: 0;
+  width: 100%;
+  text-align: left;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(10px, 1.3vw, 18px);
@@ -80,62 +82,5 @@
   }
   .text {
     font-size: 15px;
-  }
-}
-
-/* ---------- Homepage: compact row of five links ---------- */
-.tiles {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-block: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.tiles li + li {
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 26px 12px;
-  color: var(--text, #fff);
-  font-weight: 600;
-  font-size: 15px;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.tile:hover {
-  color: var(--gold);
-}
-
-.tileIcon {
-  width: 28px;
-  height: 28px;
-  color: var(--gold);
-}
-
-@media (max-width: 760px) {
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-bottom: 0;
-  }
-  .tiles li {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .tiles li + li {
-    border-left: 0;
-  }
-  .tiles li:nth-child(even) {
-    border-left: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .tiles li:last-child {
-    grid-column: 1 / -1;
   }
 }

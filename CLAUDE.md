@@ -430,6 +430,9 @@ information only** (no invented specs such as load capacities). About page work 
   phones = sideways swipe row). **Still: no hover effects, nothing clickable** (owner). Owner rejected plain columns and a numbered split list (empty left side). No buttons/links, each with its own id (`#industry-food`,
   `-building`, `-equipment`, `-3pl`, `-agriculture`); homepage row of 5 names between Services and Why choose us that
   jump there. Data `content/data/industries.ts`, `components/Industries.tsx`.
+  **Update (owner, 2026-12-09):** the homepage shows the SAME five cards (`IndustryCards`) as Services; the name row is gone.
+- About → logo section: the three parts sit close together beside the video (thin lines between); "Watch on YouTube"
+  link removed (owner).
 - **Waiting for the owner:** `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog
   articles; hidden while empty) and `COMPANY.author` name + bio (articles say "Published by Geo Pallet Ltd." until
   set). 
