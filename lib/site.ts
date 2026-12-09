@@ -82,6 +82,33 @@ export const BUSINESS = {
   areaServed: ["Surrey", "Langley", "Abbotsford", "Delta", "Richmond", "Vancouver", "Burnaby", "Coquitlam", "British Columbia"],
 } as const;
 
+/**
+ * Company facts used on several pages (owner-confirmed). Change a number here and every page that shows it updates.
+ * Years in business are always counted from `foundedYear`, never typed.
+ */
+export const COMPANY = {
+  foundedYear: 2007,
+  /** pallets a day across both yards */
+  dailyCapacity: 3000,
+  automatedLineName: "Woodpecker",
+  /** pallets a day on the automated nailing line */
+  automatedLineCapacity: 1200,
+  /** shown as "250+" */
+  businessCustomers: 250,
+  smallestCustomSize: "1 × 2 ft",
+  largestCustomSize: "8 × 30 ft",
+  deliveryArea: "the Lower Mainland and U.S. border towns in Washington",
+  /** CFIA heat-treated wood program registration number. Empty = the CFIA line is hidden everywhere. */
+  cfiaNumber: "",
+  /** Blog author shown on every article. Empty name = articles show "Published by Geo Pallet Ltd." as before. */
+  author: { name: "", bio: "" },
+} as const;
+
+/** 3000 -> "3,000" */
+export const fmt = (n: number) => n.toLocaleString("en-CA");
+/** Years since the company was founded (counted when the page is built; YearsSince also updates it in the browser). */
+export const yearsInBusiness = (now = new Date()) => now.getFullYear() - COMPANY.foundedYear;
+
 export type NavItem = { label: string; href: string; children?: { label: string; href?: string; items?: { label: string; href: string }[] }[] };
 
 const P = "/custom-pallets-british-columbia/";

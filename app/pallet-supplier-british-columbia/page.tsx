@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
+import CfiaLine from "@/components/CfiaLine";
 import LogisticsReel from "@/components/LogisticsReel";
 import PackagingStory from "@/components/PackagingStory";
 import YardGallery, { type GalleryPhoto } from "@/components/YardGallery";
@@ -12,7 +13,7 @@ import styles from "./services.module.css";
 export const metadata = pageMetadata({
   title: "Pallet Supplier in British Columbia | Geo Pallet Ltd.",
   description:
-    "Quality wooden pallets supplied across Canada by Geo Pallet. Serving businesses throughout British Columbia, including Vancouver and nearby areas.",
+    "Pallet supply, repair and delivery from Surrey and Langley yards. Stock in 1–2 days, custom builds in 1–2 weeks, across the Lower Mainland.",
   path: "/pallet-supplier-british-columbia/",
   image: "/wp-content/uploads/2026/03/geo-pallet-delivery-truck.jpeg",
   imageAlt: "Pallet delivery service",
@@ -133,6 +134,7 @@ export default function ServicesPage() {
               </li>
             ))}
           </ul>
+          <CfiaLine />
           <p className={styles.supplyFoot}>
             <Link href="/custom-pallets-british-columbia/" className={styles.textLink}>
               See all pallet types →

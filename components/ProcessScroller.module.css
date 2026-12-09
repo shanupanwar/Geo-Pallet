@@ -181,9 +181,18 @@
   }
 }
 
+/* stock products: three steps, about half the scroll */
+.scroller.short {
+  height: 360vh;
+}
+
 @media (max-width: 1024px) {
   .scroller {
     height: 590vh;
+  }
+
+  .scroller.short {
+    height: 320vh;
   }
 
   .side {

@@ -12,8 +12,9 @@ import LogoStory from "@/components/LogoStory";
 import VideoFacade from "@/components/VideoFacade";
 import { formatDate, getAllPosts, getBlogPosts, getCategories, getPost } from "@/lib/posts";
 import { REDIRECTS } from "@/lib/redirects";
+import CfiaLine from "@/components/CfiaLine";
 import { articleLd, breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { absoluteUrl, BUSINESS, withBase } from "@/lib/site";
+import { BUSINESS, COMPANY, absoluteUrl, withBase } from "@/lib/site";
 import styles from "./post.module.css";
 
 export const dynamicParams = false;
@@ -127,11 +128,14 @@ export default async function PostPage({ params }: PageProps<"/[slug]">) {
               <dt>Reading time</dt>
               <dd>{post.readingMinutes} min</dd>
             </div>
+            {/* a named author once the owner gives one (COMPANY.author in lib/site.ts); until then the company */}
             <div>
-              <dt>Published by</dt>
-              <dd>Geo Pallet Ltd.</dd>
+              <dt>{COMPANY.author.name ? "Written by" : "Published by"}</dt>
+              <dd>{COMPANY.author.name || "Geo Pallet Ltd."}</dd>
             </div>
           </dl>
+          {/* export articles: the CFIA registration line (shows nothing until the number is set) */}
+          {post.categorySlug === "export-compliance" ? <CfiaLine /> : null}
         </header>
 
         {post.hasImage ? (

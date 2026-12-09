@@ -398,6 +398,28 @@ information only** (no invented specs such as load capacities). About page work 
   examples could go here), heavy-duty / custom pallets page (1 × 2 ft to 8 × 30 ft; load chart only with real numbers
   from the owner). Still missing: CFIA heat-treatment registration number.
 
+## Site-wide facts + report fixes (owner's picks, 2026-12-09)
+
+- **One place for company numbers:** `COMPANY` in `lib/site.ts` (founded 2007, 3,000/day, Woodpecker 1,200+/day, 250+
+  clients, 1 × 2 ft – 8 × 30 ft, delivery area, `cfiaNumber`, `author`). Years are counted (`yearsInBusiness`,
+  `components/YearsSince.tsx`), never typed. Google ratings stay in `GOOGLE_PROFILES`.
+- Homepage numbers row: Since 2007 (N years in BC) · 3,000 pallets a day, both yards · 250+ business clients · 5.0 ★ Google
+  rating (links to Surrey reviews). Under it one quiet line: 1,200+ a day on the Woodpecker line (→ announcement) ·
+  custom 1 × 2 ft to 8 × 30 ft. (150k+/20+/99% removed: not real.)
+- Products: the repeated "Custom pallet" note is gone from every pallet; ONE "Need a custom size?" box under the
+  product row. Facts card has "Lead time". **2-way, 4-way, block, Grade A/B show 3 steps** (Consulting, Manufacturing,
+  Quality control; `fewSteps` → `ProcessScroller short`, camera glides from the built pallet to QC, no stack);
+  custom, wing, skid, crates, cribbing keep all 6.
+- Announcements sorted by `priority`: Woodpecker, MP visit, memberships, then community sponsorships.
+- **Homepage quote form stays minimal** (owner, 2026-12-09: long forms make people skip them). Load weight (optional text)
+  and "Will pallets go into racking?" (Yes/No/Not sure) are in the **detailed** forms (2-way, 4-way, block, skid, wing),
+  right after Heat Treated; their upload reads "Upload a drawing or photo (optional)" (PDF or photo, 20 MB). Size was
+  already there.
+- **Waiting for the owner:** `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog
+  articles; hidden while empty) and `COMPANY.author` name + bio (articles say "Published by Geo Pallet Ltd." until
+  set). Industries section on Services: show design options first.
+- Not done (owner didn't pick): customer stories on the homepage, team photos, blog scheduling.
+
 ## Careers — `app/careers/` (owner, 2026-12-07)
 
 - Footer bottom bar: "Announcements & Updates | Careers". Production/yard jobs only: Pallet builder / nailer, Forklift

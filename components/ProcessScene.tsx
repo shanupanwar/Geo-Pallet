@@ -39,6 +39,7 @@ export default function ProcessScene({
   className,
   onLabels,
   height = false,
+  short = false,
 }: {
   model: string;
   t: number;
@@ -46,8 +47,11 @@ export default function ProcessScene({
   onLabels?: (l: DimPoints) => void;
   /** also draw a height line (crates, cribbing) */
   height?: boolean;
+  /** three-step mode (stock products): manufacturing glides straight into quality control, no storage stack */
+  short?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
+  const shortRef = useRef(short);
   const draw = useRef<((t: number) => void) | null>(null);
   const latest = useRef(t);
   const labelCb = useRef(onLabels);
@@ -55,6 +59,10 @@ export default function ProcessScene({
   useEffect(() => {
     labelCb.current = onLabels;
   }, [onLabels]);
+
+  useEffect(() => {
+    shortRef.current = short;
+  }, [short]);
 
   useEffect(() => {
     const el = host.current;
@@ -177,7 +185,8 @@ export default function ProcessScene({
       const k = clamp(Math.floor(t), 0, 5);
       const f = t - k;
       const a = shot(k);
-      const b = shot(Math.min(5, k + 1));
+      // three-step mode: after manufacturing the camera heads straight for the quality-control shot
+      const b = shot(shortRef.current && k === 2 ? 5 : Math.min(5, k + 1));
       // the mark close-up (step 05) is held longer so the stamp can be read
       const m = k < 5 ? range(f, k === 4 ? 0.9 : 0.72, 1) : 0;
       const az = THREE.MathUtils.degToRad(THREE.MathUtils.lerp(a.az, b.az, m));
@@ -228,7 +237,7 @@ export default function ProcessScene({
 
       // storage: three more pallets settle one by one onto it (resting flat, no gaps), or for crates and
       // cribbing a second one is set down beside it; then they lift away before the mark close-up
-      stack.visible = t > 2.95 && t < 4.02;
+      stack.visible = !shortRef.current && t > 2.95 && t < 4.02;
       const away = range(t, 3.8, 4.0);
       stackItems.forEach((s, i) => {
         const k = range(t, 3.02 + i * 0.12, 3.2 + i * 0.12);

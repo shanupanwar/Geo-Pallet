@@ -96,7 +96,8 @@ export function Testimonials({ intro, title = "Our success, echoed by our client
         <div className={styles.viewport} tabIndex={0} aria-label="Customer reviews from Google (hover to pause)">
           <div className={styles.track}>
             {items.map((t, i) => (
-              <figure key={i} className={styles.review} aria-hidden={i >= TESTIMONIALS.length ? true : undefined}>
+              // the second set only makes the loop endless: hidden from screen readers and not focusable (read once)
+              <figure key={i} className={styles.review} aria-hidden={i >= TESTIMONIALS.length ? true : undefined} inert={i >= TESTIMONIALS.length || undefined}>
                 <div className={styles.reviewTop}>
                   <span className={styles.stars} aria-label="5 out of 5 stars">★★★★★</span>
                   <span className={styles.reviewTag}>

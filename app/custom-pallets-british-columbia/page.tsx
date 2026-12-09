@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Eyebrow, Members } from "@/components/Blocks";
+import CfiaLine from "@/components/CfiaLine";
 import ProductCarousel, { type CarouselItem } from "@/components/ProductCarousel";
 import JsonLd from "@/components/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { BUSINESS, SITE_URL, absoluteUrl } from "@/lib/site";
+import { BUSINESS, COMPANY, SITE_URL, absoluteUrl } from "@/lib/site";
 import styles from "./products.module.css";
 
 export const metadata = pageMetadata({
@@ -41,11 +42,8 @@ const ORDER = (v: string) => `/pallet-inquiry-forms/?selected=${v}`;
 /** Products without a detailed form: the short quote form on the homepage, with the product already chosen. */
 const QUOTE = (v: string) => `/?pallet=${encodeURIComponent(v)}#form`;
 
-/** Owner: one plain "custom" note per kind of product (not "custom two-way pallet" etc.). */
-const CUSTOM_PALLET = {
-  title: "Custom pallet",
-  text: "Need a size that isn’t standard? We build custom pallets to any size from 1 × 2 ft up to 8 × 30 ft, with the length, width, board spacing and lumber chosen for your load, and heat-treated for export on request (ISPM 15).",
-};
+/** Cribbing and crates keep their own "custom" note. The pallet note used to repeat under every pallet; it is now one
+ *  "Need a custom size?" box under the product row (owner, 2026-12-09). */
 const CUSTOM_CRIB = {
   title: "Custom cribbing",
   text: "Besides our regular cribbing, we cut cribbing timbers to the lengths and sizes your job needs, with heat treatment on request (ISPM 15).",
@@ -108,7 +106,6 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "twoway",
-    custom: CUSTOM_PALLET,
     card: `/wp-content/uploads/2025/12/2-way-stringer-pallet-geo-pallet.jpg`,
     model: "/models/two-way-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
@@ -134,7 +131,6 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "4way",
-    custom: CUSTOM_PALLET,
     card: `/wp-content/uploads/2025/12/4-way-stringer-pallet-geo-pallet.jpg`,
     model: "/models/four-way-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
@@ -160,7 +156,6 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "block",
-    custom: CUSTOM_PALLET,
     card: `/wp-content/uploads/2025/12/block-pallet-geo-pallet.jpg`,
     model: "/models/block-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
@@ -183,7 +178,6 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "wing",
-    custom: CUSTOM_PALLET,
     card: `/wp-content/uploads/2025/12/wing-pallet-geo-pallet.jpg`,
     model: "/models/wing-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in, or built to your size" },
@@ -206,7 +200,6 @@ const PRODUCTS: Product[] = [
   },
   {
     id: "skid",
-    custom: CUSTOM_PALLET,
     card: `/wp-content/uploads/2025/12/wooden-skid-geo-pallet.jpg`,
     model: "/models/wooden-skid.glb",
     sizes: { a: "Length", b: "Width", note: "Sized to your equipment" },
@@ -298,7 +291,6 @@ const PRODUCTS: Product[] = [
   {
     id: "grade1",
     order: QUOTE("Grade A recycled"),
-    custom: CUSTOM_PALLET,
     card: `/wp-content/uploads/2025/12/grade-a-recycled-pallet-geo-pallet.jpg`,
     model: "/models/grade-a-recycled-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in" },
@@ -319,7 +311,6 @@ const PRODUCTS: Product[] = [
   {
     id: "grade2",
     order: QUOTE("Grade B recycled"),
-    custom: CUSTOM_PALLET,
     card: `/wp-content/uploads/2025/12/grade-b-recycled-pallet-geo-pallet.jpg`,
     model: "/models/grade-b-recycled-pallet.glb",
     sizes: { a: "48 in", b: "40 in", note: "Common size 48 × 40 in" },
@@ -346,32 +337,32 @@ const ROW = ["twoway", "4way", "skid", "wing", "block", "custom", "Crates", "cri
 /** "At a glance": the facts a buyer or warehouse manager checks first, grouped like the Products menu. */
 /** Quick facts shown in each opened product's card, grouped like the Products menu. Only facts the site
  *  already states (no load ratings). */
-type FactRow = { id: string; name: string; size: string; entry: string; best: string; export: string };
+type FactRow = { id: string; name: string; size: string; entry: string; best: string; export: string; lead?: string };
 const GLANCE: { group: string; rows: FactRow[] }[] = [
   {
     group: "Pallets",
     rows: [
-      { id: "twoway", name: "2-way pallet", size: "48 × 40 in or custom", entry: "2 sides", best: "One-direction product flow", export: "On request" },
-      { id: "4way", name: "4-way pallet", size: "48 × 40 in or custom", entry: "4 sides", best: "Busy warehouses", export: "On request" },
-      { id: "block", name: "Block pallet", size: "48 × 40 in or custom", entry: "4 sides", best: "Heavy loads and racking", export: "On request" },
-      { id: "wing", name: "Wing pallet", size: "48 × 40 in or custom", entry: "2 sides, 4 if notched", best: "Wide or uneven loads", export: "On request" },
-      { id: "skid", name: "Wooden skid", size: "Sized to your equipment", entry: "2 sides", best: "Heavy machinery", export: "On request" },
-      { id: "custom", name: "Custom pallet", size: "1 × 2 ft to 8 × 30 ft", entry: "2 or 4 sides", best: "Non-standard loads", export: "On request" },
-      { id: "grade1", name: "Grade A recycled", size: "48 × 40 in", entry: "Varies", best: "Food, pharma, retail", export: "On request" },
-      { id: "grade2", name: "Grade B recycled", size: "48 × 40 in", entry: "Varies", best: "Warehouses on a budget", export: "On request" },
+      { id: "twoway", name: "2-way pallet", size: "48 × 40 in or custom", entry: "2 sides", best: "One-direction product flow", export: "On request", lead: "In stock: 1–2 business days · custom: 1–2 weeks" },
+      { id: "4way", name: "4-way pallet", size: "48 × 40 in or custom", entry: "4 sides", best: "Busy warehouses", export: "On request", lead: "In stock: 1–2 business days · custom: 1–2 weeks" },
+      { id: "block", name: "Block pallet", size: "48 × 40 in or custom", entry: "4 sides", best: "Heavy loads and racking", export: "On request", lead: "In stock: 1–2 business days · custom: 1–2 weeks" },
+      { id: "wing", name: "Wing pallet", size: "48 × 40 in or custom", entry: "2 sides, 4 if notched", best: "Wide or uneven loads", export: "On request", lead: "In stock: 1–2 business days · custom: 1–2 weeks" },
+      { id: "skid", name: "Wooden skid", size: "Sized to your equipment", entry: "2 sides", best: "Heavy machinery", export: "On request", lead: "In stock: 1–2 business days · custom: 1–2 weeks" },
+      { id: "custom", name: "Custom pallet", size: `${COMPANY.smallestCustomSize} to ${COMPANY.largestCustomSize}`, entry: "2 or 4 sides", best: "Non-standard loads", export: "On request", lead: "About 1–2 weeks" },
+      { id: "grade1", name: "Grade A recycled", size: "48 × 40 in", entry: "Varies", best: "Food, pharma, retail", export: "On request", lead: "In stock: 1–2 business days" },
+      { id: "grade2", name: "Grade B recycled", size: "48 × 40 in", entry: "Varies", best: "Warehouses on a budget", export: "On request", lead: "In stock: 1–2 business days" },
     ],
   },
   {
     group: "Cribbing",
-    rows: [{ id: "crib", name: "Wood cribbing", size: "Timbers sized to your job", entry: "Not a pallet", best: "Lifting, rigging, machinery support", export: "On request" }],
+    rows: [{ id: "crib", name: "Wood cribbing", size: "Timbers sized to your job", entry: "Not a pallet", best: "Lifting, rigging, machinery support", export: "On request", lead: "Cut to order: about 1–2 weeks" }],
   },
   {
     group: "Crates",
-    rows: [{ id: "Crates", name: "Wooden crate", size: "Standard or your L × W × H", entry: "Built to suit", best: "Fragile or high-value items, machinery", export: "Included" }],
+    rows: [{ id: "Crates", name: "Wooden crate", size: "Standard or your L × W × H", entry: "Built to suit", best: "Fragile or high-value items, machinery", export: "Included", lead: "Built to order: about 1–2 weeks" }],
   },
 ];
 
-const FACTS = new Map(GLANCE.flatMap((g) => g.rows).map((r) => [r.id, { size: r.size, entry: r.entry, best: r.best, export: r.export }]));
+const FACTS = new Map(GLANCE.flatMap((g) => g.rows).map((r) => [r.id, { size: r.size, entry: r.entry, best: r.best, export: r.export, lead: r.lead }]));
 /** Each product's buyer's guide in the blog. */
 const GUIDES: Record<string, string> = {
   twoway: "/2-way-pallets/",
@@ -385,7 +376,9 @@ const GUIDES: Record<string, string> = {
   grade1: "/grade-a-recycled-wooden-pallet-1/",
   grade2: "/grade-b-recycled-wooden-pallet-2/",
 };
-const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id), guide: GUIDES[p.id] }));
+/** Stock products show 3 steps (Consulting, Manufacturing, Quality control) instead of all six (owner, 2026-12-09). */
+const SHORT_STEPS = new Set(["twoway", "4way", "block", "grade1", "grade2"]);
+const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id), guide: GUIDES[p.id], fewSteps: SHORT_STEPS.has(p.id) }));
 
 /** "Our wood": the wood types and lumber we build with (owner's answers, 2026-11-30). `tint` colours the
  *  small real-grain square before each wood name. */
@@ -420,6 +413,21 @@ export default function ProductsPage() {
           </header>
         </div>
         <ProductCarousel items={CAROUSEL} />
+        {/* One "Need a custom size?" box for every pallet (owner, 2026-12-09; it used to repeat under each product) */}
+        <div className="container">
+          <div className={styles.customBox}>
+            <div>
+              <h2 className={styles.customBoxTitle}>Need a custom size?</h2>
+              <p>
+                We build custom pallets to any size from {COMPANY.smallestCustomSize} up to {COMPANY.largestCustomSize}, with the
+                length, width, board spacing and lumber chosen for your load, and heat-treated for export on request (ISPM 15).
+              </p>
+            </div>
+            <Link href="/custom-pallets-british-columbia/#custom" className={styles.customBoxLink}>
+              See custom pallets →
+            </Link>
+          </div>
+        </div>
       </section>
 
       {/* Our wood: two plain lists side by side, no boxes or bars (owner, 2026-11-30) */}
@@ -452,6 +460,7 @@ export default function ProductsPage() {
                   </li>
                 ))}
               </ul>
+              <CfiaLine />
             </div>
           </div>
         </div>

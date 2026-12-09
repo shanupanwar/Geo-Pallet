@@ -1,6 +1,9 @@
 import { ArrowRight, BadgeDollarSign, CalendarCheck, Flame, Hammer, HeartHandshake, PackageCheck, Ruler, Star, Truck, Users, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { GOOGLE_PROFILES, googleLinks } from "@/content/data/testimonials";
+import { COMPANY, fmt } from "@/lib/site";
+import YearsSince from "./YearsSince";
 import styles from "./HomeCards.module.css";
 
 /** Thin gold line icon in a soft circle: the one icon style used across the homepage. */
@@ -88,26 +91,55 @@ export function ReasonCards() {
   );
 }
 
-const TRUST = [
-  { icon: PackageCheck, value: "150k+", label: "Completed projects" },
-  { icon: Users, value: "250+", label: "Clients" },
-  { icon: CalendarCheck, value: "20+", label: "Years of experience" },
-  { icon: Star, value: "99%", label: "Positive reviews" },
-];
+/** One quiet line under the numbers (owner, 2026-12-09): the Woodpecker line and the custom size range (the daily
+ *  capacity is already in the numbers row, so it isn't repeated here). */
+export function CapacityLine() {
+  return (
+    <p className={styles.capacity}>
+      <span>
+        {fmt(COMPANY.automatedLineCapacity)}+ a day on our{" "}
+        <Link href="/announcements/#automated-nailing-line-2026">automated {COMPANY.automatedLineName} nailing line</Link>
+      </span>
+      <span>
+        Custom builds from {COMPANY.smallestCustomSize} to {COMPANY.largestCustomSize}
+      </span>
+    </p>
+  );
+}
 
-/** Trust numbers under the video. */
+/** Trust numbers under the 3D pallet, all from COMPANY / GOOGLE_PROFILES (owner, 2026-12-09: only real numbers). */
 export function TrustStrip() {
+  const surrey = GOOGLE_PROFILES.Surrey;
+  const trust: { icon: LucideIcon; value: React.ReactNode; label: React.ReactNode; href?: string }[] = [
+    { icon: CalendarCheck, value: `Since ${COMPANY.foundedYear}`, label: <><YearsSince /> years in BC</> },
+    { icon: PackageCheck, value: fmt(COMPANY.dailyCapacity), label: "Pallets a day, both yards" },
+    { icon: Users, value: `${COMPANY.businessCustomers}+`, label: "Business clients" },
+    { icon: Star, value: `${surrey.rating.toFixed(1)} ★`, label: "Google rating", href: googleLinks("Surrey").reviews },
+  ];
   return (
     <ul className={styles.trust}>
-      {TRUST.map((t) => (
-        <li key={t.label}>
-          <LineIcon icon={t.icon} size="sm" />
-          <span className={styles.trustText}>
-            <strong>{t.value}</strong>
-            <span>{t.label}</span>
-          </span>
-        </li>
-      ))}
+      {trust.map((t, i) => {
+        const inner = (
+          <>
+            <LineIcon icon={t.icon} size="sm" />
+            <span className={styles.trustText}>
+              <strong>{t.value}</strong>
+              <span>{t.label}</span>
+            </span>
+          </>
+        );
+        return (
+          <li key={i}>
+            {t.href ? (
+              <a href={t.href} target="_blank" rel="noopener noreferrer" className={styles.trustLink} aria-label={`${t.value} Google rating, read our reviews`}>
+                {inner}
+              </a>
+            ) : (
+              inner
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
