@@ -82,7 +82,10 @@ Paste the new code → Save → **Deploy → Manage deployments** → ✏️ edi
   the quote. This only happens when both were sent with the same email.
 - **Long spec form:** long forms sent without a quote first (e.g. "Order Now" on the Products page), or a second long
   form for the same quote, go to one tab called "Long spec form", with a "Pallet type" column and full details.
-- **Other forms** (Contact page, Newsletter sign-up, Job application) each have their own tab.
+- **Other forms** (Contact page, Newsletter sign-up) each have their own tab.
+- **Job applications: email only** (owner, 2026-12-13). The email subject shows the job (e.g. "New job application –
+  Forklift operator – Sam Roe") and the resume is attached; no Sheet row. A backup copy of the resume stays in the
+  private Drive uploads folder.
 - A tab is created the first time it is needed; new questions get their own column.
 - Starting fresh after testing: delete the test rows (or whole test tabs); the tabs come back by themselves.
   Old pallet tabs (2 Way Pallet, 4 Way Pallet, …) are no longer used and can be deleted.

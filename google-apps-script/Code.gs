@@ -47,6 +47,7 @@ const QUOTE_FORM = "Quote request";
 const DETAILED_FORMS = ["2 Way Pallet", "4 Way Pallet", "Block Pallet", "Skid Pallet", "Wing Pallet", "Cribbing"];
 const FIRST_REF = 1001; // only used if the website sends no reference: Q-1001, Q-1002, …
 const CONTACT_LABEL = /name|phone|e-?mail|company|individual/i; // contact questions, already in the quote row
+const EMAIL_ONLY = ["Job application"]; // owner, 2026-12-13: job applications by email only (resume attached), no Sheet list
 const LONG_TAB = "Long spec form"; // detailed forms sent without a quote request first
 const SAME_AS_QUOTE = [/heat/i, /how many|quantity/i, /how often|duration/i]; // skipped when the answer matches the quote row
 const ALLOWED_FORMS = [
@@ -152,7 +153,7 @@ function doPost(e) {
     const merged = quote ? addToQuoteRow_(quote, form, clean, files.saved) : false;
     if (!merged) {
       if (DETAILED_FORMS.indexOf(form) !== -1) logRow_(LONG_TAB, [{ label: "Pallet type", value: form }].concat(clean), files.saved, flags, page);
-      else logRow_(form, clean, files.saved, flags, page);
+      else if (!EMAIL_ONLY.includes(form)) logRow_(form, clean, files.saved, flags, page);
     }
     if (!suspicious && props.getProperty("AUTO_REPLY") !== "off") confirmCustomer_(form, clean, email);
 
@@ -315,7 +316,8 @@ function notifyOwner_(props, form, fields, files, flags, page, email, quote) {
   const name = customerName_(fields) || email;
   const pallet = findValue_(fields, /type of pallets/i);
   const qty = findValue_(fields, /quantity/i);
-  const topic = findValue_(fields, /what is it about/i); // Contact page: General question / Yard appointment / Old pallet pickup
+  // Contact page topic (General question / Yard appointment / Old pallet pickup) or the job applied for
+  const topic = findValue_(fields, /what is it about|which job/i);
   const detail = [pallet, qty ? "(" + qty + ")" : ""].filter(String).join(" ");
   const what = form === "Job application" ? "job application" : /request|sign-up/i.test(form) ? form.toLowerCase() : /contact/i.test(form) ? "contact message" : form + " inquiry";
   // e.g. "New contact message – Yard appointment – Ann Lee", so Gmail can sort them by topic

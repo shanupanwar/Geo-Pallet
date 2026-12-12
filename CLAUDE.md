@@ -633,6 +633,8 @@ information only** (no invented specs such as load capacities). About page work 
   thin gold outline (no grey); yard appointment shows office hours; newsletter button "Subscribe" + "Thanks, you're subscribed."
 - Where sends go: Contact page → email to NOTIFY_EMAIL + Sheet tab "Contact page" (+ photos in Drive folder "Geo Pallet –
   Website uploads"); newsletter → tab "Newsletter sign-up".
+- **Job applications: email only, no Sheet list** (owner, 2026-12-13; `EMAIL_ONLY` in Code.gs): subject shows the job,
+  resume attached (max 10 MB), backup copy in the Drive uploads folder. Contact emails show the topic in the subject.
 
 ## Never commit
 
