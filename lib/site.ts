@@ -76,7 +76,6 @@ export const BUSINESS = {
     { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/company/geo-pallet-ltd." },
     { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/geopallet" },
     { name: "TikTok", icon: "tiktok", url: "https://www.tiktok.com/@geopallet" },
-    { name: "X (Twitter)", icon: "twitter", url: "https://x.com/geopalletltd" },
     { name: "YouTube", icon: "youtube", url: "https://www.youtube.com/@GeoPallet" },
   ],
   areaServed: ["Surrey", "Langley", "Abbotsford", "Delta", "Richmond", "Vancouver", "Burnaby", "Coquitlam", "British Columbia"],
