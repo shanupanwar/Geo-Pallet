@@ -232,6 +232,38 @@ a.groupLabel {
   }
 }
 
+/* Smallest laptops: room for the Client Login button too */
+@media (min-width: 1025px) and (max-width: 1180px) {
+  .inner {
+    gap: 14px;
+  }
+
+  .menu > li + li::before {
+    margin: 0 9px;
+  }
+
+  .link {
+    letter-spacing: 0.3px;
+  }
+
+  .logo img {
+    width: 112px;
+  }
+
+  .actions {
+    gap: 14px;
+  }
+
+  .login {
+    padding: 6px 10px;
+  }
+
+  .login svg,
+  .phoneIcon {
+    display: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .nav,
   .actions {
@@ -359,6 +391,36 @@ a.groupLabel {
   font-size: 13px;
 }
 
+/* Client Login: thin outline rectangle (no capsule); opens the client portal once it exists */
+.login {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #fff;
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.login svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold);
+}
+
+.login:hover {
+  color: var(--gold-light);
+  border-color: rgba(210, 181, 130, 0.6);
+}
+
 .quote {
   display: inline-flex;
   align-items: center;
@@ -406,6 +468,13 @@ a.groupLabel {
   .panelActions {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .panelActions .login {
+    justify-content: center;
+    min-height: 48px;
+    border-radius: 8px;
+    font-size: 14px;
   }
 
   .panelActions .phone {

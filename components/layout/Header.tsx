@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BUSINESS, NAV } from "@/lib/site";
 import Icon from "@/components/shared/Icon";
 import HeaderScroll from "./HeaderScroll";
+import ClientLogin from "./ClientLogin";
 import MobileMenu from "./MobileMenu";
 import NavLink from "./NavLink";
 import styles from "./Header.module.css";
@@ -61,6 +62,7 @@ export default function Header() {
             <Icon name="phone" className={styles.phoneIcon} />
             {BUSINESS.phones[0].label}
           </a>
+          <ClientLogin className={styles.login} />
           <Link href="/#form" className={styles.quote}>
             Get a Quote <Icon name="arrowRight" className={styles.quoteArrow} />
           </Link>

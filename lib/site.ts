@@ -64,6 +64,9 @@ export const BUSINESS = {
   /** Google Calendar booking page for yard appointments (owner creates it; Services → "For drivers"). Empty = the
    *  "Pick a time" link is hidden and drivers use the request form only. */
   bookingUrl: "",
+  /** Client portal (clients + inventory). Empty = the "Client Login" button shows but goes nowhere yet
+   *  (owner, 2026-12-12: trial). Put the portal's web address here and the button opens it. */
+  portalUrl: "",
   hoursText: "Mon–Thu: 7 am – 4 pm | Fri: 7 am – 3 pm | Sat & Sun: Closed",
   hours: [
     { days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "07:00", closes: "16:00" },

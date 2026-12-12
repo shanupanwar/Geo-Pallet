@@ -40,7 +40,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 ### On every page — `app/layout.tsx`
 | What you see | Files |
 |---|---|
-| Header (logo, menu, phone, Get a Quote) | `components/layout/Header.tsx`, `NavLink.tsx`, `MobileMenu.tsx` (phone/iPad menu), `HeaderScroll.tsx` (header style on scroll, same-page jumps) |
+| Header (logo, menu, phone, Client Login, Get a Quote) | `components/layout/Header.tsx`, `ClientLogin.tsx` (opens `BUSINESS.portalUrl` once set), `NavLink.tsx`, `MobileMenu.tsx` (phone/iPad menu), `HeaderScroll.tsx` (header style on scroll, same-page jumps) |
 | Footer (contact, social icons, newsletter, Announcements / Careers) | `components/layout/Footer.tsx`, `NewsletterForm.tsx` |
 | Fade-in of sections | `components/layout/Reveal.tsx` |
 | Company details for Google | `components/shared/JsonLd.tsx` + `lib/seo.ts` |

@@ -8,6 +8,8 @@ something important changes (new decision, finished task, new preference).
 
 _Last updated: 2026-12-12._
 
+- **Homepage update pop-up** (`components/home/AnnouncementCard.tsx`, owner 2026-12-12): homepage only, slides in after 4 s, stays until ✕ or "Read the update"; closing hides it for that visit only (sessionStorage), it shows again on every new visit.
+
 ## What this is
 
 - Rebuild of **geopalletltd.com** (was WordPress) in **Next.js**, with **SEO as the top priority**.
@@ -108,7 +110,9 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
 9. "Industry Association Memberships" — CWPCA + NWPCA logos, no boxes, one thin gold divider between them (`Members`, centered)
 
 Header: logo, centered text menu with gold underline on current page and thin separators, phone
-number, one gold "Get a Quote →" link; see-through over the video, dark glass when scrolled.
+number, **"Client Login" outline button** (owner, 2026-12-12: trial, clickable but opens nothing until
+`BUSINESS.portalUrl` in `lib/site.ts` is set to the client/inventory portal; also in the phone menu;
+`components/layout/ClientLogin.tsx`), one gold "Get a Quote →" link; see-through over the video, dark glass when scrolled.
 Footer: three aligned columns (brand + social, contact info, newsletter); bottom bar with © and
 "Announcements & Updates" (Site Map page removed 2026-11-30). `/announcements/` is a real page now (see Announcements section).
 

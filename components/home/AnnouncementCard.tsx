@@ -10,8 +10,9 @@ const KEY = "geo-announcement-closed";
 
 /**
  * Small corner card for news and updates (homepage only). It slides in 4 seconds after the page opens and
- * shows once per visitor: closing it (or opening the link) remembers that announcement in this browser.
- * Nothing is sent anywhere; the "closed" note stays in the visitor's own browser.
+ * stays until the visitor clicks the cross or "Read the update". Closing it hides it for the rest of that
+ * visit only: on every new visit it shows again (owner, 2026-12-12). Nothing is sent anywhere; the
+ * "closed" note stays in the visitor's own browser tab and is gone when they leave.
  */
 export default function AnnouncementCard() {
   const [show, setShow] = useState(false);
@@ -20,7 +21,7 @@ export default function AnnouncementCard() {
     if (!ANNOUNCEMENT.active) return;
     let closed = "";
     try {
-      closed = localStorage.getItem(KEY) || "";
+      closed = sessionStorage.getItem(KEY) || "";
     } catch {}
     if (closed === ANNOUNCEMENT.id) return;
     const t = setTimeout(() => setShow(true), 4000);
@@ -30,7 +31,7 @@ export default function AnnouncementCard() {
   const close = () => {
     setShow(false);
     try {
-      localStorage.setItem(KEY, ANNOUNCEMENT.id);
+      sessionStorage.setItem(KEY, ANNOUNCEMENT.id);
     } catch {}
   };
 
