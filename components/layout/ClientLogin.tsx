@@ -21,7 +21,7 @@ export default function ClientLogin({ className }: { className?: string }) {
     );
   }
   return (
-    <button type="button" className={className} title="Client portal coming soon">
+    <button type="button" className={className} aria-label="Client Login" title="Client portal coming soon">
       {inner}
     </button>
   );

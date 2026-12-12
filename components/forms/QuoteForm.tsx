@@ -1,5 +1,6 @@
 "use client";
 
+import { FileDown } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import quoteSchema from "@/content/forms/quote.json";
@@ -27,14 +28,17 @@ declare global {
 
 /** After sending: the offer to add exact specifications (pallets with a detailed form) and the free checklist PDF. */
 export function QuoteNext({ v, freeGuide, from, quoteRef }: { v: Record<string, string | undefined>; freeGuide: boolean; from: string; quoteRef?: string }) {
+  // thank-you gift: a clear framed row with the free checklist (a link, not a second button: one main action)
   const gift = (
-    <p className="quote-gift">
-      As a thank-you, here&rsquo;s our free{" "}
-      <a href={withBase(GUIDE_PDF)} download>
-        Pallet Buyer&rsquo;s Checklist (PDF)
-      </a>
-      .
-    </p>
+    <a className="quote-gift" href={withBase(GUIDE_PDF)} download>
+      <FileDown className="quote-gift-icon" aria-hidden="true" strokeWidth={1.6} />
+      <span>
+        <span className="quote-gift-kicker">A thank-you from us</span>
+        <strong>Pallet Buyer&rsquo;s Checklist</strong>
+        <span className="quote-gift-text">Free PDF, 2 pages. What to check before you order pallets.</span>
+      </span>
+      <span className="quote-gift-cta">Download</span>
+    </a>
   );
   const refLine = quoteRef ? (
     <p className="quote-ref">
