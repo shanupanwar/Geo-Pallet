@@ -285,12 +285,12 @@ export default function SchemaForm({
       out.push({ label, value: v.trim() });
     }
     const uploads = schema.fields.some((f) => f.type === "fileupload" && active[f.id] && (files[f.id] || []).length);
-    if (instant && !uploads) setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, pending: true });
+    if (instant && !uploads) setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, ref: linkRef, pending: !linkRef });
     else setStatus({ kind: "sending" });
     const r = await submitForm(schema.label, out, schema.fields.filter((f) => f.type === "fileupload" && active[f.id]).flatMap((f) => files[f.id] || []), flags, linkRef);
     if (r.ok) {
       recordSend();
-      setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, ref: r.ref });
+      setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, ref: r.ref || linkRef });
       onSent?.(values, r.ref);
     }
     else if (r.notConnected && next) setStatus({ kind: "done", msg: r.error }); // until the forms API exists, still offer the next step

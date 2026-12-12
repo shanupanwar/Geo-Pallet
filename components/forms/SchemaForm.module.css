@@ -327,11 +327,17 @@
   line-height: 1;
 }
 
+/* Helper drawing that opens while its field is in use. When closed it must take no room AND catch no clicks:
+   before 2026-12-13 the closed picture spilled out invisibly over the fields below and blocked "Choose file" and
+   the Submit button (owner: first clicks did nothing). */
 .hint {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  transition: grid-template-rows 0.3s ease, opacity 0.3s ease, visibility 0.3s;
   margin: -9px 0;
 }
 
@@ -345,6 +351,20 @@
 .hintOn {
   grid-template-rows: 1fr;
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  margin: 0;
+}
+
+/* number boxes: no browser up/down arrows (they showed as a white block on the dark form) */
+.form input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.form input[type="number"]::-webkit-outer-spin-button,
+.form input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
   margin: 0;
 }
 

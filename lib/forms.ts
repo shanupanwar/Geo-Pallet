@@ -47,7 +47,7 @@ export async function submitForm(form: string, fields: FormField[], files: File[
     if (!res.ok) throw new Error(String(res.status));
     const reply = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; ref?: string } | null;
     if (!reply?.ok) return { ok: false, error: reply?.error || GENERIC_ERROR };
-    return { ok: true, ref: typeof reply.ref === "string" && /^Q-\d{1,8}$/.test(reply.ref) ? reply.ref : undefined };
+    return { ok: true, ref: typeof reply.ref === "string" && /^Q-(\d{4}-\d{3}|\d{1,8})$/.test(reply.ref) ? reply.ref : undefined };
   } catch {
     return { ok: false, error: GENERIC_ERROR };
   }

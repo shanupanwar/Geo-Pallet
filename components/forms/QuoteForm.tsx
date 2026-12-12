@@ -1,10 +1,10 @@
 "use client";
 
-import { FileDown } from "lucide-react";
+import { Download, FileDown } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import quoteSchema from "@/content/forms/quote.json";
-import { detailedFormHref, savePrefill, saveReturn } from "@/lib/prefill";
+import { detailedFormHref, newQuoteRef, savePrefill, saveReturn } from "@/lib/prefill";
 import { BASE_PATH, withBase } from "@/lib/site";
 import Icon from "@/components/shared/Icon";
 import SchemaForm, { type FormSchema } from "./SchemaForm";
@@ -37,6 +37,11 @@ export function QuoteNext({ v, freeGuide, from, quoteRef, pending = false }: { v
         <strong>Pallet Buyer&rsquo;s Toolkit</strong>
         <span className="quote-gift-text">Free PDF: spec sheet, receiving checklist, cost worksheet and export guide.</span>
       </span>
+      {/* clear download sign on the right (owner, 2026-12-13: without it the box looked like plain information) */}
+      <span className="quote-gift-dl" aria-hidden="true">
+        <Download strokeWidth={1.8} />
+        Download
+      </span>
     </a>
   );
   const refLine = quoteRef ? (
@@ -66,7 +71,7 @@ export function QuoteNext({ v, freeGuide, from, quoteRef, pending = false }: { v
         href={href}
         className="btn btn-gradient"
         onClick={() => {
-          savePrefill({ name: v.name, email: v.email, phone: v.phone, company: v.company, heat: v.heat, ref: quoteRef });
+          savePrefill({ name: v.name, email: v.email, phone: v.phone, company: v.company, heat: v.heat, qty: v.qty, often: v.often, ref: quoteRef });
           saveReturn(from);
         }}
       >
@@ -90,6 +95,7 @@ export default function QuoteForm({
   const s = compact ? { ...schema, fields: schema.fields.map((f) => ({ ...f, width: "full" as const })) } : schema;
   // "Order Now" on the Products page links here as /?pallet=Crate#form: start with that product chosen
   const [preset, setPreset] = useState("");
+  const [quoteRef] = useState(newQuoteRef); // shown the moment the quote is sent
   useEffect(() => {
     const want = new URLSearchParams(window.location.search).get("pallet") || "";
     const choices = schema.fields.find((f) => f.id === "pallet")?.choices || [];
@@ -104,6 +110,7 @@ export default function QuoteForm({
       initialValues={preset ? { pallet: preset } : undefined}
       // the thank-you, reference number and the offer to add exact specifications show right here (owner, 2026-12-12)
       instant
+      linkRef={quoteRef}
       next={(v, ref, pending) => <QuoteNext v={v} freeGuide={freeGuide} from={`${sitePath()}#form`} quoteRef={ref} pending={pending} />}
       onSent={() => {
         // reports the quote request to Google Analytics / Tag Manager once one is installed (none yet)

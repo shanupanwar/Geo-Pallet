@@ -615,6 +615,17 @@ information only** (no invented specs such as load capacities). About page work 
 - No cookies are set (no analytics; YouTube only via youtube-nocookie after a click), so no cookie banner is needed
   until analytics/ads are added. No privacy policy page yet (suggested).
 
+## Forms fixes 2026-12-13 (owner)
+
+- Long forms: closed helper drawings no longer cover the fields below (they blocked "Choose file" and Submit).
+- Quantity in every long form is a dropdown like the short form ("How many pallets/cribbing?"), filled in from the
+  short form; cribbing "How often" too. Number boxes have no browser arrows. "Additional information (optional)".
+- Quote reference made by the website at once (`newQuoteRef`, e.g. Q-1213-482); joined by reference AND email.
+- Google Sheet: long form after a quote = extra columns in the SAME "Quote request" row (no link, no repeats);
+  long form sent directly (Products "Order Now") or a second one = tab "Long spec form". Old pallet tabs unused.
+  `Code.gs` changed → owner pastes + redeploys (New version).
+- Send limit 5 per hour (website and script). PDF box has a clear "Download" sign again.
+
 ## Never commit
 
 `geopalletltd.WordPress.2026-11-21.xml` (export), `content-fixes/` (contains personal emails),

@@ -115,9 +115,9 @@ export function checkText(raw: string, max = 2000): string {
 /* ---------------- Repeat submissions from one browser ---------------- */
 
 const RATE_KEY = "geo-form-sends";
-const MAX_PER_HOUR = 3;
+const MAX_PER_HOUR = 5; // short quote + long form(s) + contact must fit (owner, 2026-12-13)
 
-/** true when this browser has already sent 3 forms in the last hour. */
+/** true when this browser has already sent 5 forms in the last hour. */
 export function tooManyRecent(): boolean {
   try {
     const now = Date.now();

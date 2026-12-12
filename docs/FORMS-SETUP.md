@@ -73,16 +73,19 @@ Paste the new code → Save → **Deploy → Manage deployments** → ✏️ edi
 
 ## How the Sheet is organised
 
-- **One tab per form** (Quote request, Contact page, 2 Way Pallet, 4 Way Pallet, …, Job application). A tab is
-  created the first time its form is used; every request is one row; new questions get their own column.
-- **Reference numbers:** every quote request gets one (Q-1001, Q-1002, …). The customer sees it on the website and in
-  their confirmation email. The counter is kept in Script properties as `NEXT_REF` (don't change it by hand).
-- **Quote + detailed form = one customer row.** When a customer sends the short quote and then adds exact
-  specifications, the "Quote request" row stays their only contact row: its **Detailed specs** column links to the
-  pallet-tab row. That pallet-tab row has the same reference and the pallet details, with "(see Quote request)"
-  instead of repeating name, phone, email and company. It is only linked when both were sent with the same email.
-- A detailed form sent on its own (no quote first) keeps the full contact details in its own tab.
+- **Quote request:** one row per customer. The reference number (e.g. Q-1213-482) is made by the website the moment
+  the quote is sent, shown to the customer at once, and saved in the row.
+- **Quote + long form = the same row (owner, 2026-12-13).** When the customer then fills in the long specification
+  form (from "Add exact specifications"), its answers are added to **their row in "Quote request"**, in extra columns
+  to the right: "Detailed form" (which form and when), sizes, boards, notes, "Spec files" (uploads). Name, phone,
+  email and company are not repeated; heat treatment, quantity and how often are only added when they differ from
+  the quote. This only happens when both were sent with the same email.
+- **Long spec form:** long forms sent without a quote first (e.g. "Order Now" on the Products page), or a second long
+  form for the same quote, go to one tab called "Long spec form", with a "Pallet type" column and full details.
+- **Other forms** (Contact page, Newsletter sign-up, Job application) each have their own tab.
+- A tab is created the first time it is needed; new questions get their own column.
 - Starting fresh after testing: delete the test rows (or whole test tabs); the tabs come back by themselves.
+  Old pallet tabs (2 Way Pallet, 4 Way Pallet, …) are no longer used and can be deleted.
 
 ## Before go-live: add the human check (Cloudflare Turnstile, free)
 
