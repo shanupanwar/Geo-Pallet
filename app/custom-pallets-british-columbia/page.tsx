@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Eyebrow, Members } from "@/components/Blocks";
-import CfiaLine from "@/components/CfiaLine";
-import ProductCarousel, { type CarouselItem } from "@/components/ProductCarousel";
-import JsonLd from "@/components/JsonLd";
+import { Eyebrow, Members } from "@/components/shared/Blocks";
+import CfiaLine from "@/components/shared/CfiaLine";
+import ProductCarousel, { type CarouselItem } from "@/components/products/ProductCarousel";
+import JsonLd from "@/components/shared/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS, COMPANY, SITE_URL, absoluteUrl } from "@/lib/site";
@@ -11,7 +11,7 @@ import styles from "./products.module.css";
 export const metadata = pageMetadata({
   title: "Custom Pallets in British Columbia | Built for Your Load",
   description:
-    "Looking for custom pallets in British Columbia? Geo Pallet provides durable wooden pallets to your exact size, load and shipping needs, from our Surrey and Langley yards.",
+    "Custom pallets in British Columbia: Geo Pallet builds durable wooden pallets to your exact size, load and shipping needs at our Surrey and Langley yards.",
   path: "/custom-pallets-british-columbia/",
   image: "/wp-content/uploads/2026/02/custom-pallet-frame-3d.png",
   imageAlt: "Custom wooden pallet",

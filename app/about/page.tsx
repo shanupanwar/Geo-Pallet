@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BadgeCheck, HeartHandshake, ShieldCheck, Sprout, Star } from "lucide-react";
-import { Eyebrow } from "@/components/Blocks";
-import Icon from "@/components/Icon";
-import JsonLd from "@/components/JsonLd";
-import LiteYouTube from "@/components/LiteYouTube";
-import StoryScroller, { type StoryChapter } from "@/components/StoryScroller";
+import { Eyebrow } from "@/components/shared/Blocks";
+import Icon from "@/components/shared/Icon";
+import JsonLd from "@/components/shared/JsonLd";
+import LiteYouTube from "@/components/shared/LiteYouTube";
+import StoryScroller, { type StoryChapter } from "@/components/about/StoryScroller";
 import { GOOGLE_PROFILES, googleLinks } from "@/content/data/testimonials";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS, COMPANY, absoluteUrl, fmt } from "@/lib/site";

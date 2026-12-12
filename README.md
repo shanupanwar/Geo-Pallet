@@ -6,6 +6,8 @@ plain static pages and published to **GitHub Pages** automatically.
 - **Test address:** https://shanupanwar.github.io/Geo-Pallet/ (hidden from Google until go-live)
 - **Real address (later):** https://geopalletltd.com
 
+**New to the code?** Start with [`docs/CODE-MAP.md`](docs/CODE-MAP.md): every page of the site and the files that build it.
+
 ---
 
 ## How the branches work

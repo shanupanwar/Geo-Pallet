@@ -1,13 +1,13 @@
 import { Check, Clock, Recycle, Ruler, Stamp, Truck, Weight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Eyebrow } from "@/components/Blocks";
-import JsonLd from "@/components/JsonLd";
-import CfiaLine from "@/components/CfiaLine";
-import { IndustryCards } from "@/components/Industries";
-import LogisticsReel from "@/components/LogisticsReel";
-import PackagingStory from "@/components/PackagingStory";
-import YardGallery, { type GalleryPhoto } from "@/components/YardGallery";
+import { Eyebrow } from "@/components/shared/Blocks";
+import JsonLd from "@/components/shared/JsonLd";
+import CfiaLine from "@/components/shared/CfiaLine";
+import { IndustryCards } from "@/components/services/Industries";
+import LogisticsReel from "@/components/services/LogisticsReel";
+import PackagingStory from "@/components/services/PackagingStory";
+import YardGallery, { type GalleryPhoto } from "@/components/services/YardGallery";
 import { breadcrumbLd, pageMetadata, serviceLd } from "@/lib/seo";
 import styles from "./services.module.css";
 

@@ -122,7 +122,7 @@
   object-fit: contain;
 }
 
-/* 3. Our story lives in components/StoryScroller.module.css */
+/* 3. Our story lives in components/about/StoryScroller.module.css */
 
 /* 4. One slim row of numbers: no tiles, no gold box (owner, 2026-12-07) */
 .numbersBlock {

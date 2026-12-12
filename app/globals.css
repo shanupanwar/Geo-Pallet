@@ -533,22 +533,68 @@ p {
   letter-spacing: 0.04em;
 }
 
-/* homepage quote form: small "free checklist" thank-you link under the main button (a link, not a second button) */
+/* homepage quote form: the free checklist as a thank-you gift row (one framed link, not a second button) */
 .quote-next .quote-gift {
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 460px;
+  padding: 14px 18px;
+  text-align: left;
+  border: 1px solid rgba(210, 181, 130, 0.35);
+  border-radius: 8px;
   color: var(--muted);
+  transition: border-color 0.25s, background 0.25s;
 }
 
-.quote-gift a {
+.quote-next .quote-gift:hover {
+  border-color: var(--gold-light);
+  background: rgba(210, 181, 130, 0.06);
+}
+
+.quote-gift-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
   color: var(--gold-light);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: rgba(210, 181, 130, 0.4);
-  text-underline-offset: 4px;
 }
 
-.quote-gift a:hover {
-  text-decoration-color: currentColor;
+.quote-gift > span:nth-of-type(1) {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+
+.quote-gift-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.quote-gift strong {
+  font-size: 15px;
+  color: #fff;
+}
+
+.quote-gift-text {
+  font-size: 13px;
+}
+
+.quote-gift-cta {
+  flex: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-light);
+  border-bottom: 1px solid rgba(210, 181, 130, 0.45);
+}
+
+@media (max-width: 480px) {
+  .quote-gift-cta {
+    display: none;
+  }
 }
 
 /* Pages with the phone Call / Get a Quote bar: keep the footer's last line clear of it */

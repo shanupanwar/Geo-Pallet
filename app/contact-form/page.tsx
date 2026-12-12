@@ -1,8 +1,8 @@
-import { Eyebrow, Testimonials } from "@/components/Blocks";
-import Icon from "@/components/Icon";
-import JsonLd from "@/components/JsonLd";
-import SchemaForm, { type FormSchema } from "@/components/SchemaForm";
-import ProductTiles from "@/components/ProductTiles";
+import { Eyebrow, Testimonials } from "@/components/shared/Blocks";
+import Icon from "@/components/shared/Icon";
+import JsonLd from "@/components/shared/JsonLd";
+import SchemaForm, { type FormSchema } from "@/components/forms/SchemaForm";
+import ProductTiles from "@/components/home/ProductTiles";
 import contactFormSchema from "@/content/forms/contact-form.json";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import styles from "./contact-form.module.css";

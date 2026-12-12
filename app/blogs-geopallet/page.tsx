@@ -1,5 +1,5 @@
-import BlogIndex from "@/components/BlogIndex";
-import JsonLd from "@/components/JsonLd";
+import BlogIndex from "@/components/blog/BlogIndex";
+import JsonLd from "@/components/shared/JsonLd";
 import { getBlogPosts } from "@/lib/posts";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";

@@ -8,6 +8,8 @@ something important changes (new decision, finished task, new preference).
 
 _Last updated: 2026-12-12._
 
+- **Homepage update pop-up** (`components/home/AnnouncementCard.tsx`, owner 2026-12-12): homepage only, slides in after 4 s, stays until ✕ or "Read the update"; closing hides it for that visit only (sessionStorage), it shows again on every new visit.
+
 ## What this is
 
 - Rebuild of **geopalletltd.com** (was WordPress) in **Next.js**, with **SEO as the top priority**.
@@ -25,8 +27,8 @@ _Last updated: 2026-12-12._
   sketch/preview) and let them pick, unless the request is already specific.
 - **Push / publish only when the owner says so.** After finishing work: run checks, commit locally,
   then ask "Publish these changes to the test site?".
-- Homepage video: **replaced by a 3D hero pallet (`components/HeroPallet`) at the owner's request
-  (2026-11-30)**. `components/HeroVideo.tsx` and `public/video/` are kept unused in case they want it back.
+- Homepage video: **replaced by a 3D hero pallet (`components/home/HeroPallet`) at the owner's request
+  (2026-11-30)**. The old video code and `public/video/` were removed (owner, 2026-12-12); they are in git history.
 - They dislike: cluttered/chaotic layouts, capsule/pill-shaped buttons, duplicate buttons,
   grey boxes on the dark background, faded/colour-filtered photos, double lines between sections,
   sections that copy each other's look, plain browser dropdowns.
@@ -72,7 +74,7 @@ _Last updated: 2026-12-12._
   Image files have descriptive SEO names (e.g. `2026/03/geo-pallet-delivery-truck.jpeg`).
 - Blog posts are Markdown files in `content/posts/`.
 - Fonts: Manrope (main, `--font-main`) + Poppins. Icons: lucide-react line icons (homepage cards,
-  section labels via `components/Eyebrow.tsx`) and Font Awesome SVGs in `components/Icon.tsx`.
+  section labels via `components/shared/Eyebrow.tsx`) and Font Awesome SVGs in `components/shared/Icon.tsx`.
 - Buttons (`app/globals.css`): gold rectangles (radius 8px, min-height 48px); outline variant; no capsules.
 - **Space under the header (owner, 2026-12-07):** every page's top section starts the same distance below the header,
   set in ONE place: `--hero-top` in `app/globals.css` (40px on computers, 32px at ≤1024 px). Each page's first
@@ -84,7 +86,7 @@ Title "Wooden Pallets in BC | Custom & Heat-Treated | Geo Pallet";
 H1 "High-Performance Wooden Pallets in British Columbia". Section order:
 
 1. 3D hero pallet (was the hero video until 2026-11-30), like the rüpal.de #produkte animation, pallet only
-   (no tree shadows, coloured lines or bubbles): `components/HeroPallet.tsx` + `HeroPalletScene.tsx`, pinned
+   (no tree shadows, coloured lines or bubbles): `components/home/HeroPallet.tsx` + `HeroPalletScene.tsx`, pinned
    ~4 screens. **Owner's custom pallet** (`public/models/custom-pallet.glb`; block pallet rejected, 2026-11-30).
    Label lines on the right are always level and start at the same x (owner, 2026-12-01).
    Starts square to the screen (not tilted) with floor measurement lines "Length 2′ – 30′" / "Width 1′ – 8′"
@@ -99,16 +101,18 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
 3. About ("Our Story" button)
 4. Products (`ProductTiles`, shadow/spotlight only on hover; **each tile opens that product's buyer's guide page**, e.g.
    `/4-way-pallets/` — owner 2026-12-09 after an SEO report; before that the tiles opened the Products page section)
-5. Services — **three equal cards**, photo on top in natural colours, text below (`ServiceCards` in `components/HomeCards.tsx`)
+5. Services — **three equal cards**, photo on top in natural colours, text below (`ServiceCards` in `components/home/HomeCards.tsx`)
 6. Why choose us — three columns with thin dividers (`ReasonCards`)
 7. Reviews "What Our Customers Say" — two columns: gold Google rating (Surrey 5.0, Langley 4.9, 50 reviews)
-   + real Google reviews sliding upward, pause on hover (`Testimonials` in `components/Blocks.tsx`;
+   + real Google reviews sliding upward, pause on hover (`Testimonials` in `components/shared/Blocks.tsx`;
    data in `content/data/testimonials.ts`, copied by hand from Google — free option, no Google API)
 8. Quote section "Get a Free Pallet Quote" — 3 steps + short quote form (`QuoteSection`)
 9. "Industry Association Memberships" — CWPCA + NWPCA logos, no boxes, one thin gold divider between them (`Members`, centered)
 
 Header: logo, centered text menu with gold underline on current page and thin separators, phone
-number, one gold "Get a Quote →" link; see-through over the video, dark glass when scrolled.
+number, **"Client Login" outline button** (owner, 2026-12-12: trial, clickable but opens nothing until
+`BUSINESS.portalUrl` in `lib/site.ts` is set to the client/inventory portal; also in the phone menu;
+`components/layout/ClientLogin.tsx`), one gold "Get a Quote →" link; see-through over the video, dark glass when scrolled.
 Footer: three aligned columns (brand + social, contact info, newsletter); bottom bar with © and
 "Announcements & Updates" (Site Map page removed 2026-11-30). `/announcements/` is a real page now (see Announcements section).
 
@@ -123,7 +127,7 @@ Footer: three aligned columns (brand + social, contact info, newsletter); bottom
      design"): The Need, 2007, Growth, Today, Our Answer. Each is a row with a photo that fits its text, sides alternating
      (truck loaded = The Need, worker + nail gun = 2007, forklift loading = Growth, Langley building with sign = Today,
      custom stacks = Our Answer). Don't rewrite the story text without asking. Shown compactly as one **scroll story**
-     (`components/StoryScroller.tsx`, owner 2026-12-07): the screen stays put while the chapters change on scroll.
+     (`components/about/StoryScroller.tsx`, owner 2026-12-07): the screen stays put while the chapters change on scroll.
      **Only two parts (owner, 2026-12-07; rejected a left chapter list): photo left, content right**
      (big outline gold number, heading, gold line, text with gold dots, 5 small dots to jump; phones show "01 / 05" on the
      photo instead). **No zoom/slide** (owner); chapters change with a soft 0.6 s cross-fade (owner asked for smoother, 2026-12-08), photos load early. No H2 line above the story
@@ -154,14 +158,14 @@ information only** (no invented specs such as load capacities). About page work 
   in the phone menu). Product row: still slides by itself, plus ← → arrows on the right and mouse/touch
   drag (a drag never opens a card). Opened product shows only "Order Now" (**no "Read more"**). 3D steps:
   pallet **straight / square to the screen** (no tilt), drawn smaller; size labels plain text in words
-  ("48 in", "Length: 2 ft to 30 ft"), no box, set off their lines; **real slim nails** (`components/nail.ts`,
+  ("48 in", "Length: 2 ft to 30 ft"), no box, set off their lines; **real slim nails** (`components/pallet-3d/nail.ts`,
   shared with the homepage; pallet nails always vertical); Storage = 3 copies settle exactly on the pallet
   (stack of 4 on the floor, 2 for crate/cribbing), then lift away; stamp ~10% of pallet length on the
   biggest **outside side board** (right side or front), camera swings round to it.
   Export script now straightens tilt on all axes, splits joined meshes into boards ("separate by loose
   parts") and takes a texture size argument (all models exported at 2048 for sharper wood):
   `Blender -b file.blend --python scripts/blender/export-pallet-glb.py -- out.glb 2048`. MODEL_VERSION "2026-11-30d".
-  **Wood look:** `components/wood.ts` (`dressWood`, used by both 3D scenes) replaces the model's one stretched
+  **Wood look:** `components/pallet-3d/wood.ts` (`dressWood`, used by both 3D scenes) replaces the model's one stretched
   picture with real pine grain per board — `public/textures/pallet-wood.jpg` (owner's Pexels pine photo
   `pexels-fwstudio-33348-172277.jpg`, made grain-only and light with sharp), grain along each board, own
   pine shade per board; recycled Grade A/B keep their own model texture. Size lines sit well off the pallet
@@ -226,9 +230,9 @@ information only** (no invented specs such as load capacities). About page work 
   2 way → two-way-pallet, 4 way → four-way-pallet, skid → wooden-skid, wing pallet → wing-pallet,
   Regular Standard block pallet → block-pallet, Custom Pallet → custom-pallet, Crate → wooden-crate,
   Cribbing → wood-cribbing, Grade A/B Pallet → grade-a/grade-b-recycled-pallet. Bump `MODEL_VERSION`
-  in `components/ProcessScroller.tsx` after re-exporting (browser cache).
-  `components/ProcessScroller.tsx` (pinned ~6 screens, step list left, caption card) +
-  `components/ProcessScene.tsx` (three.js): 01 white-outline exploded view, 02 floor size lines + labels,
+  in `components/products/ProcessScroller.tsx` after re-exporting (browser cache).
+  `components/products/ProcessScroller.tsx` (pinned ~6 screens, step list left, caption card) +
+  `components/products/ProcessScene.tsx` (three.js): 01 white-outline exploded view, 02 floor size lines + labels,
   03 wood fades in, pieces close, nails ("Cylinder*" objects) drop, 04 copies stack behind,
   05 camera swoops down onto the front-most top board as the HT · GEO PALLET · ISPM-15 stamp burns in,
   06 blue sheet + outline under the pallet and a scan. **Only 6 steps — no Transport (owner).**
@@ -236,7 +240,7 @@ information only** (no invented specs such as load capacities). About page work 
 - (older notes) Products: PalletStory (H1 inside) → "Choose your pallet"
   (`components/ProductTabs.tsx`, numbered list + panel; all product text in the page; `#Crates`,
   `#custom`, `#recycle` links open that product). **Replaced (owner, 2026-11-30)** by
-  `components/ProductCarousel.tsx`: the original 10 product poster cards (2025/12/*.jpg) slide right→left
+  `components/products/ProductCarousel.tsx`: the original 10 product poster cards (2025/12/*.jpg) slide right→left
   by themselves (pause on hover); nothing opens until a card is clicked; then the product text + the six
   steps open underneath as pictures made from the old cut-out PNGs (`components/StepStage.tsx`):
   01 Consulting = blueprint line drawing (edge-detected in the browser), 02 Planning = size lines,
@@ -246,7 +250,7 @@ information only** (no invented specs such as load capacities). About page work 
   text boxes below the row (ids #stringer, #recycle). Owner rejected my per-product 3D models — use
   their own pallet pictures. Step wording (`content/data/product-steps.ts`) approved by owner. → comparison table → Good to know (ISPM-15, recycled
   grades, sizes) → CTA "You have the load. We have the pallet." + Get a Quote.
-- Services (`app/pallet-supplier-british-columbia/`): `components/ServiceRail.tsx` (pinned; 7 numbered
+- Services (`app/pallet-supplier-british-columbia/`): `ServiceRail` (removed 2026-12-12; pinned; 7 numbered
   photo cards slide sideways while scrolling on computers, swipe row on phones) → Logistics (#delivery,
   map) → Repair (#repair, 4 steps) → Heat treatment (#heat, "56 °C" figure) → Why choose us (5 columns,
   line icons) → gallery → testimonials → CTA. Internal links in client components must use next/link
@@ -287,7 +291,7 @@ information only** (no invented specs such as load capacities). About page work 
   but the mark is **bigger (≈⅓ of the screen), darker, appears as soon as the camera arrives and stays longer**: step 05
   gets 1.8× the scroll of other steps (`WEIGHTS` in `ProcessScroller.tsx`; section 680vh, 590vh on phones).
   **Owner: Geo Pallet never heats wood in its yard** — certified mills heat-treat the lumber; we only apply the mark.
-- Shared: `components/palletModel.ts` (load/normalise pallet + stage), `useScrollProgress.ts`, `SceneStory.module.css`,
+- Shared: `components/pallet-3d/palletModel.ts` (load/normalise pallet + stage), `useScrollProgress.ts`, `SceneStory.module.css`,
   `stamp.ts` (ISPM 15 mark texture, also used by ProcessScene).
 
 ## Contact page — `app/contact-geo-pallet/`
@@ -308,9 +312,9 @@ information only** (no invented specs such as load capacities). About page work 
   buying old pallets are the same thing),
   About how many pallets?, up to 5 optional photos (`fileupload` `maxFiles` + `accept`; Apps Script allows 5 files / 30 MB).
   Then name, phone, email (+ "Anything else? (optional)" for the two non-general topics). No company field.
-  `components/ContactForms.tsx` picks the topic from the link (#yard-appointment, #old-pallet-pickup). One form name
+  `components/contact/ContactForms.tsx` picks the topic from the link (#yard-appointment, #old-pallet-pickup). One form name
   "Contact page" (no Apps Script change). Only files of visible fields are sent.
-  "Our Yards" ends with the "Check your delivery location" check (`components/AreaCheck.tsx`, no suggestion list/arrow): towns,
+  "Our Yards" ends with the "Check your delivery location" check (`components/contact/AreaCheck.tsx`, no suggestion list/arrow): towns,
   provinces/states, Canadian postal codes (Lower Mainland FSAs = yes), U.S. ZIPs (border towns = call to confirm); anything
   outside = "Sorry, we don't deliver there"; spelling mistakes of any known place ("Langly", "Kelowana", "Seatle", "Albrta",
   "Calgery") → "Did you mean …?" + that place's answer. Lists: Lower Mainland (yes), Washington border towns (call), edge BC
@@ -320,7 +324,7 @@ information only** (no invented specs such as load capacities). About page work 
 - Current design (owner, 2026-11-30, after rejecting several: split list + form, compact row + small maps,
   split + big Google map, small Google map with gold "Surrey" button box): top = details left (phone 24/7, email,
   hours, Surrey · Langley → #yards; gold lucide icons) + short form right ("Send us a message",
-  `content/forms/contact.json`). Then **"Our Yards" row**: `components/YardsMap.tsx` = **our own dark-and-gold SVG
+  `content/forms/contact.json`). Then **"Our Yards" row**: `components/contact/YardsMap.tsx` = **our own dark-and-gold SVG
   map** (owner's pick: no Google embed) drawn from real lat/lng (Fraser River, Hwy 1, coast, U.S. border, towns,
   gold pins that link to Google directions), list on the right with each yard + "Get directions →". Then FAQ
   (one centred column). Don't invent promises (e.g. reply times).
@@ -335,17 +339,17 @@ information only** (no invented specs such as load capacities). About page work 
 - Owner rejected the first redesign as "not professional, not organised, too boring". Current design:
   **blog home = list + sidebar (owner's pick D, after B "calm list")**: one row per article (category · date ·
   read time, title, description, "Read article →", photo right, thin lines between); right sticky sidebar with
-  article search (filters the list, `components/BlogList.tsx`), Topics with counts (replaces the old tabs), "Start
+  article search (filters the list, `components/blog/BlogList.tsx`), Topics with counts (replaces the old tabs), "Start
   here" (3 picked guides: true cost, RFQ, ISPM 15 — not "Most read", no visitor stats exist) and follow icons
-  (`components/BlogIndex.tsx`). On phones: search above the list, sidebar boxes after it. **Article page** (`app/[slug]/page.tsx`): header (owner removed the gold reading progress bar, 2026-11-30) with
+  (`components/blog/BlogIndex.tsx`). On phones: search above the list, sidebar boxes after it. **Article page** (`app/[slug]/page.tsx`): header (owner removed the gold reading progress bar, 2026-11-30) with
   category, big H1, description and a facts row (Written for / Published / Reading time / By), wide 21:9 photo,
-  then article + sticky right "In this article" rail that highlights the current section (`components/ArticleRail.tsx`;
+  then article + sticky right "In this article" rail that highlights the current section (`components/blog/ArticleRail.tsx`;
   on phones a fold-out list), numbered H2 sections (01, 02…), key takeaways panel, tables, pull quotes, Checklist card
   with gold checks, video, FAQ cards, **About Geo Pallet Ltd. box** (logo, one line about the company, Get a Quote + phone, Follow us icons; owner removed "Written by the Geo Pallet team" as unprofessional; header fact reads "Published by Geo Pallet Ltd."), related articles. No form.
 - **Blog list sidebar** (owner, 2026-12-07): scrolls with the page until its last box (Follow icons) is fully on screen,
   then stays put while the articles continue; both stop before the footer. `BlogList` sets `--side-top` =
   min(header + 24, window height − sidebar height − 24); static on ≤1024 px.
-- **Logo story** `/geo-pallet-logo/` (uncategorized post, linked from About) has its own full-width layout `components/LogoStory.tsx`
+- **Logo story** `/geo-pallet-logo/` (uncategorized post, linked from About) has its own full-width layout `components/blog/LogoStory.tsx`
   (owner's pick A, 2026-12-07; the plain bullet article was "too boring" with an empty right side; then made compact, "too
   much blank space"): top = title, intro and logo left + video right; three chapters side by side with thin gold dividers
   (01 Maple Leaf, 02 Growth Graph, 03 Three Peaks); then three gold-framed value boxes (Faith → Trust, Charity → Kindness,
@@ -402,7 +406,7 @@ information only** (no invented specs such as load capacities). About page work 
 
 - **One place for company numbers:** `COMPANY` in `lib/site.ts` (founded 2007, 3,000/day, Woodpecker 1,200+/day, 250+
   clients, 1 × 2 ft – 8 × 30 ft, delivery area, `cfiaNumber`, `author`). Years are counted (`yearsInBusiness`,
-  `components/YearsSince.tsx`), never typed. Google ratings stay in `GOOGLE_PROFILES`.
+  `components/shared/YearsSince.tsx`), never typed. Google ratings stay in `GOOGLE_PROFILES`.
 - Homepage numbers row: Since 2007 (N years in BC) · 3,000 pallets a day, both yards · 250+ business clients · 5.0 ★ Google
   rating (links to Surrey reviews). Under it one quiet line: 1,200+ a day on the Woodpecker line (→ announcement) ·
   custom 1 × 2 ft to 8 × 30 ft. (150k+/20+/99% removed: not real.)
@@ -433,13 +437,13 @@ information only** (no invented specs such as load capacities). About page work 
   cards always in ONE row (gold icon in a thin circle, small number, name, one line; sizes shrink with the screen;
   phones = sideways swipe row). **Still: no hover effects, nothing clickable** (owner). Owner rejected plain columns and a numbered split list (empty left side). No buttons/links, each with its own id (`#industry-food`,
   `-building`, `-equipment`, `-3pl`, `-agriculture`); homepage row of 5 names between Services and Why choose us that
-  jump there. Data `content/data/industries.ts`, `components/Industries.tsx`.
+  jump there. Data `content/data/industries.ts`, `components/services/Industries.tsx`.
   **Update (owner, 2026-12-09):** the homepage shows the SAME five cards (`IndustryCards`) as Services; the name row is gone.
 - About → logo section: the three parts sit close together beside the video (thin lines between); "Watch on YouTube"
   link removed (owner).
 - **CFIA / ISPM 15 mark (owner, 2026-12-09, read from their own stamp photo `2026/03/heat-treated-pallets-ht-stamp-printing.jpeg`):**
   `CA-01102 HT` + agency box `CMSA 385` (`COMPANY.cfiaNumber`, `COMPANY.htAgency`); `CfiaLine` now shows. Not a membership number.
-  The 3D mark on the Products page (`components/stamp.ts`) now copies the real stamp: wheat-ear symbol | CA-01102 over HT |
+  The 3D mark on the Products page (`components/pallet-3d/stamp.ts`) now copies the real stamp: wheat-ear symbol | CA-01102 over HT |
   maple leaf, CMSA, 385 (was HT · GEO PALLET · ISPM 15).
 - **Waiting for the owner:** (CFIA done) `COMPANY.cfiaNumber` (CFIA line on Services #supply, Products "Our wood", export blog
   articles; hidden while empty) and `COMPANY.author` name + bio (articles say "Published by Geo Pallet Ltd." until
@@ -503,7 +507,7 @@ information only** (no invented specs such as load capacities). About page work 
 - Arriving on Products with #id (homepage tiles, menu): `ProductCarousel` opens the product, jumps instantly (no
   smooth slide) and holds it ~90 px under the header each frame until the page height settles or the visitor scrolls;
   scroll anchoring off meanwhile (it used to slide into the 3D steps first; fixed 2026-12-02).
-- Fade-in (`components/Reveal.tsx`) now also watches elements added later (MutationObserver) + 1.5 s safety net:
+- Fade-in (`components/layout/Reveal.tsx`) now also watches elements added later (MutationObserver) + 1.5 s safety net:
   homepage products stayed invisible after Back from a product (fixed 2026-12-01).
 - Phones: the homepage Call / Get a Quote bar hides while the quote form or footer is on screen (`HideBarNearForm`).
 
@@ -511,10 +515,10 @@ information only** (no invented specs such as load capacities). About page work 
 
 - Links to a section of the SAME page (Services list, Get a Quote on the homepage, Products menu on Products) jump
   straight there with a short fade-in, never a smooth scroll through the sections in between, and work on a second
-  click too. Back/Forward restore the spot in one step. All in `components/HeaderScroll.tsx` (one capture click handler).
+  click too. Back/Forward restore the spot in one step. All in `components/layout/HeaderScroll.tsx` (one capture click handler).
 - Header turns "scrolled" after 48 px and back only under 8 px (it used to flicker when a page stopped near 24 px).
 - **Phone/iPad menu (owner, 2026-12-08):** Products shows the same three categories as the computer menu: Pallets (tap to
-  open its list of pallet types), Cribbing, Crates (plus "All products" on top). `components/MobileMenu.tsx`.
+  open its list of pallet types), Cribbing, Crates (plus "All products" on top). `components/layout/MobileMenu.tsx`.
 - **3D steps on phones (owner, 2026-12-08: froze 1–2 s while scrolling):** `ProcessScene` prepares everything once after
   loading (`warmUp`: nails, stack copies, ISPM 15 mark, shadows) and draws lighter on phones/tablets (sharpness 1.5×,
   1024 shadow map, plain PCF shadows).
@@ -541,9 +545,9 @@ information only** (no invented specs such as load capacities). About page work 
 
 ## Forms
 
-- `components/SchemaForm.tsx` renders forms from JSON in `content/forms/*.json` (show/hide rules,
+- `components/forms/SchemaForm.tsx` renders forms from JSON in `content/forms/*.json` (show/hide rules,
   fold-out sections, hints). Dark variant (homepage/contact) and light variant (pallet inquiry forms).
-- `components/Dropdown.tsx`: custom accessible dropdown used for every select field and the CA/US
+- `components/forms/Dropdown.tsx`: custom accessible dropdown used for every select field and the CA/US
   phone code (styled list, check mark on chosen option, keyboard support).
 - Short quote form (`content/forms/quote.json`): full name, email, phone (CA/US code), company,
   pallet type, heat-treated (Yes/No), quantity, delivery location. On success it offers the
@@ -584,6 +588,15 @@ information only** (no invented specs such as load capacities). About page work 
    forms, 404) to match the homepage — show designs for approval first.
 3. **Test everything** (links, phones, speed/SEO).
 4. Go-live later: point geopalletltd.com to the site, set `SITE_URL` and `INDEXABLE=true`.
+
+## Code layout (owner, 2026-12-12)
+
+- `components/` is grouped by page: `layout/`, `shared/`, `forms/`, `home/`, `products/`, `services/`, `about/`,
+  `contact/`, `blog/`, `pallet-3d/`. **`docs/CODE-MAP.md` lists every page and its files: keep it current** when adding
+  or moving files. Import components with `@/components/<folder>/<Name>`.
+- Unused old WordPress images, the old homepage video and unused components were removed (owner, 2026-12-12).
+- Only website files belong in this repo. Social posts, reports/proposals and the client portal live in their own
+  folders outside it (`~/Geo Pallet Social Media Content`, `~/Geo Pallet Reports and Proposals`, `~/Geo Pallet Portal`).
 
 ## Never commit
 

@@ -1,9 +1,9 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { Eyebrow } from "@/components/Blocks";
-import YardsMap, { type Yard } from "@/components/YardsMap";
-import JsonLd from "@/components/JsonLd";
-import AreaCheck from "@/components/AreaCheck";
-import ContactForms from "@/components/ContactForms";
+import { Eyebrow } from "@/components/shared/Blocks";
+import YardsMap, { type Yard } from "@/components/contact/YardsMap";
+import JsonLd from "@/components/shared/JsonLd";
+import AreaCheck from "@/components/contact/AreaCheck";
+import ContactForms from "@/components/contact/ContactForms";
 import { FAQ } from "@/content/data/faq";
 import { breadcrumbLd, pageMetadata, yardsLd } from "@/lib/seo";
 import { BUSINESS } from "@/lib/site";
@@ -37,7 +37,7 @@ const YARDS: Yard[] = [
   },
 ];
 
-/** Towns under the map (all on the Lower Mainland "yes" list in components/AreaCheck.tsx). */
+/** Towns under the map (all on the Lower Mainland "yes" list in components/contact/AreaCheck.tsx). */
 const DELIVERY_TOWNS = [
   "Surrey", "Langley", "Abbotsford", "Delta", "Richmond", "Vancouver", "Burnaby", "New Westminster", "Coquitlam",
   "Maple Ridge", "Mission", "Chilliwack", "White Rock",

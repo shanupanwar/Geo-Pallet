@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Poppins } from "next/font/google";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
-import JsonLd from "@/components/JsonLd";
-import Reveal from "@/components/Reveal";
+import Footer from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
+import JsonLd from "@/components/shared/JsonLd";
+import Reveal from "@/components/layout/Reveal";
 import { organizationLd, websiteLd } from "@/lib/seo";
 import { BUSINESS, INDEXABLE, SITE_URL } from "@/lib/site";
 import "./globals.css";

@@ -1,8 +1,8 @@
 import { Check } from "lucide-react";
-import { Breadcrumbs, Eyebrow } from "@/components/Blocks";
+import { Breadcrumbs, Eyebrow } from "@/components/shared/Blocks";
 import { Suspense } from "react";
-import InquiryForms, { ReturnLink } from "@/components/InquiryForms";
-import JsonLd from "@/components/JsonLd";
+import InquiryForms, { ReturnLink } from "@/components/forms/InquiryForms";
+import JsonLd from "@/components/shared/JsonLd";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS } from "@/lib/site";
 import styles from "./inquiry.module.css";
