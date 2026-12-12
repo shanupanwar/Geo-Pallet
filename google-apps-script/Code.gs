@@ -48,7 +48,19 @@ const DETAILED_FORMS = ["2 Way Pallet", "4 Way Pallet", "Block Pallet", "Skid Pa
 const FIRST_REF = 1001; // only used if the website sends no reference: Q-1001, Q-1002, …
 const CONTACT_LABEL = /name|phone|e-?mail|company|individual/i; // contact questions, already in the quote row
 const EMAIL_ONLY = ["Job application"]; // owner, 2026-12-13: job applications by email only (resume attached), no Sheet list
-const LONG_TAB = "Long spec form"; // detailed forms sent without a quote request first
+const LONG_TAB = "Long spec form";
+const CONTACT_FORM = "Contact page";
+const NEWSLETTER_FORM = "Newsletter sign-up";
+// Three separate Google Sheets (owner, 2026-12-13): quotes = the Sheet this script belongs to; the other two are made
+// automatically the first time they are needed, next to it in Drive.
+const OTHER_BOOKS = {
+  contact: { prop: "SHEET_CONTACT_ID", name: "Geo Pallet – How can we help (Contact page)" },
+  newsletter: { prop: "SHEET_NEWSLETTER_ID", name: "Geo Pallet – Newsletter subscribers" },
+};
+// Uploads go into their own sub-folder inside "Geo Pallet – Website uploads" (owner, 2026-12-13: nothing mixed)
+const QUOTE_FILES = "Quote drawings and photos";
+const PICKUP_FILES = "Old pallet photos";
+const RESUME_FILES = "Resumes"; // detailed forms sent without a quote request first
 const SAME_AS_QUOTE = [/heat/i, /how many|quantity/i, /how often|duration/i]; // skipped when the answer matches the quote row
 const ALLOWED_FORMS = [
   "Quote request",
@@ -152,8 +164,13 @@ function doPost(e) {
     notifyOwner_(props, form, clean, files.saved, flags, page, email, quote);
     const merged = quote ? addToQuoteRow_(quote, form, clean, files.saved) : false;
     if (!merged) {
-      if (DETAILED_FORMS.indexOf(form) !== -1) logRow_(LONG_TAB, [{ label: "Pallet type", value: form }].concat(clean), files.saved, flags, page);
-      else if (!EMAIL_ONLY.includes(form)) logRow_(form, clean, files.saved, flags, page);
+      if (DETAILED_FORMS.indexOf(form) !== -1) logRow_(book_(), LONG_TAB, [{ label: "Pallet type", value: form }].concat(clean), files.saved, flags, page);
+      else if (form === CONTACT_FORM) {
+        // "How can we help?" Sheet: one tab per topic (the tab name says the topic, so no topic column)
+        const topic = findValue_(clean, /what is it about/i) || "Other";
+        logRow_(otherBook_("contact"), topic, clean.filter(function (f) { return !/what is it about/i.test(f.label); }), files.saved, flags, page);
+      } else if (form === NEWSLETTER_FORM) logRow_(otherBook_("newsletter"), "Subscribers", clean, files.saved, flags, page);
+      else if (!EMAIL_ONLY.includes(form)) logRow_(book_(), form, clean, files.saved, flags, page);
     }
     if (!suspicious && props.getProperty("AUTO_REPLY") !== "off") confirmCustomer_(form, clean, email);
 
@@ -176,12 +193,24 @@ function setup() {
   const to = props.getProperty("NOTIFY_EMAIL");
   if (!to) throw new Error("Add NOTIFY_EMAIL in Project Settings → Script properties first.");
   props.setProperty("SHEET_ID", SpreadsheetApp.getActiveSpreadsheet().getId());
-  uploadFolder_();
+  const folder = uploadFolder_();
+  [QUOTE_FILES, PICKUP_FILES, RESUME_FILES].forEach(subFolder_);
+  const contact = otherBook_("contact");
+  ["Yard appointment", "Old pallet pickup"].forEach(function (t) {
+    if (!contact.getSheetByName(t)) contact.insertSheet(t);
+  });
+  const newsletter = otherBook_("newsletter");
+  const link = function (url, text) { return '<a href="' + url + '">' + esc_(text) + "</a>"; };
   MailApp.sendEmail({
     to: to,
     subject: "Geo Pallet website forms are set up ✔",
     htmlBody:
       "<p>This Google account will now email website form requests to <b>" + esc_(to) + "</b>.</p>" +
+      "<p><b>Your three Google Sheets</b><br>" +
+      link(book_().getUrl(), "Quotes (Quote request + Long spec form)") + "<br>" +
+      link(contact.getUrl(), "How can we help (General question, Yard appointment, Old pallet pickup)") + "<br>" +
+      link(newsletter.getUrl(), "Newsletter subscribers") + "</p>" +
+      "<p><b>Uploads</b>: " + link(folder.getUrl(), UPLOAD_FOLDER_NAME) + " (folders: " + QUOTE_FILES + ", " + PICKUP_FILES + ", " + RESUME_FILES + ")</p>" +
       "<p>Next step: Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone).</p>" +
       "<p>Emails you can still send today: " + MailApp.getRemainingDailyQuota() + "</p>",
     name: SENDER_NAME,
@@ -287,6 +316,13 @@ function uploadFolder_() {
 }
 
 /** files: [{ name, type, data (base64) }] → saved privately in Drive. */
+/** A sub-folder of the uploads folder, made when first needed. */
+function subFolder_(name) {
+  const main = uploadFolder_();
+  const found = main.getFoldersByName(name);
+  return found.hasNext() ? found.next() : main.createFolder(name);
+}
+
 function saveFiles_(list, form, email) {
   if (!list.length) return { saved: [] };
   if (list.length > MAX_FILES) return { error: "Too many files." };
@@ -303,7 +339,7 @@ function saveFiles_(list, form, email) {
     blobs.push(Utilities.newBlob(bytes, String(f.type || "application/octet-stream"), name));
   }
   if (total > MAX_TOTAL_FILE_MB) return { error: "The files are too big together." };
-  const folder = uploadFolder_();
+  const folder = subFolder_(form === CONTACT_FORM ? PICKUP_FILES : EMAIL_ONLY.includes(form) ? RESUME_FILES : QUOTE_FILES);
   const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd HHmm");
   const saved = blobs.map(function (b) {
     const file = folder.createFile(b).setName(stamp + " – " + form + " – " + email + " – " + b.getName());
@@ -406,13 +442,12 @@ function confirmCustomer_(form, fields, email) {
   });
 }
 
-/** One tab per form; new questions get their own column automatically. */
-function logRow_(form, fields, files, flags, page) {
+/** Adds a row to a tab of the given Sheet; new questions get their own column automatically. */
+function logRow_(book, tab, fields, files, flags, page) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const book = book_();
-    const tabName = form.slice(0, 90);
+    const tabName = tab.slice(0, 90);
     const sheet = book.getSheetByName(tabName) || book.insertSheet(tabName);
     const base = ["Received", "Check?", "Page"];
     let header = sheet.getLastRow() ? sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String) : [];
@@ -440,7 +475,33 @@ function logRow_(form, fields, files, flags, page) {
 
 // ---------- Quote reference numbers ----------
 
-/** The Google Sheet the rows go into. */
+/** The contact or newsletter Sheet; made the first time it is needed, in the same Drive folder as the quotes Sheet. */
+function otherBook_(kind) {
+  const props = PropertiesService.getScriptProperties();
+  const spec = OTHER_BOOKS[kind];
+  const id = props.getProperty(spec.prop);
+  if (id) {
+    try {
+      return SpreadsheetApp.openById(id);
+    } catch (err) {
+      // deleted: make a new one below
+    }
+  }
+  const book = SpreadsheetApp.create(spec.name);
+  props.setProperty(spec.prop, book.getId());
+  try {
+    const parents = DriveApp.getFileById(book_().getId()).getParents();
+    if (parents.hasNext()) DriveApp.getFileById(book.getId()).moveTo(parents.next());
+  } catch (err) {
+    // stays in My Drive
+  }
+  const first = book.getSheets()[0];
+  if (kind === "newsletter") first.setName("Subscribers");
+  else first.setName("General question");
+  return book;
+}
+
+/** The quotes Sheet (the one this script belongs to). */
 function book_() {
   const id = PropertiesService.getScriptProperties().getProperty("SHEET_ID");
   return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();

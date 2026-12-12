@@ -71,24 +71,29 @@ To check it works, open the address in your browser: it should say
 Paste the new code → Save → **Deploy → Manage deployments** → ✏️ edit → Version: **New version** →
 **Deploy**. The address stays the same, so the website needs no change.
 
-## How the Sheet is organised
+## How the Sheets and folders are organised (owner, 2026-12-13)
 
-- **Quote request:** one row per customer. The reference number (e.g. Q-1213-482) is made by the website the moment
-  the quote is sent, shown to the customer at once, and saved in the row.
-- **Quote + long form = the same row (owner, 2026-12-13).** When the customer then fills in the long specification
-  form (from "Add exact specifications"), its answers are added to **their row in "Quote request"**, in extra columns
-  to the right: "Detailed form" (which form and when), sizes, boards, notes, "Spec files" (uploads). Name, phone,
-  email and company are not repeated; heat treatment, quantity and how often are only added when they differ from
-  the quote. This only happens when both were sent with the same email.
-- **Long spec form:** long forms sent without a quote first (e.g. "Order Now" on the Products page), or a second long
-  form for the same quote, go to one tab called "Long spec form", with a "Pallet type" column and full details.
-- **Other forms** (Contact page, Newsletter sign-up) each have their own tab.
-- **Job applications: email only** (owner, 2026-12-13). The email subject shows the job (e.g. "New job application –
-  Forklift operator – Sam Roe") and the resume is attached; no Sheet row. A backup copy of the resume stays in the
-  private Drive uploads folder.
-- A tab is created the first time it is needed; new questions get their own column.
-- Starting fresh after testing: delete the test rows (or whole test tabs); the tabs come back by themselves.
-  Old pallet tabs (2 Way Pallet, 4 Way Pallet, …) are no longer used and can be deleted.
+Three separate Google Sheets, nothing mixed:
+
+1. **Quotes** (the Sheet this script belongs to; rename it "Geo Pallet – Quotes" if you like)
+   - **Quote request:** one row per customer. If they then fill in the long specification form ("Add exact
+     specifications"), its answers are added to the SAME row, in extra columns to the right ("Detailed form", sizes,
+     notes, files). Name, phone, email and company are not repeated. Only when both were sent with the same email.
+   - **Long spec form:** long forms sent without a short quote first (e.g. "Order Now" on the Products page).
+2. **Geo Pallet – How can we help (Contact page)**: one tab per topic: General question, Yard appointment,
+   Old pallet pickup.
+3. **Geo Pallet – Newsletter subscribers**: tab "Subscribers", one email per row.
+
+Sheets 2 and 3 are made automatically (next to the Quotes Sheet in Drive) the first time they are needed, or at once
+when you run **setup** (it emails you the links to all three).
+
+**Job applications:** email only, with the resume attached; no Sheet.
+
+**Uploads** go into the private Drive folder "Geo Pallet – Website uploads", each kind in its own folder:
+"Quote drawings and photos", "Old pallet photos", "Resumes". Each file name starts with the date and the customer's email.
+
+Starting fresh after testing: delete the test rows; tabs come back by themselves. In the Quotes Sheet, the old tabs
+(Contact page, Newsletter sign-up, Job application, 2 Way Pallet, 4 Way Pallet, …) are no longer used and can be deleted.
 
 ## Before go-live: add the human check (Cloudflare Turnstile, free)
 

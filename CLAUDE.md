@@ -636,6 +636,14 @@ information only** (no invented specs such as load capacities). About page work 
 - **Job applications: email only, no Sheet list** (owner, 2026-12-13; `EMAIL_ONLY` in Code.gs): subject shows the job,
   resume attached (max 10 MB), backup copy in the Drive uploads folder. Contact emails show the topic in the subject.
 
+## Three Sheets + upload folders (owner, 2026-12-13)
+
+- Quotes Sheet (script's own): "Quote request" (long form merged into the same row) + "Long spec form" (direct long forms).
+- "Geo Pallet – How can we help (Contact page)" Sheet: one tab per topic. "Geo Pallet – Newsletter subscribers" Sheet:
+  tab "Subscribers". Both auto-made by `otherBook_` (ids in Script properties). Job applications: email only.
+- Uploads: sub-folders "Quote drawings and photos", "Old pallet photos", "Resumes" in "Geo Pallet – Website uploads".
+- Owner pastes Code.gs, redeploys (New version), runs `setup` once (emails links to all three Sheets).
+
 ## Never commit
 
 `geopalletltd.WordPress.2026-11-21.xml` (export), `content-fixes/` (contains personal emails),
