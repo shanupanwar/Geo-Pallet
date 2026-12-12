@@ -34,8 +34,8 @@ export function QuoteNext({ v, freeGuide, from, quoteRef }: { v: Record<string, 
       <FileDown className="quote-gift-icon" aria-hidden="true" strokeWidth={1.6} />
       <span>
         <span className="quote-gift-kicker">A thank-you from us</span>
-        <strong>Pallet Buyer&rsquo;s Checklist</strong>
-        <span className="quote-gift-text">Free PDF, 2 pages. What to check before you order pallets.</span>
+        <strong>Pallet Buyer&rsquo;s Toolkit</strong>
+        <span className="quote-gift-text">Free PDF: spec sheet, receiving checklist, cost worksheet and export guide.</span>
       </span>
       <span className="quote-gift-cta">Download</span>
     </a>
