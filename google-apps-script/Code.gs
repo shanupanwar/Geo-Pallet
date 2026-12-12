@@ -315,9 +315,11 @@ function notifyOwner_(props, form, fields, files, flags, page, email, quote) {
   const name = customerName_(fields) || email;
   const pallet = findValue_(fields, /type of pallets/i);
   const qty = findValue_(fields, /quantity/i);
+  const topic = findValue_(fields, /what is it about/i); // Contact page: General question / Yard appointment / Old pallet pickup
   const detail = [pallet, qty ? "(" + qty + ")" : ""].filter(String).join(" ");
   const what = form === "Job application" ? "job application" : /request|sign-up/i.test(form) ? form.toLowerCase() : /contact/i.test(form) ? "contact message" : form + " inquiry";
-  const subject = (flags.length ? "[Check] " : "") + "New " + what + " – " + name + (detail ? " – " + detail : "");
+  // e.g. "New contact message – Yard appointment – Ann Lee", so Gmail can sort them by topic
+  const subject = (flags.length ? "[Check] " : "") + "New " + what + (topic ? " – " + topic : "") + " – " + name + (detail ? " – " + detail : "");
 
   let rows = fields
     .map(function (f) {
