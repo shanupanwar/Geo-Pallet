@@ -51,7 +51,7 @@ export default function InquiryForms() {
   const router = useRouter();
   const slug = toSlug(params.get("selected"));
   const [failedSlug, setFailedSlug] = useState("");
-  const [loaded, setLoaded] = useState<{ slug: string; schema: FormSchema; initial: Record<string, string> } | null>(null);
+  const [loaded, setLoaded] = useState<{ slug: string; schema: FormSchema; initial: Record<string, string>; ref?: string } | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -59,7 +59,10 @@ export default function InquiryForms() {
       .load()
       .then((m) => {
         const schema = m.default as FormSchema;
-        if (live) setLoaded({ slug, schema, initial: prefillValues(schema.fields, readPrefill()) });
+        if (!live) return;
+        // details (and the quote's reference number) carried over from the short quote form sent in this browser tab
+        const p = readPrefill();
+        setLoaded({ slug, schema, initial: prefillValues(schema.fields, p), ref: p?.ref });
       })
       .catch(() => {
         if (live) setFailedSlug(slug); // e.g. the connection dropped: never leave "Loading…" forever
@@ -91,6 +94,7 @@ export default function InquiryForms() {
           initialValues={current?.initial}
           variant="dark"
           idPrefix={`inq-${slug}`}
+          linkRef={current?.ref}
           cancelHref={back}
           onCancel={() => router.push(back)}
           next={() => (

@@ -17,4 +17,6 @@ export const REDIRECTS: Record<string, string> = {
   "wooden-pallets-british-columbia": "/custom-pallets-british-columbia/",
   // Site Map page removed (owner, 2026-11-30); old address forwards to the homepage.
   "contact-us_geopallet-site-map": "/",
+  // Thank-you page removed (owner, 2026-12-12): the quote form now thanks the visitor on the same page.
+  "thank-you": "/",
 };

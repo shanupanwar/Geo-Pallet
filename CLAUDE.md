@@ -6,7 +6,7 @@ Read this first in every new chat. It sums up the decisions, preferences and sta
 chats so work can continue without asking the same questions again. Keep it up to date when
 something important changes (new decision, finished task, new preference).
 
-_Last updated: 2026-11-30._
+_Last updated: 2026-12-12._
 
 ## What this is
 
@@ -415,10 +415,14 @@ information only** (no invented specs such as load capacities). About page work 
   and "Will pallets go into racking?" (Yes/No/Not sure) are in the **detailed** forms (2-way, 4-way, block, skid, wing),
   right after Heat Treated; their upload reads "Upload a drawing or photo (optional)" (PDF or photo, 20 MB). Size was
   already there.
-- **Thank-you page `/thank-you/`** (owner, 2026-12-09): the short quote form goes there after a successful send
-  (`onSent` in `SchemaForm`, data handed over in sessionStorage `gp-thanks`); shows the "Add exact specifications" offer
-  + checklist PDF (`ThanksNext`), Back to home, Browse pallet guides. noindex + not in sitemap. Fires GA4
-  `generate_lead` / GTM `quote_submitted` only if those are installed (none yet). No reply-time promise.
+- **Quote thanks on the same page + reference numbers (owner, 2026-12-12; replaces the 2026-12-09 thank-you page):**
+  the short quote form thanks the visitor in place (no `/thank-you/` page any more; that address forwards to `/` via
+  `lib/redirects.ts`), shows "Your reference number: Q-1042" (from the Apps Script reply), the "Add exact
+  specifications" button (same tab) + checklist PDF. The reference rides in `lib/prefill.ts` (`ref`) to the detailed
+  form (`linkRef` on `SchemaForm`), which sends it as `ref`. **Google Sheet (owner's pick "one row, updated"):** the
+  customer stays one row in "Quote request" with a "Detailed specs" link; the pallet-tab row has the reference + specs
+  and "(see Quote request)" for contact details (only when the email matches). `Code.gs` changed → **owner must paste
+  + redeploy** (New version). GA4 `generate_lead` / GTM `quote_submitted` fire on send, only if installed (none yet).
 - **JSON-LD:** `organizationLd()` on every page (@id `/#business`, foundingDate, social links); `yardsLd()` = Surrey +
   Langley LocalBusiness with `parentOrganization`, on homepage + Contact (areaServed incl. Lower Mainland + Washington).
   No review stars markup.
