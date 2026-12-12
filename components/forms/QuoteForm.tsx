@@ -37,11 +37,8 @@ export function QuoteNext({ v, freeGuide, from, quoteRef, pending = false }: { v
         <strong>Pallet Buyer&rsquo;s Toolkit</strong>
         <span className="quote-gift-text">Free PDF: spec sheet, receiving checklist, cost worksheet and export guide.</span>
       </span>
-      {/* clear download sign on the right (owner, 2026-12-13: without it the box looked like plain information) */}
-      <span className="quote-gift-dl" aria-hidden="true">
-        <Download strokeWidth={1.8} />
-        Download
-      </span>
+      {/* download icon only, no word, no button (owner, 2026-12-13); the whole box downloads */}
+      <Download className="quote-gift-dl" strokeWidth={1.8} aria-hidden="true" />
     </a>
   );
   const refLine = quoteRef ? (

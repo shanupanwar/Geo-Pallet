@@ -583,37 +583,17 @@ p {
   font-size: 13px;
 }
 
-/* the download sign: icon + word, a small gold outline button look on the right */
+/* the download icon on the right: icon only, no word or frame (owner, 2026-12-13) */
 .quote-gift-dl {
   flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border: 1px solid rgba(210, 181, 130, 0.55);
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 700;
+  width: 24px;
+  height: 24px;
   color: var(--gold-light);
-  transition: background 0.25s, color 0.25s;
-}
-
-.quote-gift-dl svg {
-  width: 15px;
-  height: 15px;
+  transition: transform 0.25s;
 }
 
 .quote-gift:hover .quote-gift-dl {
-  background: var(--gold-light);
-  color: #111;
-}
-
-@media (max-width: 480px) {
-  .quote-gift-dl {
-    padding: 8px;
-    font-size: 0;
-    gap: 0;
-  }
+  transform: translateY(2px);
 }
 
 /* Pages with the phone Call / Get a Quote bar: keep the footer's last line clear of it */

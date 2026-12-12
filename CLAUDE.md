@@ -624,7 +624,7 @@ information only** (no invented specs such as load capacities). About page work 
 - Google Sheet: long form after a quote = extra columns in the SAME "Quote request" row (no link, no repeats);
   long form sent directly (Products "Order Now") or a second one = tab "Long spec form". Old pallet tabs unused.
   `Code.gs` changed → owner pastes + redeploys (New version).
-- Send limit 5 per hour (website and script). PDF box has a clear "Download" sign again.
+- Send limit 5 per hour (website and script). PDF box shows only a gold download icon on the right (no word, no button).
 
 ## Never commit
 
