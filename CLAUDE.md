@@ -443,6 +443,8 @@ information only** (no invented specs such as load capacities). About page work 
 - Not done (owner didn't pick): customer stories on the homepage, team photos, blog scheduling.
 - **X (Twitter) removed everywhere** (owner, 2026-12-12: not used any more): `BUSINESS.social` = Facebook, LinkedIn,
   Instagram, TikTok, YouTube. (The `twitter:` share-preview tags in `pageMetadata` stay: they only shape link previews.)
+- **Google G icon** added as the last social icon (owner's pick B, 2026-12-12): opens the Surrey Google profile; shows
+  everywhere the social icons show (footer, blog, articles, announcements).
 
 ## Careers — `app/careers/` (owner, 2026-12-07)
 

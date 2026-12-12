@@ -77,6 +77,8 @@ export const BUSINESS = {
     { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/geopallet" },
     { name: "TikTok", icon: "tiktok", url: "https://www.tiktok.com/@geopallet" },
     { name: "YouTube", icon: "youtube", url: "https://www.youtube.com/@GeoPallet" },
+    // Google G (owner, 2026-12-12): one icon, opens the Surrey yard's Google profile (Langley: Contact page + reviews section)
+    { name: "Google (Surrey yard)", icon: "google", url: "https://www.google.com/maps/place/?q=place_id:ChIJMwANzRjYhVQRvA4V67b5zHI" },
   ],
   areaServed: ["Surrey", "Langley", "Abbotsford", "Delta", "Richmond", "Vancouver", "Burnaby", "Coquitlam", "British Columbia"],
 } as const;
