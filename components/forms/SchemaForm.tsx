@@ -52,7 +52,9 @@ export type FormSchema = { slug: string; label: string; submit: string; success?
 /** Friendly "please fill this in" message based on the question (owner, 2026-12-01). */
 function requiredMessage(f: FieldDef): string {
   const label = (f.label || "").replace(/[*:]/g, "").trim();
-  if (["select", "radio", "checkbox"].includes(f.type) || label.endsWith("?")) return "Please choose an option.";
+  if (["select", "radio", "checkbox"].includes(f.type)) return "Please choose an option.";
+  if (label.endsWith("?")) return "Please answer this question.";
+  if (/^message$/i.test(label)) return "Please write your message.";
   if (f.type === "email") return "Please enter your email address.";
   if (f.type === "phone") return "Please enter your phone number.";
   if (!label) return "Please fill in this field.";
@@ -162,6 +164,8 @@ export default function SchemaForm({
   const [focus, setFocus] = useState<string | null>(null);
   const [status, setStatus] = useState<{ kind: "idle" | "sending" | "done" | "error"; msg?: string; ref?: string; pending?: boolean }>({ kind: "idle" });
   const doneShown = useRef(false);
+  const typoWarned = useRef(""); // email address the customer was already warned about
+  const busy = useRef(false); // stops a fast double-click from sending the same form twice
   const started = useRef(0);
   useEffect(() => {
     started.current = Date.now();
@@ -190,7 +194,11 @@ export default function SchemaForm({
       }
       if (f.type === "fileupload") {
         const chosen = files[f.id] || [];
-        if (chosen.length > (f.maxFiles || 1)) errs[f.id] = `Please choose up to ${f.maxFiles || 1} files.`;
+        const photosOnly = !!f.accept && !/pdf|doc|xls|dwg/i.test(f.accept);
+        if (chosen.length > (f.maxFiles || 1)) errs[f.id] = `Please choose up to ${f.maxFiles || 1} ${photosOnly ? "photos" : "files"}.`;
+        // a photos-only box (e.g. old pallet pickup) takes photos only
+        else if (photosOnly && chosen.some((file) => !/\.(jpe?g|png|webp|heic|gif)$/i.test(file.name)))
+          errs[f.id] = "Please add photos only (JPG, PNG or HEIC).";
         // same file types the receiving script accepts (saveFiles_ in Code.gs)
         else if (chosen.some((file) => !/\.(pdf|jpe?g|png|gif|webp|heic|docx?|xlsx?|csv|dwg|dxf)$/i.test(file.name)))
           errs[f.id] = "Please use JPG, PNG, HEIC, PDF, Word, Excel or CAD (DWG/DXF) files.";
@@ -233,6 +241,7 @@ export default function SchemaForm({
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy.current) return;
     const fd = new FormData(e.currentTarget);
     if (fd.get("website")) return; // filled only by spam robots
     const errs = validate();
@@ -243,6 +252,19 @@ export default function SchemaForm({
       const fold = inFold[first];
       if (fold) setOpen((o) => ({ ...o, [fold]: true }));
       setTimeout(() => document.getElementById(fid(first))?.focus(), 50);
+      return;
+    }
+    // A likely email typo (e.g. gmial.com) stops the first send so the customer can fix it; pressing send again
+    // keeps the address as typed (owner, 2026-12-13: a wrong email means we can never reply).
+    const typo = schema.fields.find((f) => {
+      if (f.type !== "email" || !active[f.id]) return false;
+      const c = checkEmail(values[f.id] ?? "");
+      return c.ok && c.suggestion && typoWarned.current !== values[f.id];
+    });
+    if (typo) {
+      typoWarned.current = values[typo.id];
+      setErrors({ [typo.id]: "Please check your email address. Tap \"Use it\", or send again to keep it as typed." });
+      setTimeout(() => document.getElementById(fid(typo.id))?.focus(), 50);
       return;
     }
     if (tooManyRecent()) {
@@ -284,18 +306,20 @@ export default function SchemaForm({
       const label = f.label && /^Length|Board Size|Lead Board|Middle Board/.test(f.label) && section ? `${section}: ${f.label}` : f.label || f.id;
       out.push({ label, value: v.trim() });
     }
+    busy.current = true;
     const uploads = schema.fields.some((f) => f.type === "fileupload" && active[f.id] && (files[f.id] || []).length);
-    if (instant && !uploads) setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, pending: true });
+    if (instant && !uploads) setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, ref: linkRef, pending: !linkRef });
     else setStatus({ kind: "sending" });
     const r = await submitForm(schema.label, out, schema.fields.filter((f) => f.type === "fileupload" && active[f.id]).flatMap((f) => files[f.id] || []), flags, linkRef);
     if (r.ok) {
       recordSend();
-      setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, ref: r.ref });
+      setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, ref: r.ref || linkRef });
       onSent?.(values, r.ref);
     }
     else if (r.notConnected && next) setStatus({ kind: "done", msg: r.error }); // until the forms API exists, still offer the next step
     else {
       doneShown.current = false;
+      busy.current = false;
       setStatus({ kind: "error", msg: r.error });
     }
   }
@@ -533,7 +557,7 @@ export default function SchemaForm({
       <input name="website" tabIndex={-1} autoComplete="off" className="sr-only" aria-hidden="true" />
       {status.kind === "error" ? <p className={styles.formErr} role="alert">{status.msg}</p> : null}
       {Object.values(errors).some(Boolean) ? (
-        <p className={styles.formErr} role="alert">There was a problem with your submission. Please review the fields above.</p>
+        <p className={styles.formErr} role="alert">Please check the fields marked in red above.</p>
       ) : null}
       <div className={styles.actions}>
         <button type="submit" className={styles.submit} disabled={status.kind === "sending"}>

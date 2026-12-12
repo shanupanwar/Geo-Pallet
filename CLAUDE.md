@@ -306,8 +306,8 @@ information only** (no invented specs such as load capacities). About page work 
   "Want to order pallets? Use our quote form"). General question → Message (required). Yard appointment (drivers, pick up or
   drop off) → Picking up or dropping off? and Which yard? as **tap boxes side by side** (radio + `choice-grid`, owner: no
   dropdown every time), Preferred day and time. Old pallet pickup (people who want old pallets
-  gone or want to sell them) → small gold-framed note that pops in ("We only pick up standard 48 × 40 in wooden pallets, such
-  as 2-way, 4-way and recycled. We can't take other sizes, custom pallets, crates, skids or plastic pallets.", cssClass
+  gone or want to sell them) → small note that pops in ("We pick up used standard 48 × 40 in wooden pallets: 2-way, 4-way and recycled."
+  — owner 2026-12-13: no "we can't take" list), cssClass
   `form-note` = small italic muted text with a gold "i", no frame (owner, 2026-12-07: must look like a message, not form content); owner's rule, not found online), Pickup address (owner removed "What would you like?": picking up and
   buying old pallets are the same thing),
   About how many pallets?, up to 5 optional photos (`fileupload` `maxFiles` + `accept`; Apps Script allows 5 files / 30 MB).
@@ -614,6 +614,36 @@ information only** (no invented specs such as load capacities). About page work 
   same file name; review twice a year.
 - No cookies are set (no analytics; YouTube only via youtube-nocookie after a click), so no cookie banner is needed
   until analytics/ads are added. No privacy policy page yet (suggested).
+
+## Forms fixes 2026-12-13 (owner)
+
+- Long forms: closed helper drawings no longer cover the fields below (they blocked "Choose file" and Submit).
+- Quantity in every long form is a dropdown like the short form ("How many pallets/cribbing?"), filled in from the
+  short form; cribbing "How often" too. Number boxes have no browser arrows. "Additional information (optional)".
+- Quote reference made by the website at once (`newQuoteRef`, e.g. Q-1213-482); joined by reference AND email.
+- Google Sheet: long form after a quote = extra columns in the SAME "Quote request" row (no link, no repeats);
+  long form sent directly (Products "Order Now") or a second one = tab "Long spec form". Old pallet tabs unused.
+  `Code.gs` changed → owner pastes + redeploys (New version).
+- Send limit 5 per hour (website and script). PDF box shows only a gold download icon on the right (no word, no button).
+
+## Contact page test 2026-12-13 (owner)
+
+- All three topics, uploads, delivery check and footer newsletter tested. Fixed: a fast double-click sent a form twice
+  (all forms); a likely email typo (gmial.com) stops the first send once; photos-only box rejects PDFs; thank-you box is a
+  thin gold outline (no grey); yard appointment shows office hours; newsletter button "Subscribe" + "Thanks, you're subscribed."
+- Where sends go: Contact page → email to NOTIFY_EMAIL + Sheet tab "Contact page" (+ photos in Drive folder "Geo Pallet –
+  Website uploads"); newsletter → tab "Newsletter sign-up".
+- **Job applications** (owner, 2026-12-13): email with the job in the subject and the resume attached (max 10 MB) +
+  row in the "Geo Pallet – Job applications" Sheet; resume in Drive folder "Resumes". Contact emails show the topic in the subject.
+
+## Four Sheets + upload folders (owner, 2026-12-13)
+
+- Quotes Sheet (script's own): "Quote request" (long form merged into the same row) + "Long spec form" (direct long forms).
+- "Geo Pallet – How can we help (Contact page)" Sheet: one tab per topic. "Geo Pallet – Newsletter subscribers" Sheet:
+  tab "Subscribers". "Geo Pallet – Job applications" Sheet: tab "Applications" (+ email with resume attached). All
+  auto-made by `otherBook_` (ids in Script properties).
+- Uploads: sub-folders "Quote drawings and photos", "Old pallet photos", "Resumes" in "Geo Pallet – Website uploads".
+- Owner pastes Code.gs, redeploys (New version), runs `setup` once (emails links to all four Sheets).
 
 ## Never commit
 

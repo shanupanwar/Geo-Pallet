@@ -6,8 +6,8 @@ import type { FieldDef } from "@/components/forms/SchemaForm";
 
 const KEY = "geo-quote-prefill";
 
-/** `ref` = the quote request's reference number (e.g. "Q-1042"), so the detailed form is linked to it in the Sheet. */
-export type Prefill = { name?: string; email?: string; phone?: string; company?: string; heat?: string; ref?: string };
+/** `ref` = the quote request's reference number (e.g. "Q-1213-482"), so the detailed form joins its row in the Sheet. */
+export type Prefill = { name?: string; email?: string; phone?: string; company?: string; heat?: string; qty?: string; often?: string; ref?: string };
 
 /** Short-form pallet choice -> detailed form (only these types have one). */
 const DETAILED: Record<string, string> = {
@@ -20,6 +20,17 @@ const DETAILED: Record<string, string> = {
 };
 
 /** Address of the detailed form for the pallet type chosen in the short form (null when it has none). */
+/**
+ * A new quote reference, made in the browser so the customer sees it at once (owner, 2026-12-13: waiting for
+ * Google felt slow): Q-<month><day>-<3 random digits>, e.g. Q-1213-482. The Sheet joins a detailed form to its
+ * quote by reference AND email, so two customers with the same number on one day are still kept apart.
+ */
+export function newQuoteRef(): string {
+  const d = new Date();
+  const mmdd = String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  return `Q-${mmdd}-${String(Math.floor(Math.random() * 900) + 100)}`;
+}
+
 export function detailedFormHref(pallet: string | undefined): string | null {
   const label = DETAILED[(pallet || "").trim().toLowerCase().replace(/-/g, " ")];
   return label ? `/pallet-inquiry-forms/?selected=${label.replace(/ /g, "+")}` : null;
@@ -57,6 +68,9 @@ export function prefillValues(fields: FieldDef[], p: Prefill | null): Record<str
     else if (f.type === "select" && label.startsWith("company/individual") && p.company) v[f.id] = "Company";
     else if (f.type === "text" && label.startsWith("company name") && p.company) v[f.id] = p.company;
     else if (f.type === "select" && label.startsWith("heat treated") && p.heat && f.choices?.includes(p.heat)) v[f.id] = p.heat;
+    // quantity and how often, as chosen in the short quote form (owner, 2026-12-13: don't ask twice)
+    else if (f.type === "select" && label.startsWith("how many") && p.qty && f.choices?.includes(p.qty)) v[f.id] = p.qty;
+    else if (f.type === "select" && label.startsWith("how often") && p.often && f.choices?.includes(p.often)) v[f.id] = p.often;
   }
   return v;
 }

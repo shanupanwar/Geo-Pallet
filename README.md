@@ -118,7 +118,7 @@ When the API exists, set the repository variable `FORM_ENDPOINT` to its address.
 Already in the browser (`lib/spam.ts`):
 - **Blocked:** impossible phone numbers (wrong length, area codes that don't exist, 555-01xx, 111 111 1111),
   throwaway email services, broken emails, web links in text fields, over-long text, names with digits,
-  a hidden robot trap, forms sent within 3 seconds, more than 3 sends per hour from one browser.
+  a hidden robot trap, forms sent within 3 seconds, more than 5 sends per hour from one browser.
 - **Flagged, not blocked:** phone numbers outside BC / Washington State, placeholder-looking emails
   (`test@`, `abcd@`, `asdf@`…). Flags travel with the submission in `flags`.
 - Email typos get a "Did you mean …?" hint (e.g. gmial.com → gmail.com).

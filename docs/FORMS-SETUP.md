@@ -71,18 +71,30 @@ To check it works, open the address in your browser: it should say
 Paste the new code → Save → **Deploy → Manage deployments** → ✏️ edit → Version: **New version** →
 **Deploy**. The address stays the same, so the website needs no change.
 
-## How the Sheet is organised
+## How the Sheets and folders are organised (owner, 2026-12-13)
 
-- **One tab per form** (Quote request, Contact page, 2 Way Pallet, 4 Way Pallet, …, Job application). A tab is
-  created the first time its form is used; every request is one row; new questions get their own column.
-- **Reference numbers:** every quote request gets one (Q-1001, Q-1002, …). The customer sees it on the website and in
-  their confirmation email. The counter is kept in Script properties as `NEXT_REF` (don't change it by hand).
-- **Quote + detailed form = one customer row.** When a customer sends the short quote and then adds exact
-  specifications, the "Quote request" row stays their only contact row: its **Detailed specs** column links to the
-  pallet-tab row. That pallet-tab row has the same reference and the pallet details, with "(see Quote request)"
-  instead of repeating name, phone, email and company. It is only linked when both were sent with the same email.
-- A detailed form sent on its own (no quote first) keeps the full contact details in its own tab.
-- Starting fresh after testing: delete the test rows (or whole test tabs); the tabs come back by themselves.
+Four separate Google Sheets, nothing mixed:
+
+1. **Quotes** (the Sheet this script belongs to; rename it "Geo Pallet – Quotes" if you like)
+   - **Quote request:** one row per customer. If they then fill in the long specification form ("Add exact
+     specifications"), its answers are added to the SAME row, in extra columns to the right ("Detailed form", sizes,
+     notes, files). Name, phone, email and company are not repeated. Only when both were sent with the same email.
+   - **Long spec form:** long forms sent without a short quote first (e.g. "Order Now" on the Products page).
+2. **Geo Pallet – How can we help (Contact page)**: one tab per topic: General question, Yard appointment,
+   Old pallet pickup.
+3. **Geo Pallet – Newsletter subscribers**: tab "Subscribers", one email per row.
+4. **Geo Pallet – Job applications**: tab "Applications", one applicant per row with a link to the resume.
+
+Sheets 2, 3 and 4 are made automatically (next to the Quotes Sheet in Drive) the first time they are needed, or at once
+when you run **setup** (it emails you the links to all four).
+
+**Job applications:** also emailed to you with the resume attached.
+
+**Uploads** go into the private Drive folder "Geo Pallet – Website uploads", each kind in its own folder:
+"Quote drawings and photos", "Old pallet photos", "Resumes". Each file name starts with the date and the customer's email.
+
+Starting fresh after testing: delete the test rows; tabs come back by themselves. In the Quotes Sheet, the old tabs
+(Contact page, Newsletter sign-up, Job application, 2 Way Pallet, 4 Way Pallet, …) are no longer used and can be deleted.
 
 ## Before go-live: add the human check (Cloudflare Turnstile, free)
 

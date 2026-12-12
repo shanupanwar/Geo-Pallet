@@ -9,12 +9,12 @@
  *   4. adds a row to this Google Sheet (one tab per form),
  *   5. sends the customer a short "we received your request" email.
  *
- * Quote request + detailed pallet form (owner, 2026-12-12): every quote request gets a reference number
- * (Q-1001, Q-1002, …) that the website shows the customer. If they then add exact specifications in a
- * detailed pallet form, that form sends the same number: the customer stays ONE row in the "Quote request"
- * tab (its "Detailed specs" column links to the specs), and the pallet tab row holds the reference and the
- * pallet details only, with "(see Quote request)" instead of repeating the name, phone, email and company.
- * A detailed form sent on its own (no quote first) keeps its full contact details as before.
+ * Quote request + detailed pallet form (owner, 2026-12-13): every quote request gets a reference number
+ * (e.g. Q-1213-482, made by the website so the customer sees it at once). If they then add exact
+ * specifications in a detailed pallet form, that form sends the same number and its details are added to the
+ * SAME row in the "Quote request" tab, in extra columns to the right (no second row, no link, contact details
+ * not repeated). A detailed form sent on its own (e.g. from "Order Now" on the Products page) goes to one tab
+ * called "Long spec form", with its full details and a "Pallet type" column.
  *
  * NO SECRETS IN THIS FILE. Private settings live in Project Settings → Script properties:
  *   NOTIFY_EMAIL      (required) who receives the requests, e.g. office@geopalletltd.com
@@ -41,12 +41,28 @@ const MAX_FILES = 5;
 const MAX_FILE_MB = 20; // per file (same as the website)
 const MAX_TOTAL_FILE_MB = 30; // all files together
 const ATTACH_IF_UNDER_MB = 10; // smaller uploads are also attached to the email
-const MAX_PER_EMAIL_PER_HOUR = 3; // same customer email
+const MAX_PER_EMAIL_PER_HOUR = 5; // same customer email (short quote + long forms fit)
 const MAX_TOTAL_PER_10_MIN = 40; // whole website, protects your daily Gmail limit
 const QUOTE_FORM = "Quote request";
 const DETAILED_FORMS = ["2 Way Pallet", "4 Way Pallet", "Block Pallet", "Skid Pallet", "Wing Pallet", "Cribbing"];
-const FIRST_REF = 1001; // first quote reference number: Q-1001
-const CONTACT_LABEL = /name|phone|e-?mail|company|individual/i; // contact questions, not repeated in a linked row
+const FIRST_REF = 1001; // only used if the website sends no reference: Q-1001, Q-1002, …
+const CONTACT_LABEL = /name|phone|e-?mail|company|individual/i; // contact questions, already in the quote row
+const JOB_FORM = "Job application"; // email with the resume attached + its own Sheet (owner, 2026-12-13)
+const LONG_TAB = "Long spec form";
+const CONTACT_FORM = "Contact page";
+const NEWSLETTER_FORM = "Newsletter sign-up";
+// Four separate Google Sheets (owner, 2026-12-13): quotes = the Sheet this script belongs to; the other three are made
+// automatically the first time they are needed, next to it in Drive.
+const OTHER_BOOKS = {
+  contact: { prop: "SHEET_CONTACT_ID", name: "Geo Pallet – How can we help (Contact page)" },
+  newsletter: { prop: "SHEET_NEWSLETTER_ID", name: "Geo Pallet – Newsletter subscribers" },
+  jobs: { prop: "SHEET_JOBS_ID", name: "Geo Pallet – Job applications" },
+};
+// Uploads go into their own sub-folder inside "Geo Pallet – Website uploads" (owner, 2026-12-13: nothing mixed)
+const QUOTE_FILES = "Quote drawings and photos";
+const PICKUP_FILES = "Old pallet photos";
+const RESUME_FILES = "Resumes"; // detailed forms sent without a quote request first
+const SAME_AS_QUOTE = [/heat/i, /how many|quantity/i, /how often|duration/i]; // skipped when the answer matches the quote row
 const ALLOWED_FORMS = [
   "Quote request",
   "Contact page",
@@ -129,15 +145,14 @@ function doPost(e) {
     // 5. Reference number: new for a quote request; a detailed form opened from one carries it to be linked
     let ref = "";
     let quote = null;
+    const asked = String(data.ref || "").trim();
+    const refOk = /^Q-\d{4}-\d{3}$|^Q-\d{1,8}$/.test(asked);
     if (form === QUOTE_FORM) {
-      ref = nextRef_();
+      ref = refOk ? asked : nextRef_(); // the website makes the number so it shows at once
       clean.unshift({ label: "Reference", value: ref });
-    } else if (DETAILED_FORMS.indexOf(form) !== -1) {
-      const asked = String(data.ref || "").trim();
-      if (/^Q-\d{1,8}$/.test(asked)) {
-        quote = findQuoteRow_(asked, email); // only links when the quote was sent with the same email
-        clean.unshift({ label: "Reference", value: quote ? asked : asked + " (not linked: quote not found for this email)" });
-      }
+    } else if (DETAILED_FORMS.indexOf(form) !== -1 && refOk) {
+      quote = findQuoteRow_(asked, email); // only joins the quote row when the same email sent it
+      if (!quote) clean.unshift({ label: "Reference", value: asked + " (quote not found for this email)" });
     }
 
     // 6. Files → private Drive folder
@@ -148,8 +163,17 @@ function doPost(e) {
     const suspicious = flags.length > 0;
     const page = String(data.page || "").slice(0, 300);
     notifyOwner_(props, form, clean, files.saved, flags, page, email, quote);
-    const logged = logRow_(form, clean, files.saved, flags, page, quote ? CONTACT_LABEL : null);
-    if (quote) linkQuote_(quote, form, logged);
+    const merged = quote ? addToQuoteRow_(quote, form, clean, files.saved) : false;
+    if (!merged) {
+      if (DETAILED_FORMS.indexOf(form) !== -1) logRow_(book_(), LONG_TAB, [{ label: "Pallet type", value: form }].concat(clean), files.saved, flags, page);
+      else if (form === CONTACT_FORM) {
+        // "How can we help?" Sheet: one tab per topic (the tab name says the topic, so no topic column)
+        const topic = findValue_(clean, /what is it about/i) || "Other";
+        logRow_(otherBook_("contact"), topic, clean.filter(function (f) { return !/what is it about/i.test(f.label); }), files.saved, flags, page);
+      } else if (form === NEWSLETTER_FORM) logRow_(otherBook_("newsletter"), "Subscribers", clean, files.saved, flags, page);
+      else if (form === JOB_FORM) logRow_(otherBook_("jobs"), "Applications", clean, files.saved, flags, page);
+      else logRow_(book_(), form, clean, files.saved, flags, page);
+    }
     if (!suspicious && props.getProperty("AUTO_REPLY") !== "off") confirmCustomer_(form, clean, email);
 
     return json_(ref ? { ok: true, ref: ref } : { ok: true });
@@ -171,12 +195,26 @@ function setup() {
   const to = props.getProperty("NOTIFY_EMAIL");
   if (!to) throw new Error("Add NOTIFY_EMAIL in Project Settings → Script properties first.");
   props.setProperty("SHEET_ID", SpreadsheetApp.getActiveSpreadsheet().getId());
-  uploadFolder_();
+  const folder = uploadFolder_();
+  [QUOTE_FILES, PICKUP_FILES, RESUME_FILES].forEach(subFolder_);
+  const contact = otherBook_("contact");
+  ["Yard appointment", "Old pallet pickup"].forEach(function (t) {
+    if (!contact.getSheetByName(t)) contact.insertSheet(t);
+  });
+  const newsletter = otherBook_("newsletter");
+  const jobs = otherBook_("jobs");
+  const link = function (url, text) { return '<a href="' + url + '">' + esc_(text) + "</a>"; };
   MailApp.sendEmail({
     to: to,
     subject: "Geo Pallet website forms are set up ✔",
     htmlBody:
       "<p>This Google account will now email website form requests to <b>" + esc_(to) + "</b>.</p>" +
+      "<p><b>Your four Google Sheets</b><br>" +
+      link(book_().getUrl(), "Quotes (Quote request + Long spec form)") + "<br>" +
+      link(contact.getUrl(), "How can we help (General question, Yard appointment, Old pallet pickup)") + "<br>" +
+      link(newsletter.getUrl(), "Newsletter subscribers") + "<br>" +
+      link(jobs.getUrl(), "Job applications") + "</p>" +
+      "<p><b>Uploads</b>: " + link(folder.getUrl(), UPLOAD_FOLDER_NAME) + " (folders: " + QUOTE_FILES + ", " + PICKUP_FILES + ", " + RESUME_FILES + ")</p>" +
       "<p>Next step: Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone).</p>" +
       "<p>Emails you can still send today: " + MailApp.getRemainingDailyQuota() + "</p>",
     name: SENDER_NAME,
@@ -282,6 +320,13 @@ function uploadFolder_() {
 }
 
 /** files: [{ name, type, data (base64) }] → saved privately in Drive. */
+/** A sub-folder of the uploads folder, made when first needed. */
+function subFolder_(name) {
+  const main = uploadFolder_();
+  const found = main.getFoldersByName(name);
+  return found.hasNext() ? found.next() : main.createFolder(name);
+}
+
 function saveFiles_(list, form, email) {
   if (!list.length) return { saved: [] };
   if (list.length > MAX_FILES) return { error: "Too many files." };
@@ -298,7 +343,7 @@ function saveFiles_(list, form, email) {
     blobs.push(Utilities.newBlob(bytes, String(f.type || "application/octet-stream"), name));
   }
   if (total > MAX_TOTAL_FILE_MB) return { error: "The files are too big together." };
-  const folder = uploadFolder_();
+  const folder = subFolder_(form === CONTACT_FORM ? PICKUP_FILES : form === JOB_FORM ? RESUME_FILES : QUOTE_FILES);
   const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd HHmm");
   const saved = blobs.map(function (b) {
     const file = folder.createFile(b).setName(stamp + " – " + form + " – " + email + " – " + b.getName());
@@ -311,9 +356,12 @@ function notifyOwner_(props, form, fields, files, flags, page, email, quote) {
   const name = customerName_(fields) || email;
   const pallet = findValue_(fields, /type of pallets/i);
   const qty = findValue_(fields, /quantity/i);
+  // Contact page topic (General question / Yard appointment / Old pallet pickup) or the job applied for
+  const topic = findValue_(fields, /what is it about|which job/i);
   const detail = [pallet, qty ? "(" + qty + ")" : ""].filter(String).join(" ");
   const what = form === "Job application" ? "job application" : /request|sign-up/i.test(form) ? form.toLowerCase() : /contact/i.test(form) ? "contact message" : form + " inquiry";
-  const subject = (flags.length ? "[Check] " : "") + "New " + what + " – " + name + (detail ? " – " + detail : "");
+  // e.g. "New contact message – Yard appointment – Ann Lee", so Gmail can sort them by topic
+  const subject = (flags.length ? "[Check] " : "") + "New " + what + (topic ? " – " + topic : "") + " – " + name + (detail ? " – " + detail : "");
 
   let rows = fields
     .map(function (f) {
@@ -398,13 +446,12 @@ function confirmCustomer_(form, fields, email) {
   });
 }
 
-/** One tab per form; new questions get their own column automatically. */
-function logRow_(form, fields, files, flags, page, hideContact) {
+/** Adds a row to a tab of the given Sheet; new questions get their own column automatically. */
+function logRow_(book, tab, fields, files, flags, page) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const book = book_();
-    const tabName = form.slice(0, 90);
+    const tabName = tab.slice(0, 90);
     const sheet = book.getSheetByName(tabName) || book.insertSheet(tabName);
     const base = ["Received", "Check?", "Page"];
     let header = sheet.getLastRow() ? sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String) : [];
@@ -421,12 +468,10 @@ function logRow_(form, fields, files, flags, page, hideContact) {
       if (h === "Page") return page;
       if (h === "Uploaded files") return files.map(function (f) { return f.url; }).join("\n");
       const f = fields.find(function (x) { return x.label === h; });
-      if (f && hideContact && hideContact.test(h)) return "(see Quote request)";
       // a leading = + - @ would make Sheets treat the answer as a formula
       return f ? (/^[=+\-@]/.test(f.value) ? "'" + f.value : f.value) : "";
     });
     sheet.appendRow(row);
-    return { book: book, sheet: sheet, row: sheet.getLastRow() };
   } finally {
     lock.releaseLock();
   }
@@ -434,7 +479,32 @@ function logRow_(form, fields, files, flags, page, hideContact) {
 
 // ---------- Quote reference numbers ----------
 
-/** The Google Sheet the rows go into. */
+/** The contact or newsletter Sheet; made the first time it is needed, in the same Drive folder as the quotes Sheet. */
+function otherBook_(kind) {
+  const props = PropertiesService.getScriptProperties();
+  const spec = OTHER_BOOKS[kind];
+  const id = props.getProperty(spec.prop);
+  if (id) {
+    try {
+      return SpreadsheetApp.openById(id);
+    } catch (err) {
+      // deleted: make a new one below
+    }
+  }
+  const book = SpreadsheetApp.create(spec.name);
+  props.setProperty(spec.prop, book.getId());
+  try {
+    const parents = DriveApp.getFileById(book_().getId()).getParents();
+    if (parents.hasNext()) DriveApp.getFileById(book.getId()).moveTo(parents.next());
+  } catch (err) {
+    // stays in My Drive
+  }
+  const first = book.getSheets()[0];
+  first.setName(kind === "newsletter" ? "Subscribers" : kind === "jobs" ? "Applications" : "General question");
+  return book;
+}
+
+/** The quotes Sheet (the one this script belongs to). */
 function book_() {
   const id = PropertiesService.getScriptProperties().getProperty("SHEET_ID");
   return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
@@ -471,34 +541,44 @@ function findQuoteRow_(ref, email) {
   return null;
 }
 
-/** In the quote's row, "Detailed specs" gets a clickable line to the new pallet-form row (one line per form sent). */
-function linkQuote_(quote, form, logged) {
-  if (!logged) return;
+/**
+ * Adds a detailed form's answers to the customer's row in "Quote request" (owner, 2026-12-13: one row per
+ * customer, extra columns to the right, no link). Contact details are already in the row and are skipped; so are
+ * heat treatment / quantity / how often when the answer is the same as in the quote. If the row already has a
+ * detailed form (a second pallet type), returns false and the caller writes it to the "Long spec form" tab.
+ */
+function addToQuoteRow_(quote, form, fields, files) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     const sheet = quote.sheet;
-    const header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
-    let col = header.indexOf("Detailed specs") + 1;
-    if (!col) {
-      col = header.length + 1;
-      sheet.getRange(1, col).setValue("Detailed specs").setFontWeight("bold");
-    }
-    const cell = sheet.getRange(quote.row, col);
-    const old = cell.getRichTextValue();
-    const oldText = old ? old.getText() : "";
-    const label = form + ", row " + logged.row;
-    const text = oldText ? oldText + "\n" + label : label;
-    const url = logged.book.getUrl() + "#gid=" + logged.sheet.getSheetId() + "&range=A" + logged.row;
-    const rich = SpreadsheetApp.newRichTextValue().setText(text);
-    if (old) {
-      old.getRuns().forEach(function (run) {
-        const u = run.getLinkUrl();
-        if (u) rich.setLinkUrl(run.getStartIndex(), run.getEndIndex(), u);
-      });
-    }
-    rich.setLinkUrl(text.length - label.length, text.length, url);
-    cell.setRichTextValue(rich.build());
+    let header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+    const current = sheet.getRange(quote.row, 1, 1, header.length).getValues()[0];
+    const at = function (h) { return header.indexOf(h); };
+    if (at("Detailed form") !== -1 && String(current[at("Detailed form")])) return false;
+
+    const quoteValue = function (re) {
+      for (let c = 0; c < header.length; c++) if (re.test(header[c]) && header[c] !== "Detailed form") return String(current[c]).trim().toLowerCase();
+      return null;
+    };
+    const add = [{ label: "Detailed form", value: form + " (" + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd HH:mm") + ")" }];
+    fields.forEach(function (f) {
+      if (f.label === "Reference" || CONTACT_LABEL.test(f.label)) return;
+      const same = SAME_AS_QUOTE.find(function (re) { return re.test(f.label); });
+      if (same && quoteValue(same) === f.value.trim().toLowerCase()) return;
+      add.push(f);
+    });
+    if (files.length) add.push({ label: "Spec files", value: files.map(function (f) { return f.url; }).join("\n") });
+
+    add.forEach(function (f) {
+      if (at(f.label) === -1) header.push(f.label);
+    });
+    sheet.getRange(1, 1, 1, header.length).setValues([header]).setFontWeight("bold");
+    add.forEach(function (f) {
+      const v = /^[=+\-@]/.test(f.value) ? "'" + f.value : f.value;
+      sheet.getRange(quote.row, at(f.label) + 1).setValue(v);
+    });
+    return true;
   } finally {
     lock.releaseLock();
   }

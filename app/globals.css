@@ -583,6 +583,19 @@ p {
   font-size: 13px;
 }
 
+/* the download icon on the right: icon only, no word or frame (owner, 2026-12-13) */
+.quote-gift-dl {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--gold-light);
+  transition: transform 0.25s;
+}
+
+.quote-gift:hover .quote-gift-dl {
+  transform: translateY(2px);
+}
+
 /* Pages with the phone Call / Get a Quote bar: keep the footer's last line clear of it */
 @media (max-width: 1024px) {
   body:has(nav[aria-label="Quick contact"]) footer {
