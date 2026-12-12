@@ -647,9 +647,9 @@ information only** (no invented specs such as load capacities). About page work 
 
 ## Yard appointment day + time (owner, 2026-12-13)
 
-- "Preferred day and time" text box replaced by tap boxes: **Which day?** = next 5 working days from tomorrow (worked out
-  in the browser, `nextWorkingDays` in `ContactForms.tsx`) and **What time suits you?** = Early morning 7–9 / Morning 9–11 /
-  Midday 11–1 / Afternoon 1–4, note "We'll call or email to confirm your exact time. Fridays we close at 3 pm."
+- "Preferred day and time" split in two: **Which day?** = a box they type in (owner rejected 5 day boxes as too limited)
+  and **What time suits you?** = tap boxes Early morning 7–9 / Morning 9–11 / Midday 11–1 / Afternoon 1–4, note "We'll call
+  or email to confirm your exact time. Fridays we close at 3 pm."
 - Request-and-confirm only: no automatic blocking of booked times (owner: loading time varies). Possible later step:
   add each request to Google Calendar as "pending" (needs a script change).
 

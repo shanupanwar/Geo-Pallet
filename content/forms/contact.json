@@ -142,12 +142,11 @@
     },
     {
       "id": "day",
-      "type": "radio",
+      "type": "text",
       "label": "Which day?",
       "required": true,
       "width": "full",
-      "choices": [],
-      "cssClass": "choice-grid choice-wrap choice-days",
+      "placeholder": "e.g. Tuesday, Dec 16",
       "logic": {
         "actionType": "show",
         "logicType": "all",

@@ -428,7 +428,7 @@ export default function SchemaForm({
               break;
             case "radio":
               return (
-                <fieldset key={f.id} className={`${styles.field} ${w} ${f.cssClass?.includes("choice-grid") ? styles.choiceGrid : ""} ${f.cssClass?.includes("choice-wrap") ? styles.choiceWrap : ""} ${f.cssClass?.includes("choice-days") ? styles.choiceDays : ""} ${f.cssClass?.includes("choice-two") ? styles.choiceTwo : ""}`} aria-describedby={err ? `${id}-err` : undefined}>
+                <fieldset key={f.id} className={`${styles.field} ${w} ${f.cssClass?.includes("choice-grid") ? styles.choiceGrid : ""} ${f.cssClass?.includes("choice-wrap") ? styles.choiceWrap : ""} ${f.cssClass?.includes("choice-two") ? styles.choiceTwo : ""}`} aria-describedby={err ? `${id}-err` : undefined}>
                   <legend className={styles.label}>
                     {f.label}
                     {f.required ? <span className={styles.req} aria-hidden="true"> *</span> : null}
