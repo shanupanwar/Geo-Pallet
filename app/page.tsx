@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { Eyebrow, Members, QuoteSection, Testimonials } from "@/components/Blocks";
-import AnnouncementCard from "@/components/AnnouncementCard";
-import { CapacityLine, ReasonCards, ServiceCards, TrustStrip } from "@/components/HomeCards";
-import { IndustryCards } from "@/components/Industries";
-import Icon from "@/components/Icon";
-import JsonLd from "@/components/JsonLd";
-import HeroPallet from "@/components/HeroPallet";
-import ProductTiles from "@/components/ProductTiles";
+import { Eyebrow, Members, QuoteSection, Testimonials } from "@/components/shared/Blocks";
+import AnnouncementCard from "@/components/home/AnnouncementCard";
+import { CapacityLine, ReasonCards, ServiceCards, TrustStrip } from "@/components/home/HomeCards";
+import { IndustryCards } from "@/components/services/Industries";
+import Icon from "@/components/shared/Icon";
+import JsonLd from "@/components/shared/JsonLd";
+import HeroPallet from "@/components/home/HeroPallet";
+import ProductTiles from "@/components/home/ProductTiles";
 import { breadcrumbLd, pageMetadata, yardsLd } from "@/lib/seo";
 import { BUSINESS, COMPANY } from "@/lib/site";
-import HideBarNearForm from "@/components/HideBarNearForm";
+import HideBarNearForm from "@/components/home/HideBarNearForm";
 import styles from "./home.module.css";
 
 // Google title and description approved 2026-11-26.
@@ -18,8 +18,7 @@ export const metadata = pageMetadata({
   description:
     "Wooden pallet manufacturer in Surrey & Langley, BC. New, custom, ISPM 15 heat-treated and recycled pallets, skids and crates, delivered across the Lower Mainland.",
   path: "/",
-  image: "/video/geo-pallet-hero-poster.jpg",
-  imageAlt: "3D wooden pallet by Geo Pallet Ltd.",
+  // share picture: the site default (BUSINESS.shareImage, a 3D pallet still)
 });
 
 export default function HomePage() {

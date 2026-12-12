@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { Eyebrow } from "@/components/Blocks";
-import JsonLd from "@/components/JsonLd";
-import LiteYouTube from "@/components/LiteYouTube";
+import { Eyebrow } from "@/components/shared/Blocks";
+import JsonLd from "@/components/shared/JsonLd";
+import LiteYouTube from "@/components/shared/LiteYouTube";
 import { ANNOUNCEMENTS } from "@/content/data/announcements";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS } from "@/lib/site";
-import Icon from "@/components/Icon";
-import { Breadcrumbs } from "@/components/Blocks";
+import Icon from "@/components/shared/Icon";
+import { Breadcrumbs } from "@/components/shared/Blocks";
 import styles from "./announcements.module.css";
 
 export const metadata = pageMetadata({

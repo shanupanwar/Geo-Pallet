@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import BlogIndex from "@/components/BlogIndex";
-import JsonLd from "@/components/JsonLd";
+import BlogIndex from "@/components/blog/BlogIndex";
+import JsonLd from "@/components/shared/JsonLd";
 import { CATEGORY_MOVED } from "@/lib/blog-categories";
 import { getBlogPosts, getCategories } from "@/lib/posts";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";

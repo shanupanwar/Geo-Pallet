@@ -84,7 +84,7 @@ function renderer(toc: { id: string; text: string }[]) {
         const raw = token.raw.trim();
         const yt = raw.match(YT);
         if (yt) {
-          // Light video: a picture until clicked (keeps pages fast). Hydrated by components/VideoFacade.
+          // Light video: a picture until clicked (keeps pages fast). Hydrated by components/shared/VideoFacade.
           return `<div class="yt" data-yt="${yt[1]}"><img src="https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg" alt="Video" loading="lazy" width="480" height="360"><button type="button" class="yt-play" aria-label="Play video"></button></div>\n`;
         }
         return `<p>${this.parser.parseInline(token.tokens)}</p>\n`;

@@ -2,7 +2,7 @@
  * Carries a visitor's details from the short quote form to the detailed pallet form,
  * so they don't type their name, email and phone twice. Kept only for this browser tab.
  */
-import type { FieldDef } from "@/components/SchemaForm";
+import type { FieldDef } from "@/components/forms/SchemaForm";
 
 const KEY = "geo-quote-prefill";
 

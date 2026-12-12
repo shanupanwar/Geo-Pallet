@@ -1,7 +1,7 @@
 import { Forklift, Hammer, MapPin, Package, Wrench } from "lucide-react";
-import { Breadcrumbs, Eyebrow } from "@/components/Blocks";
-import JsonLd from "@/components/JsonLd";
-import SchemaForm, { type FormSchema } from "@/components/SchemaForm";
+import { Breadcrumbs, Eyebrow } from "@/components/shared/Blocks";
+import JsonLd from "@/components/shared/JsonLd";
+import SchemaForm, { type FormSchema } from "@/components/forms/SchemaForm";
 import careersSchema from "@/content/forms/careers.json";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS } from "@/lib/site";
