@@ -8,7 +8,7 @@ import LiteYouTube from "@/components/shared/LiteYouTube";
 import StoryScroller, { type StoryChapter } from "@/components/about/StoryScroller";
 import { GOOGLE_PROFILES, googleLinks } from "@/content/data/testimonials";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
-import { BUSINESS, COMPANY, absoluteUrl, fmt } from "@/lib/site";
+import { BUSINESS, COMPANY, MEMBERSHIPS, absoluteUrl, fmt } from "@/lib/site";
 import styles from "./about.module.css";
 
 export const metadata = pageMetadata({
@@ -135,11 +135,6 @@ const LOGO_PARTS = [
   { title: "The Three Sisters Mountains", text: "The values we stand by: trust, kindness, and confidence." },
 ];
 
-const MEMBERS = [
-  { name: "Canadian Wood Pallet & Container Association", logo: "/wp-content/uploads/2024/05/cwpca-member-logo.png", w: 115, h: 121, url: "https://www.canadianpallets.com" },
-  { name: "National Wooden Pallet & Container Association", logo: "/wp-content/uploads/2025/12/nwpca-member-logo.webp", w: 600, h: 132, url: "https://www.palletcentral.com/page/AboutPalletDesign" },
-];
-
 export default function AboutPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "About", path: "/about/" }];
   return (
@@ -184,7 +179,7 @@ export default function AboutPage() {
               </a>
             </li>
           ))}
-          {MEMBERS.map((m) => (
+          {MEMBERSHIPS.map((m) => (
             <li key={m.name}>
               <a href={m.url} target="_blank" rel="noopener" className={styles.badge}>
                 <span className={styles.memberLogo}>

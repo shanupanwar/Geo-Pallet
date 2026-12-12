@@ -172,8 +172,7 @@
 }
 
 @media (max-width: 1024px) {
-  .topGrid,
-  .yardsGrid {
+  .topGrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }

@@ -209,7 +209,7 @@ export default async function PostPage({ params }: PageProps<"/[slug]">) {
 
             <aside className={styles.about} aria-labelledby="about-title">
               <div className={styles.aboutMain}>
-                <Image src={BUSINESS.logo} alt="" width={120} height={60} className={styles.aboutLogo} />
+                <Image src={BUSINESS.logo} alt="Geo Pallet Ltd. logo" width={120} height={60} className={styles.aboutLogo} />
                 <div>
                   <h2 id="about-title" className={styles.aboutTitle}>About Geo Pallet Ltd.</h2>
                   <p className={styles.aboutText}>

@@ -30,7 +30,13 @@ export const BUSINESS = {
   shortName: "Geo Pallet",
   tagline: "For lower cost get more strength",
   description:
-    "Wooden pallet manufacturer in Surrey and Langley, BC: new, custom, heat-treated and recycled pallets, skids, crates, cribbing, pallet repair and delivery.",
+    "Wooden pallet manufacturer and supplier in British Columbia, Canada, with yards in Surrey and Langley: new, custom, ISPM 15 heat-treated and recycled pallets, skids, crates, cribbing, pallet repair and delivery across the Lower Mainland.",
+  /** What we make and do, in the words buyers search with (Google and AI search read this). Only real products/services. */
+  specialties: [
+    "Wooden pallets", "Custom wooden pallets", "ISPM 15 heat-treated pallets", "Export pallets", "2-way stringer pallets",
+    "4-way stringer pallets", "Block pallets", "Wing pallets", "Wooden skids", "Wooden crates", "Wood cribbing",
+    "Recycled pallets (Grade A and Grade B)", "Pallet repair", "Used pallet pickup and buy-back", "Pallet delivery",
+  ],
   email: "sales@geopalletltd.com",
   formEmail: "office@geopalletltd.com",
   phones: [
@@ -76,7 +82,7 @@ export const BUSINESS = {
   shareImage: "/home-hero-poster.jpg",
   social: [
     { name: "Facebook", icon: "facebook", url: "https://www.facebook.com/GeoPallet" },
-    { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/company/geo-pallet-ltd." },
+    { name: "LinkedIn", icon: "linkedin", url: "https://ca.linkedin.com/company/geopalletltd" },
     { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/geopallet" },
     { name: "TikTok", icon: "tiktok", url: "https://www.tiktok.com/@geopallet" },
     { name: "YouTube", icon: "youtube", url: "https://www.youtube.com/@GeoPallet" },
@@ -109,6 +115,12 @@ export const COMPANY = {
   /** Blog author shown on every article. Empty name = articles show "Published by Geo Pallet Ltd." as before. */
   author: { name: "", bio: "" },
 } as const;
+
+/** Industry associations Geo Pallet belongs to (About page, Products page, Google's structured data). */
+export const MEMBERSHIPS = [
+  { short: "CWPCA", name: "Canadian Wood Pallet & Container Association", logo: "/wp-content/uploads/2024/05/cwpca-member-logo.png", w: 115, h: 121, url: "https://www.canadianpallets.com", home: "https://www.canadianpallets.com" },
+  { short: "NWPCA", name: "National Wooden Pallet & Container Association", logo: "/wp-content/uploads/2025/12/nwpca-member-logo.webp", w: 600, h: 132, url: "https://www.palletcentral.com/page/AboutPalletDesign", home: "https://www.palletcentral.com" },
+] as const;
 
 /** 3000 -> "3,000" */
 export const fmt = (n: number) => n.toLocaleString("en-CA");

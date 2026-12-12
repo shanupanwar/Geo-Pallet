@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { GOOGLE_PROFILES, TESTIMONIALS, googleLinks, type Location } from "@/content/data/testimonials";
 import { BadgeDollarSign, ClipboardList, MessageSquareText, Truck } from "lucide-react";
-import { BUSINESS } from "@/lib/site";
+import { BUSINESS, MEMBERSHIPS } from "@/lib/site";
 import Icon from "./Icon";
 import QuoteForm from "@/components/forms/QuoteForm";
 import styles from "./Blocks.module.css";
@@ -11,56 +11,6 @@ import styles from "./Blocks.module.css";
 
 export { default as Eyebrow } from "./Eyebrow";
 import Eyebrow from "./Eyebrow";
-
-export function ServiceCard({
-  title,
-  text,
-  href,
-  icon,
-  image,
-  imageAlt,
-  headingLevel = 3,
-}: {
-  title: string;
-  text: string;
-  href: string;
-  icon: string;
-  image?: string;
-  imageAlt?: string;
-  headingLevel?: 2 | 3;
-}) {
-  const H = `h${headingLevel}` as "h2" | "h3";
-  return (
-    <article className={`${styles.service} reveal`}>
-      {image ? <Image src={image} alt={imageAlt || ""} fill sizes="(max-width: 1024px) 100vw, 410px" className={styles.serviceBg} /> : null}
-      <div className={styles.serviceBody}>
-        <span className={styles.serviceIcon}><Icon name={icon} /></span>
-        <H className={styles.serviceTitle}>{title}</H>
-        <p>{text}</p>
-        <Link href={href} className="link-more">Service Details »</Link>
-      </div>
-    </article>
-  );
-}
-
-export function FeatureBox({ icon, title, text }: { icon: string; title: string; text: string }) {
-  return (
-    <div className={`${styles.feature} reveal`}>
-      <Image src={icon} alt="" width={50} height={50} />
-      <h3>{title}</h3>
-      <p>{text}</p>
-    </div>
-  );
-}
-
-export function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="stat">
-      <span className="stat-number">{value}</span>
-      <span className="stat-label">{label}</span>
-    </div>
-  );
-}
 
 /**
  * Customer reviews: text + gold Google rating on the left, real Google reviews sliding slowly
@@ -117,10 +67,7 @@ export function Testimonials({ intro, title = "Our success, echoed by our client
 
 /** "Members of": two compact association cards. The whole card is the link. */
 export function Members({ title = "Members of", centered = false }: { title?: string; centered?: boolean }) {
-  const orgs = [
-    { short: "CWPCA", name: "Canadian Wood Pallet & Container Association", logo: "/wp-content/uploads/2024/05/cwpca-member-logo.png", w: 115, h: 121, url: "https://www.canadianpallets.com" },
-    { short: "NWPCA", name: "National Wooden Pallet & Container Association", logo: "/wp-content/uploads/2025/12/nwpca-member-logo.webp", w: 600, h: 132, url: "https://www.palletcentral.com/page/AboutPalletDesign" },
-  ];
+  const orgs = MEMBERSHIPS;
   return (
     <section className={`${styles.members} ${centered ? styles.membersCentered : ""}`} aria-labelledby="members-title">
       <div className={`container ${styles.membersGrid}`}>
@@ -195,30 +142,6 @@ export function QuoteSection({ title = "Let’s Get Moving" }: { title?: string 
         <div className={styles.quoteForm}>
           <QuoteForm freeGuide />
         </div>
-      </div>
-    </section>
-  );
-}
-
-/** Page banner used on inner pages (big title + short intro). */
-export function PageHero({
-  title,
-  intro,
-  eyebrow,
-  as: Tag = "h1",
-}: {
-  title: React.ReactNode;
-  intro?: React.ReactNode;
-  eyebrow?: string;
-  /** Use "p" when the page's main heading (H1) is further down. */
-  as?: "h1" | "p";
-}) {
-  return (
-    <section className={styles.hero}>
-      <div className="container">
-        {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-        <Tag className={styles.heroTitle}>{title}</Tag>
-        {intro ? <div className={styles.heroIntro}>{intro}</div> : null}
       </div>
     </section>
   );

@@ -22,6 +22,8 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 | To change… | Edit |
 |---|---|
 | Phone, email, addresses, hours, social links, company numbers (founded, pallets a day, clients) | `lib/site.ts` (`BUSINESS`, `COMPANY`) |
+| What we make, in buyers' words (read by Google and AI search) | `lib/site.ts` (`BUSINESS.specialties`, `BUSINESS.description`) |
+| Industry memberships (CWPCA, NWPCA) | `lib/site.ts` (`MEMBERSHIPS`): About page, memberships section and Google data all use it |
 | Google star ratings and review counts | `content/data/testimonials.ts` (`GOOGLE_PROFILES`) |
 | Header menu | `lib/site.ts` (`NAV`), drawn by `components/layout/Header.tsx` and `MobileMenu.tsx` |
 | A form's questions | `content/forms/<form>.json` (drawn by `components/forms/SchemaForm.tsx`) |
@@ -29,7 +31,8 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 | Google reviews on the homepage | `content/data/testimonials.ts` (copied by hand, see `docs/GOOGLE-REVIEWS-SETUP.md`) |
 | Homepage corner announcement | `content/data/announcement.ts` |
 | Announcements page items | `content/data/announcements.ts` |
-| Products (cards, text, quick facts) | `content/data/products.ts` + `app/custom-pallets-british-columbia/page.tsx` |
+| Homepage product tiles | `content/data/products.ts` |
+| Products page (cards, text, quick facts, buyer's guide links) | `app/custom-pallets-british-columbia/page.tsx` (`PRODUCTS`, `GLANCE`, `GUIDES`) |
 | Industries cards | `content/data/industries.ts` |
 | Blog articles | `content/posts/<web-address>.md` (categories in `lib/blog-categories.ts`) |
 | Old WordPress addresses that forward to new pages | `lib/redirects.ts` |
@@ -66,7 +69,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 ### Products — `/custom-pallets-british-columbia/` — `app/custom-pallets-british-columbia/`
 | What you see | Files |
 |---|---|
-| Sliding product cards, opened product (facts, Order Now) | `components/products/ProductCarousel.tsx`, data `content/data/products.ts` |
+| Sliding product cards, opened product (facts, Order Now) | `components/products/ProductCarousel.tsx`, product text in `app/custom-pallets-british-columbia/page.tsx` |
 | 3D "how we make it" steps | `components/products/ProcessScroller.tsx` + `ProcessScene.tsx`; step text `content/data/product-steps.ts`; models `public/models/*.glb`; ISPM 15 mark `components/pallet-3d/stamp.ts` |
 | CFIA / ISPM 15 line | `components/shared/CfiaLine.tsx` |
 
@@ -81,7 +84,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 ### Contact — `/contact-geo-pallet/` — `app/contact-geo-pallet/`
 | What you see | Files |
 |---|---|
-| "How can we help?" form (topics) | `components/contact/ContactForms.tsx`, questions `content/forms/contact.json` |
+| "How can we help?" form: General question / Yard appointment (which day? + time window) / Old pallet pickup (up to 5 photos) | `components/contact/ContactForms.tsx`, questions `content/forms/contact.json` |
 | Delivery location check | `components/contact/AreaCheck.tsx` |
 | Our own yards map | `components/contact/YardsMap.tsx` |
 | FAQs | `content/data/faq.ts` |
@@ -110,11 +113,12 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 | Page not found | `app/not-found.tsx` |
 | Old WordPress addresses (forward to new pages) | `lib/redirects.ts`, drawn by `app/[slug]/page.tsx` |
 | `sitemap.xml`, `robots.txt` | `app/sitemap.ts` (fixed pages listed in `lib/pages.ts`), `app/robots.ts` |
+| `llms.txt` (company summary for AI search tools) | `app/llms.txt/route.ts`, built from `lib/site.ts`, `content/data/faq.ts` and the published articles |
 
 ## Shared building blocks
 | File | Used for |
 |---|---|
-| `components/shared/Blocks.tsx` | Sections used on several pages: page top (`PageHero`), breadcrumbs, reviews (`Testimonials`), quote section, memberships, small cards and number boxes |
+| `components/shared/Blocks.tsx` | Sections used on several pages: breadcrumbs, reviews (`Testimonials`), quote section (`QuoteSection`), memberships (`Members`) |
 | `components/shared/Icon.tsx` | Social and small icons (Font Awesome shapes) |
 | `components/shared/Eyebrow.tsx` | Small gold section labels with a line icon |
 | `components/shared/JsonLd.tsx` | Google business/article details (structured data) |
@@ -127,10 +131,32 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 ## Forms: how a request travels
 1. `components/forms/SchemaForm.tsx` checks the answers in the browser (`lib/spam.ts`) and sends them with `lib/forms.ts`
    to the address in the GitHub variable `FORM_ENDPOINT`.
-2. `google-apps-script/Code.gs` (in Geo Pallet's Google account) checks again, emails the office, saves uploads to a
-   private Drive folder, adds a row to the Google Sheet (one tab per form) and emails the customer a confirmation.
-3. A quote request gets a reference number (Q-1001…). A detailed form sent after it carries that number, so the Sheet
-   keeps the customer as one row. Setup and Sheet layout: `docs/FORMS-SETUP.md`.
+2. `google-apps-script/Code.gs` (in Geo Pallet's Google account) checks again, emails the office, saves uploads to
+   Google Drive, adds a row to the right Google Sheet and emails the customer a confirmation.
+3. A quote request gets a reference number made by the website (e.g. Q-1213-482). A detailed form sent after it
+   carries that number, so the Sheet keeps the customer as one row. Setup: `docs/FORMS-SETUP.md`.
+
+### Where each form ends up
+
+| Form (page) | Google Sheet → tab | Uploads (Drive folder "Geo Pallet – Website uploads") | Email |
+|---|---|---|---|
+| Short quote form (homepage, Products "Order Now" for custom/crate/recycled) | Quotes Sheet → "Quote request" | – | office + customer confirmation |
+| Detailed form after a quote (`/pallet-inquiry-forms/`) | Quotes Sheet → same "Quote request" row, extra columns | "Quote drawings and photos" | office + customer |
+| Detailed form sent directly | Quotes Sheet → "Long spec form" | "Quote drawings and photos" | office + customer |
+| How can we help? (Contact page) | "Geo Pallet – How can we help (Contact page)" → one tab per topic | "Old pallet photos" | office (topic in the subject) + customer |
+| Newsletter (footer) | "Geo Pallet – Newsletter subscribers" → "Subscribers" | – | – |
+| Job application (`/careers/`) | "Geo Pallet – Job applications" → "Applications" | "Resumes" | office with the resume attached (job in the subject) |
+
+## Google and AI search (SEO)
+
+| What | Where |
+|---|---|
+| Title, description, canonical address, share preview of each page | `pageMetadata({...})` at the top of each `page.tsx` (helper in `lib/seo.ts`) |
+| Company details for Google and AI tools: name, what we make (`knowsAbout`), service area, memberships, both yards, contact | `lib/seo.ts` (`organizationLd`, `yardsLd`), facts from `lib/site.ts` |
+| Products list, services, FAQs, articles, breadcrumbs for Google | Products page (`OfferCatalog`), Services page (`serviceLd`), Contact page + articles (`FAQPage`), `articleLd`, `breadcrumbLd` |
+| Plain-text summary for ChatGPT, Perplexity, Claude, Google AI | `/llms.txt` (`app/llms.txt/route.ts`) |
+| Hidden from Google until go-live | `INDEXABLE` in `lib/site.ts` (GitHub variable `INDEXABLE=true` at go-live opens `robots.txt` and every page) |
+| Automatic checks before publishing: one H1, descriptions, image descriptions (alt), broken links, sitemap | `scripts/seo-check.mjs` |
 
 ## Build, check and publish
 | Step | Where |

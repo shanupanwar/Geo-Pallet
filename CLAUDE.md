@@ -6,7 +6,7 @@ Read this first in every new chat. It sums up the decisions, preferences and sta
 chats so work can continue without asking the same questions again. Keep it up to date when
 something important changes (new decision, finished task, new preference).
 
-_Last updated: 2026-12-12._
+_Last updated: 2026-12-13._
 
 - **Homepage update pop-up** (`components/home/AnnouncementCard.tsx`, owner 2026-12-12): homepage only, slides in after 4 s, stays until ✕ or "Read the update"; closing hides it for that visit only (sessionStorage), it shows again on every new visit.
 
@@ -657,3 +657,16 @@ information only** (no invented specs such as load capacities). About page work 
 
 `geopalletltd.WordPress.2026-11-21.xml` (export), `content-fixes/` (contains personal emails),
 `geo-pallet-theme.zip`, `source-assets/`, `.env*`, any token or password.
+
+## Clean-up + Google/AI search (2026-12-13)
+
+- Removed unused code: old page blocks (`PageHero`, `ServiceCard`, `FeatureBox`, `Stat`), ~450 lines of unused styles,
+  22 unused icons. All npm packages and public files are in use.
+- Every image has a description (alt), incl. blog thumbnails, video previews and the logistics reel's side photos.
+- `MEMBERSHIPS` (CWPCA, NWPCA) and `BUSINESS.specialties` in `lib/site.ts`; Google data (`organizationLd`) now has service
+  area, memberships, specialities, contact point and both yards. **`/llms.txt`** = plain-text company summary for AI search
+  (`app/llms.txt/route.ts`, built from the site's own facts; only real facts go there).
+- Services + Contact Google descriptions mention "British Columbia, Canada" / "wooden pallet company". Homepage title and
+  description left as approved (2026-11-26).
+- Tested all 32 pages at computer (1440), tablet (820) and phone (375): no sideways scroll, broken images or errors.
+  Outside links all open (LinkedIn fixed: ca.linkedin.com/company/geopalletltd).

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { googleLinks } from "@/content/data/testimonials";
-import { BUSINESS, COMPANY, INDEXABLE, SITE_URL, absoluteUrl } from "./site";
+import { BUSINESS, COMPANY, INDEXABLE, MEMBERSHIPS, SITE_URL, absoluteUrl } from "./site";
 
 type PageSeo = {
   /** Google title (shown as-is; keep under ~60 characters). */
@@ -68,31 +68,51 @@ export function organizationLd() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: BUSINESS.name,
+    alternateName: BUSINESS.shortName,
     description: BUSINESS.description,
+    slogan: BUSINESS.tagline,
     url: absoluteUrl("/"),
     logo: absoluteUrl(BUSINESS.logo),
     image: absoluteUrl(BUSINESS.shareImage),
     foundingDate: String(COMPANY.foundedYear),
+    foundingLocation: { "@type": "Place", name: "British Columbia, Canada" },
     telephone: BUSINESS.phones[0].tel,
     email: BUSINESS.email,
+    address: address(0),
+    areaServed: AREA,
+    // what the company does, in the words buyers (and AI search tools) use
+    knowsAbout: BUSINESS.specialties,
+    memberOf: MEMBERSHIPS.map((m) => ({ "@type": "Organization", name: m.name, alternateName: m.short, url: m.home })),
+    subOrganization: BUSINESS.locations.map((l) => ({ "@id": `${SITE_URL}/#${l.id}` })),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: BUSINESS.phones[0].tel,
+      email: BUSINESS.email,
+      areaServed: ["CA", "US"],
+      availableLanguage: "English",
+    },
     sameAs: BUSINESS.social.map((s) => s.url).filter(Boolean),
   };
 }
 
+/** Where we deliver: the towns, the Lower Mainland, British Columbia and the Washington border towns. */
+const AREA = [
+  ...BUSINESS.areaServed.map((name) => ({ "@type": "Place", name })),
+  { "@type": "AdministrativeArea", name: "Lower Mainland, British Columbia, Canada" },
+  { "@type": "AdministrativeArea", name: "Washington, USA" },
+];
+
 /** One LocalBusiness per yard (Surrey, Langley), each part of the company. No review stars (reviews live on Google). */
 export function yardsLd() {
-  const area = [
-    ...BUSINESS.areaServed.map((name) => ({ "@type": "Place", name })),
-    { "@type": "AdministrativeArea", name: "Lower Mainland, British Columbia" },
-    { "@type": "AdministrativeArea", name: "Washington, USA" },
-  ];
   return BUSINESS.locations.map((l, i) => {
     const g = googleLinks(l.label as "Surrey" | "Langley");
     return {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
-      "@id": `${SITE_URL}/#${l.label.toLowerCase()}`,
+      "@id": `${SITE_URL}/#${l.id}`,
       name: `${BUSINESS.name} – ${l.label}`,
+      description: `${BUSINESS.name} wooden pallet yard in ${l.label}, British Columbia, Canada: new, custom, heat-treated and recycled pallets, pallet pickup and delivery.`,
       parentOrganization: { "@id": ORG_ID },
       url: absoluteUrl("/contact-geo-pallet/"),
       image: absoluteUrl(BUSINESS.shareImage),
@@ -100,7 +120,8 @@ export function yardsLd() {
       email: BUSINESS.email,
       address: address(i),
       openingHoursSpecification: hoursSpec(),
-      areaServed: area,
+      areaServed: AREA,
+      knowsAbout: BUSINESS.specialties,
       hasMap: g.map,
       sameAs: [g.map],
     };
@@ -156,6 +177,6 @@ export function serviceLd(s: { name: string; description: string; path: string }
     description: s.description,
     url: absoluteUrl(s.path),
     provider: { "@id": ORG_ID },
-    areaServed: { "@type": "AdministrativeArea", name: "British Columbia" },
+    areaServed: AREA,
   };
 }

@@ -69,25 +69,6 @@
   margin: 0;
 }
 
-/* Two-column sections (Why choose us, Quote): text left, content right */
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 440px) minmax(0, 620px);
-  justify-content: center;
-  align-items: center;
-  gap: 40px 90px;
-}
-
-.splitHead {
-  text-align: left;
-}
-
-/* content that should use the full container width (cards, tiles) */
-.full {
-  width: 100%;
-  text-align: left;
-}
-
 /* ---------- 1. Video + headline ---------- */
 .hero {
   position: relative;
@@ -150,17 +131,8 @@
   color: #fff;
 }
 
-.ghost .icon {
-  font-size: 11px;
-  transition: transform 0.25s ease;
-}
-
 .ghost:hover {
   color: var(--gold-light);
-}
-
-.ghost:hover .icon {
-  transform: translateY(3px);
 }
 
 /* ---------- Phones: Call / Get a Quote bar ---------- */
@@ -171,10 +143,6 @@
 @media (max-width: 1024px) {
   .section {
     gap: 30px;
-  }
-
-  .split {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .heroText {

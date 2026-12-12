@@ -20,7 +20,7 @@ export default function LiteYouTube({ id, title, className }: { id: string; titl
       ) : (
         <button type="button" onClick={() => setOn(true)} aria-label={`Play video: ${title}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width={480} height={360} />
+          <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={`Video: ${title}`} loading="lazy" width={480} height={360} />
           <span className="lite-yt-play" aria-hidden="true" />
         </button>
       )}

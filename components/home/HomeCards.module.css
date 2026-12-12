@@ -163,12 +163,6 @@
   border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.reasonHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .reasonNo {
   font-size: 13px;
   font-weight: 700;
@@ -287,8 +281,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service,
-  .photo img {
+  .service {
     transition: none;
   }
 }

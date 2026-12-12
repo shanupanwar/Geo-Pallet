@@ -34,6 +34,7 @@ export default function BlogIndex({
     dateLabel: formatDate(p.date),
     minutes: p.readingMinutes,
     image: p.image,
+    imageAlt: p.imageAlt,
     hasImage: p.hasImage,
   }));
   const all = getBlogPosts();

@@ -31,24 +31,11 @@
   color: var(--muted);
 }
 
-.small {
-  margin: 28px 0 14px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--gold-light);
-}
-
 .no {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
   color: var(--gold);
-}
-
-.numbered .no {
-  padding-top: 5px;
 }
 
 /* Repair and recycled pallets: two equal cards, photo on top, text below (owner's pick A) */
