@@ -441,6 +441,8 @@ information only** (no invented specs such as load capacities). About page work 
   articles; hidden while empty) and `COMPANY.author` name + bio (articles say "Published by Geo Pallet Ltd." until
   set). 
 - Not done (owner didn't pick): customer stories on the homepage, team photos, blog scheduling.
+- **X (Twitter) removed everywhere** (owner, 2026-12-12: not used any more): `BUSINESS.social` = Facebook, LinkedIn,
+  Instagram, TikTok, YouTube. (The `twitter:` share-preview tags in `pageMetadata` stay: they only shape link previews.)
 
 ## Careers — `app/careers/` (owner, 2026-12-07)
 
