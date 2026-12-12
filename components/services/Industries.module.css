@@ -21,16 +21,6 @@
   scroll-margin-top: 120px;
 }
 
-.no {
-  position: absolute;
-  top: clamp(14px, 1.5vw, 22px);
-  right: clamp(14px, 1.5vw, 22px);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: rgba(178, 153, 111, 0.7);
-}
-
 .iconWrap {
   display: grid;
   place-items: center;

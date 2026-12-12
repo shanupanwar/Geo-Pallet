@@ -7,7 +7,8 @@ import { BUSINESS } from "@/lib/site";
 import styles from "./BlogIndex.module.css";
 
 /** Three guides shown under "Start here" (picked as good first reads for managers). */
-const START_HERE = ["true-pallet-cost", "how-to-write-a-pallet-rfq", "do-canada-to-u-s-wood-pallets-need-ispm-15-stamps"];
+// the first three that are published are shown (articles in content/drafts are skipped)
+const START_HERE = ["true-pallet-cost", "how-to-write-a-pallet-rfq", "do-canada-to-u-s-wood-pallets-need-ispm-15-stamps", "does-a-3000-lb-machine-need-a-3000-lb-pallet"];
 
 /** Blog home and category pages (owner's pick D, 2026-11-30): article list with a sidebar (search, topics, start here, follow). */
 export default function BlogIndex({
@@ -36,7 +37,7 @@ export default function BlogIndex({
     hasImage: p.hasImage,
   }));
   const all = getBlogPosts();
-  const start = START_HERE.map((s) => all.find((p) => p.slug === s)).filter((p): p is Post => !!p);
+  const start = START_HERE.map((s) => all.find((p) => p.slug === s)).filter((p): p is Post => !!p).slice(0, 3);
   const cats = getCategories();
 
   const aside = (
