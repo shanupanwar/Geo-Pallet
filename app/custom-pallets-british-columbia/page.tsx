@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Eyebrow, Members } from "@/components/shared/Blocks";
-import CfiaLine from "@/components/shared/CfiaLine";
 import ProductCarousel, { type CarouselItem } from "@/components/products/ProductCarousel";
 import JsonLd from "@/components/shared/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
@@ -392,7 +391,8 @@ const LUMBER = [
   { name: "Mill Run", text: "Ungraded boards, the lowest cost" },
   { name: "Standard graded", text: "Even size, fewer knots" },
   { name: "Kiln-dried", text: "Dried by our mill suppliers" },
-  { name: "Heat-treated", text: "For export, with the ISPM 15 mark" },
+  // our real mark sits inside this line (owner, 2026-12-13: the separate line under the list looked out of place)
+  { name: "Heat-treated", text: `For export, with our ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency} (CFIA program)` },
 ];
 
 const GRAIN = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/pallet-wood` + ".jpg";
@@ -460,7 +460,6 @@ export default function ProductsPage() {
                   </li>
                 ))}
               </ul>
-              <CfiaLine />
             </div>
           </div>
         </div>

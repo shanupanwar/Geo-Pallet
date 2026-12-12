@@ -9,8 +9,15 @@ import { BASE_PATH } from "./site";
  * Blog articles live in content/posts/<slug>.md. The file name is the web address:
  * content/posts/2-way-pallets.md -> /2-way-pallets/
  * To publish a new article, add a file with the same front matter as the others and merge to main.
+ *
+ * Unpublished articles wait in content/drafts/ (owner, 2026-12-13: publish a few at a time, not all at once).
+ * They are not built into the site. Links to a draft from a live article show as plain text until it is published.
  */
 const DIR = path.join(process.cwd(), "content", "posts");
+const DRAFTS = path.join(process.cwd(), "content", "drafts");
+const draftSlugs = new Set(
+  fs.existsSync(DRAFTS) ? fs.readdirSync(DRAFTS).filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, "")) : [],
+);
 export const DEFAULT_POST_IMAGE = "/blog-default.svg";
 
 export type Post = {
@@ -91,6 +98,9 @@ function renderer(toc: { id: string; text: string }[]) {
       },
       link(token: Tokens.Link) {
         const text = this.parser.parseInline(token.tokens);
+        // a link to an article still in content/drafts: plain text for now (comes back when the article is published)
+        const slug = token.href.match(/^\/([^/#?]+)\/?(?:[#?].*)?$/)?.[1];
+        if (slug && draftSlugs.has(slug)) return text;
         const href = token.href.startsWith("/") ? `${BASE_PATH}${token.href}` : token.href;
         const external = /^https?:/.test(href);
         return `<a href="${href}"${external ? ' target="_blank" rel="noopener"' : ""}>${text}</a>`;

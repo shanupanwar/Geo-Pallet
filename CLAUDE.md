@@ -598,6 +598,23 @@ information only** (no invented specs such as load capacities). About page work 
 - Only website files belong in this repo. Social posts, reports/proposals and the client portal live in their own
   folders outside it (`~/Geo Pallet Social Media Content`, `~/Geo Pallet Reports and Proposals`, `~/Geo Pallet Portal`).
 
+## Changes 2026-12-13 (owner)
+
+- **Blog: only the 17 articles from the old WordPress site are live.** The 43 new ones wait in `content/drafts/`
+  (not built, no web address; `content/drafts/README.md` says how to publish: move to `content/posts/`, set the date).
+  Publish a few a week, not all at once (owner: avoid looking like spam). Links to a draft show as plain text until
+  it is published (`lib/posts.ts`). Blog "Start here" skips drafts.
+- Industries cards: no numbers, icons only. Quote thank-you: the toolkit PDF box has no "Download" word (whole box
+  downloads); "Add exact specifications" is always offered (custom/crate/recycled/not sure → form page with the style
+  picker). The quote thank-you shows at once and sends in the background (`instant` on `SchemaForm`; if sending fails
+  the form comes back filled in with the error); the Google script is woken when the visitor starts the form (`warmUpForms`).
+- Products "Our wood": the ISPM 15 mark (CA-01102 HT · CMSA 385) is inside the Lumber list's "Heat-treated" line; the
+  separate line under the list was removed. Kiln-dried stays (done by the mill suppliers).
+- Free PDF = 3-page "Pallet Buyer's Toolkit" (`docs/guides/pallet-buyers-checklist.html` → `node scripts/build-guide-pdf.mjs`);
+  same file name; review twice a year.
+- No cookies are set (no analytics; YouTube only via youtube-nocookie after a click), so no cookie banner is needed
+  until analytics/ads are added. No privacy policy page yet (suggested).
+
 ## Never commit
 
 `geopalletltd.WordPress.2026-11-21.xml` (export), `content-fixes/` (contains personal emails),

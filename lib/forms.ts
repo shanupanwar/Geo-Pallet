@@ -15,6 +15,18 @@
  */
 export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
 
+let warmed = false;
+/**
+ * Wakes the Google script up while the visitor is still typing (owner, 2026-12-13: sending felt slow). A Google script
+ * that hasn't run for a while needs a few seconds to start; this quiet "hello" (no data sent) does that start early,
+ * so the real send is quicker. Runs once per page.
+ */
+export function warmUpForms() {
+  if (warmed || !FORM_ENDPOINT) return;
+  warmed = true;
+  fetch(FORM_ENDPOINT, { method: "GET", mode: "no-cors" }).catch(() => {});
+}
+
 const GENERIC_ERROR = "Sorry, the form couldn't be sent. Please try again, or call 604 584 4368.";
 
 export type FormField = { label: string; value: string };

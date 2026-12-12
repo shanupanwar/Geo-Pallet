@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { submitForm, type FormField } from "@/lib/forms";
+import { submitForm, warmUpForms, type FormField } from "@/lib/forms";
 import { checkResume } from "@/lib/resume";
 import { checkEmail, checkName, checkPhone, checkText, formatPhone, recordSend, tooManyRecent } from "@/lib/spam";
 import { withBase } from "@/lib/site";
@@ -124,6 +124,7 @@ export default function SchemaForm({
   next,
   onSent,
   linkRef,
+  instant = false,
 }: {
   schema: FormSchema;
   variant?: "dark" | "light";
@@ -136,11 +137,14 @@ export default function SchemaForm({
   initialValues?: Record<string, string>;
   /** Extra content shown after sending (e.g. a button to the detailed form). Gets the values sent and, for a quote
    *  request, the reference number the office gave it. */
-  next?: (values: Record<string, string>, ref?: string) => React.ReactNode;
+  next?: (values: Record<string, string>, ref?: string, pending?: boolean) => React.ReactNode;
   /** Called after a successful send (the thank-you still shows here). */
   onSent?: (values: Record<string, string>, ref?: string) => void;
   /** Reference of the quote request this form adds details to (links both in the Google Sheet). */
   linkRef?: string;
+  /** Show the thank-you at once and send in the background (forms without uploads). If sending fails, the form comes
+   *  back with everything still filled in and the error shown (owner, 2026-12-13: the wait felt too long). */
+  instant?: boolean;
 }) {
   const initial = useMemo(() => {
     const v: Record<string, string> = {};
@@ -156,7 +160,7 @@ export default function SchemaForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [focus, setFocus] = useState<string | null>(null);
-  const [status, setStatus] = useState<{ kind: "idle" | "sending" | "done" | "error"; msg?: string; ref?: string }>({ kind: "idle" });
+  const [status, setStatus] = useState<{ kind: "idle" | "sending" | "done" | "error"; msg?: string; ref?: string; pending?: boolean }>({ kind: "idle" });
   const doneShown = useRef(false);
   const started = useRef(0);
   useEffect(() => {
@@ -280,7 +284,9 @@ export default function SchemaForm({
       const label = f.label && /^Length|Board Size|Lead Board|Middle Board/.test(f.label) && section ? `${section}: ${f.label}` : f.label || f.id;
       out.push({ label, value: v.trim() });
     }
-    setStatus({ kind: "sending" });
+    const uploads = schema.fields.some((f) => f.type === "fileupload" && active[f.id] && (files[f.id] || []).length);
+    if (instant && !uploads) setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, pending: true });
+    else setStatus({ kind: "sending" });
     const r = await submitForm(schema.label, out, schema.fields.filter((f) => f.type === "fileupload" && active[f.id]).flatMap((f) => files[f.id] || []), flags, linkRef);
     if (r.ok) {
       recordSend();
@@ -288,7 +294,10 @@ export default function SchemaForm({
       onSent?.(values, r.ref);
     }
     else if (r.notConnected && next) setStatus({ kind: "done", msg: r.error }); // until the forms API exists, still offer the next step
-    else setStatus({ kind: "error", msg: r.error });
+    else {
+      doneShown.current = false;
+      setStatus({ kind: "error", msg: r.error });
+    }
   }
 
   if (status.kind === "done") {
@@ -306,13 +315,13 @@ export default function SchemaForm({
         role="status"
       >
         <p>{status.msg}</p>
-        {next ? next(values, status.ref) : null}
+        {next ? next(values, status.ref, status.pending) : null}
       </div>
     );
   }
 
   return (
-    <form className={`${styles.form} ${styles[variant]}`} onSubmit={onSubmit} noValidate>
+    <form className={`${styles.form} ${styles[variant]}`} onSubmit={onSubmit} onFocus={warmUpForms} noValidate>
       {before}
       <div className={styles.grid}>
         {schema.fields.map((f) => {

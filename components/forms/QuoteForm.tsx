@@ -26,34 +26,41 @@ declare global {
   }
 }
 
-/** After sending: the offer to add exact specifications (pallets with a detailed form) and the free checklist PDF. */
-export function QuoteNext({ v, freeGuide, from, quoteRef }: { v: Record<string, string | undefined>; freeGuide: boolean; from: string; quoteRef?: string }) {
+/** After sending: the reference number, the offer to add exact specifications (always) and the free toolkit PDF. */
+export function QuoteNext({ v, freeGuide, from, quoteRef, pending = false }: { v: Record<string, string | undefined>; freeGuide: boolean; from: string; quoteRef?: string; pending?: boolean }) {
   // thank-you gift: a clear framed row with the free checklist (a link, not a second button: one main action)
   const gift = (
-    <a className="quote-gift" href={withBase(GUIDE_PDF)} download>
+    <a className="quote-gift" href={withBase(GUIDE_PDF)} download aria-label="Download the free Pallet Buyer's Toolkit (PDF)">
       <FileDown className="quote-gift-icon" aria-hidden="true" strokeWidth={1.6} />
       <span>
         <span className="quote-gift-kicker">A thank-you from us</span>
         <strong>Pallet Buyer&rsquo;s Toolkit</strong>
         <span className="quote-gift-text">Free PDF: spec sheet, receiving checklist, cost worksheet and export guide.</span>
       </span>
-      <span className="quote-gift-cta">Download</span>
     </a>
   );
   const refLine = quoteRef ? (
     <p className="quote-ref">
       Your reference number: <strong>{quoteRef}</strong>
     </p>
+  ) : pending ? (
+    <p className="quote-ref" aria-live="polite">
+      Your reference number is on its way…
+    </p>
   ) : null;
-  const href = detailedFormHref(v.pallet);
-  // custom pallets, crates and recycled pallets have no detailed form: just say thanks
-  if (!href) return refLine || freeGuide ? <div className="quote-next">{refLine}{freeGuide ? gift : null}</div> : null;
+  // the detailed form is always offered (owner, 2026-12-13): the matching form when the pallet has one, otherwise the
+  // form page with its style picker (custom pallets, crates, recycled, "Not sure")
+  const exact = detailedFormHref(v.pallet);
+  const href = exact || "/pallet-inquiry-forms/";
   return (
     <div className="quote-next">
       {refLine}
       <p>
-        <strong>Want an exact price?</strong> Add your pallet specifications (sizes, boards, stringers). Your contact details are
-        already filled in.
+        <strong>Want an exact price?</strong>{" "}
+        {exact
+          ? "Add your pallet specifications (sizes, boards, stringers)."
+          : "Choose the pallet style closest to yours and add your sizes, or upload a drawing or photo."}{" "}
+        Your contact details are already filled in.
       </p>
       <Link
         href={href}
@@ -96,7 +103,8 @@ export default function QuoteForm({
       idPrefix={idPrefix}
       initialValues={preset ? { pallet: preset } : undefined}
       // the thank-you, reference number and the offer to add exact specifications show right here (owner, 2026-12-12)
-      next={(v, ref) => <QuoteNext v={v} freeGuide={freeGuide} from={`${sitePath()}#form`} quoteRef={ref} />}
+      instant
+      next={(v, ref, pending) => <QuoteNext v={v} freeGuide={freeGuide} from={`${sitePath()}#form`} quoteRef={ref} pending={pending} />}
       onSent={() => {
         // reports the quote request to Google Analytics / Tag Manager once one is installed (none yet)
         window.gtag?.("event", "generate_lead", { form: "quote" });
