@@ -669,4 +669,4 @@ information only** (no invented specs such as load capacities). About page work 
 - Services + Contact Google descriptions mention "British Columbia, Canada" / "wooden pallet company". Homepage title and
   description left as approved (2026-11-26).
 - Tested all 32 pages at computer (1440), tablet (820) and phone (375): no sideways scroll, broken images or errors.
-  Outside links all open (LinkedIn still broken, owner to send the right link).
+  Outside links all open (LinkedIn fixed: ca.linkedin.com/company/geopalletltd).

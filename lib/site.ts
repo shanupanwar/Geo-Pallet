@@ -82,7 +82,7 @@ export const BUSINESS = {
   shareImage: "/home-hero-poster.jpg",
   social: [
     { name: "Facebook", icon: "facebook", url: "https://www.facebook.com/GeoPallet" },
-    { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/company/geo-pallet-ltd." },
+    { name: "LinkedIn", icon: "linkedin", url: "https://ca.linkedin.com/company/geopalletltd" },
     { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/geopallet" },
     { name: "TikTok", icon: "tiktok", url: "https://www.tiktok.com/@geopallet" },
     { name: "YouTube", icon: "youtube", url: "https://www.youtube.com/@GeoPallet" },
