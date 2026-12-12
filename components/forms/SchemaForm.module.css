@@ -413,10 +413,12 @@
   cursor: wait;
 }
 
+/* thank-you: thin gold outline, no grey fill on the dark background (owner dislikes grey boxes) */
 .done {
   padding: 30px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(210, 181, 130, 0.35);
+  background: transparent;
   color: var(--f-text);
   font-size: 16px;
   text-align: center;

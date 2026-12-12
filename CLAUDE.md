@@ -306,8 +306,8 @@ information only** (no invented specs such as load capacities). About page work 
   "Want to order pallets? Use our quote form"). General question → Message (required). Yard appointment (drivers, pick up or
   drop off) → Picking up or dropping off? and Which yard? as **tap boxes side by side** (radio + `choice-grid`, owner: no
   dropdown every time), Preferred day and time. Old pallet pickup (people who want old pallets
-  gone or want to sell them) → small gold-framed note that pops in ("We only pick up standard 48 × 40 in wooden pallets, such
-  as 2-way, 4-way and recycled. We can't take other sizes, custom pallets, crates, skids or plastic pallets.", cssClass
+  gone or want to sell them) → small note that pops in ("We pick up used standard 48 × 40 in wooden pallets: 2-way, 4-way and recycled."
+  — owner 2026-12-13: no "we can't take" list), cssClass
   `form-note` = small italic muted text with a gold "i", no frame (owner, 2026-12-07: must look like a message, not form content); owner's rule, not found online), Pickup address (owner removed "What would you like?": picking up and
   buying old pallets are the same thing),
   About how many pallets?, up to 5 optional photos (`fileupload` `maxFiles` + `accept`; Apps Script allows 5 files / 30 MB).
@@ -625,6 +625,14 @@ information only** (no invented specs such as load capacities). About page work 
   long form sent directly (Products "Order Now") or a second one = tab "Long spec form". Old pallet tabs unused.
   `Code.gs` changed → owner pastes + redeploys (New version).
 - Send limit 5 per hour (website and script). PDF box shows only a gold download icon on the right (no word, no button).
+
+## Contact page test 2026-12-13 (owner)
+
+- All three topics, uploads, delivery check and footer newsletter tested. Fixed: a fast double-click sent a form twice
+  (all forms); a likely email typo (gmial.com) stops the first send once; photos-only box rejects PDFs; thank-you box is a
+  thin gold outline (no grey); yard appointment shows office hours; newsletter button "Subscribe" + "Thanks, you're subscribed."
+- Where sends go: Contact page → email to NOTIFY_EMAIL + Sheet tab "Contact page" (+ photos in Drive folder "Geo Pallet –
+  Website uploads"); newsletter → tab "Newsletter sign-up".
 
 ## Never commit
 

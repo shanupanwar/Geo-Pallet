@@ -32,7 +32,7 @@
           }
         ]
       },
-      "html": "<p><strong>We only pick up standard 48 × 40 in wooden pallets</strong>, such as 2-way, 4-way and recycled pallets.</p><p>We can't take other sizes, custom pallets, crates, skids or plastic pallets.</p>"
+      "html": "<p><strong>We pick up used standard 48 × 40 in wooden pallets:</strong> 2-way, 4-way and recycled.</p>"
     },
     {
       "id": "pickupAddress",
@@ -157,7 +157,8 @@
             "value": "Yard appointment"
           }
         ]
-      }
+      },
+      "description": "Office hours: Mon–Thu 7 am – 4 pm, Fri 7 am – 3 pm."
     },
     {
       "id": "name",
