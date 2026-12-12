@@ -7,7 +7,9 @@
  * Body (sent as text/plain so the browser needs no extra permission check; Apps Script can't read
  * multipart uploads, so files travel base64-encoded inside the JSON):
  *   { form, fields: [{ label, value }], page, flags, suspicious, files: [{ name, type, data }] }
- * Reply: { ok: true } or { ok: false, error }.
+ * A detailed pallet form opened from a sent quote also sends `ref` (the quote's reference, e.g. "Q-1042"), so the
+ * script can link both in the Sheet instead of repeating the customer's details.
+ * Reply: { ok: true, ref? } or { ok: false, error }. A sent quote request gets its reference number back in `ref`.
  * flags explain why a submission looks suspicious (see lib/spam.ts); the email then gets "[Check]".
  * Without an endpoint, submitting shows a clear "not connected yet" notice instead of pretending to send.
  */
@@ -16,9 +18,9 @@ export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
 const GENERIC_ERROR = "Sorry, the form couldn't be sent. Please try again, or call 604 584 4368.";
 
 export type FormField = { label: string; value: string };
-export type SubmitResult = { ok: true } | { ok: false; error: string; notConnected?: boolean };
+export type SubmitResult = { ok: true; ref?: string } | { ok: false; error: string; notConnected?: boolean };
 
-export async function submitForm(form: string, fields: FormField[], files: File[] = [], flags: string[] = []): Promise<SubmitResult> {
+export async function submitForm(form: string, fields: FormField[], files: File[] = [], flags: string[] = [], ref = ""): Promise<SubmitResult> {
   if (!FORM_ENDPOINT) {
     return { ok: false, notConnected: true, error: "This form isn't connected yet. Please call 604 584 4368 or email sales@geopalletltd.com." };
   }
@@ -28,12 +30,12 @@ export async function submitForm(form: string, fields: FormField[], files: File[
     const res = await fetch(FORM_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ form, fields, page, flags, suspicious: flags.length > 0, files: encoded }),
+      body: JSON.stringify({ form, fields, page, flags, suspicious: flags.length > 0, files: encoded, ...(ref ? { ref } : {}) }),
     });
     if (!res.ok) throw new Error(String(res.status));
-    const reply = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+    const reply = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; ref?: string } | null;
     if (!reply?.ok) return { ok: false, error: reply?.error || GENERIC_ERROR };
-    return { ok: true };
+    return { ok: true, ref: typeof reply.ref === "string" && /^Q-\d{1,8}$/.test(reply.ref) ? reply.ref : undefined };
   } catch {
     return { ok: false, error: GENERIC_ERROR };
   }

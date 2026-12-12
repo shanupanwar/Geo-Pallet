@@ -123,6 +123,7 @@ export default function SchemaForm({
   initialValues,
   next,
   onSent,
+  linkRef,
 }: {
   schema: FormSchema;
   variant?: "dark" | "light";
@@ -133,10 +134,13 @@ export default function SchemaForm({
   idPrefix?: string;
   /** Values to start with, e.g. details carried over from the short quote form. */
   initialValues?: Record<string, string>;
-  /** Extra content shown after sending (e.g. a button to the detailed form). Gets the values sent. */
-  next?: (values: Record<string, string>) => React.ReactNode;
-  /** Called after a successful send instead of showing the thank-you here (e.g. go to the /thank-you/ page). */
-  onSent?: (values: Record<string, string>) => void;
+  /** Extra content shown after sending (e.g. a button to the detailed form). Gets the values sent and, for a quote
+   *  request, the reference number the office gave it. */
+  next?: (values: Record<string, string>, ref?: string) => React.ReactNode;
+  /** Called after a successful send (the thank-you still shows here). */
+  onSent?: (values: Record<string, string>, ref?: string) => void;
+  /** Reference of the quote request this form adds details to (links both in the Google Sheet). */
+  linkRef?: string;
 }) {
   const initial = useMemo(() => {
     const v: Record<string, string> = {};
@@ -152,7 +156,7 @@ export default function SchemaForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [focus, setFocus] = useState<string | null>(null);
-  const [status, setStatus] = useState<{ kind: "idle" | "sending" | "done" | "error"; msg?: string }>({ kind: "idle" });
+  const [status, setStatus] = useState<{ kind: "idle" | "sending" | "done" | "error"; msg?: string; ref?: string }>({ kind: "idle" });
   const doneShown = useRef(false);
   const started = useRef(0);
   useEffect(() => {
@@ -277,14 +281,12 @@ export default function SchemaForm({
       out.push({ label, value: v.trim() });
     }
     setStatus({ kind: "sending" });
-    const r = await submitForm(schema.label, out, schema.fields.filter((f) => f.type === "fileupload" && active[f.id]).flatMap((f) => files[f.id] || []), flags);
-    if (r.ok) recordSend();
-    if (r.ok && onSent) {
-      setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS });
-      onSent(values);
-      return;
+    const r = await submitForm(schema.label, out, schema.fields.filter((f) => f.type === "fileupload" && active[f.id]).flatMap((f) => files[f.id] || []), flags, linkRef);
+    if (r.ok) {
+      recordSend();
+      setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, ref: r.ref });
+      onSent?.(values, r.ref);
     }
-    if (r.ok) setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS });
     else if (r.notConnected && next) setStatus({ kind: "done", msg: r.error }); // until the forms API exists, still offer the next step
     else setStatus({ kind: "error", msg: r.error });
   }
@@ -304,7 +306,7 @@ export default function SchemaForm({
         role="status"
       >
         <p>{status.msg}</p>
-        {next ? next(values) : null}
+        {next ? next(values, status.ref) : null}
       </div>
     );
   }

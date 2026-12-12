@@ -9,6 +9,13 @@
  *   4. adds a row to this Google Sheet (one tab per form),
  *   5. sends the customer a short "we received your request" email.
  *
+ * Quote request + detailed pallet form (owner, 2026-12-12): every quote request gets a reference number
+ * (Q-1001, Q-1002, …) that the website shows the customer. If they then add exact specifications in a
+ * detailed pallet form, that form sends the same number: the customer stays ONE row in the "Quote request"
+ * tab (its "Detailed specs" column links to the specs), and the pallet tab row holds the reference and the
+ * pallet details only, with "(see Quote request)" instead of repeating the name, phone, email and company.
+ * A detailed form sent on its own (no quote first) keeps its full contact details as before.
+ *
  * NO SECRETS IN THIS FILE. Private settings live in Project Settings → Script properties:
  *   NOTIFY_EMAIL      (required) who receives the requests, e.g. office@geopalletltd.com
  *   NOTIFY_CC         (optional) extra people to copy, comma-separated
@@ -36,6 +43,10 @@ const MAX_TOTAL_FILE_MB = 30; // all files together
 const ATTACH_IF_UNDER_MB = 10; // smaller uploads are also attached to the email
 const MAX_PER_EMAIL_PER_HOUR = 3; // same customer email
 const MAX_TOTAL_PER_10_MIN = 40; // whole website, protects your daily Gmail limit
+const QUOTE_FORM = "Quote request";
+const DETAILED_FORMS = ["2 Way Pallet", "4 Way Pallet", "Block Pallet", "Skid Pallet", "Wing Pallet", "Cribbing"];
+const FIRST_REF = 1001; // first quote reference number: Q-1001
+const CONTACT_LABEL = /name|phone|e-?mail|company|individual/i; // contact questions, not repeated in a linked row
 const ALLOWED_FORMS = [
   "Quote request",
   "Contact page",
@@ -115,18 +126,33 @@ function doPost(e) {
     cache.put(emailKey, String(perEmail + 1), 3600);
     cache.put(globalKey, String(total + 1), 700);
 
-    // 5. Files → private Drive folder
+    // 5. Reference number: new for a quote request; a detailed form opened from one carries it to be linked
+    let ref = "";
+    let quote = null;
+    if (form === QUOTE_FORM) {
+      ref = nextRef_();
+      clean.unshift({ label: "Reference", value: ref });
+    } else if (DETAILED_FORMS.indexOf(form) !== -1) {
+      const asked = String(data.ref || "").trim();
+      if (/^Q-\d{1,8}$/.test(asked)) {
+        quote = findQuoteRow_(asked, email); // only links when the quote was sent with the same email
+        clean.unshift({ label: "Reference", value: quote ? asked : asked + " (not linked: quote not found for this email)" });
+      }
+    }
+
+    // 6. Files → private Drive folder
     const files = saveFiles_(Array.isArray(data.files) ? data.files : [], form, email);
     if (files.error) return fail_(files.error);
 
-    // 6. Email to you, row in the sheet, confirmation to the customer
+    // 7. Email to you (always the full details), row in the sheet, confirmation to the customer
     const suspicious = flags.length > 0;
     const page = String(data.page || "").slice(0, 300);
-    notifyOwner_(props, form, clean, files.saved, flags, page, email);
-    logRow_(form, clean, files.saved, flags, page);
+    notifyOwner_(props, form, clean, files.saved, flags, page, email, quote);
+    const logged = logRow_(form, clean, files.saved, flags, page, quote ? CONTACT_LABEL : null);
+    if (quote) linkQuote_(quote, form, logged);
     if (!suspicious && props.getProperty("AUTO_REPLY") !== "off") confirmCustomer_(form, clean, email);
 
-    return json_({ ok: true });
+    return json_(ref ? { ok: true, ref: ref } : { ok: true });
   } catch (err) {
     console.error(err);
     return fail_("Sorry, something went wrong. Please call " + BUSINESS_PHONE + ".");
@@ -281,7 +307,7 @@ function saveFiles_(list, form, email) {
   return { saved: saved };
 }
 
-function notifyOwner_(props, form, fields, files, flags, page, email) {
+function notifyOwner_(props, form, fields, files, flags, page, email, quote) {
   const name = customerName_(fields) || email;
   const pallet = findValue_(fields, /type of pallets/i);
   const qty = findValue_(fields, /quantity/i);
@@ -313,6 +339,7 @@ function notifyOwner_(props, form, fields, files, flags, page, email) {
     warn +
     '<h2 style="margin:0 0 4px;font-size:18px">New ' + esc_(form) + "</h2>" +
     '<p style="margin:0 0 16px;color:#666">From the website page ' + esc_(page || "/") + " · Press Reply to answer the customer.</p>" +
+    (quote ? '<p style="margin:0 0 16px">These are the exact specifications for quote request <b>' + esc_(quote.ref) + "</b> (same customer).</p>" : "") +
     '<table style="border-collapse:collapse;width:100%">' + rows + "</table></div>";
   const text =
     (flags.length ? "PLEASE CHECK: " + flags.join("; ") + "\n\n" : "") +
@@ -372,12 +399,11 @@ function confirmCustomer_(form, fields, email) {
 }
 
 /** One tab per form; new questions get their own column automatically. */
-function logRow_(form, fields, files, flags, page) {
+function logRow_(form, fields, files, flags, page, hideContact) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const id = PropertiesService.getScriptProperties().getProperty("SHEET_ID");
-    const book = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+    const book = book_();
     const tabName = form.slice(0, 90);
     const sheet = book.getSheetByName(tabName) || book.insertSheet(tabName);
     const base = ["Received", "Check?", "Page"];
@@ -395,10 +421,84 @@ function logRow_(form, fields, files, flags, page) {
       if (h === "Page") return page;
       if (h === "Uploaded files") return files.map(function (f) { return f.url; }).join("\n");
       const f = fields.find(function (x) { return x.label === h; });
+      if (f && hideContact && hideContact.test(h)) return "(see Quote request)";
       // a leading = + - @ would make Sheets treat the answer as a formula
       return f ? (/^[=+\-@]/.test(f.value) ? "'" + f.value : f.value) : "";
     });
     sheet.appendRow(row);
+    return { book: book, sheet: sheet, row: sheet.getLastRow() };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ---------- Quote reference numbers ----------
+
+/** The Google Sheet the rows go into. */
+function book_() {
+  const id = PropertiesService.getScriptProperties().getProperty("SHEET_ID");
+  return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
+/** Next quote reference: Q-1001, Q-1002, … (kept in Script properties as NEXT_REF; never repeats). */
+function nextRef_() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const n = Math.max(Number(props.getProperty("NEXT_REF")) || FIRST_REF, FIRST_REF);
+    props.setProperty("NEXT_REF", String(n + 1));
+    return "Q-" + n;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** The "Quote request" row with this reference, only if it was sent with the same email. */
+function findQuoteRow_(ref, email) {
+  const sheet = book_().getSheetByName(QUOTE_FORM);
+  if (!sheet || sheet.getLastRow() < 2) return null;
+  const values = sheet.getDataRange().getValues();
+  const header = values[0].map(String);
+  const refCol = header.indexOf("Reference");
+  const mailCol = header.findIndex(function (h) { return /e-?mail/i.test(h); });
+  if (refCol === -1 || mailCol === -1) return null;
+  for (let r = values.length - 1; r >= 1; r--) {
+    if (String(values[r][refCol]) === ref) {
+      return String(values[r][mailCol]).trim().toLowerCase() === email.trim().toLowerCase() ? { sheet: sheet, row: r + 1, ref: ref } : null;
+    }
+  }
+  return null;
+}
+
+/** In the quote's row, "Detailed specs" gets a clickable line to the new pallet-form row (one line per form sent). */
+function linkQuote_(quote, form, logged) {
+  if (!logged) return;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sheet = quote.sheet;
+    const header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+    let col = header.indexOf("Detailed specs") + 1;
+    if (!col) {
+      col = header.length + 1;
+      sheet.getRange(1, col).setValue("Detailed specs").setFontWeight("bold");
+    }
+    const cell = sheet.getRange(quote.row, col);
+    const old = cell.getRichTextValue();
+    const oldText = old ? old.getText() : "";
+    const label = form + ", row " + logged.row;
+    const text = oldText ? oldText + "\n" + label : label;
+    const url = logged.book.getUrl() + "#gid=" + logged.sheet.getSheetId() + "&range=A" + logged.row;
+    const rich = SpreadsheetApp.newRichTextValue().setText(text);
+    if (old) {
+      old.getRuns().forEach(function (run) {
+        const u = run.getLinkUrl();
+        if (u) rich.setLinkUrl(run.getStartIndex(), run.getEndIndex(), u);
+      });
+    }
+    rich.setLinkUrl(text.length - label.length, text.length, url);
+    cell.setRichTextValue(rich.build());
   } finally {
     lock.releaseLock();
   }

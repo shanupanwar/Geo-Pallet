@@ -71,6 +71,19 @@ To check it works, open the address in your browser: it should say
 Paste the new code → Save → **Deploy → Manage deployments** → ✏️ edit → Version: **New version** →
 **Deploy**. The address stays the same, so the website needs no change.
 
+## How the Sheet is organised
+
+- **One tab per form** (Quote request, Contact page, 2 Way Pallet, 4 Way Pallet, …, Job application). A tab is
+  created the first time its form is used; every request is one row; new questions get their own column.
+- **Reference numbers:** every quote request gets one (Q-1001, Q-1002, …). The customer sees it on the website and in
+  their confirmation email. The counter is kept in Script properties as `NEXT_REF` (don't change it by hand).
+- **Quote + detailed form = one customer row.** When a customer sends the short quote and then adds exact
+  specifications, the "Quote request" row stays their only contact row: its **Detailed specs** column links to the
+  pallet-tab row. That pallet-tab row has the same reference and the pallet details, with "(see Quote request)"
+  instead of repeating name, phone, email and company. It is only linked when both were sent with the same email.
+- A detailed form sent on its own (no quote first) keeps the full contact details in its own tab.
+- Starting fresh after testing: delete the test rows (or whole test tabs); the tabs come back by themselves.
+
 ## Before go-live: add the human check (Cloudflare Turnstile, free)
 
 1. Create a free account at https://dash.cloudflare.com → **Turnstile** → **Add widget**.

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import quoteSchema from "@/content/forms/quote.json";
 import { detailedFormHref, savePrefill, saveReturn } from "@/lib/prefill";
@@ -19,20 +18,15 @@ const sitePath = () => window.location.pathname.slice(BASE_PATH.length) || "/";
  */
 export const GUIDE_PDF = "/guides/geo-pallet-pallet-buyers-checklist.pdf";
 
-/** What a sent quote request hands to the /thank-you/ page (sessionStorage, this browser tab only). */
-const THANKS_KEY = "gp-thanks";
-export type Sent = { pallet?: string; name?: string; email?: string; phone?: string; company?: string; heat?: string; from: string; freeGuide: boolean };
-export function readSent(): Sent | null {
-  try {
-    const raw = sessionStorage.getItem(THANKS_KEY);
-    return raw ? (JSON.parse(raw) as Sent) : null;
-  } catch {
-    return null;
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: Record<string, unknown>[];
   }
 }
 
 /** After sending: the offer to add exact specifications (pallets with a detailed form) and the free checklist PDF. */
-export function QuoteNext({ v, freeGuide, from }: { v: Record<string, string | undefined>; freeGuide: boolean; from: string }) {
+export function QuoteNext({ v, freeGuide, from, quoteRef }: { v: Record<string, string | undefined>; freeGuide: boolean; from: string; quoteRef?: string }) {
   const gift = (
     <p className="quote-gift">
       As a thank-you, here&rsquo;s our free{" "}
@@ -42,11 +36,17 @@ export function QuoteNext({ v, freeGuide, from }: { v: Record<string, string | u
       .
     </p>
   );
+  const refLine = quoteRef ? (
+    <p className="quote-ref">
+      Your reference number: <strong>{quoteRef}</strong>
+    </p>
+  ) : null;
   const href = detailedFormHref(v.pallet);
   // custom pallets, crates and recycled pallets have no detailed form: just say thanks
-  if (!href) return freeGuide ? <div className="quote-next">{gift}</div> : null;
+  if (!href) return refLine || freeGuide ? <div className="quote-next">{refLine}{freeGuide ? gift : null}</div> : null;
   return (
     <div className="quote-next">
+      {refLine}
       <p>
         <strong>Want an exact price?</strong> Add your pallet specifications (sizes, boards, stringers). Your contact details are
         already filled in.
@@ -55,7 +55,7 @@ export function QuoteNext({ v, freeGuide, from }: { v: Record<string, string | u
         href={href}
         className="btn btn-gradient"
         onClick={() => {
-          savePrefill({ name: v.name, email: v.email, phone: v.phone, company: v.company, heat: v.heat });
+          savePrefill({ name: v.name, email: v.email, phone: v.phone, company: v.company, heat: v.heat, ref: quoteRef });
           saveReturn(from);
         }}
       >
@@ -76,7 +76,6 @@ export default function QuoteForm({
   freeGuide?: boolean;
 }) {
   const schema = quoteSchema as FormSchema;
-  const router = useRouter();
   const s = compact ? { ...schema, fields: schema.fields.map((f) => ({ ...f, width: "full" as const })) } : schema;
   // "Order Now" on the Products page links here as /?pallet=Crate#form: start with that product chosen
   const [preset, setPreset] = useState("");
@@ -92,16 +91,12 @@ export default function QuoteForm({
       schema={s}
       idPrefix={idPrefix}
       initialValues={preset ? { pallet: preset } : undefined}
-      // until the forms are connected, the offer still shows here; once sent, the visitor goes to /thank-you/
-      next={(v) => <QuoteNext v={v} freeGuide={freeGuide} from={`${sitePath()}#form`} />}
-      onSent={(v) => {
-        const sent: Sent = { pallet: v.pallet, name: v.name, email: v.email, phone: v.phone, company: v.company, heat: v.heat, from: `${sitePath()}#form`, freeGuide };
-        try {
-          sessionStorage.setItem(THANKS_KEY, JSON.stringify(sent));
-        } catch {
-          /* private mode: the thank-you page then shows the plain message */
-        }
-        router.push("/thank-you/");
+      // the thank-you, reference number and the offer to add exact specifications show right here (owner, 2026-12-12)
+      next={(v, ref) => <QuoteNext v={v} freeGuide={freeGuide} from={`${sitePath()}#form`} quoteRef={ref} />}
+      onSent={() => {
+        // reports the quote request to Google Analytics / Tag Manager once one is installed (none yet)
+        window.gtag?.("event", "generate_lead", { form: "quote" });
+        window.dataLayer?.push({ event: "quote_submitted" });
       }}
     />
   );

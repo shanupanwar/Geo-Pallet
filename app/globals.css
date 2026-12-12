@@ -522,6 +522,17 @@ p {
   max-width: 460px;
 }
 
+/* reference number given to a sent quote request (e.g. Q-1042) */
+.quote-next .quote-ref {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.quote-ref strong {
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+}
+
 /* homepage quote form: small "free checklist" thank-you link under the main button (a link, not a second button) */
 .quote-next .quote-gift {
   font-size: 14px;

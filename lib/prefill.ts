@@ -6,7 +6,8 @@ import type { FieldDef } from "@/components/SchemaForm";
 
 const KEY = "geo-quote-prefill";
 
-export type Prefill = { name?: string; email?: string; phone?: string; company?: string; heat?: string };
+/** `ref` = the quote request's reference number (e.g. "Q-1042"), so the detailed form is linked to it in the Sheet. */
+export type Prefill = { name?: string; email?: string; phone?: string; company?: string; heat?: string; ref?: string };
 
 /** Short-form pallet choice -> detailed form (only these types have one). */
 const DETAILED: Record<string, string> = {
