@@ -304,7 +304,7 @@ export default function SchemaForm({
       if (f.type === "email") v = v.trim().toLowerCase();
       if (!v.trim()) continue;
       const label = f.label && /^Length|Board Size|Lead Board|Middle Board/.test(f.label) && section ? `${section}: ${f.label}` : f.label || f.id;
-      out.push({ label, value: v.trim() });
+      out.push({ label, value: v.replace(/\u00a0/g, " ").trim() }); // no hidden non-breaking spaces in the Sheet
     }
     busy.current = true;
     const uploads = schema.fields.some((f) => f.type === "fileupload" && active[f.id] && (files[f.id] || []).length);
@@ -428,7 +428,7 @@ export default function SchemaForm({
               break;
             case "radio":
               return (
-                <fieldset key={f.id} className={`${styles.field} ${w} ${f.cssClass?.includes("choice-grid") ? styles.choiceGrid : ""}`} aria-describedby={err ? `${id}-err` : undefined}>
+                <fieldset key={f.id} className={`${styles.field} ${w} ${f.cssClass?.includes("choice-grid") ? styles.choiceGrid : ""} ${f.cssClass?.includes("choice-wrap") ? styles.choiceWrap : ""} ${f.cssClass?.includes("choice-days") ? styles.choiceDays : ""} ${f.cssClass?.includes("choice-two") ? styles.choiceTwo : ""}`} aria-describedby={err ? `${id}-err` : undefined}>
                   <legend className={styles.label}>
                     {f.label}
                     {f.required ? <span className={styles.req} aria-hidden="true"> *</span> : null}
@@ -449,6 +449,7 @@ export default function SchemaForm({
                       </label>
                     ))}
                   </div>
+                  {f.description ? <p className={styles.help}>{f.description}</p> : null}
                   {err ? <p id={`${id}-err`} className={styles.err}>{err}</p> : null}
                 </fieldset>
               );

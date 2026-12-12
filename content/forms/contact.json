@@ -141,12 +141,13 @@
       "cssClass": "choice-grid"
     },
     {
-      "id": "when",
-      "type": "text",
-      "label": "Preferred day and time",
+      "id": "day",
+      "type": "radio",
+      "label": "Which day?",
       "required": true,
       "width": "full",
-      "placeholder": "e.g. Tuesday morning",
+      "choices": [],
+      "cssClass": "choice-grid choice-wrap choice-days",
       "logic": {
         "actionType": "show",
         "logicType": "all",
@@ -157,8 +158,33 @@
             "value": "Yard appointment"
           }
         ]
-      },
-      "description": "Office hours: Mon–Thu 7 am – 4 pm, Fri 7 am – 3 pm."
+      }
+    },
+    {
+      "id": "window",
+      "type": "radio",
+      "label": "What time suits you?",
+      "required": true,
+      "width": "full",
+      "choices": [
+        "Early morning 7–9",
+        "Morning 9–11",
+        "Midday 11–1",
+        "Afternoon 1–4"
+      ],
+      "description": "We'll call or email to confirm your exact time. Fridays we close at 3 pm.",
+      "cssClass": "choice-grid choice-wrap choice-two",
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "topic",
+            "operator": "is",
+            "value": "Yard appointment"
+          }
+        ]
+      }
     },
     {
       "id": "name",

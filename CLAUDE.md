@@ -645,6 +645,14 @@ information only** (no invented specs such as load capacities). About page work 
 - Uploads: sub-folders "Quote drawings and photos", "Old pallet photos", "Resumes" in "Geo Pallet – Website uploads".
 - Owner pastes Code.gs, redeploys (New version), runs `setup` once (emails links to all four Sheets).
 
+## Yard appointment day + time (owner, 2026-12-13)
+
+- "Preferred day and time" text box replaced by tap boxes: **Which day?** = next 5 working days from tomorrow (worked out
+  in the browser, `nextWorkingDays` in `ContactForms.tsx`) and **What time suits you?** = Early morning 7–9 / Morning 9–11 /
+  Midday 11–1 / Afternoon 1–4, note "We'll call or email to confirm your exact time. Fridays we close at 3 pm."
+- Request-and-confirm only: no automatic blocking of booked times (owner: loading time varies). Possible later step:
+  add each request to Google Calendar as "pending" (needs a script change).
+
 ## Never commit
 
 `geopalletltd.WordPress.2026-11-21.xml` (export), `content-fixes/` (contains personal emails),
