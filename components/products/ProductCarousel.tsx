@@ -201,7 +201,7 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
         aria-controls={`panel-${p.id}`}
         tabIndex={copy ? -1 : 0}
       >
-        <Image src={p.card} alt={copy ? "" : `${p.short}`} fill sizes="260px" draggable={false} />
+        <Image src={p.card} alt={copy ? "" : `${p.short} made by Geo Pallet in Surrey and Langley, BC`} fill sizes="260px" draggable={false} />
         <span className={styles.label}>
           <span className={styles.no}>{String(i + 1).padStart(2, "0")}</span>
           {p.short}

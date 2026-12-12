@@ -16,6 +16,7 @@ export type Row = {
   dateLabel: string;
   minutes: number;
   image: string;
+  imageAlt: string;
   hasImage: boolean;
 };
 
@@ -89,7 +90,7 @@ export default function BlogList({ rows, aside }: { rows: Row[]; aside: React.Re
                     </Link>
                   </div>
                   <Link href={`/${p.slug}/`} className={styles.rowMedia} tabIndex={-1} aria-hidden="true">
-                    <Image src={p.image} alt="" width={480} height={300} sizes="(max-width: 760px) 120px, 240px" className={p.hasImage ? undefined : styles.noImage} />
+                    <Image src={p.image} alt={p.imageAlt} width={480} height={300} sizes="(max-width: 760px) 120px, 240px" className={p.hasImage ? undefined : styles.noImage} />
                   </Link>
                 </article>
               </li>

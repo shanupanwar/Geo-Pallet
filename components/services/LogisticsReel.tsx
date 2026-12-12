@@ -112,7 +112,7 @@ export default function LogisticsReel({ titleId }: { titleId: string }) {
                   opacity: near ? 0.35 * Math.abs(d) : d < 0 ? 0.55 : 0.9,
                 }}
               >
-                <Image src={s.src} alt="" fill sizes="260px" loading="eager" />
+                <Image src={s.src} alt={s.alt} fill sizes="260px" loading="eager" />
               </div>
             );
           })}

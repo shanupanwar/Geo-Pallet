@@ -194,7 +194,7 @@ p {
 /* ---------- Buttons: one design everywhere (no capsules) ----------
    .btn            gold, the main action ("Get a Quote", "Talk to us", "Read More"…)
    .btn-ghost      thin gold outline, the second choice next to a main button
-   (.btn-gradient and .btn-outline are kept as aliases of these two) */
+   (.btn-gradient is kept as an alias of .btn) */
 .btn,
 .btn-gradient {
   display: inline-flex;
@@ -226,15 +226,13 @@ p {
   transform: translateY(1px);
 }
 
-.btn-ghost,
-.btn-outline {
+.btn-ghost {
   color: var(--gold-light);
   background: transparent;
   border-color: rgba(210, 181, 130, 0.55);
 }
 
-.btn-ghost:hover,
-.btn-outline:hover {
+.btn-ghost:hover {
   filter: none;
   color: #fff;
   background: rgba(210, 181, 130, 0.12);
@@ -258,79 +256,12 @@ p {
   gap: 14px;
 }
 
-.link-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  color: var(--brown);
-}
-
-.link-more:hover {
-  color: var(--gold-light);
-}
-
-/* ---------- Cards ---------- */
-.card {
-  background: var(--bg-card);
-  border-radius: var(--radius);
-  padding: 30px;
-}
-
-.card-dashed {
-  border: 1px dashed var(--faint);
-}
-
-.grid {
-  display: grid;
-  gap: 24px;
-}
-
-.grid-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.grid-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.grid-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
+/* ---------- Two-column layout ---------- */
 .split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 60px;
   align-items: center;
-}
-
-/* Counter boxes ("150k+ Completed Projects") */
-.stat {
-  background: var(--bg-card-2);
-  border: 2px solid var(--faint);
-  border-radius: var(--radius);
-  padding: 16px 24px;
-}
-
-.stat-number {
-  display: block;
-  font-size: 34px;
-  font-weight: 800;
-  line-height: 1.3;
-  color: var(--gold);
-}
-
-.stat-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 
 /* Rich text from articles and long product descriptions */
@@ -434,25 +365,9 @@ p {
     padding-block: 50px;
   }
 
-  .split,
-  .grid-2,
-  .grid-3 {
+  .split {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
-  }
-
-  .grid-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  .grid-4 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .card {
-    padding: 24px;
   }
 }
 

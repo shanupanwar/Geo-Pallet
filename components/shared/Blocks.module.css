@@ -1,82 +1,3 @@
-/* ---------- Service cards (Delivery / Repair / Heat Treated) ---------- */
-.service {
-  position: relative;
-  min-height: 466px;
-  border-radius: var(--radius);
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  background: var(--bg-card);
-  isolation: isolate;
-}
-
-.serviceBg {
-  object-fit: cover;
-  z-index: -2;
-  transition: transform 1.2s ease;
-}
-
-.service::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(2, 2, 5, 0.72);
-  z-index: -1;
-}
-
-.service:hover .serviceBg {
-  transform: scale(1.06);
-}
-
-.serviceBody {
-  padding: 40px 30px;
-}
-
-.serviceIcon {
-  display: inline-grid;
-  place-items: center;
-  font-size: 40px;
-  color: #fff;
-  margin-bottom: 24px;
-}
-
-.serviceTitle {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.4;
-  margin-bottom: 14px;
-}
-
-.service p {
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-
-/* ---------- Feature boxes (Competitive Pricing ...) ---------- */
-.feature {
-  background: var(--bg-card);
-  border-radius: var(--radius);
-  padding: 30px;
-  height: 100%;
-}
-
-.feature img {
-  width: 48px;
-  height: 48px;
-  margin-bottom: 22px;
-}
-
-.feature h3 {
-  font-size: 20px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.feature p {
-  font-size: 14px;
-  margin: 0;
-}
-
 /* ---------- Testimonials (compact two columns, upward slide) ---------- */
 .testiGrid {
   display: grid;
@@ -583,26 +504,6 @@
   }
 }
 
-/* ---------- Inner page banner ---------- */
-.hero {
-  padding: 150px 0 110px;
-}
-
-.heroTitle {
-  display: block;
-  color: #fff;
-  font-weight: 800;
-  font-size: clamp(44px, 7vw, 89px);
-  line-height: 1.1;
-  margin-bottom: 28px;
-}
-
-.heroIntro {
-  max-width: 525px;
-  font-size: 17px;
-  color: #fff;
-}
-
 /* ---------- Breadcrumbs ---------- */
 .crumbs ol {
   list-style: none;
@@ -625,10 +526,6 @@
 }
 
 @media (max-width: 1024px) {
-  .service {
-    min-height: 380px;
-  }
-
   .testiGrid,
   .membersGrid,
   .memberCards {
@@ -641,10 +538,6 @@
 
   .quote {
     padding-top: 70px;
-  }
-
-  .hero {
-    padding: 80px 0 60px;
   }
 
 }

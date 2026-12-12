@@ -90,11 +90,6 @@
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.more .icon {
-  font-size: 10px;
-  transition: transform 0.3s ease;
-}
-
 .tile:hover .stage img,
 .tile:focus-visible .stage img {
   transform: translateY(-10px) scale(1.04);
@@ -122,10 +117,6 @@
 .tile:focus-visible .more {
   opacity: 1;
   transform: none;
-}
-
-.tile:hover .more .icon {
-  transform: translateX(3px);
 }
 
 .tile:active .stage img {

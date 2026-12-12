@@ -14,7 +14,7 @@ import styles from "./services.module.css";
 export const metadata = pageMetadata({
   title: "Pallet Supplier in British Columbia | Geo Pallet Ltd.",
   description:
-    "Pallet supply, repair and delivery from Surrey and Langley yards. Stock in 1–2 days, custom builds in 1–2 weeks, across the Lower Mainland.",
+    "Pallet supplier in British Columbia, Canada: new, custom and recycled pallets, repair and delivery from our Surrey and Langley yards. Stock in 1–2 days.",
   path: "/pallet-supplier-british-columbia/",
   image: "/wp-content/uploads/2026/03/geo-pallet-delivery-truck.jpeg",
   imageAlt: "Pallet delivery service",

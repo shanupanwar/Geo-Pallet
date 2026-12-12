@@ -62,19 +62,6 @@
   color: var(--gold-light);
 }
 
-.links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-  font-size: 14px;
-}
-
-.links a:hover {
-  color: #fff;
-}
-
 .list {
   font-style: normal;
   display: grid;
@@ -87,11 +74,6 @@
   display: flex;
   gap: 12px;
   align-items: baseline;
-}
-
-.list .icon {
-  color: var(--gold);
-  flex: none;
 }
 
 .list a:hover {

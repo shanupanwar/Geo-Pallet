@@ -11,7 +11,7 @@ export default function PostCard({ post, compact = false, headingLevel = 2 }: { 
       <Link href={`/${post.slug}/`} className={styles.media} tabIndex={-1} aria-hidden="true">
         <Image
           src={post.image}
-          alt=""
+          alt={post.imageAlt}
           width={768}
           height={432}
           sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 380px"
