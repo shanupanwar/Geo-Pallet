@@ -633,16 +633,17 @@ information only** (no invented specs such as load capacities). About page work 
   thin gold outline (no grey); yard appointment shows office hours; newsletter button "Subscribe" + "Thanks, you're subscribed."
 - Where sends go: Contact page → email to NOTIFY_EMAIL + Sheet tab "Contact page" (+ photos in Drive folder "Geo Pallet –
   Website uploads"); newsletter → tab "Newsletter sign-up".
-- **Job applications: email only, no Sheet list** (owner, 2026-12-13; `EMAIL_ONLY` in Code.gs): subject shows the job,
-  resume attached (max 10 MB), backup copy in the Drive uploads folder. Contact emails show the topic in the subject.
+- **Job applications** (owner, 2026-12-13): email with the job in the subject and the resume attached (max 10 MB) +
+  row in the "Geo Pallet – Job applications" Sheet; resume in Drive folder "Resumes". Contact emails show the topic in the subject.
 
-## Three Sheets + upload folders (owner, 2026-12-13)
+## Four Sheets + upload folders (owner, 2026-12-13)
 
 - Quotes Sheet (script's own): "Quote request" (long form merged into the same row) + "Long spec form" (direct long forms).
 - "Geo Pallet – How can we help (Contact page)" Sheet: one tab per topic. "Geo Pallet – Newsletter subscribers" Sheet:
-  tab "Subscribers". Both auto-made by `otherBook_` (ids in Script properties). Job applications: email only.
+  tab "Subscribers". "Geo Pallet – Job applications" Sheet: tab "Applications" (+ email with resume attached). All
+  auto-made by `otherBook_` (ids in Script properties).
 - Uploads: sub-folders "Quote drawings and photos", "Old pallet photos", "Resumes" in "Geo Pallet – Website uploads".
-- Owner pastes Code.gs, redeploys (New version), runs `setup` once (emails links to all three Sheets).
+- Owner pastes Code.gs, redeploys (New version), runs `setup` once (emails links to all four Sheets).
 
 ## Never commit
 

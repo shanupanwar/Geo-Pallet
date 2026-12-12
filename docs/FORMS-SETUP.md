@@ -73,7 +73,7 @@ Paste the new code → Save → **Deploy → Manage deployments** → ✏️ edi
 
 ## How the Sheets and folders are organised (owner, 2026-12-13)
 
-Three separate Google Sheets, nothing mixed:
+Four separate Google Sheets, nothing mixed:
 
 1. **Quotes** (the Sheet this script belongs to; rename it "Geo Pallet – Quotes" if you like)
    - **Quote request:** one row per customer. If they then fill in the long specification form ("Add exact
@@ -83,11 +83,12 @@ Three separate Google Sheets, nothing mixed:
 2. **Geo Pallet – How can we help (Contact page)**: one tab per topic: General question, Yard appointment,
    Old pallet pickup.
 3. **Geo Pallet – Newsletter subscribers**: tab "Subscribers", one email per row.
+4. **Geo Pallet – Job applications**: tab "Applications", one applicant per row with a link to the resume.
 
-Sheets 2 and 3 are made automatically (next to the Quotes Sheet in Drive) the first time they are needed, or at once
-when you run **setup** (it emails you the links to all three).
+Sheets 2, 3 and 4 are made automatically (next to the Quotes Sheet in Drive) the first time they are needed, or at once
+when you run **setup** (it emails you the links to all four).
 
-**Job applications:** email only, with the resume attached; no Sheet.
+**Job applications:** also emailed to you with the resume attached.
 
 **Uploads** go into the private Drive folder "Geo Pallet – Website uploads", each kind in its own folder:
 "Quote drawings and photos", "Old pallet photos", "Resumes". Each file name starts with the date and the customer's email.

@@ -47,15 +47,16 @@ const QUOTE_FORM = "Quote request";
 const DETAILED_FORMS = ["2 Way Pallet", "4 Way Pallet", "Block Pallet", "Skid Pallet", "Wing Pallet", "Cribbing"];
 const FIRST_REF = 1001; // only used if the website sends no reference: Q-1001, Q-1002, …
 const CONTACT_LABEL = /name|phone|e-?mail|company|individual/i; // contact questions, already in the quote row
-const EMAIL_ONLY = ["Job application"]; // owner, 2026-12-13: job applications by email only (resume attached), no Sheet list
+const JOB_FORM = "Job application"; // email with the resume attached + its own Sheet (owner, 2026-12-13)
 const LONG_TAB = "Long spec form";
 const CONTACT_FORM = "Contact page";
 const NEWSLETTER_FORM = "Newsletter sign-up";
-// Three separate Google Sheets (owner, 2026-12-13): quotes = the Sheet this script belongs to; the other two are made
+// Four separate Google Sheets (owner, 2026-12-13): quotes = the Sheet this script belongs to; the other three are made
 // automatically the first time they are needed, next to it in Drive.
 const OTHER_BOOKS = {
   contact: { prop: "SHEET_CONTACT_ID", name: "Geo Pallet – How can we help (Contact page)" },
   newsletter: { prop: "SHEET_NEWSLETTER_ID", name: "Geo Pallet – Newsletter subscribers" },
+  jobs: { prop: "SHEET_JOBS_ID", name: "Geo Pallet – Job applications" },
 };
 // Uploads go into their own sub-folder inside "Geo Pallet – Website uploads" (owner, 2026-12-13: nothing mixed)
 const QUOTE_FILES = "Quote drawings and photos";
@@ -170,7 +171,8 @@ function doPost(e) {
         const topic = findValue_(clean, /what is it about/i) || "Other";
         logRow_(otherBook_("contact"), topic, clean.filter(function (f) { return !/what is it about/i.test(f.label); }), files.saved, flags, page);
       } else if (form === NEWSLETTER_FORM) logRow_(otherBook_("newsletter"), "Subscribers", clean, files.saved, flags, page);
-      else if (!EMAIL_ONLY.includes(form)) logRow_(book_(), form, clean, files.saved, flags, page);
+      else if (form === JOB_FORM) logRow_(otherBook_("jobs"), "Applications", clean, files.saved, flags, page);
+      else logRow_(book_(), form, clean, files.saved, flags, page);
     }
     if (!suspicious && props.getProperty("AUTO_REPLY") !== "off") confirmCustomer_(form, clean, email);
 
@@ -200,16 +202,18 @@ function setup() {
     if (!contact.getSheetByName(t)) contact.insertSheet(t);
   });
   const newsletter = otherBook_("newsletter");
+  const jobs = otherBook_("jobs");
   const link = function (url, text) { return '<a href="' + url + '">' + esc_(text) + "</a>"; };
   MailApp.sendEmail({
     to: to,
     subject: "Geo Pallet website forms are set up ✔",
     htmlBody:
       "<p>This Google account will now email website form requests to <b>" + esc_(to) + "</b>.</p>" +
-      "<p><b>Your three Google Sheets</b><br>" +
+      "<p><b>Your four Google Sheets</b><br>" +
       link(book_().getUrl(), "Quotes (Quote request + Long spec form)") + "<br>" +
       link(contact.getUrl(), "How can we help (General question, Yard appointment, Old pallet pickup)") + "<br>" +
-      link(newsletter.getUrl(), "Newsletter subscribers") + "</p>" +
+      link(newsletter.getUrl(), "Newsletter subscribers") + "<br>" +
+      link(jobs.getUrl(), "Job applications") + "</p>" +
       "<p><b>Uploads</b>: " + link(folder.getUrl(), UPLOAD_FOLDER_NAME) + " (folders: " + QUOTE_FILES + ", " + PICKUP_FILES + ", " + RESUME_FILES + ")</p>" +
       "<p>Next step: Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone).</p>" +
       "<p>Emails you can still send today: " + MailApp.getRemainingDailyQuota() + "</p>",
@@ -339,7 +343,7 @@ function saveFiles_(list, form, email) {
     blobs.push(Utilities.newBlob(bytes, String(f.type || "application/octet-stream"), name));
   }
   if (total > MAX_TOTAL_FILE_MB) return { error: "The files are too big together." };
-  const folder = subFolder_(form === CONTACT_FORM ? PICKUP_FILES : EMAIL_ONLY.includes(form) ? RESUME_FILES : QUOTE_FILES);
+  const folder = subFolder_(form === CONTACT_FORM ? PICKUP_FILES : form === JOB_FORM ? RESUME_FILES : QUOTE_FILES);
   const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd HHmm");
   const saved = blobs.map(function (b) {
     const file = folder.createFile(b).setName(stamp + " – " + form + " – " + email + " – " + b.getName());
@@ -496,8 +500,7 @@ function otherBook_(kind) {
     // stays in My Drive
   }
   const first = book.getSheets()[0];
-  if (kind === "newsletter") first.setName("Subscribers");
-  else first.setName("General question");
+  first.setName(kind === "newsletter" ? "Subscribers" : kind === "jobs" ? "Applications" : "General question");
   return book;
 }
 
