@@ -99,7 +99,8 @@ export const BUSINESS = {
 export const COMPANY = {
   foundedYear: 2007,
   /** pallets a day across both yards */
-  dailyCapacity: 3000,
+  /** shown as "4,000+" (owner, 2026-12-15; was 3,000) */
+  dailyCapacity: 4000,
   automatedLineName: "Woodpecker",
   /** pallets a day on the automated nailing line */
   automatedLineCapacity: 1200,

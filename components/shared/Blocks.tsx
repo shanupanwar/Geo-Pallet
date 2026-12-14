@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { GOOGLE_PROFILES, TESTIMONIALS, googleLinks, type Location } from "@/content/data/testimonials";
-import { BadgeDollarSign, ClipboardList, MessageSquareText, Truck } from "lucide-react";
+import { BadgeDollarSign, ClipboardList, Factory, MessageSquareText, Truck } from "lucide-react";
 import { BUSINESS, MEMBERSHIPS } from "@/lib/site";
 import Icon from "./Icon";
 import QuoteForm from "@/components/forms/QuoteForm";
@@ -106,6 +106,8 @@ export function QuoteSection({ title = "Let’s Get Moving" }: { title?: string 
   const steps = [
     { icon: ClipboardList, title: "Tell us what you need", text: "Pallet type, quantity and delivery area. It only takes a minute." },
     { icon: BadgeDollarSign, title: "Get your price", text: "Our team will contact you shortly with details." },
+    // owner, 2026-12-15: a production step between price and delivery
+    { icon: Factory, title: "Production", text: "Once you approve the price, we build your pallets in our Surrey and Langley yards." },
     { icon: Truck, title: "We deliver", text: "Pallet delivery across the Lower Mainland and U.S. border areas." },
   ];
   return (

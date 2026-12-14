@@ -670,3 +670,17 @@ information only** (no invented specs such as load capacities). About page work 
   description left as approved (2026-11-26).
 - Tested all 32 pages at computer (1440), tablet (820) and phone (375): no sideways scroll, broken images or errors.
   Outside links all open (LinkedIn fixed: ca.linkedin.com/company/geopalletltd).
+
+## Homepage + forms changes (owner, 2026-12-15)
+
+- Daily production = **4,000+** everywhere (`COMPANY.dailyCapacity` 4000, shown with "+"; Woodpecker announcement too).
+- Quote section has **4 steps**: Tell us what you need → Get your price → **Production** → We deliver (2 × 2 on tablets).
+- "How often" choices in every form: One-time order / Weekly / Monthly / **Annually** / Not sure yet (no "Every 2 weeks").
+- Quote form delivery choices (owner found long wording too long): "Lower Mainland, BC" / "Rest of BC" / "Washington
+  border towns, USA", with one note under the box: "Outside the Lower Mainland? We'll confirm delivery with you."
+- **Back button returns to the exact spot** on every page (`HeaderScroll.tsx` remembers each page's scroll position in
+  sessionStorage and restores it after Back/Forward, also when the browser reloads the page). Tested home, About, Products,
+  Services → Contact (was ~8,000 px off), blog, articles.
+- Homepage Wood Cribbing tile picture (`2025/12/wood-cribbing-3d.png`): the ISPM 15 stamp and Geo Pallet logo were
+  painted out (owner: too small to look good). The Products page 3D steps keep the stamp step for cribbing (owner).
+- Next: homepage hero showing ALL products, moving (owner's boss wants it) — show 2–3 design options first.

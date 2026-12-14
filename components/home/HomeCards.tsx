@@ -112,7 +112,7 @@ export function TrustStrip() {
   const surrey = GOOGLE_PROFILES.Surrey;
   const trust: { icon: LucideIcon; value: React.ReactNode; label: React.ReactNode; href?: string }[] = [
     { icon: CalendarCheck, value: `Since ${COMPANY.foundedYear}`, label: <><YearsSince /> years in BC</> },
-    { icon: PackageCheck, value: fmt(COMPANY.dailyCapacity), label: "Pallets a day, both yards" },
+    { icon: PackageCheck, value: `${fmt(COMPANY.dailyCapacity)}+`, label: "Pallets a day, both yards" },
     { icon: Users, value: `${COMPANY.businessCustomers}+`, label: "Business clients" },
     { icon: Star, value: `${surrey.rating.toFixed(1)} ★`, label: "Google rating", href: googleLinks("Surrey").reviews },
   ];
