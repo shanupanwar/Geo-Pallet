@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { prefillValues, readPrefill, readReturn, returnLabel } from "@/lib/prefill";
+import { carriedFiles, prefillValues, readPrefill, readReturn, returnLabel } from "@/lib/prefill";
 import { BASE_PATH } from "@/lib/site";
 import Dropdown from "./Dropdown";
 import SchemaForm, { type FormSchema } from "./SchemaForm";
@@ -92,6 +92,7 @@ export default function InquiryForms() {
           key={slug}
           schema={schema}
           initialValues={current?.initial}
+          initialFiles={carriedFiles()}
           variant="dark"
           idPrefix={`inq-${slug}`}
           linkRef={current?.ref}

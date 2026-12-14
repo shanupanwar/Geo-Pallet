@@ -119,11 +119,10 @@ export function QuoteSection({ title = "Let’s Get Moving" }: { title?: string 
           <p className={styles.quoteLead}>We’ve got the inventory, the logistics, and the reliability you’ve been missing.</p>
         </div>
         <ol className={styles.steps}>
-          {steps.map((st, i) => (
+          {steps.map((st) => (
             <li key={st.title} className="reveal">
               <span className={styles.stepIcon} aria-hidden="true">
                 <st.icon strokeWidth={1.5} />
-                <b>{i + 1}</b>
               </span>
               <h3>{st.title}</h3>
               <p>{st.text}</p>
@@ -135,8 +134,8 @@ export function QuoteSection({ title = "Let’s Get Moving" }: { title?: string 
         <p className={`${styles.textUs} reveal`}>
           <MessageSquareText strokeWidth={1.5} aria-hidden="true" />
           <span>
-            Prefer texting? Send us a photo of your pallet:{" "}
-            <a href={`sms:${BUSINESS.textNumber.tel}?&body=${encodeURIComponent("Hi Geo Pallet, I'd like a quote for: ")}`}>
+            Prefer WhatsApp? Send us a photo of your pallet:{" "}
+            <a href={`https://wa.me/${BUSINESS.textNumber.tel.replace(/\D/g, "")}?text=${encodeURIComponent("Hi Geo Pallet, I'd like a quote for: ")}`} target="_blank" rel="noopener noreferrer">
               {BUSINESS.textNumber.label}
             </a>
           </span>

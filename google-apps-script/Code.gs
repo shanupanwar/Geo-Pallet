@@ -156,7 +156,7 @@ function doPost(e) {
     }
 
     // 6. Files → private Drive folder
-    const files = saveFiles_(Array.isArray(data.files) ? data.files : [], form, email);
+    const files = saveFiles_(Array.isArray(data.files) ? data.files : [], form, email, clientFolderName_(clean, email));
     if (files.error) return fail_(files.error);
 
     // 7. Email to you (always the full details), row in the sheet, confirmation to the customer
@@ -327,7 +327,31 @@ function subFolder_(name) {
   return found.hasNext() ? found.next() : main.createFolder(name);
 }
 
-function saveFiles_(list, form, email) {
+/**
+ * One folder per customer (owner, 2026-12-15: "how do we tell two clients' files apart?"):
+ * "<Company> – <Name> (<email>)", or "<Name> (<email>)" without a company. The email keeps a customer's later
+ * sends in the same folder.
+ */
+function clientFolderName_(fields, email) {
+  const company = findValue_(fields, /^company( name)?$/i);
+  const name = customerName_(fields);
+  const who = [company, name].filter(String).join(" – ") || "Unknown";
+  return (who + " (" + email + ")").replace(/[\\/:*?"<>|]/g, "_").slice(0, 150);
+}
+
+/** A sub-folder inside `parent`, made when first needed. */
+function childFolder_(parent, name) {
+  const found = parent.getFoldersByName(name);
+  return found.hasNext() ? found.next() : parent.createFolder(name);
+}
+
+/**
+ * Saves the files privately in Drive:
+ *   Geo Pallet – Website uploads / <Quote drawings and photos | Old pallet photos | Resumes> / <customer> /
+ * and for quotes, inside the customer's folder: "Engineered drawings" and "Photos" (the website names each file
+ * "Drawing – …" or "Photo – …").
+ */
+function saveFiles_(list, form, email, client) {
   if (!list.length) return { saved: [] };
   if (list.length > MAX_FILES) return { error: "Too many files." };
   const allowed = /\.(pdf|jpe?g|png|gif|webp|heic|docx?|xlsx?|csv|dwg|dxf)$/i;
@@ -343,10 +367,21 @@ function saveFiles_(list, form, email) {
     blobs.push(Utilities.newBlob(bytes, String(f.type || "application/octet-stream"), name));
   }
   if (total > MAX_TOTAL_FILE_MB) return { error: "The files are too big together." };
-  const folder = subFolder_(form === CONTACT_FORM ? PICKUP_FILES : form === JOB_FORM ? RESUME_FILES : QUOTE_FILES);
+  const kind = subFolder_(form === CONTACT_FORM ? PICKUP_FILES : form === JOB_FORM ? RESUME_FILES : QUOTE_FILES);
+  const customer = childFolder_(kind, client || email);
   const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd HHmm");
   const saved = blobs.map(function (b) {
-    const file = folder.createFile(b).setName(stamp + " – " + form + " – " + email + " – " + b.getName());
+    const name = b.getName();
+    let folder = customer;
+    let plain = name;
+    if (/^Drawing – /.test(name)) {
+      folder = childFolder_(customer, "Engineered drawings");
+      plain = name.replace(/^Drawing – /, "");
+    } else if (/^Photo – /.test(name)) {
+      folder = childFolder_(customer, "Photos");
+      plain = name.replace(/^Photo – /, "");
+    }
+    const file = folder.createFile(b).setName(stamp + " – " + form + " – " + plain);
     return { name: b.getName(), url: file.getUrl(), blob: b, mb: b.getBytes().length / 1024 / 1024 };
   });
   return { saved: saved };

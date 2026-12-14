@@ -36,6 +36,19 @@ export function detailedFormHref(pallet: string | undefined): string | null {
   return label ? `/pallet-inquiry-forms/?selected=${label.replace(/ /g, "+")}` : null;
 }
 
+/**
+ * Files chosen in the short quote form (engineered drawings, photos), kept in memory so the detailed form opened
+ * from its thank-you ("Add exact specifications", same tab, no page reload) starts with them attached (owner,
+ * 2026-12-15). Keyed by upload box id ("drawings", "photos"), which is the same in both forms. Lost on a reload.
+ */
+let carried: Record<string, File[]> = {};
+export function carryFiles(files: Record<string, File[]>) {
+  carried = files;
+}
+export function carriedFiles(): Record<string, File[]> {
+  return carried;
+}
+
 export function savePrefill(p: Prefill) {
   try {
     sessionStorage.setItem(KEY, JSON.stringify(p));
@@ -68,8 +81,8 @@ export function prefillValues(fields: FieldDef[], p: Prefill | null): Record<str
     else if (f.type === "select" && label.startsWith("company/individual") && p.company) v[f.id] = "Company";
     else if (f.type === "text" && label.startsWith("company name") && p.company) v[f.id] = p.company;
     else if (f.type === "select" && label.startsWith("heat treated") && p.heat && f.choices?.includes(p.heat)) v[f.id] = p.heat;
-    // quantity and how often, as chosen in the short quote form (owner, 2026-12-13: don't ask twice)
-    else if (f.type === "select" && label.startsWith("how many") && p.qty && f.choices?.includes(p.qty)) v[f.id] = p.qty;
+    // how often, as chosen in the short quote form (owner, 2026-12-13: don't ask twice). The long form's "How many"
+    // is a blank number box for the exact count (owner, 2026-12-15), so the short form's range is not copied into it.
     else if (f.type === "select" && label.startsWith("how often") && p.often && f.choices?.includes(p.often)) v[f.id] = p.often;
   }
   return v;

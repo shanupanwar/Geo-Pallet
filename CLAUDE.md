@@ -409,9 +409,7 @@ information only** (no invented specs such as load capacities). About page work 
   rating (links to Surrey reviews). Under it one quiet line: 1,200+ a day on the Woodpecker line (→ announcement) ·
   custom 1 × 2 ft to 8 × 30 ft. (150k+/20+/99% removed: not real.)
 - Products: the repeated "Custom pallet" note is gone from every pallet; ONE "Need a custom size?" box under the
-  product row. Facts card has "Lead time". **2-way, 4-way, block, Grade A/B show 3 steps** (Consulting, Manufacturing,
-  Quality control; `fewSteps` → `ProcessScroller short`, camera glides from the built pallet to QC, no stack);
-  custom, wing, skid, crates, cribbing keep all 6.
+  product row. Facts card has "Lead time". ~~3 steps for stock pallets~~ (removed 2026-12-15: all products show all 6 steps).
 - Announcements sorted by `priority`: Woodpecker, MP visit, memberships, then community sponsorships.
 - **Homepage quote form stays minimal** (owner, 2026-12-09: long forms make people skip them). Load weight (optional text)
   and "Will pallets go into racking?" (Yes/No/Not sure) are in the **detailed** forms (2-way, 4-way, block, skid, wing),
@@ -687,3 +685,27 @@ information only** (no invented specs such as load capacities). About page work 
   painted out (owner: too small to look good). The Products page 3D steps keep the stamp step for cribbing (owner).
 - Next: homepage hero showing ALL products, moving (owner's boss wants it). Owner picked "A: turntable" (one 3D product
   at a time, turning, bars underneath) but **did not like it once built** (2026-12-15): not used, old hero kept. Revisit later.
+
+## Fixes (owner, 2026-12-15, after testing)
+
+- **Every product shows all six steps again** (Consulting, Planning, Manufacturing, Storage, Heat Treatment & Certification,
+  Quality control). The 3-step version for 2-way, 4-way, block and Grade A/B (2026-12-09) was removed completely.
+- Long forms: "How many pallets/cribbing?" is a **blank number box** (no dropdown, not filled in from the short form).
+- Long-form drawings open only while their box is being filled in (owner: not permanently, too long). Drawing spots with
+  no picture (18 in the block pallet form) are hidden instead of showing a broken image. They could get real drawings later.
+- About → logo video: "Copy video link" button under the video (`LiteYouTube copyLink`) copies https://youtu.be/dc6iyPsnslM.
+- ISPM 15 mark: the curved line from the wheat-ear stem was removed (`stamp.ts`).
+- Our wood colours follow the trade descriptions: SPF creamy to pale yellow, Hem-Fir light straw, Douglas fir rosy tan,
+  hardwood medium brown.
+- Homepage quote section: "Prefer WhatsApp? Send us a photo of your pallet" opens WhatsApp (wa.me) with
+  `BUSINESS.textNumber` (still the TEST +91 number) — was "Prefer texting?" (owner, 2026-12-15).
+- Long forms have the same two upload boxes as the short form ("Engineered drawings", "Photos"; ids `drawings`/`photos`).
+  Files chosen in the short form are carried into the long form opened with "Add exact specifications" (`carryFiles` /
+  `carriedFiles` in `lib/prefill.ts`, kept in memory, lost on a page reload); going straight to the long form = empty boxes.
+- **No numbering on the homepage** (owner, 2026-12-15): "Why Businesses Choose Geo Pallet" has no 01/02/03 and the quote
+  steps have no 1–4 badges. Don't add counting numbers to homepage sections.
+- **Get a Quote links (blogs, header, About, Services…) go to the homepage short form `/#form`** and now land right on it
+  (`JUMP_HASHES` in `HeaderScroll.tsx`); owner rejected a separate quote page (2026-12-15).
+- **Google Drive: one folder per customer** (`Code.gs`, owner 2026-12-15): Website uploads / <Quote drawings and photos |
+  Old pallet photos | Resumes> / "<Company> – <Name> (<email>)" / quotes split into "Engineered drawings" and "Photos".
+  Owner must paste Code.gs + redeploy (New version).

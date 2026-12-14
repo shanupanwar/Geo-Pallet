@@ -4,7 +4,7 @@ import { Download, FileDown } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import quoteSchema from "@/content/forms/quote.json";
-import { detailedFormHref, newQuoteRef, savePrefill, saveReturn } from "@/lib/prefill";
+import { carryFiles, detailedFormHref, newQuoteRef, savePrefill, saveReturn } from "@/lib/prefill";
 import { BASE_PATH, withBase } from "@/lib/site";
 import Icon from "@/components/shared/Icon";
 import SchemaForm, { type FormSchema } from "./SchemaForm";
@@ -109,7 +109,9 @@ export default function QuoteForm({
       instant
       linkRef={quoteRef}
       next={(v, ref, pending) => <QuoteNext v={v} freeGuide={freeGuide} from={`${sitePath()}#form`} quoteRef={ref} pending={pending} />}
-      onSent={() => {
+      onSent={(_v, _ref, files) => {
+        // drawings and photos go along to the detailed form if the visitor adds exact specifications
+        carryFiles(files || {});
         // reports the quote request to Google Analytics / Tag Manager once one is installed (none yet)
         window.gtag?.("event", "generate_lead", { form: "quote" });
         window.dataLayer?.push({ event: "quote_submitted" });

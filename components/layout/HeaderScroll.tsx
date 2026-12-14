@@ -15,8 +15,9 @@ import { useEffect } from "react";
 const KEY = "gp-y:";
 const here = () => KEY + window.location.pathname + window.location.search;
 
-/** Scroll to y once the page is tall enough, holding it for a moment while late parts (photos, 3D) settle. */
-function restoreTo(y: number) {
+/** Scroll to y once the page is tall enough, holding it for a moment while late parts (photos, 3D) settle.
+ *  `y` can be a function, read again every frame (a section that moves while the page above it is still loading). */
+function restoreTo(at: number | (() => number | null)) {
   const start = performance.now();
   let steady = 0;
   let stop = false;
@@ -27,6 +28,9 @@ function restoreTo(y: number) {
   window.addEventListener("keydown", cancel, { once: true });
   const tick = () => {
     if (stop || performance.now() - start > 4000) return;
+    const want = typeof at === "function" ? at() : at;
+    if (want === null) return void window.requestAnimationFrame(tick); // section not on the page yet
+    const y = want;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (Math.abs(window.scrollY - y) > 4 && max >= y - 4) {
       window.scrollTo({ top: y, behavior: "instant" });
@@ -36,6 +40,20 @@ function restoreTo(y: number) {
   };
   window.requestAnimationFrame(tick);
 }
+/** Where a section (#form …) starts, below the header (its scroll-margin), or null while it isn't there yet. */
+function sectionY(hash: string) {
+  return () => {
+    const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!el) return null;
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    return Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - margin));
+  };
+}
+
+/** Links from other pages that go straight to a section of the homepage (Get a Quote → the short quote form). Owner,
+ *  2026-12-15: the visitor used to land at the top of the homepage and had to scroll through everything. */
+const JUMP_HASHES = ["#form"];
+
 export default function HeaderScroll() {
   useEffect(() => {
     const header = document.getElementById("top");
@@ -72,6 +90,9 @@ export default function HeaderScroll() {
     if (nav?.type === "back_forward") {
       const y = saved();
       if (y) restoreTo(y);
+    } else if (JUMP_HASHES.includes(window.location.hash)) {
+      // opened as /#form from another page (full page load): go straight to the form
+      restoreTo(sectionY(window.location.hash));
     }
     const toTop = (e: MouseEvent) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -81,6 +102,18 @@ export default function HeaderScroll() {
         // leaving for another page: note the spot now and keep it
         save(true);
         leaving = performance.now();
+        // going to a homepage section (Get a Quote): once that page is shown, jump straight to it
+        if (JUMP_HASHES.includes(a.hash)) {
+          const path = a.pathname;
+          const hash = a.hash;
+          const t0 = performance.now();
+          const wait = () => {
+            if (performance.now() - t0 > 4000) return;
+            if (window.location.pathname === path && document.getElementById(hash.slice(1))) restoreTo(sectionY(hash));
+            else window.requestAnimationFrame(wait);
+          };
+          window.requestAnimationFrame(wait);
+        }
         return;
       }
       if (a.hash) {

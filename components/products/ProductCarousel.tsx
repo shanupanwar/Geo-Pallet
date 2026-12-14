@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { STEP_NAMES, type Steps } from "@/content/data/product-steps";
-import ProcessScroller, { SHORT_STEP_INDEX, type Sizes } from "./ProcessScroller";
+import ProcessScroller, { type Sizes } from "./ProcessScroller";
 import styles from "./ProductCarousel.module.css";
 import { saveReturn } from "@/lib/prefill";
 
@@ -24,8 +24,6 @@ export type CarouselItem = {
   order?: string;
   /** Quick facts shown in the card beside the text (same as the "At a glance" table). */
   facts?: { size: string; entry: string; best: string; export: string; lead?: string };
-  /** Stock products: 3 steps (Consulting, Manufacturing, Quality control) instead of six. */
-  fewSteps?: boolean;
   /** Short "Custom …" note at the end of the text. */
   custom?: { title: string; text: string };
   /** Blog buyer's guide for this product (owner, 2026-11-30): small text link, not a second button. */
@@ -314,10 +312,10 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
                   ) : null}
                 </div>
               </div>
-              {open === i ? <ProcessScroller model={p.model} name={p.short} sizes={p.sizes} steps={p.steps} short={p.fewSteps} /> : null}
+              {open === i ? <ProcessScroller model={p.model} name={p.short} sizes={p.sizes} steps={p.steps} /> : null}
               {/* the steps as text, always in the page for Google and screen readers */}
               <ol className="sr-only">
-                {(p.fewSteps ? SHORT_STEP_INDEX : [0, 1, 2, 3, 4, 5]).map((k) => (
+                {[0, 1, 2, 3, 4, 5].map((k) => (
                   <li key={k}>
                     {STEP_NAMES[k]}: {p.steps[k]}
                   </li>
