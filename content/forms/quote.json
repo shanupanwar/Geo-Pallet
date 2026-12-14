@@ -94,8 +94,8 @@
       "choices": [
         "One-time order",
         "Weekly",
-        "Every 2 weeks",
         "Monthly",
+        "Annually",
         "Not sure yet"
       ]
     },
@@ -105,11 +105,36 @@
       "label": "Delivery location",
       "required": true,
       "width": "full",
+      "description": "Outside the Lower Mainland? We'll confirm delivery with you.",
       "choices": [
-        "Lower Mainland, B.C.",
-        "Elsewhere in B.C. (we'll confirm)",
+        "Lower Mainland, BC",
+        "Other regions of British Columbia",
         "Washington border towns, USA"
       ]
+    },
+    {
+      "id": "drawings",
+      "type": "fileupload",
+      "label": "Engineered drawings (optional)",
+      "width": "half",
+      "maxFiles": 2,
+      "maxMb": 10,
+      "accept": "application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg",
+      "acceptLabel": "PDF, PNG or JPEG",
+      "filePrefix": "Drawing",
+      "description": "Pallet or load drawings. We accept PDF, PNG and JPEG, up to 2 files, 10 MB each."
+    },
+    {
+      "id": "photos",
+      "type": "fileupload",
+      "label": "Photos (optional)",
+      "width": "half",
+      "maxFiles": 3,
+      "maxMb": 10,
+      "accept": "application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg",
+      "acceptLabel": "PDF, PNG or JPEG",
+      "filePrefix": "Photo",
+      "description": "Photos of your pallet, product or load. We accept PDF, PNG and JPEG, up to 3 files, 10 MB each."
     }
   ]
 }

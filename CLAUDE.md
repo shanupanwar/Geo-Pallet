@@ -110,9 +110,7 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
 9. "Industry Association Memberships" — CWPCA + NWPCA logos, no boxes, one thin gold divider between them (`Members`, centered)
 
 Header: logo, centered text menu with gold underline on current page and thin separators, phone
-number, **"Client Login" outline button** (owner, 2026-12-12: trial, clickable but opens nothing until
-`BUSINESS.portalUrl` in `lib/site.ts` is set to the client/inventory portal; also in the phone menu;
-`components/layout/ClientLogin.tsx`), one gold "Get a Quote →" link; see-through over the video, dark glass when scrolled.
+number (the trial "Client Login" button was removed completely, owner 2026-12-15: not using a client portal), one gold "Get a Quote →" link; see-through over the video, dark glass when scrolled.
 Footer: three aligned columns (brand + social, contact info, newsletter); bottom bar with © and
 "Announcements & Updates" (Site Map page removed 2026-11-30). `/announcements/` is a real page now (see Announcements section).
 
@@ -670,3 +668,22 @@ information only** (no invented specs such as load capacities). About page work 
   description left as approved (2026-11-26).
 - Tested all 32 pages at computer (1440), tablet (820) and phone (375): no sideways scroll, broken images or errors.
   Outside links all open (LinkedIn fixed: ca.linkedin.com/company/geopalletltd).
+
+## Homepage + forms changes (owner, 2026-12-15)
+
+- Daily production = **4,000+** everywhere (`COMPANY.dailyCapacity` 4000, shown with "+"; Woodpecker announcement too).
+- Quote section has **4 steps**: Tell us what you need → Get your price → **Production** → We deliver (2 × 2 on tablets).
+- "How often" choices in every form: One-time order / Weekly / Monthly / **Annually** / Not sure yet (no "Every 2 weeks").
+- Quote form delivery choices (owner found long wording too long, then "Rest of BC" too plain): "Lower Mainland, BC" /
+  "Other regions of British Columbia" / "Washington border towns, USA", with one note under the box: "Outside the Lower
+  Mainland? We'll confirm delivery with you."
+- Quote form ends with **two separate optional upload boxes side by side** (owner): "Engineered drawings" (up to 2) and
+  "Photos" (up to 3), each PDF, PNG or JPEG only, 10 MB a file (`acceptLabel` checks the type). File names arrive as
+  "Drawing – …" / "Photo – …" (`filePrefix`) so the office can tell them apart. No Code.gs change needed.
+- **Back button returns to the exact spot** on every page (`HeaderScroll.tsx` remembers each page's scroll position in
+  sessionStorage and restores it after Back/Forward, also when the browser reloads the page). Tested home, About, Products,
+  Services → Contact (was ~8,000 px off), blog, articles.
+- Homepage Wood Cribbing tile picture (`2025/12/wood-cribbing-3d.png`): the ISPM 15 stamp and Geo Pallet logo were
+  painted out (owner: too small to look good). The Products page 3D steps keep the stamp step for cribbing (owner).
+- Next: homepage hero showing ALL products, moving (owner's boss wants it). Owner picked "A: turntable" (one 3D product
+  at a time, turning, bars underneath) but **did not like it once built** (2026-12-15): not used, old hero kept. Revisit later.

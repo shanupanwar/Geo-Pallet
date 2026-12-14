@@ -53,7 +53,7 @@ export const ANNOUNCEMENTS: Announcement[] = [
     points: [
       "Consistent board placement and controlled nailing, for fewer handling issues in automated warehouses",
       "Builds pallets with up to 5 stringers and sizes up to 108″ × 70″",
-      "Up to 1,200+ standard pallets per day on this line, and about 3,000 pallets per day across our operation",
+      "Up to 1,200+ standard pallets per day on this line, and 4,000+ pallets per day across our operation",
     ],
     video: { id: "RznO46fOIYs", title: "Inside our new pallet nailing line" },
   },

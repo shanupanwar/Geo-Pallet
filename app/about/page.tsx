@@ -116,7 +116,7 @@ const STORY: StoryChapter[] = [
 
 
 const NUMBERS = [
-  { value: fmt(COMPANY.dailyCapacity), label: "pallets a day across our yards" },
+  { value: `${fmt(COMPANY.dailyCapacity)}+`, label: "pallets a day across our yards" },
   { value: `${fmt(COMPANY.automatedLineCapacity)}+`, label: "a day on our automated nailing line" },
   { value: COMPANY.largestCustomSize, label: "our largest custom pallet size" },
   { value: `${COMPANY.businessCustomers}+`, label: "business customers" },

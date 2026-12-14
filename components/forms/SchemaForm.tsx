@@ -43,6 +43,10 @@ export type FieldDef = {
   /** fileupload: how many files may be chosen (default 1) and which kinds (default: images, PDF, office and CAD files). */
   maxFiles?: number;
   accept?: string;
+  /** fileupload: file types in words for the error message, e.g. "PDF, PNG or JPEG"; when set, only the extensions in `accept` pass */
+  acceptLabel?: string;
+  /** fileupload: put in front of each file name ("Drawing – plan.pdf") so the office can tell two upload boxes apart */
+  filePrefix?: string;
   cssClass?: string;
   logic?: Logic;
 };
@@ -199,6 +203,15 @@ export default function SchemaForm({
         // a photos-only box (e.g. old pallet pickup) takes photos only
         else if (photosOnly && chosen.some((file) => !/\.(jpe?g|png|webp|heic|gif)$/i.test(file.name)))
           errs[f.id] = "Please add photos only (JPG, PNG or HEIC).";
+        // a box limited to a few types (e.g. quote form: PDF, PNG or JPEG)
+        else if (
+          f.acceptLabel &&
+          chosen.some((file) => {
+            const ext = file.name.toLowerCase().match(/\.[a-z0-9]+$/)?.[0] ?? "";
+            return !f.accept!.toLowerCase().split(",").includes(ext);
+          })
+        )
+          errs[f.id] = `Please use ${f.acceptLabel} files only.`;
         // same file types the receiving script accepts (saveFiles_ in Code.gs)
         else if (chosen.some((file) => !/\.(pdf|jpe?g|png|gif|webp|heic|docx?|xlsx?|csv|dwg|dxf)$/i.test(file.name)))
           errs[f.id] = "Please use JPG, PNG, HEIC, PDF, Word, Excel or CAD (DWG/DXF) files.";
@@ -310,7 +323,15 @@ export default function SchemaForm({
     const uploads = schema.fields.some((f) => f.type === "fileupload" && active[f.id] && (files[f.id] || []).length);
     if (instant && !uploads) setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, ref: linkRef, pending: !linkRef });
     else setStatus({ kind: "sending" });
-    const r = await submitForm(schema.label, out, schema.fields.filter((f) => f.type === "fileupload" && active[f.id]).flatMap((f) => files[f.id] || []), flags, linkRef);
+    const r = await submitForm(
+      schema.label,
+      out,
+      schema.fields
+        .filter((f) => f.type === "fileupload" && active[f.id])
+        .flatMap((f) => (files[f.id] || []).map((file) => (f.filePrefix ? new File([file], `${f.filePrefix} – ${file.name}`, { type: file.type }) : file))),
+      flags,
+      linkRef,
+    );
     if (r.ok) {
       recordSend();
       setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, ref: r.ref || linkRef });
