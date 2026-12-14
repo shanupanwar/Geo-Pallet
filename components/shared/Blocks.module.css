@@ -452,7 +452,7 @@
   width: min(100%, 820px);
 }
 
-/* "Prefer texting?" line between the steps and the form: quiet text, gold number link (no button) */
+/* "Prefer WhatsApp?" line between the steps and the form: quiet text, gold number link (no button) */
 .textUs {
   display: flex;
   align-items: center;

@@ -135,8 +135,8 @@ export function QuoteSection({ title = "Let’s Get Moving" }: { title?: string 
         <p className={`${styles.textUs} reveal`}>
           <MessageSquareText strokeWidth={1.5} aria-hidden="true" />
           <span>
-            Prefer texting? Send us a photo of your pallet:{" "}
-            <a href={`sms:${BUSINESS.textNumber.tel}?&body=${encodeURIComponent("Hi Geo Pallet, I'd like a quote for: ")}`}>
+            Prefer WhatsApp? Send us a photo of your pallet:{" "}
+            <a href={`https://wa.me/${BUSINESS.textNumber.tel.replace(/\D/g, "")}?text=${encodeURIComponent("Hi Geo Pallet, I'd like a quote for: ")}`} target="_blank" rel="noopener noreferrer">
               {BUSINESS.textNumber.label}
             </a>
           </span>

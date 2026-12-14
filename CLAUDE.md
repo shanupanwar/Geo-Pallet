@@ -697,3 +697,8 @@ information only** (no invented specs such as load capacities). About page work 
 - ISPM 15 mark: the curved line from the wheat-ear stem was removed (`stamp.ts`).
 - Our wood colours follow the trade descriptions: SPF creamy to pale yellow, Hem-Fir light straw, Douglas fir rosy tan,
   hardwood medium brown.
+- Homepage quote section: "Prefer WhatsApp? Send us a photo of your pallet" opens WhatsApp (wa.me) with
+  `BUSINESS.textNumber` (still the TEST +91 number) — was "Prefer texting?" (owner, 2026-12-15).
+- Long forms have the same two upload boxes as the short form ("Engineered drawings", "Photos"; ids `drawings`/`photos`).
+  Files chosen in the short form are carried into the long form opened with "Add exact specifications" (`carryFiles` /
+  `carriedFiles` in `lib/prefill.ts`, kept in memory, lost on a page reload); going straight to the long form = empty boxes.

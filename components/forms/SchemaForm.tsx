@@ -129,6 +129,7 @@ export default function SchemaForm({
   initialValues,
   next,
   onSent,
+  initialFiles,
   linkRef,
   instant = false,
 }: {
@@ -145,7 +146,9 @@ export default function SchemaForm({
    *  request, the reference number the office gave it. */
   next?: (values: Record<string, string>, ref?: string, pending?: boolean) => React.ReactNode;
   /** Called after a successful send (the thank-you still shows here). */
-  onSent?: (values: Record<string, string>, ref?: string) => void;
+  onSent?: (values: Record<string, string>, ref?: string, files?: Record<string, File[]>) => void;
+  /** Files to start with in the upload boxes, by box id (e.g. carried over from the short quote form). */
+  initialFiles?: Record<string, File[]>;
   /** Reference of the quote request this form adds details to (links both in the Google Sheet). */
   linkRef?: string;
   /** Show the thank-you at once and send in the background (forms without uploads). If sending fails, the form comes
@@ -162,7 +165,12 @@ export default function SchemaForm({
   }, [schema, initialValues]);
 
   const [values, setValues] = useState<Record<string, string>>(initial);
-  const [files, setFiles] = useState<Record<string, File[]>>({});
+  const [files, setFiles] = useState<Record<string, File[]>>(() => {
+    // only boxes this form has, and only as many files as each allows
+    const start: Record<string, File[]> = {};
+    for (const f of schema.fields) if (f.type === "fileupload" && initialFiles?.[f.id]?.length) start[f.id] = initialFiles[f.id].slice(0, f.maxFiles || 1);
+    return start;
+  });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [focus, setFocus] = useState<string | null>(null);
@@ -335,7 +343,7 @@ export default function SchemaForm({
     if (r.ok) {
       recordSend();
       setStatus({ kind: "done", msg: schema.success || DEFAULT_SUCCESS, ref: r.ref || linkRef });
-      onSent?.(values, r.ref);
+      onSent?.(values, r.ref, files);
     }
     else if (r.notConnected && next) setStatus({ kind: "done", msg: r.error }); // until the forms API exists, still offer the next step
     else {
@@ -506,6 +514,19 @@ export default function SchemaForm({
                   type="file"
                   accept={f.accept || "image/*,.pdf,.doc,.docx,.xls,.xlsx,.dwg,.dxf"}
                   multiple={(f.maxFiles || 1) > 1}
+                  // files carried over from the short quote form show as chosen in the box
+                  ref={(input) => {
+                    const start = files[f.id];
+                    if (input && start?.length && !input.files?.length) {
+                      try {
+                        const dt = new DataTransfer();
+                        start.forEach((file) => dt.items.add(file));
+                        input.files = dt.files;
+                      } catch {
+                        /* very old browser: the files are still sent */
+                      }
+                    }
+                  }}
                   onChange={async (e) => {
                     const input = e.target;
                     const chosen = Array.from(input.files || []);

@@ -36,6 +36,19 @@ export function detailedFormHref(pallet: string | undefined): string | null {
   return label ? `/pallet-inquiry-forms/?selected=${label.replace(/ /g, "+")}` : null;
 }
 
+/**
+ * Files chosen in the short quote form (engineered drawings, photos), kept in memory so the detailed form opened
+ * from its thank-you ("Add exact specifications", same tab, no page reload) starts with them attached (owner,
+ * 2026-12-15). Keyed by upload box id ("drawings", "photos"), which is the same in both forms. Lost on a reload.
+ */
+let carried: Record<string, File[]> = {};
+export function carryFiles(files: Record<string, File[]>) {
+  carried = files;
+}
+export function carriedFiles(): Record<string, File[]> {
+  return carried;
+}
+
 export function savePrefill(p: Prefill) {
   try {
     sessionStorage.setItem(KEY, JSON.stringify(p));
