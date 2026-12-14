@@ -110,9 +110,7 @@ H1 "High-Performance Wooden Pallets in British Columbia". Section order:
 9. "Industry Association Memberships" — CWPCA + NWPCA logos, no boxes, one thin gold divider between them (`Members`, centered)
 
 Header: logo, centered text menu with gold underline on current page and thin separators, phone
-number, **"Client Login" outline button** (owner, 2026-12-12: trial, clickable but opens nothing until
-`BUSINESS.portalUrl` in `lib/site.ts` is set to the client/inventory portal; also in the phone menu;
-`components/layout/ClientLogin.tsx`), one gold "Get a Quote →" link; see-through over the video, dark glass when scrolled.
+number (the trial "Client Login" button was removed completely, owner 2026-12-15: not using a client portal), one gold "Get a Quote →" link; see-through over the video, dark glass when scrolled.
 Footer: three aligned columns (brand + social, contact info, newsletter); bottom bar with © and
 "Announcements & Updates" (Site Map page removed 2026-11-30). `/announcements/` is a real page now (see Announcements section).
 

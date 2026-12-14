@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { NavItem } from "@/lib/site";
 import Icon from "@/components/shared/Icon";
-import ClientLogin from "./ClientLogin";
 import styles from "./Header.module.css";
 
 /** Phone/tablet menu (up to 1024px): full-width panel, PRODUCTS expands below itself. */
@@ -97,7 +96,6 @@ export default function MobileMenu({ nav, phone }: { nav: NavItem[]; phone: { la
           <a href={`tel:${phone.tel}`} className={styles.phone}>
             <Icon name="phone" className={styles.phoneIcon} /> {phone.label}
           </a>
-          <ClientLogin className={styles.login} />
           <Link href="/#form" className={styles.panelQuote} onClick={() => setOpen(false)}>
             Get a Quote
           </Link>
