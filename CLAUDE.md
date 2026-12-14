@@ -704,3 +704,8 @@ information only** (no invented specs such as load capacities). About page work 
   `carriedFiles` in `lib/prefill.ts`, kept in memory, lost on a page reload); going straight to the long form = empty boxes.
 - **No numbering on the homepage** (owner, 2026-12-15): "Why Businesses Choose Geo Pallet" has no 01/02/03 and the quote
   steps have no 1–4 badges. Don't add counting numbers to homepage sections.
+- **Get a Quote links (blogs, header, About, Services…) go to the homepage short form `/#form`** and now land right on it
+  (`JUMP_HASHES` in `HeaderScroll.tsx`); owner rejected a separate quote page (2026-12-15).
+- **Google Drive: one folder per customer** (`Code.gs`, owner 2026-12-15): Website uploads / <Quote drawings and photos |
+  Old pallet photos | Resumes> / "<Company> – <Name> (<email>)" / quotes split into "Engineered drawings" and "Photos".
+  Owner must paste Code.gs + redeploy (New version).
