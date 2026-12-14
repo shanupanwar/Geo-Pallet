@@ -119,7 +119,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Pallet supply and ordering: what buyers ask before they order */}
-      <section className={styles.block} id="supply" aria-labelledby="supply-title">
+      <section className={`${styles.block} ${styles.supply}`} id="supply" aria-labelledby="supply-title">
         <div className="container">
           <header className={`${styles.header} reveal`}>
             <Eyebrow>Pallet supply</Eyebrow>
