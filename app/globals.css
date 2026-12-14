@@ -372,6 +372,24 @@ p {
 }
 
 /* ---------- Click-to-play YouTube video ---------- */
+.lite-yt-copy {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(210, 181, 130, 0.45);
+  cursor: pointer;
+}
+
+.lite-yt-copy:hover {
+  color: var(--gold-light);
+}
+
 .lite-yt {
   position: relative;
   aspect-ratio: 16 / 9;

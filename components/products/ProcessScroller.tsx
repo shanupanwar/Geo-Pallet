@@ -26,19 +26,6 @@ const toT = (p: number) => {
   }
   return 6;
 };
-/** Stock products show three steps (owner, 2026-12-09): which of the six they are, and the part of the animation each
- *  plays. Manufacturing glides straight into quality control (no storage, no mark close-up). */
-export const SHORT_STEP_INDEX = [0, 2, 5] as const;
-const SHORT_SEGMENTS: [number, number][] = [
-  [0, 2],
-  [2, 3],
-  [5, 6],
-];
-const shortT = (p: number) => {
-  const i = Math.min(2, Math.floor(p * 3));
-  const [a, b] = SHORT_SEGMENTS[i];
-  return a + (p * 3 - i) * (b - a);
-};
 /** step time → scroll share */
 const toP = (t: number) => {
   const k = Math.floor(t);
@@ -50,9 +37,9 @@ const toP = (t: number) => {
  * scrolls past, the 3D model goes through the six steps. The step list sits on the left (current one
  * highlighted) and a caption card shows that step's text. Clicking a step scrolls to it.
  */
-export default function ProcessScroller({ model, name, sizes, steps, short = false }: { model: string; name: string; sizes: Sizes; steps: Steps; short?: boolean }) {
-  // the steps shown: all six, or three for stock products
-  const shown: number[] = short ? [...SHORT_STEP_INDEX] : [0, 1, 2, 3, 4, 5];
+export default function ProcessScroller({ model, name, sizes, steps }: { model: string; name: string; sizes: Sizes; steps: Steps }) {
+  // every product shows all six steps (owner, 2026-12-15; a three-step version for stock pallets was removed)
+  const shown = [0, 1, 2, 3, 4, 5];
   const section = useRef<HTMLElement>(null);
   const no3d = useNo3D();
   const [t, setT] = useState(0);
@@ -69,7 +56,7 @@ export default function ProcessScroller({ model, name, sizes, steps, short = fal
       const r = el.getBoundingClientRect();
       const total = r.height - window.innerHeight;
       const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-      setT(Math.min(5.999, short ? shortT(p) : toT(p)));
+      setT(Math.min(5.999, toT(p)));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -82,11 +69,11 @@ export default function ProcessScroller({ model, name, sizes, steps, short = fal
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, [short]);
+  }, []);
 
-  // which of the shown steps is current (in short mode, t 3–5 is never reached)
+  // which step is current
   const six = Math.min(5, Math.floor(t));
-  const step = no3d ? picked : short ? (six < 2 ? 0 : six < 5 ? 1 : 2) : six;
+  const step = no3d ? picked : six;
 
   const goTo = (i: number) => {
     if (no3d) return setPicked(i); // no scroll story without 3D: just show that step's text
@@ -94,13 +81,13 @@ export default function ProcessScroller({ model, name, sizes, steps, short = fal
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const total = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + (short ? (i + 0.55) / 3 : toP(i + 0.55)) * total, behavior: "smooth" });
+    window.scrollTo({ top: top + toP(i + 0.55) * total, behavior: "smooth" });
   };
 
   return (
-    <section ref={section} className={`${styles.scroller} ${short ? styles.short : ""} ${no3d ? styles.no3d : ""}`} aria-label={`How we make: ${name}`}>
+    <section ref={section} className={`${styles.scroller} ${no3d ? styles.no3d : ""}`} aria-label={`How we make: ${name}`}>
       <div className={styles.stage}>
-        {no3d ? null : <ProcessScene model={`${base}${model}?v=${MODEL_VERSION}`} t={t} className={styles.canvas} onLabels={setLabels} height={!!sizes.c} short={short} />}
+        {no3d ? null : <ProcessScene model={`${base}${model}?v=${MODEL_VERSION}`} t={t} className={styles.canvas} onLabels={setLabels} height={!!sizes.c} />}
 
         {/* size labels sit just off their lines: below the front line, to the right of the side line */}
         <span className={styles.dim} style={{ left: labels.a.x, top: labels.a.y + 14, opacity: labels.show }} aria-hidden="true">
@@ -136,8 +123,8 @@ export default function ProcessScroller({ model, name, sizes, steps, short = fal
             0{step + 1} · {STEP_NAMES[shown[step]]}
           </p>
           <p className={styles.cardText}>{steps[shown[step]]}</p>
-          {/* the size note goes with planning (in short mode, step 01 covers consulting and planning) */}
-          {(short ? step === 0 && six >= 1 : step === 1) ? <p className={styles.cardNote}>{sizes.note}</p> : null}
+          {/* the size note goes with planning */}
+          {step === 1 ? <p className={styles.cardNote}>{sizes.note}</p> : null}
         </div>
 
         <p className={styles.hint} style={{ opacity: t < 0.4 ? 1 : 0 }} aria-hidden="true">

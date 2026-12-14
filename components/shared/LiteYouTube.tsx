@@ -3,9 +3,26 @@
 import { useState } from "react";
 
 /** YouTube video that loads only when clicked (a picture until then, so the page stays fast). */
-export default function LiteYouTube({ id, title, className }: { id: string; title: string; className?: string }) {
+export default function LiteYouTube({ id, title, className, copyLink }: { id: string; title: string; className?: string; copyLink?: boolean }) {
   const [on, setOn] = useState(false);
-  return (
+  const [copied, setCopied] = useState(false);
+  const url = `https://youtu.be/${id}`;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      // older browsers: copy through a hidden text box
+      const t = document.createElement("textarea");
+      t.value = url;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      t.remove();
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
+  const player = (
     <div className={`lite-yt ${className || ""}`}>
       {on ? (
         <iframe
@@ -27,6 +44,16 @@ export default function LiteYouTube({ id, title, className }: { id: string; titl
       <noscript>
         <a href={`https://www.youtube.com/watch?v=${id}`}>{title}</a>
       </noscript>
+    </div>
+  );
+  if (!copyLink) return player;
+  // "Copy video link" under the video (owner, 2026-12-15: the link could not be copied from the player)
+  return (
+    <div className="lite-yt-wrap">
+      {player}
+      <button type="button" className="lite-yt-copy" onClick={copy} aria-live="polite">
+        {copied ? "Link copied" : "Copy video link"}
+      </button>
     </div>
   );
 }

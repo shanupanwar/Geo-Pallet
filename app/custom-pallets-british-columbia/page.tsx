@@ -375,17 +375,18 @@ const GUIDES: Record<string, string> = {
   grade1: "/grade-a-recycled-wooden-pallet-1/",
   grade2: "/grade-b-recycled-wooden-pallet-2/",
 };
-/** Stock products show 3 steps (Consulting, Manufacturing, Quality control) instead of all six (owner, 2026-12-09). */
-const SHORT_STEPS = new Set(["twoway", "4way", "block", "grade1", "grade2"]);
-const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id), guide: GUIDES[p.id], fewSteps: SHORT_STEPS.has(p.id) }));
+const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id), guide: GUIDES[p.id] }));
 
 /** "Our wood": the wood types and lumber we build with (owner's answers, 2026-11-30). `tint` colours the
  *  small real-grain square before each wood name. */
+// colours from the lumber trade descriptions (WWPA, Think Wood, Weyerhaeuser; owner asked, 2026-12-15): SPF creamy white
+// to pale yellow · Hem-Fir creamy light straw · Douglas fir light rosy tan · hardwood (oak and similar) medium brown.
+// The tints are stronger than the target colour because the grey grain picture is multiplied over them.
 const WOODS = [
-  { name: "SPF", use: "Spruce-pine-fir. Light and strong, for everyday pallets", tint: "#f0c48c" },
-  { name: "Hem-Fir", use: "Hemlock-fir. Stiffer, for heavier loads", tint: "#e2ad72" },
-  { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", tint: "#cf8f55" },
-  { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", tint: "#a96c3d" },
+  { name: "SPF", use: "Spruce-pine-fir. Light and strong, for everyday pallets", tint: "#ffe896" },
+  { name: "Hem-Fir", use: "Hemlock-fir. Stiffer, for heavier loads", tint: "#ffdca4" },
+  { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", tint: "#ffae78" },
+  { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", tint: "#d9975c" },
 ];
 const LUMBER = [
   { name: "Mill Run", text: "Ungraded boards, the lowest cost" },

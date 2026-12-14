@@ -215,7 +215,7 @@ export default function AboutPage() {
           <Eyebrow>Our Logo</Eyebrow>
           <h2 id="logo-title" className={styles.h2}>The story behind our logo</h2>
           <div className={styles.logoGrid}>
-            <LiteYouTube id="dc6iyPsnslM" title="The story behind the Geo Pallet logo" className={styles.video} />
+            <LiteYouTube id="dc6iyPsnslM" title="The story behind the Geo Pallet logo" className={styles.video} copyLink />
             <div className={styles.logoSide}>
               <ol className={styles.logoParts}>
                 {LOGO_PARTS.map((l, i) => (

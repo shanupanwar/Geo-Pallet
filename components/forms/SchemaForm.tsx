@@ -414,6 +414,8 @@ export default function SchemaForm({
           }
 
           if (f.type === "hint") {
+            // a drawing spot without a picture (block pallet form) showed as a broken image (owner, 2026-12-15)
+            if (!f.image) return null;
             const show = !!focus && (f.showFor || []).includes(focus);
             return (
               <div key={f.id} className={`${styles.hint} ${styles.full} ${show ? styles.hintOn : ""}`} aria-hidden={!show}>

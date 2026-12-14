@@ -62,11 +62,7 @@ export function stampTexture() {
       g.fill();
     }
   }
-  // small leaf at the foot of the stem
-  g.beginPath();
-  g.moveTo(cx, bottom - 40);
-  g.quadraticCurveTo(cx + 46, bottom - 70, cx + 56, bottom - 118);
-  g.stroke();
+  // (the curved line from the stem to the side was removed, owner 2026-12-15)
 
   g.textAlign = "center";
   g.textBaseline = "middle";
