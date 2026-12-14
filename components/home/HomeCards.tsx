@@ -73,13 +73,12 @@ const REASONS = [
   { icon: HeartHandshake, title: "Customer-First Focus", text: "Your needs come first, which is why we offer durable, custom-designed wooden pallets built to last." },
 ];
 
-/** "Why choose us": three columns in one row (icon + number, title, text), fine dividers, no boxes. */
+/** "Why choose us": three columns in one row (icon, title, text; no numbers, owner 2026-12-15), fine dividers, no boxes. */
 export function ReasonCards() {
   return (
     <ol className={styles.reasons}>
-      {REASONS.map((r, i) => (
+      {REASONS.map((r) => (
         <li key={r.title} className={`${styles.reason} reveal`}>
-          <span className={styles.reasonNo} aria-hidden="true">0{i + 1}</span>
           <LineIcon icon={r.icon} size="sm" />
           <div>
             <h3 className={styles.title}>{r.title}</h3>

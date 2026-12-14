@@ -119,11 +119,10 @@ export function QuoteSection({ title = "Let’s Get Moving" }: { title?: string 
           <p className={styles.quoteLead}>We’ve got the inventory, the logistics, and the reliability you’ve been missing.</p>
         </div>
         <ol className={styles.steps}>
-          {steps.map((st, i) => (
+          {steps.map((st) => (
             <li key={st.title} className="reveal">
               <span className={styles.stepIcon} aria-hidden="true">
                 <st.icon strokeWidth={1.5} />
-                <b>{i + 1}</b>
               </span>
               <h3>{st.title}</h3>
               <p>{st.text}</p>

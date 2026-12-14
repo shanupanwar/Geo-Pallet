@@ -702,3 +702,5 @@ information only** (no invented specs such as load capacities). About page work 
 - Long forms have the same two upload boxes as the short form ("Engineered drawings", "Photos"; ids `drawings`/`photos`).
   Files chosen in the short form are carried into the long form opened with "Add exact specifications" (`carryFiles` /
   `carriedFiles` in `lib/prefill.ts`, kept in memory, lost on a page reload); going straight to the long form = empty boxes.
+- **No numbering on the homepage** (owner, 2026-12-15): "Why Businesses Choose Geo Pallet" has no 01/02/03 and the quote
+  steps have no 1–4 badges. Don't add counting numbers to homepage sections.
