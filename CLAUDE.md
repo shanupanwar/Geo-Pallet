@@ -682,9 +682,11 @@ information only** (no invented specs such as load capacities). About page work 
   sessionStorage and restores it after Back/Forward, also when the browser reloads the page). Tested home, About, Products,
   Services → Contact (was ~8,000 px off), blog, articles.
 - **Homepage product tile pictures (owner, 2026-12-15, "texture, quality, nailing, wood, colour"):** Wood Cribbing, Crate and
-  Wing were re-rendered in Blender (Cycles, 3200 px, then framed like the old tile at 2560 px) with real pine grain along each
-  board and darker end grain (`scripts/blender/render-pine-tile.py`, texture = `public/textures/pallet-wood.jpg` saved as
-  `pine.jpg` next to the .blend; tint 1.0,0.52,0.22, exposure 0.85). Crate's own texture (`final-texture.png`) was smeared,
+  Wing were re-rendered in Blender (Cycles, 3200 px, then framed like the old tile at 2560 px) with the SAME warm wood as the 2-way/4-way
+  tiles (owner liked those; rejected the tinted pine look): the clean original photo `close-up-rough-wooden-surface.jpg` colour-matched
+  to `final-texture.png`, saved as `wood.jpg` next to the .blend, grain along each board, calm darker cut ends, EEVEE + AgX like the
+  4-way file (`scripts/blender/render-pine-tile.py`, tint 1.0,0.97,0.94, exposure 0). Wing nails = skid's size and dark-brown colour
+  (the model's were twice as big and black). Crate's own texture (`final-texture.png`) was smeared,
   which made it blurry. Cribbing from `Cribbing.blend` (no stamp/logo), Crate from `Crate.blend`, Wing = `public/models/wing-pallet.glb`
   set in the skid file's lights/camera (its own .blend isn't in the owner's folder). Skid re-rendered sharp from `skid.blend` as
   it was (was 1024 px). 2-way, 4-way, block and custom tiles were already sharp and were not touched. Blender files:
