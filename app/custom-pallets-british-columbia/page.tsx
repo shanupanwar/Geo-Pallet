@@ -377,16 +377,14 @@ const GUIDES: Record<string, string> = {
 };
 const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id), guide: GUIDES[p.id] }));
 
-/** "Our wood": the wood types and lumber we build with (owner's answers, 2026-11-30). `tint` colours the
- *  small real-grain square before each wood name. */
-// colours from the lumber trade descriptions (WWPA, Think Wood, Weyerhaeuser; owner asked, 2026-12-15): SPF creamy white
-// to pale yellow · Hem-Fir creamy light straw · Douglas fir light rosy tan · hardwood (oak and similar) medium brown.
-// The tints are stronger than the target colour because the grey grain picture is multiplied over them.
+/** "Our wood": the wood types and lumber we build with (owner's answers, 2026-11-30). Each name has a small square
+ *  of its wood. SPF, Hem-Fir and Hardwood show real photos the owner picked from their wood catalog (2026-12-16,
+ *  `public/textures/wood-*.jpg`). Douglas fir (no photo picked) keeps the grain picture tinted light rosy tan. */
 const WOODS = [
-  { name: "SPF", use: "Spruce-pine-fir. Light and strong, for everyday pallets", tint: "#ffe896" },
-  { name: "Hem-Fir", use: "Hemlock-fir. Stiffer, for heavier loads", tint: "#ffdca4" },
+  { name: "SPF", use: "Spruce-pine-fir. Light and strong, for everyday pallets", photo: "wood-spf" },
+  { name: "Hem-Fir", use: "Hemlock-fir. Stiffer, for heavier loads", photo: "wood-hem-fir" },
   { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", tint: "#ffae78" },
-  { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", tint: "#d9975c" },
+  { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", photo: "wood-hardwood" },
 ];
 const LUMBER = [
   { name: "Mill Run", text: "Ungraded boards, the lowest cost" },
@@ -396,7 +394,8 @@ const LUMBER = [
   { name: "Heat-treated", text: `For export, with our ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency} (CFIA program)` },
 ];
 
-const GRAIN = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/pallet-wood` + ".jpg";
+const TEXTURES = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/`;
+const GRAIN = `${TEXTURES}pallet-wood.jpg`;
 
 export default function ProductsPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Products", path: "/custom-pallets-british-columbia/" }];
@@ -444,7 +443,11 @@ export default function ProductsPage() {
               <ul className={styles.woodRows}>
                 {WOODS.map((w) => (
                   <li key={w.name} className="reveal">
-                    <span className={styles.swatch} style={{ backgroundColor: w.tint, backgroundImage: `url(${GRAIN})` }} aria-hidden="true" />
+                    <span
+                      className={w.photo ? `${styles.swatch} ${styles.swatchPhoto}` : styles.swatch}
+                      style={w.photo ? { backgroundImage: `url(${TEXTURES}${w.photo}.jpg)` } : { backgroundColor: w.tint, backgroundImage: `url(${GRAIN})` }}
+                      aria-hidden="true"
+                    />
                     <strong>{w.name}</strong>
                     <span>{w.use}</span>
                   </li>

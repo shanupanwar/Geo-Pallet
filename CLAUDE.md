@@ -700,7 +700,8 @@ information only** (no invented specs such as load capacities). About page work 
   no picture (18 in the block pallet form) are hidden instead of showing a broken image. They could get real drawings later.
 - About → logo video: "Copy video link" button under the video (`LiteYouTube copyLink`) copies https://youtu.be/dc6iyPsnslM.
 - ISPM 15 mark: the curved line from the wheat-ear stem was removed (`stamp.ts`).
-- Our wood colours follow the trade descriptions: SPF creamy to pale yellow, Hem-Fir light straw, Douglas fir rosy tan,
+- Our wood squares (owner, 2026-12-16): SPF, Hem-Fir and Hardwood show real wood photos the owner ticked in their wood catalog (`public/textures/wood-spf.jpg`, `wood-hem-fir.jpg`, `wood-hardwood.jpg`); Douglas fir (not ticked) keeps the tinted grain.
+- (older) Our wood colours follow the trade descriptions: SPF creamy to pale yellow, Hem-Fir light straw, Douglas fir rosy tan,
   hardwood medium brown.
 - Homepage quote section: "Prefer WhatsApp? Send us a photo of your pallet" opens WhatsApp (wa.me) with
   `BUSINESS.textNumber` (still the TEST +91 number) — was "Prefer texting?" (owner, 2026-12-15).
