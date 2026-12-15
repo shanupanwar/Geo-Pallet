@@ -681,9 +681,14 @@ information only** (no invented specs such as load capacities). About page work 
 - **Back button returns to the exact spot** on every page (`HeaderScroll.tsx` remembers each page's scroll position in
   sessionStorage and restores it after Back/Forward, also when the browser reloads the page). Tested home, About, Products,
   Services → Contact (was ~8,000 px off), blog, articles.
-- Homepage Wood Cribbing tile picture (`2025/12/wood-cribbing-3d.png`): **rendered fresh from the owner's `Cribbing.blend`**
-  (owner, 2026-12-15: no painted-over patches), Cycles 2560 × 1440, transparent, same camera pulled back, slightly warmed
-  to match the other tiles. No stamp or logo on it. Blender file: `~/iCloud Drive (Archive)/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`. The Products page 3D steps keep the stamp step for cribbing (owner).
+- **Homepage product tile pictures (owner, 2026-12-15, "texture, quality, nailing, wood, colour"):** Wood Cribbing, Crate and
+  Wing were re-rendered in Blender (Cycles, 3200 px, then framed like the old tile at 2560 px) with real pine grain along each
+  board and darker end grain (`scripts/blender/render-pine-tile.py`, texture = `public/textures/pallet-wood.jpg` saved as
+  `pine.jpg` next to the .blend; tint 1.0,0.52,0.22, exposure 0.85). Crate's own texture (`final-texture.png`) was smeared,
+  which made it blurry. Cribbing from `Cribbing.blend` (no stamp/logo), Crate from `Crate.blend`, Wing = `public/models/wing-pallet.glb`
+  set in the skid file's lights/camera (its own .blend isn't in the owner's folder). Skid re-rendered sharp from `skid.blend` as
+  it was (was 1024 px). 2-way, 4-way, block and custom tiles were already sharp and were not touched. Blender files:
+  `~/iCloud Drive (Archive)/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`.
 - Next: homepage hero showing ALL products, moving (owner's boss wants it). Owner picked "A: turntable" (one 3D product
   at a time, turning, bars underneath) but **did not like it once built** (2026-12-15): not used, old hero kept. Revisit later.
 
