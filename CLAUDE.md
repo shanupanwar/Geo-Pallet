@@ -681,8 +681,9 @@ information only** (no invented specs such as load capacities). About page work 
 - **Back button returns to the exact spot** on every page (`HeaderScroll.tsx` remembers each page's scroll position in
   sessionStorage and restores it after Back/Forward, also when the browser reloads the page). Tested home, About, Products,
   Services → Contact (was ~8,000 px off), blog, articles.
-- Homepage Wood Cribbing tile picture (`2025/12/wood-cribbing-3d.png`): the ISPM 15 stamp and Geo Pallet logo were
-  painted out (owner: too small to look good). The Products page 3D steps keep the stamp step for cribbing (owner).
+- Homepage Wood Cribbing tile picture (`2025/12/wood-cribbing-3d.png`): **rendered fresh from the owner's `Cribbing.blend`**
+  (owner, 2026-12-15: no painted-over patches), Cycles 2560 × 1440, transparent, same camera pulled back, slightly warmed
+  to match the other tiles. No stamp or logo on it. Blender file: `~/iCloud Drive (Archive)/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`. The Products page 3D steps keep the stamp step for cribbing (owner).
 - Next: homepage hero showing ALL products, moving (owner's boss wants it). Owner picked "A: turntable" (one 3D product
   at a time, turning, bars underneath) but **did not like it once built** (2026-12-15): not used, old hero kept. Revisit later.
 
