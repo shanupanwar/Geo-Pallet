@@ -681,16 +681,13 @@ information only** (no invented specs such as load capacities). About page work 
 - **Back button returns to the exact spot** on every page (`HeaderScroll.tsx` remembers each page's scroll position in
   sessionStorage and restores it after Back/Forward, also when the browser reloads the page). Tested home, About, Products,
   Services → Contact (was ~8,000 px off), blog, articles.
-- **Homepage product tile pictures (owner, 2026-12-15, "texture, quality, nailing, wood, colour"):** Wood Cribbing, Crate and
-  Wing were re-rendered in Blender (Cycles, 3200 px, then framed like the old tile at 2560 px) with the SAME warm wood as the 2-way/4-way
-  tiles (owner liked those; rejected the tinted pine look): the clean original photo `close-up-rough-wooden-surface.jpg` colour-matched
-  to `final-texture.png`, saved as `wood.jpg` next to the .blend, grain along each board, calm darker cut ends, EEVEE + AgX like the
-  4-way file (`scripts/blender/render-pine-tile.py`, tint 1.0,0.97,0.94, exposure 0). Wing nails = skid's size and dark-brown colour
-  (the model's were twice as big and black). Crate's own texture (`final-texture.png`) was smeared,
-  which made it blurry. Cribbing from `Cribbing.blend` (no stamp/logo), Crate from `Crate.blend`, Wing = `public/models/wing-pallet.glb`
-  set in the skid file's lights/camera (its own .blend isn't in the owner's folder). Skid re-rendered sharp from `skid.blend` as
-  it was (was 1024 px). 2-way, 4-way, block and custom tiles were already sharp and were not touched. Blender files:
-  `~/iCloud Drive (Archive)/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`.
+- **Homepage product tile pictures (owner, 2026-12-15):** Wood Cribbing, Crate and Wing were re-rendered sharper (EEVEE + AgX
+  like the 2-way/4-way files, 3200 px, framed like the old tile at 2560 px; `scripts/blender/render-tile.py`) **keeping each
+  model's own wood mapping** — owner rejected re-mapped/tinted wood ("looks cloned, not natural"). Crate = `Crate.blend` as is;
+  Wing = `public/models/wing-pallet.glb` in the skid file's lights/camera, its texture swapped for the full-size
+  `final-texture.png`, nails shrunk to the skid's size and dark brown (were twice as big and black); Cribbing = `Cribbing.blend`
+  with `final-texture.png` (the 2-way/block/custom wood) on its own mapping, no stamp/logo. Skid re-rendered sharp from
+  `skid.blend`. 2-way, 4-way, block, custom untouched. Blender files: `~/iCloud Drive (Archive)/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`.
 - Next: homepage hero showing ALL products, moving (owner's boss wants it). Owner picked "A: turntable" (one 3D product
   at a time, turning, bars underneath) but **did not like it once built** (2026-12-15): not used, old hero kept. Revisit later.
 
