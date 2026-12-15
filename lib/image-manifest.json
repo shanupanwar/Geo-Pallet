@@ -397,7 +397,10 @@
  "/wp-content/uploads/2025/12/wing-pallet-3d.png": [
   384,
   640,
-  768
+  960,
+  1280,
+  1920,
+  2560
  ],
  "/wp-content/uploads/2025/12/wing-pallet-geo-pallet.jpg": [
   384,
@@ -408,7 +411,10 @@
  "/wp-content/uploads/2025/12/wood-cribbing-3d.png": [
   384,
   640,
-  768
+  960,
+  1280,
+  1920,
+  2560
  ],
  "/wp-content/uploads/2025/12/wood-cribbing-geo-pallet.jpg": [
   384,
@@ -457,13 +463,15 @@
   960,
   1280,
   1920,
-  2000
+  2560
  ],
  "/wp-content/uploads/2026/02/wooden-skid-3d.png": [
   384,
   640,
   960,
-  1024
+  1280,
+  1920,
+  2560
  ],
  "/wp-content/uploads/2026/03/geo-pallet-delivery-truck.jpeg": [
   384,

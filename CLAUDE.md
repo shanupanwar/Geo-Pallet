@@ -681,8 +681,13 @@ information only** (no invented specs such as load capacities). About page work 
 - **Back button returns to the exact spot** on every page (`HeaderScroll.tsx` remembers each page's scroll position in
   sessionStorage and restores it after Back/Forward, also when the browser reloads the page). Tested home, About, Products,
   Services → Contact (was ~8,000 px off), blog, articles.
-- Homepage Wood Cribbing tile picture (`2025/12/wood-cribbing-3d.png`): the ISPM 15 stamp and Geo Pallet logo were
-  painted out (owner: too small to look good). The Products page 3D steps keep the stamp step for cribbing (owner).
+- **Homepage product tile pictures (owner, 2026-12-15):** Wood Cribbing, Crate and Wing were re-rendered sharper (EEVEE + AgX
+  like the 2-way/4-way files, 3200 px, framed like the old tile at 2560 px; `scripts/blender/render-tile.py`) **keeping each
+  model's own wood mapping** — owner rejected re-mapped/tinted wood ("looks cloned, not natural"). Crate = `Crate.blend` as is;
+  Wing = `public/models/wing-pallet.glb` in the skid file's lights/camera, its texture swapped for the full-size
+  `final-texture.png`, nails shrunk to the skid's size and dark brown (were twice as big and black); Cribbing = `Cribbing.blend`
+  with `final-texture.png` (the 2-way/block/custom wood) on its own mapping, no stamp/logo. Skid re-rendered sharp from
+  `skid.blend`. 2-way, 4-way, block, custom untouched. Blender files: `~/iCloud Drive (Archive)/Desktop/Geo Pallet Data/wetransfer_2-way-blend_2026-02-13_2238/`.
 - Next: homepage hero showing ALL products, moving (owner's boss wants it). Owner picked "A: turntable" (one 3D product
   at a time, turning, bars underneath) but **did not like it once built** (2026-12-15): not used, old hero kept. Revisit later.
 
