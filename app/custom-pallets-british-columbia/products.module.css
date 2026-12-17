@@ -114,54 +114,77 @@
   color: var(--muted);
 }
 
-/* Lumber grades: one plain table with thin lines, no boxes (owner, 2026-12-18: minimal, just to be open about the wood) */
-.gradeWrap {
-  overflow-x: auto;
+/* Lumber grades (owner, 2026-12-18): four columns like the lumber strip, thin gold dividers, no boxes, no intro text */
+.gradeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.grades {
-  width: 100%;
-  min-width: 640px;
-  border-collapse: collapse;
+.grade {
+  padding: 4px clamp(16px, 2vw, 28px);
+  border-left: 1px solid rgba(178, 153, 111, 0.35);
+}
+
+.grade:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.gradeName {
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--gold-light, #d2b582);
+}
+
+.grade dl {
+  margin: 0;
+}
+
+.grade dl > div + div {
+  margin-top: 12px;
+}
+
+.grade dt {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.grade dd {
+  margin: 3px 0 0;
   font-size: 14.5px;
   line-height: 1.45;
-}
-
-.grades th,
-.grades td {
-  padding: 12px 16px 12px 0;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.grades thead th {
-  padding-top: 0;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--gold);
-  border-bottom-color: rgba(178, 153, 111, 0.35);
-}
-
-.grades tbody th {
   color: #fff;
-  font-weight: 700;
-  white-space: nowrap;
 }
 
-.grades td {
-  color: var(--muted);
+@media (max-width: 900px) {
+  .gradeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+
+  .grade:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 
-.grades tbody tr:last-child th,
-.grades tbody tr:last-child td {
-  border-bottom: 0;
+@media (max-width: 520px) {
+  .gradeGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .grade {
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 
 .gradeNote {
-  margin: 14px 0 0;
+  margin: 28px 0 0;
   font-size: 13.5px;
   color: rgba(255, 255, 255, 0.5);
 }

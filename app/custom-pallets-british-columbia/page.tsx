@@ -395,14 +395,27 @@ const LUMBER = [
   { name: "Heat-treated", text: `For export, with our ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency} (CFIA program)`, icon: Flame },
 ];
 
-/** Lumber grades and what natural wood can show in each (owner, 2026-12-18: be open about knots, bark, cracks and stain).
- *  General descriptions from the Canadian (NLGA) grading rules, best grade first. No percentages until the owner gives
- *  Geo Pallet's own numbers. */
-const GRADES = [
-  { name: "No. 3", knots: "Larger knots, mostly tight", bark: "Some on the edges", cracks: "Short splits at the ends", stain: "Stain allowed, no rot" },
-  { name: "Standard", knots: "Tight knots", bark: "A little on the edges", cracks: "Small surface checks", stain: "Light stain, no rot" },
-  { name: "Utility", knots: "Bigger and some loose knots", bark: "More on the edges", cracks: "Longer checks and splits", stain: "Stain allowed" },
-  { name: "Economy", knots: "Large knots and knot holes", bark: "Heavy on the edges", cracks: "Splits and cracks", stain: "Stain and some soft spots" },
+/** Lumber grades (owner, 2026-12-18): the four grades from Geo Pallet's own 2027 calendar ("Lumber" page: #2 Better, #3
+ *  Utility, Economy and Expendable), best first. Limits are the Canadian NLGA grading rules (paras 122d, 122e, 124c) worked
+ *  out for a 2 × 4 board. Expendable is not an NLGA grade: no official limits, so none are invented. */
+const GRADE_ROWS = ["Knots", "Bark (wane)", "Splits", "Decay and fungus", "Stain"] as const;
+const GRADES: { name: string; limits: string[] }[] = [
+  {
+    name: "#2 & Better",
+    limits: ["Up to 36% of the width at the edge, 57% in the middle", "Up to 33% of the thickness and width", "Up to 1½ × the board width", "None, only tiny spots", "Stained sapwood allowed"],
+  },
+  {
+    name: "#3 / Utility",
+    limits: ["Up to 71% of the width", "Up to 50% of the thickness and width", "Up to 1/6 of the length (17%)", "Up to 33% of the cross section", "Not limited"],
+  },
+  {
+    name: "Economy",
+    limits: ["Knots and holes up to 75% of the cross section", "Up to 75% of the width", "Up to 1/3 of the length (33%)", "Up to 75% of the cross section", "Not limited"],
+  },
+  {
+    name: "Expendable",
+    limits: ["No set limit", "No set limit", "No set limit", "No set limit", "Not limited"],
+  },
 ];
 
 const TEXTURES = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/`;
@@ -466,34 +479,24 @@ export default function ProductsPage() {
           </ul>
 
           <p className={`${styles.lumberStatement} reveal`}>
-            <strong>Honest about the wood.</strong>{" "}
-            <span>Lumber is natural, so every grade can show knots, bark on the edges, cracks and stain. Here is what to expect.</span>
+            <strong>Lumber grades.</strong>
           </p>
-          <div className={`${styles.gradeWrap} reveal`}>
-            <table className={styles.grades}>
-              <thead>
-                <tr>
-                  <th scope="col">Grade</th>
-                  <th scope="col">Knots</th>
-                  <th scope="col">Bark (wane)</th>
-                  <th scope="col">Cracks</th>
-                  <th scope="col">Stain and fungus</th>
-                </tr>
-              </thead>
-              <tbody>
-                {GRADES.map((g) => (
-                  <tr key={g.name}>
-                    <th scope="row">{g.name}</th>
-                    <td>{g.knots}</td>
-                    <td>{g.bark}</td>
-                    <td>{g.cracks}</td>
-                    <td>{g.stain}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className={styles.gradeGrid}>
+            {GRADES.map((g) => (
+              <section key={g.name} className={`${styles.grade} reveal`} aria-label={`${g.name} grade`}>
+                <h3 className={styles.gradeName}>{g.name}</h3>
+                <dl>
+                  {GRADE_ROWS.map((row, i) => (
+                    <div key={row}>
+                      <dt>{row}</dt>
+                      <dd>{g.limits[i]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
           </div>
-          <p className={styles.gradeNote}>Best grade first. Ask us which grade suits your load and budget.</p>
+          <p className={styles.gradeNote}>Limits from the Canadian NLGA grading rules, shown for a 2 × 4 board.</p>
         </div>
       </section>
 
