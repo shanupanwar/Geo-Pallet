@@ -786,11 +786,11 @@ information only** (no invented specs such as load capacities). About page work 
 - Hero products bigger (owner): camera closer, stage 42vh. Tall products open wider; **cribbing** gets its own bigger opening
   (`explodeModel(..., { minLift, out })`) so its layers clearly separate (owner: it hardly looked like it opened).
 - **Lumber grades on Products → Our wood** (owner, 2026-12-18): heading "Lumber grades." only (owner rejected the "Honest about
-  the wood" intro), then four columns with thin gold dividers: **#2 & Better, #3 / Utility, Economy, Expendable** — the grades on
+  the wood" intro), then an **Apple-style "compare models" chart** (owner found the plain four columns "not good"): grade names on top with a small gold tag, one row per defect with a big number + thin gold bar per grade; on phones 2 × 2 with the grade name in each cell. Grades: **#2 & Better, #3 / Utility, Economy, Expendable** — the grades on
   the "Lumber" page (December) of Geo Pallet's own 2027 calendar (`~/Downloads/Geo Calender.pdf`, written "Expandable" there).
   Each shows Knots, Bark (wane), Splits, Decay and fungus, Stain as % limits from the NLGA rules (paras 122d Utility, 122e
   Economy, 124c No. 2) for a 2 × 4; small source line under. Expendable is not an NLGA grade: "No set limit" until the owner
-  gives Geo Pallet's own rule. Data = `GRADES` in the Products page.
+  gives Geo Pallet's own rule. Data = `GRADE_NAMES` + `GRADE_ROWS` in the Products page.
 - **Why 5 days for new customers** (owner): after the quote is final, an operations engineer visits the client's facility to
   see how they handle, store and ship pallets. In the delivery FAQ and Services "Stock pallets". **Live tracking** (owner):
   "We track every order live, from production to delivery… keep emergency orders to a minimum" in the delivery FAQ.

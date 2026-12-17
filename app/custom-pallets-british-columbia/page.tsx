@@ -398,23 +398,59 @@ const LUMBER = [
 /** Lumber grades (owner, 2026-12-18): the four grades from Geo Pallet's own 2027 calendar ("Lumber" page: #2 Better, #3
  *  Utility, Economy and Expendable), best first. Limits are the Canadian NLGA grading rules (paras 122d, 122e, 124c) worked
  *  out for a 2 × 4 board. Expendable is not an NLGA grade: no official limits, so none are invented. */
-const GRADE_ROWS = ["Knots", "Bark (wane)", "Splits", "Decay and fungus", "Stain"] as const;
-const GRADES: { name: string; limits: string[] }[] = [
+type GradeCell = { pct?: number; value: string; note?: string };
+const GRADE_NAMES = [
+  { name: "#2 & Better", tag: "Strongest grade" },
+  { name: "#3 / Utility", tag: "Wood packaging" },
+  { name: "Economy", tag: "Last usable grade" },
+  { name: "Expendable", tag: "Lowest cost" },
+];
+/** Shown like Apple's "compare models": one row per defect, a big number and a gold bar for how much each grade allows. */
+const GRADE_ROWS: { label: string; cells: GradeCell[] }[] = [
   {
-    name: "#2 & Better",
-    limits: ["Up to 36% of the width at the edge, 57% in the middle", "Up to 33% of the thickness and width", "Up to 1½ × the board width", "None, only tiny spots", "Stained sapwood allowed"],
+    label: "Knots",
+    cells: [
+      { pct: 36, value: "36%", note: "of the width at the edge, 57% in the middle" },
+      { pct: 71, value: "71%", note: "of the width" },
+      { pct: 75, value: "75%", note: "of the cross section, holes too" },
+      { value: "—", note: "No set limit" },
+    ],
   },
   {
-    name: "#3 / Utility",
-    limits: ["Up to 71% of the width", "Up to 50% of the thickness and width", "Up to 1/6 of the length (17%)", "Up to 33% of the cross section", "Not limited"],
+    label: "Bark (wane)",
+    cells: [
+      { pct: 33, value: "33%", note: "of the thickness and width" },
+      { pct: 50, value: "50%", note: "of the thickness and width" },
+      { pct: 75, value: "75%", note: "of the width" },
+      { value: "—", note: "No set limit" },
+    ],
   },
   {
-    name: "Economy",
-    limits: ["Knots and holes up to 75% of the cross section", "Up to 75% of the width", "Up to 1/3 of the length (33%)", "Up to 75% of the cross section", "Not limited"],
+    label: "Splits",
+    cells: [
+      { value: "1½×", note: "the board width" },
+      { pct: 17, value: "17%", note: "of the length" },
+      { pct: 33, value: "33%", note: "of the length" },
+      { value: "—", note: "No set limit" },
+    ],
   },
   {
-    name: "Expendable",
-    limits: ["No set limit", "No set limit", "No set limit", "No set limit", "Not limited"],
+    label: "Decay and fungus",
+    cells: [
+      { pct: 0, value: "0%", note: "only tiny spots" },
+      { pct: 33, value: "33%", note: "of the cross section" },
+      { pct: 75, value: "75%", note: "of the cross section" },
+      { value: "—", note: "No set limit" },
+    ],
+  },
+  {
+    label: "Stain",
+    cells: [
+      { value: "Light", note: "stained sapwood only" },
+      { value: "Any", note: "not limited" },
+      { value: "Any", note: "not limited" },
+      { value: "Any", note: "not limited" },
+    ],
   },
 ];
 
@@ -481,22 +517,38 @@ export default function ProductsPage() {
           <p className={`${styles.lumberStatement} reveal`}>
             <strong>Lumber grades.</strong>
           </p>
-          <div className={styles.gradeGrid}>
-            {GRADES.map((g) => (
-              <section key={g.name} className={`${styles.grade} reveal`} aria-label={`${g.name} grade`}>
-                <h3 className={styles.gradeName}>{g.name}</h3>
-                <dl>
-                  {GRADE_ROWS.map((row, i) => (
-                    <div key={row}>
-                      <dt>{row}</dt>
-                      <dd>{g.limits[i]}</dd>
+          <div className={`${styles.compare} reveal`} role="table" aria-label="Lumber grades: the most each grade allows">
+            <div className={styles.compareHead} role="row">
+              {GRADE_NAMES.map((g) => (
+                <div key={g.name} role="columnheader">
+                  <span className={styles.compareTag}>{g.tag}</span>
+                  <strong className={styles.compareName}>{g.name}</strong>
+                </div>
+              ))}
+            </div>
+            {GRADE_ROWS.map((row) => (
+              <div key={row.label} className={styles.compareGroup} role="rowgroup">
+                <p className={styles.compareLabel} role="row">
+                  <span role="rowheader">{row.label}</span>
+                </p>
+                <div className={styles.compareRow} role="row">
+                  {row.cells.map((c, i) => (
+                    <div key={i} className={styles.compareCell} role="cell">
+                      <span className={styles.compareGrade}>{GRADE_NAMES[i].name}</span>
+                      <strong className={styles.compareValue}>{c.value}</strong>
+                      {c.pct !== undefined && (
+                        <span className={styles.compareBar} aria-hidden="true">
+                          <span style={{ width: `${Math.max(c.pct, 1.5)}%` }} />
+                        </span>
+                      )}
+                      {c.note && <span className={styles.compareNote}>{c.note}</span>}
                     </div>
                   ))}
-                </dl>
-              </section>
+                </div>
+              </div>
             ))}
           </div>
-          <p className={styles.gradeNote}>Limits from the Canadian NLGA grading rules, shown for a 2 × 4 board.</p>
+          <p className={styles.gradeNote}>The most each grade allows, from the Canadian NLGA grading rules, for a 2 × 4 board.</p>
         </div>
       </section>
 

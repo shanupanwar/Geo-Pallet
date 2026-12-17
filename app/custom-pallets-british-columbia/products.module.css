@@ -114,72 +114,124 @@
   color: var(--muted);
 }
 
-/* Lumber grades (owner, 2026-12-18): four columns like the lumber strip, thin gold dividers, no boxes, no intro text */
-.gradeGrid {
+/* Lumber grades (owner, 2026-12-18): like Apple's "compare models" — grade names on top, then one row per defect with a big
+   number and a thin gold bar for how much each grade allows. Thin lines only, no boxes. */
+.compare {
+  --cols: repeat(4, minmax(0, 1fr));
+}
+
+.compareHead,
+.compareRow {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: var(--cols);
+  column-gap: clamp(20px, 3vw, 48px);
 }
 
-.grade {
-  padding: 4px clamp(16px, 2vw, 28px);
-  border-left: 1px solid rgba(178, 153, 111, 0.35);
+.compareHead {
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(178, 153, 111, 0.45);
 }
 
-.grade:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.gradeName {
-  margin: 0 0 14px;
-  font-size: 19px;
-  font-weight: 800;
-  color: var(--gold-light, #d2b582);
-}
-
-.grade dl {
-  margin: 0;
-}
-
-.grade dl > div + div {
-  margin-top: 12px;
-}
-
-.grade dt {
+.compareTag {
+  display: block;
+  margin-bottom: 6px;
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 1.1px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--gold);
 }
 
-.grade dd {
-  margin: 3px 0 0;
-  font-size: 14.5px;
-  line-height: 1.45;
+.compareName {
+  display: block;
+  font-size: clamp(20px, 1.9vw, 26px);
+  font-weight: 800;
+  line-height: 1.15;
   color: #fff;
 }
 
-@media (max-width: 900px) {
-  .gradeGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 32px;
-  }
-
-  .grade:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
+.compareGroup {
+  padding: 22px 0 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-@media (max-width: 520px) {
-  .gradeGrid {
-    grid-template-columns: 1fr;
+.compareLabel {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.compareCell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* grade name inside each cell, only shown on phones where the columns stack */
+.compareGrade {
+  display: none;
+}
+
+.compareValue {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.compareBar {
+  position: relative;
+  height: 3px;
+  margin: 12px 0 10px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.compareBar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light, #d2b582));
+}
+
+.compareNote {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.compareBar + .compareNote {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .compareHead {
+    display: none;
   }
 
-  .grade {
-    padding-left: 0;
-    border-left: 0;
+  .compareRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 22px;
+  }
+
+  .compareGrade {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .compareLabel {
+    color: #fff;
   }
 }
 
