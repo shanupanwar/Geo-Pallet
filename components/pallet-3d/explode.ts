@@ -13,6 +13,8 @@ export type Exploded = {
   size: THREE.Vector3;
   counts: { boards: number; nails: number };
   set: (boards: number, nails: number) => void;
+  /** Lower the lift so nothing rises above `maxTop` (model units) when fully apart. Returns the new top. */
+  fitHeight: (maxTop: number) => number;
 };
 
 type Piece = { mesh: THREE.Mesh; home: THREE.Vector3; lift: THREE.Vector3; pull: THREE.Vector3 };
@@ -133,5 +135,27 @@ export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer
   };
   set(0, 0);
 
-  return { group, size: size.clone(), counts: { boards: wood.length, nails: nails.length }, set };
+  const topWhenApart = () => {
+    set(1, 1);
+    group.updateMatrixWorld(true);
+    const b = new THREE.Box3();
+    pieces.forEach((p) => b.expandByObject(p.mesh));
+    set(0, 0);
+    return b.max.y;
+  };
+  const fitHeight = (maxTop: number) => {
+    let top = topWhenApart();
+    if (top > maxTop && top > size.y) {
+      // scale every upward move by the same amount, so the layers keep their order and spacing look
+      const k = Math.max(0.2, (maxTop - size.y) / (top - size.y));
+      pieces.forEach((p) => {
+        p.lift.y *= k;
+        p.pull.y *= k;
+      });
+      top = topWhenApart();
+    }
+    return top;
+  };
+
+  return { group, size: size.clone(), counts: { boards: wood.length, nails: nails.length }, set, fitHeight };
 }

@@ -796,3 +796,4 @@ information only** (no invented specs such as load capacities). About page work 
 - Careers: "Yard helper / general labour" replaced by **Material preparation** (sorts and checks lumber, cuts to length,
   stacks cut pieces for the builders); job list ends with **Other** + a "Which job are you looking for?" box.
 
+- Hero: pieces never rise above a set height when apart (`MAX_TOP` in HeroShowcaseScene, `fitHeight` in explode.ts) so the custom pallet and cribbing no longer hide behind the heading (owner, 2026-12-18); cribbing spreads further sideways instead.
