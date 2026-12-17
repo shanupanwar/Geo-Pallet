@@ -19,7 +19,7 @@ export type Exploded = {
 
 type Piece = { mesh: THREE.Mesh; home: THREE.Vector3; lift: THREE.Vector3; pull: THREE.Vector3 };
 
-export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer, onTexture?: () => void, liftScale = 1, opts: { minLift?: number; out?: number } = {}): Exploded {
+export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer, onTexture?: () => void, liftScale = 1, opts: { minLift?: number; out?: number; faces?: boolean } = {}): Exploded {
   const group = new THREE.Group();
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
@@ -76,6 +76,7 @@ export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer
   };
 
   const normals = new Map<THREE.Mesh, THREE.Vector3>();
+  const nailBoard = new Map<THREE.Mesh, number>();
   const nails = meshes.filter(isDot).map((d) => {
     const c = new THREE.Box3().setFromObject(d).getCenter(new THREE.Vector3());
     let bi = -1;
@@ -112,17 +113,48 @@ export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer
     group.remove(d);
     group.add(m);
     normals.set(m, normal);
+    nailBoard.set(m, bi);
     return m;
   });
 
   dressWood(wood, renderer, onTexture);
 
   const tmp = new THREE.Vector3();
+  const bs = new THREE.Vector3();
+  const boardLift: THREE.Vector3[] = [];
   const pieces: Piece[] = [...wood, ...nails].map((m) => {
     m.castShadow = true;
     m.receiveShadow = true;
-    new THREE.Box3().setFromObject(m).getCenter(tmp);
+    const pb = new THREE.Box3().setFromObject(m);
+    pb.getCenter(tmp);
+    pb.getSize(bs);
     const lift = new THREE.Vector3(tmp.x * out, (tmp.y - box.min.y) * (spread - 1), tmp.z * out);
+    const wi = wood.indexOf(m);
+    if (opts.faces && wi < 0) {
+      // crates: a nail travels with the board it holds, so every board comes away cleanly
+      const bi = nailBoard.get(m) ?? -1;
+      if (bi >= 0 && boardLift[bi]) lift.copy(boardLift[bi]);
+    } else if (opts.faces) {
+      // crates (owner, 2026-12-18: the edge lid and floor boards stayed stuck to the side boards): every board also moves
+      // away along its own face. Lid boards rise, side boards move outward, the floor stays low; corner posts move out
+      // diagonally.
+      const thin = Math.min(bs.x, bs.y, bs.z);
+      const reach = Math.max(size.x, size.z);
+      if (thin === bs.y) {
+        if (tmp.y > box.min.y + H * 0.6) lift.y += H * 0.45;
+        else if (tmp.y < box.min.y + H * 0.25) lift.y *= 0.3;
+      } else if (thin === bs.z) {
+        lift.z += Math.sign(tmp.z || 1) * reach * 0.09;
+      } else {
+        lift.x += Math.sign(tmp.x || 1) * reach * 0.09;
+      }
+      if (Math.abs(bs.x - bs.z) < Math.max(bs.x, bs.z) * 0.5 && bs.y > H * 0.6) {
+        // upright corner post: out on both sides
+        lift.x += Math.sign(tmp.x || 1) * reach * 0.06;
+        lift.z += Math.sign(tmp.z || 1) * reach * 0.06;
+      }
+      boardLift[wi] = lift;
+    }
     const n = normals.get(m);
     const pull = n ? n.clone().multiplyScalar(Math.max(H * 0.9, nailLen * 3)) : new THREE.Vector3();
     return { mesh: m, home: m.position.clone(), lift, pull };

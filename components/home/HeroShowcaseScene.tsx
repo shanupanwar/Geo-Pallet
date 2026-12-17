@@ -147,7 +147,8 @@ export default function HeroShowcaseScene({
                   if (alive) {
                     // cribbing is a stack of layers: it needs a bigger lift and spread to read as "opening" (owner, 2026-12-18)
                     const crib = /cribbing/.test(files[i]);
-                    const ex = explodeModel(g.scene, renderer, undefined, 0.6, crib ? { minLift: 1.2, out: 0.4 } : {});
+                    const crate = /crate/.test(files[i]);
+                    const ex = explodeModel(g.scene, renderer, undefined, 0.6, crib ? { minLift: 1.2, out: 0.4 } : crate ? { faces: true } : {});
                     // long side across the screen
                     if (ex.size.z > ex.size.x) ex.group.rotation.y = Math.PI / 2;
                     // tall products (crate, cribbing) a little smaller so the row looks even, not top-heavy
