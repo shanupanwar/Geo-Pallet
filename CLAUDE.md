@@ -746,10 +746,11 @@ information only** (no invented specs such as load capacities). About page work 
 
 - Owner's boss wanted the hero to show ALL products without looking like a product page. After looking at award winners
   (Forge Automotive, Awwwards Site of the Day: whole range under one headline), owner picked "A: family line-up".
-- `components/home/HeroLineup.tsx`: pre line + H1 on top, then all 8 products in one grouped scene (crate + cribbing at
-  the back in the middle, block + custom beside them, 2-way, 4-way, wing, skid in front), soft gold floor light, they rise
-  in one by one; nothing clickable, the name shows only on hover. Then tagline, lead and Get a Quote. Pictures = trimmed
-  copies of the tile renders: `public/wp-content/uploads/2026/12/geo-pallet-lineup-*.png`. Phones: taller scene, all 8 shown.
+- First try (products grouped like a yard display) was REJECTED (owner: "not organized, chaos, bazaar"). Current
+  `components/home/HeroLineup.tsx` = **Apple-style line-up**: all 8 products in equal slots, same size, standing on one
+  continuous thin gold floor line, name in small capitals under each, evenly spaced; the row glides slowly and steadily
+  sideways in a loop (pauses on hover, still row for reduced motion). Nothing clickable. Pictures = trimmed copies of the
+  tile renders: `public/wp-content/uploads/2026/12/geo-pallet-lineup-*.png`. Pre line + H1 above, tagline/lead/CTA below.
 - The 3D custom pallet story (`HeroPallet`) now comes right AFTER the hero (still on the homepage; owner to decide if it stays).
 - Hidden AI marks (owner asked, 2026-12-18): the website has none. Only the public GitHub repo has CLAUDE.md, AGENTS.md and
   "Co-Authored-By: Claude" in commit notes. Owner hasn't chosen yet: remove files from GitHub / rewrite history / private

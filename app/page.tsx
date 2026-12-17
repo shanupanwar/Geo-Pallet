@@ -25,13 +25,13 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <div className={styles.home}>
-      {/* 1. Hero: headline + the whole product family in one calm line-up (owner's pick A, 2026-12-18) */}
+      {/* 1. Hero: headline + the whole product family in one calm line-up (owner, 2026-12-18: Apple-style line-up) */}
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={`container ${styles.heroText} ${styles.heroTop}`}>
           <p className={styles.pre}>Wooden pallet manufacturer in Surrey and Langley, BC</p>
           <h1 id="home-title" className={styles.h1}>High-Performance Wooden Pallets in British Columbia</h1>
         </div>
-        <div className={`container ${styles.lineupWrap}`}>
+        <div className={styles.lineupWrap}>
           <HeroLineup />
         </div>
         <div className={`container ${styles.heroText} ${styles.heroBottom}`}>

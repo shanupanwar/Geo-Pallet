@@ -87,8 +87,8 @@
 }
 
 .lineupWrap {
-  padding-top: 0;
-  padding-bottom: 0;
+  max-width: 1600px;
+  margin: clamp(16px, 3vw, 40px) auto 0;
 }
 
 .heroBottom {
