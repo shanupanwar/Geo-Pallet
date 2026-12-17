@@ -6,6 +6,7 @@ import JsonLd from "@/components/shared/JsonLd";
 import CfiaLine from "@/components/shared/CfiaLine";
 import { IndustryCards } from "@/components/services/Industries";
 import LogisticsReel from "@/components/services/LogisticsReel";
+import TruckTypes from "@/components/services/TruckTypes";
 import PackagingStory from "@/components/services/PackagingStory";
 import YardGallery, { type GalleryPhoto } from "@/components/services/YardGallery";
 import { breadcrumbLd, pageMetadata, serviceLd } from "@/lib/seo";
@@ -57,22 +58,12 @@ const RECYCLED = [
 /** "Pallet supply and ordering" (owner's pick, 2026-12-03: one section on this page instead of sending visitors to
  *  Products). Owner's answers from 2026-11-30. No load numbers on purpose: the owner builds to the customer's load. */
 const SUPPLY = [
-  { icon: Clock, title: "Stock pallets", text: "New customers: 5 business days for any pallet. Regular customers: stock pallets in 1–2 business days." },
+  { icon: Clock, title: "Stock pallets", text: "New customers: 5 business days for any pallet, as our operations engineer first visits your facility to understand how you operate. Regular customers: stock pallets in 1–2 business days." },
   { icon: Ruler, title: "Custom builds", text: "Built to your size, from 1 × 2 ft up to 8 × 30 ft. Regular customers: 1–2 weeks; new customers: 5 business days." },
   { icon: Recycle, title: "Recycled pallets", text: "Grade A and Grade B recycled pallets when budget matters most." },
   { icon: Truck, title: "Minimum order", text: "No minimum when you pick up at our yard. Delivery has a minimum order; ask us." },
   { icon: Weight, title: "Load capacity", text: "Built for your load. Tell us the weight and if you use racking, and we build to it." },
   { icon: Stamp, title: "Export pallets", text: "Built from heat-treated lumber from certified mills, with the ISPM 15 mark applied after assembly." },
-];
-
-/** Logistics facts under the photo reel (owner's facts only: own trucks, repeat deliveries, freight partners). */
-const LOGISTICS = [
-  {
-    title: "Our own trucks",
-    text: "We deliver from our yards in Surrey and Langley across the Lower Mainland and U.S. border areas in Washington. Best for small and medium orders.",
-  },
-  { title: "Regular deliveries", text: "Need pallets every week or every month? We set up repeat deliveries on a schedule that suits you." },
-  { title: "Freight for large orders", text: "For large orders, we arrange freight pickup from our yard with logistics partners we trust." },
 ];
 
 /** The numbered services list at the top (owner's pick, 2026-12-03): each row jumps to its section on this page. */
@@ -158,30 +149,11 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Logistics: pinned photo reel (owner, 2026-12-03, like the reference site), then the three facts */}
+      {/* Logistics: pinned photo reel (owner, 2026-12-03, like the reference site), then ONE block: trucks, facts and driver links (owner, 2026-12-18) */}
       <section id="delivery" aria-labelledby="delivery-title">
         <LogisticsReel titleId="delivery-title" />
         <div className={`container ${styles.logistics}`}>
-          <ol className={styles.orderList}>
-            {LOGISTICS.map((it, i) => (
-              <li key={it.title} className="reveal">
-                <span className={styles.no}>0{i + 1}</span>
-                <h3>{it.title}</h3>
-                <p>{it.text}</p>
-              </li>
-            ))}
-          </ol>
-          {/* Drivers and old pallets: the form lives on the Contact page (owner, 2026-12-04), linked here */}
-          <div className={`${styles.driverRow} reveal`}>
-            <p>
-              <strong>Drivers and old pallets</strong>
-              Book a time to pick up or drop off pallets at our yard, or ask us to pick up or buy your old pallets.
-            </p>
-            <ul>
-              <li><Link href="/contact-geo-pallet/?topic=yard-appointment">Book a yard appointment →</Link></li>
-              <li><Link href="/contact-geo-pallet/?topic=old-pallet-pickup">Request an old pallet pickup →</Link></li>
-            </ul>
-          </div>
+          <TruckTypes />
         </div>
       </section>
 

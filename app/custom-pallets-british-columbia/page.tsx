@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Eyebrow, Members } from "@/components/shared/Blocks";
-import WoodPicker from "@/components/products/WoodPicker";
+import WoodPicker, { type Lumber } from "@/components/products/WoodPicker";
+import GradePicker, { type Grade } from "@/components/products/GradePicker";
 import ProductCarousel, { type CarouselItem } from "@/components/products/ProductCarousel";
 import JsonLd from "@/components/shared/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS, COMPANY, SITE_URL, absoluteUrl } from "@/lib/site";
-import { Flame, Layers, Ruler, Wind } from "lucide-react";
 import styles from "./products.module.css";
 
 export const metadata = pageMetadata({
@@ -387,12 +387,65 @@ const WOODS = [
   { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", board: "douglas-fir" },
   { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", board: "hardwood" },
 ];
-const LUMBER = [
-  { name: "Mill Run", text: "Ungraded boards, the lowest cost", icon: Layers },
-  { name: "Standard graded", text: "Even size, fewer knots", icon: Ruler },
-  { name: "Kiln-dried", text: "Dried by our mill suppliers", icon: Wind },
-  // our real mark sits inside this line (owner, 2026-12-13: the separate line under the list looked out of place)
-  { name: "Heat-treated", text: `For export, with our ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency} (CFIA program)`, icon: Flame },
+/** Four kinds of lumber (owner, 2026-12-18): plain details under the wood names in the wood picker, NOT linked to the board. */
+const LUMBER: Lumber[] = [
+  { name: "Mill Run", text: "Ungraded, lowest cost" },
+  { name: "Standard graded", text: "Even sizes, fewer knots" },
+  { name: "Kiln-dried", text: "Dried by our mill suppliers" },
+  { name: "Heat-treated", text: `For export, ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency}` },
+];
+
+/** Lumber grades (owner, 2026-12-18): the four grades from Geo Pallet's own 2027 calendar ("Lumber" page: #2 Better, #3
+ *  Utility, Economy and Expendable), best first. Limits are the Canadian NLGA grading rules (paras 122d, 122e, 124c) worked
+ *  out for a 2 × 4 board. Expendable is not an NLGA grade: no official limits, so none are invented. */
+/** Lumber grades from Geo Pallet's 2027 calendar, best first; limits from the NLGA rules for a 2 × 4. Shown compactly by
+ *  GradePicker (owner, 2026-12-18: minimum information, minimum space). Expendable has no official limits. */
+const GRADE_DEFECTS = ["Knots", "Bark (wane)", "Splits", "Decay, fungus", "Stain"];
+const GRADES: Grade[] = [
+  {
+    name: "#2 & Better",
+    tag: "Strongest grade",
+    limits: [
+      { value: "36%", unit: "of width", pct: 36 },
+      { value: "33%", unit: "of width", pct: 33 },
+      { value: "1½×", unit: "width", pct: 6 },
+      { value: "0%", unit: "tiny spots", pct: 0 },
+      { value: "Light", unit: "sapwood", pct: 20 },
+    ],
+  },
+  {
+    name: "#3 / Utility",
+    tag: "Wood packaging",
+    limits: [
+      { value: "71%", unit: "of width", pct: 71 },
+      { value: "50%", unit: "of width", pct: 50 },
+      { value: "17%", unit: "of length", pct: 17 },
+      { value: "33%", unit: "of section", pct: 33 },
+      { value: "Any", pct: 100 },
+    ],
+  },
+  {
+    name: "Economy",
+    tag: "Last usable grade",
+    limits: [
+      { value: "75%", unit: "of section", pct: 75 },
+      { value: "75%", unit: "of width", pct: 75 },
+      { value: "33%", unit: "of length", pct: 33 },
+      { value: "75%", unit: "of section", pct: 75 },
+      { value: "Any", pct: 100 },
+    ],
+  },
+  {
+    name: "Expendable",
+    tag: "Lowest cost",
+    limits: [
+      { value: "No limit" },
+      { value: "No limit" },
+      { value: "No limit" },
+      { value: "No limit" },
+      { value: "Any", pct: 100 },
+    ],
+  },
 ];
 
 const TEXTURES = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/`;
@@ -440,20 +493,15 @@ export default function ProductsPage() {
             <p className={styles.woodLead}>Chosen for your load, your budget and where your pallets are going.</p>
           </header>
 
-          <WoodPicker woods={WOODS.map((w) => ({ name: w.name, use: w.use, board: `${TEXTURES}board-${w.board}.jpg` }))} />
+          <WoodPicker woods={WOODS.map((w) => ({ name: w.name, use: w.use, board: `${TEXTURES}board-${w.board}.jpg` }))} lumber={LUMBER} />
 
           <p className={`${styles.lumberStatement} reveal`}>
-            <strong>Four kinds of lumber.</strong> <span>From low-cost Mill Run to heat-treated wood for export.</span>
+            <strong>Lumber grades.</strong>
           </p>
-          <ul className={styles.lumberStrip}>
-            {LUMBER.map(({ name, text, icon: I }) => (
-              <li key={name} className="reveal">
-                <I className={styles.lumberIcon} strokeWidth={1.5} aria-hidden="true" />
-                <strong>{name}</strong>
-                <span>{text}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="reveal">
+            <GradePicker grades={GRADES} defects={GRADE_DEFECTS} />
+          </div>
+          <p className={styles.gradeNote}>Most each grade allows, per the Canadian NLGA grading rules, on a 2 × 4.</p>
         </div>
       </section>
 

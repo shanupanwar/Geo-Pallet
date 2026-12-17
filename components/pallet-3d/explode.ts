@@ -13,11 +13,13 @@ export type Exploded = {
   size: THREE.Vector3;
   counts: { boards: number; nails: number };
   set: (boards: number, nails: number) => void;
+  /** Lower the lift so nothing rises above `maxTop` (model units) when fully apart. Returns the new top. */
+  fitHeight: (maxTop: number) => number;
 };
 
 type Piece = { mesh: THREE.Mesh; home: THREE.Vector3; lift: THREE.Vector3; pull: THREE.Vector3 };
 
-export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer, onTexture?: () => void, liftScale = 1): Exploded {
+export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer, onTexture?: () => void, liftScale = 1, opts: { minLift?: number; out?: number } = {}): Exploded {
   const group = new THREE.Group();
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
@@ -41,7 +43,11 @@ export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer
   box.getSize(size);
 
   const H = Math.max(size.y, 0.05);
-  const spread = 1 + (Math.min(7, Math.max(1.2, 1.6 / H)) - 1) * liftScale; // how far the layers float apart
+  const raw = Math.min(7, Math.max(1.2, 1.6 / H));
+  // tall products (cribbing, crates) hardly opened with the usual rule: give them a clear minimum lift and spread wider
+  const tall = raw < 2;
+  const spread = 1 + Math.max((raw - 1) * liftScale, opts.minLift ?? (tall ? 0.9 : 0)); // how far the layers float apart
+  const out = opts.out ?? (tall ? 0.34 : 0.12); // how far pieces move outward
   const isDot = (m: THREE.Mesh) => /^cylinder/i.test(m.name);
   const wood = meshes.filter((m) => !isDot(m));
   const woodBoxes = wood.map((m) => new THREE.Box3().setFromObject(m));
@@ -116,7 +122,7 @@ export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer
     m.castShadow = true;
     m.receiveShadow = true;
     new THREE.Box3().setFromObject(m).getCenter(tmp);
-    const lift = new THREE.Vector3(tmp.x * 0.12, (tmp.y - box.min.y) * (spread - 1), tmp.z * 0.12);
+    const lift = new THREE.Vector3(tmp.x * out, (tmp.y - box.min.y) * (spread - 1), tmp.z * out);
     const n = normals.get(m);
     const pull = n ? n.clone().multiplyScalar(Math.max(H * 0.9, nailLen * 3)) : new THREE.Vector3();
     return { mesh: m, home: m.position.clone(), lift, pull };
@@ -129,5 +135,27 @@ export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer
   };
   set(0, 0);
 
-  return { group, size: size.clone(), counts: { boards: wood.length, nails: nails.length }, set };
+  const topWhenApart = () => {
+    set(1, 1);
+    group.updateMatrixWorld(true);
+    const b = new THREE.Box3();
+    pieces.forEach((p) => b.expandByObject(p.mesh));
+    set(0, 0);
+    return b.max.y;
+  };
+  const fitHeight = (maxTop: number) => {
+    let top = topWhenApart();
+    if (top > maxTop && top > size.y) {
+      // scale every upward move by the same amount, so the layers keep their order and spacing look
+      const k = Math.max(0.2, (maxTop - size.y) / (top - size.y));
+      pieces.forEach((p) => {
+        p.lift.y *= k;
+        p.pull.y *= k;
+      });
+      top = topWhenApart();
+    }
+    return top;
+  };
+
+  return { group, size: size.clone(), counts: { boards: wood.length, nails: nails.length }, set, fitHeight };
 }

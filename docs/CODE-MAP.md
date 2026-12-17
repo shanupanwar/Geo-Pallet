@@ -69,7 +69,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 ### Products — `/custom-pallets-british-columbia/` — `app/custom-pallets-british-columbia/`
 | What you see | Files |
 |---|---|
-| Sliding product cards, opened product (facts, Order Now) | `components/products/ProductCarousel.tsx`, product text in `app/custom-pallets-british-columbia/page.tsx`, `components/products/WoodPicker.tsx` (Our wood picker; boards from `scripts/make-wood-boards.mjs`) |
+| Sliding product cards, opened product (facts, Order Now) | `components/products/ProductCarousel.tsx`, product text in `app/custom-pallets-british-columbia/page.tsx`, `components/products/WoodPicker.tsx`, `components/products/GradePicker.tsx` (Our wood picker; boards from `scripts/make-wood-boards.mjs`) |
 | 3D "how we make it" steps | `components/products/ProcessScroller.tsx` + `ProcessScene.tsx`; step text `content/data/product-steps.ts`; models `public/models/*.glb`; ISPM 15 mark `components/pallet-3d/stamp.ts` |
 | CFIA / ISPM 15 line | `components/shared/CfiaLine.tsx` |
 
@@ -78,7 +78,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 |---|---|
 | Wood packaging 3D (pallet → skid → crate) | `components/services/PackagingStory.tsx` + `PackagingScene.tsx`, `SceneStory.module.css` |
 | Industries cards | `components/services/Industries.tsx`, data `content/data/industries.ts` |
-| Logistics photo reel | `components/services/LogisticsReel.tsx` |
+| Logistics photo reel | `components/services/LogisticsReel.tsx`, `components/services/TruckTypes.tsx` |
 | Yard photo gallery | `components/services/YardGallery.tsx` |
 
 ### Contact — `/contact-geo-pallet/` — `app/contact-geo-pallet/`

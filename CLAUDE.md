@@ -783,4 +783,20 @@ information only** (no invented specs such as load capacities). About page work 
   by `scripts/make-wood-boards.mjs` from the owner's small catalog photos (turned and book-matched so they stay sharp;
   Douglas fir from the grain photo, rosy tan). Then "Four kinds of lumber. From low-cost Mill Run to heat-treated wood
   for export." + the lumber strip with gold dividers and icons. Bigger wood photos from the owner would still help.
+- Hero products bigger (owner): camera closer, stage 42vh. Tall products open wider; **cribbing** gets its own bigger opening
+  (`explodeModel(..., { minLift, out })`) so its layers clearly separate (owner: it hardly looked like it opened).
+- **Lumber grades on Products → Our wood** (owner, 2026-12-18): heading "Lumber grades." only (owner rejected the "Honest about
+  the wood" intro), then ONE compact strip (`components/products/GradePicker.tsx`; owner rejected a tall compare chart: "minimum information, minimum space"): four grade tabs with a gold underline, then the chosen grade's gold tag and five small figures in one row (Knots, Bark, Splits, Decay/fungus, Stain) with thin gold bars; 2 × 2 on phones. Grades: **#2 & Better, #3 / Utility, Economy, Expendable** — the grades on
+  the "Lumber" page (December) of Geo Pallet's own 2027 calendar (`~/Downloads/Geo Calender.pdf`, written "Expandable" there).
+  Each shows Knots, Bark (wane), Splits, Decay and fungus, Stain as % limits from the NLGA rules (paras 122d Utility, 122e
+  Economy, 124c No. 2) for a 2 × 4; small source line under. Expendable is not an NLGA grade: "No set limit" until the owner
+  gives Geo Pallet's own rule. Data = `GRADES` + `GRADE_DEFECTS` in the Products page.
+- **Why 5 days for new customers** (owner): after the quote is final, an operations engineer visits the client's facility to
+  see how they handle, store and ship pallets. In the delivery FAQ and Services "Stock pallets". **Live tracking** (owner):
+  "We track every order live, from production to delivery… keep emergency orders to a minimum" in the delivery FAQ.
+- Careers: "Yard helper / general labour" replaced by **Material preparation** (sorts and checks lumber, cuts to length,
+  stacks cut pieces for the builders); job list ends with **Other** + a "Which job are you looking for?" box.
 
+- Hero: crate, cribbing and custom pallet open FULLY, up/down AND sideways, at FULL size (owner, 2026-12-18: never hold pieces down and never make a product smaller to open it). The stage is 1.5× taller (`ROOM` in HeroShowcaseScene, canvas height in HeroShowcase.module.css) with a wider view so products keep their size, and the products stand low (`LOOK_Y`) with the room above them.
+- **Services → Logistics = ONE block under the photo reel** (owner, 2026-12-18: separate rows for trucks, facts and drivers looked like "a bunch of sections"): left = "The right truck / for every load." + three gold-check facts (own trucks across the Lower Mainland and Washington border towns, weekly or monthly deliveries, freight partners for large orders) + "Drivers and old pallets" links; right = the four trucks 2 × 2 with gold line drawings and a thin gold cross: Straight truck, Flatbed, Dry van, Tractor-trailer. Source: Geo Pallet's own YouTube video vVBUBcZe_5U (= `~/Downloads/Trucks02.mp4`). `components/services/TruckTypes.tsx`; the old LOGISTICS list and driver row were removed from the page.
+- Products → Our wood picker is back to the **original** (owner, 2026-12-18: no lumber effects or animation on the board; don't link the lumber kinds to the board picture). Right side: headline, gold label "Wood" + the four names, gold label "Lumber" + four plain outlined tiles (Mill Run, Standard graded, Kiln-dried, Heat-treated with the ISPM 15 mark), not clickable. No "1 / 4" counter. No photos for the lumber info (owner rejected photo panels, a gold icon scale, squeezed lists and a two-step picker). `LUMBER` in the Products page → `WoodPicker lumber`.

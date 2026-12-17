@@ -74,44 +74,10 @@
   font-weight: 600;
 }
 
-.lumberStrip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lumberStrip li {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 4px clamp(16px, 2vw, 28px);
-  border-left: 1px solid rgba(178, 153, 111, 0.35);
-}
-
-.lumberStrip li:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.lumberIcon {
-  width: 22px;
-  height: 22px;
-  margin-bottom: 6px;
-  color: var(--gold);
-}
-
-.lumberStrip strong {
-  font-size: 17px;
-  font-weight: 700;
-  color: #fff;
-}
-
-.lumberStrip span {
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--muted);
+.gradeNote {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.5);
 }
 
 /* Closing call to action: a contact strip, no photo, no lines */
@@ -163,29 +129,9 @@
 }
 
 @media (max-width: 900px) {
-  .lumberStrip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .lumberStrip {
-    gap: 24px 0;
-  }
-
-  .lumberStrip li:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
-  }
 }
 
 @media (max-width: 520px) {
-  .lumberStrip {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .lumberStrip li {
-    padding-left: 0;
-    border-left: 0;
-  }
 }
 
 /* One "Need a custom size?" box under the product row: text left, one link right, thin gold frame (no grey fill) */

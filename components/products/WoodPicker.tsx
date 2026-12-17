@@ -4,13 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./WoodPicker.module.css";
 
 export type Wood = { name: string; use: string; board: string };
+export type Lumber = { name: string; text: string };
 
 /**
  * Products → Our wood (2026-12-18), in the style of Apple's "pick your colour" section: one big board of the chosen wood
  * on the left, round wood dots under it to switch, and one bold sentence on the right. It moves to the next wood by
  * itself every few seconds until the visitor picks one or points at it. Boards: scripts/make-wood-boards.mjs.
  */
-export default function WoodPicker({ woods }: { woods: Wood[] }) {
+export default function WoodPicker({ woods, lumber = [] }: { woods: Wood[]; lumber?: Lumber[] }) {
   const [i, setI] = useState(0);
   const [auto, setAuto] = useState(true);
   const hover = useRef(false);
@@ -59,12 +60,10 @@ export default function WoodPicker({ woods }: { woods: Wood[] }) {
         </p>
       </div>
       <div className={styles.copy} aria-live="polite">
-        <p className={styles.count}>
-          {i + 1} / {woods.length}
-        </p>
         <p className={styles.statement}>
           <strong>{w.name}.</strong> <span>{w.use}.</span>
         </p>
+        <p className={styles.label}>Wood</p>
         <ul className={styles.all}>
           {woods.map((b, k) => (
             <li key={b.name} className={k === i ? styles.allOn : undefined}>
@@ -72,6 +71,19 @@ export default function WoodPicker({ woods }: { woods: Wood[] }) {
             </li>
           ))}
         </ul>
+        {lumber.length > 0 && (
+          <>
+            <p className={styles.label}>Lumber</p>
+            <ul className={styles.tiles}>
+              {lumber.map((x) => (
+                <li key={x.name}>
+                  <strong>{x.name}</strong>
+                  <span>{x.text}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </div>
   );

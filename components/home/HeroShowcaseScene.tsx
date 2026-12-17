@@ -12,14 +12,19 @@ export type ShowState = { index: number; apart: number; shift: number; counts: {
 const CYCLE = 7.4;
 const SHIFT = 1.1;
 /** Where products stand: distance from the middle for place 1 and place 2 (five on screen). */
-const X1 = 3.35;
-const X2 = 5.9;
+const X1 = 3.2;
+const X2 = 5.45;
 /** Size in each place: middle, next to it, outer. */
 const S0 = 1;
 const S1 = 0.76;
-const S2 = 0.6;
+const S2 = 0.55;
 /** The row starts with 2-way on the far left, then 4-way, block (in the middle), wing, skid (owner). */
 const START = 2;
+/** How much taller the stage is than the closed products need: the extra room above lets tall products open fully
+ *  upward at full size (owner: never make them smaller to open). Must match the canvas height in the CSS. */
+const ROOM = 1.5;
+/** Where the camera aims: higher than the products so they stand low in the stage, with the room above them. */
+const LOOK_Y = 1.25;
 
 type Slot = { holder: THREE.Group; turn: THREE.Group; ex: Exploded };
 
@@ -115,11 +120,13 @@ export default function HeroShowcaseScene({
       // keep the five products in view on narrower windows
       // a long lens (narrow view, far away) so the products at the sides look exactly as straight as the middle one,
       // with no wide-angle bending at the edges
-      camera.fov = 13;
-      const d = (7.9 * Math.tan(THREE.MathUtils.degToRad(15))) / Math.tan(THREE.MathUtils.degToRad(6.5)) / Math.min(1, camera.aspect / 3.1);
+      // the stage is ROOM times taller than the products need, so tall products (crate, cribbing, custom pallet) can
+      // open fully upward at full size; the wider view keeps the products exactly as big as before (owner, 2026-12-18)
+      camera.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(6.5)) * ROOM));
+      const d = (6.5 * Math.tan(THREE.MathUtils.degToRad(15))) / Math.tan(THREE.MathUtils.degToRad(6.5)) / Math.min(1, (camera.aspect * ROOM) / 3.1);
       const el1 = THREE.MathUtils.degToRad(20);
       camera.position.set(0, 0.5 + d * Math.sin(el1), d * Math.cos(el1));
-      camera.lookAt(0, 0.42, 0);
+      camera.lookAt(0, LOOK_Y, 0);
       camera.updateProjectionMatrix();
     };
     place();
@@ -138,7 +145,9 @@ export default function HeroShowcaseScene({
                 `${base}${files[i]}`,
                 (g) => {
                   if (alive) {
-                    const ex = explodeModel(g.scene, renderer, undefined, 0.6);
+                    // cribbing is a stack of layers: it needs a bigger lift and spread to read as "opening" (owner, 2026-12-18)
+                    const crib = /cribbing/.test(files[i]);
+                    const ex = explodeModel(g.scene, renderer, undefined, 0.6, crib ? { minLift: 1.2, out: 0.4 } : {});
                     // long side across the screen
                     if (ex.size.z > ex.size.x) ex.group.rotation.y = Math.PI / 2;
                     // tall products (crate, cribbing) a little smaller so the row looks even, not top-heavy
