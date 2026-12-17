@@ -775,10 +775,12 @@ information only** (no invented specs such as load capacities). About page work 
 
 - No instruction lines under animations (owner: "you don't have to give instruction in every animation"): the Industries
   hint line was removed; only the arrows remain under the row.
-- **Products → Our wood redesigned** (owner: "use your better approach"): header + one line "Chosen for your load, your
-  budget and where your pallets are going." → "Wood types" = four outlined cards in one row, each with a wide sample of
-  the real wood (owner's catalog photos; Douglas fir = tinted grain), name and one line → "Lumber" = one strip of four
-  with thin gold dividers and gold line icons (Mill Run, Standard graded, Kiln-dried, Heat-treated with the ISPM 15 mark).
-  2 per row on tablets, lumber stacks on phones. The wood photos are only 247 px wide: if the owner has bigger photos,
-  swap them in `public/textures/wood-*.jpg`.
+- **Products → Our wood = Apple-style wood picker** (owner asked to copy Apple's best section, 2026-12-18; replaced the
+  4 sample cards from the same day): like Apple's "pick your colour": left an outlined tile with one big board of the chosen
+  wood (with its edge + shadow) and four round wood dots under it (gold ring on the chosen one); right "1 / 4" and one bold
+  sentence ("SPF. Spruce-pine-fir. Light and strong…") + the four names. Changes by itself every ~4 s until the visitor
+  clicks a dot; pauses under the mouse. `components/products/WoodPicker.tsx`. Boards = `public/textures/board-*.jpg`, made
+  by `scripts/make-wood-boards.mjs` from the owner's small catalog photos (turned and book-matched so they stay sharp;
+  Douglas fir from the grain photo, rosy tan). Then "Four kinds of lumber. From low-cost Mill Run to heat-treated wood
+  for export." + the lumber strip with gold dividers and icons. Bigger wood photos from the owner would still help.
 

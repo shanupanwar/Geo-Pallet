@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Eyebrow, Members } from "@/components/shared/Blocks";
+import WoodPicker from "@/components/products/WoodPicker";
 import ProductCarousel, { type CarouselItem } from "@/components/products/ProductCarousel";
 import JsonLd from "@/components/shared/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
@@ -378,14 +379,13 @@ const GUIDES: Record<string, string> = {
 };
 const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id), guide: GUIDES[p.id] }));
 
-/** "Our wood": the wood types and lumber we build with (owner's answers, 2026-11-30). Each name has a small square
- *  of its wood. SPF, Hem-Fir and Hardwood show real photos the owner picked from their wood catalog (2026-12-16,
- *  `public/textures/wood-*.jpg`). Douglas fir (no photo picked) keeps the grain picture tinted light rosy tan. */
+/** "Our wood": the wood types we build with (owner's answers, 2026-11-30). Boards for the picker are made from the
+ *  owner's catalog photos (SPF, Hem-Fir, Hardwood; Douglas fir from the grain photo) by scripts/make-wood-boards.mjs. */
 const WOODS = [
-  { name: "SPF", use: "Spruce-pine-fir. Light and strong, for everyday pallets", photo: "wood-spf" },
-  { name: "Hem-Fir", use: "Hemlock-fir. Stiffer, for heavier loads", photo: "wood-hem-fir" },
-  { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", tint: "#ffae78" },
-  { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", photo: "wood-hardwood" },
+  { name: "SPF", use: "Spruce-pine-fir. Light and strong, for everyday pallets", board: "spf" },
+  { name: "Hem-Fir", use: "Hemlock-fir. Stiffer, for heavier loads", board: "hem-fir" },
+  { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", board: "douglas-fir" },
+  { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", board: "hardwood" },
 ];
 const LUMBER = [
   { name: "Mill Run", text: "Ungraded boards, the lowest cost", icon: Layers },
@@ -396,7 +396,6 @@ const LUMBER = [
 ];
 
 const TEXTURES = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/`;
-const GRAIN = `${TEXTURES}pallet-wood.jpg`;
 
 export default function ProductsPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Products", path: "/custom-pallets-british-columbia/" }];
@@ -431,8 +430,8 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* Our wood (redesigned 2026-12-18, owner: "improve this section"): four wood sample cards in one row, each with
-          its real wood sample, then the four kinds of lumber in one strip with thin gold dividers. Outlined, no grey boxes. */}
+      {/* Our wood (2026-12-18, owner asked for an Apple-style section): wood picker like Apple's "pick your colour", then one
+          bold sentence and the four kinds of lumber in one strip with thin gold dividers. Outlined, no grey boxes. */}
       <section className={`section ${styles.woodSection}`} aria-labelledby="wood-title">
         <div className="container">
           <header className={`${styles.woodHead} reveal`}>
@@ -441,22 +440,11 @@ export default function ProductsPage() {
             <p className={styles.woodLead}>Chosen for your load, your budget and where your pallets are going.</p>
           </header>
 
-          <h3 className={styles.colLabel}>Wood types</h3>
-          <ul className={styles.woodCards}>
-            {WOODS.map((w) => (
-              <li key={w.name} className={`${styles.woodCard} reveal`}>
-                <span
-                  className={w.photo ? `${styles.sample} ${styles.samplePhoto}` : styles.sample}
-                  style={w.photo ? { backgroundImage: `url(${TEXTURES}${w.photo}.jpg)` } : { backgroundColor: w.tint, backgroundImage: `url(${GRAIN})` }}
-                  aria-hidden="true"
-                />
-                <strong className={styles.woodName}>{w.name}</strong>
-                <span className={styles.woodUse}>{w.use}</span>
-              </li>
-            ))}
-          </ul>
+          <WoodPicker woods={WOODS.map((w) => ({ name: w.name, use: w.use, board: `${TEXTURES}board-${w.board}.jpg` }))} />
 
-          <h3 className={`${styles.colLabel} ${styles.lumberLabel}`}>Lumber</h3>
+          <p className={`${styles.lumberStatement} reveal`}>
+            <strong>Four kinds of lumber.</strong> <span>From low-cost Mill Run to heat-treated wood for export.</span>
+          </p>
           <ul className={styles.lumberStrip}>
             {LUMBER.map(({ name, text, icon: I }) => (
               <li key={name} className="reveal">

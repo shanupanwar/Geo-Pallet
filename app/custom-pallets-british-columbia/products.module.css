@@ -33,7 +33,7 @@
   padding-left: 1.2em;
 }
 
-/* Our wood (2026-12-18): four wood sample cards in a row, then one lumber strip with thin gold dividers */
+/* Our wood (2026-12-18): Apple-style wood picker (components/products/WoodPicker), then one lumber strip with gold dividers */
 .woodSection {
   padding-block: clamp(36px, 4vw, 56px) clamp(64px, 7vw, 100px);
 }
@@ -58,72 +58,20 @@
   line-height: 1.55;
 }
 
-.colLabel {
-  margin: 0 0 16px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--gold);
+.lumberStatement {
+  margin: clamp(56px, 6vw, 88px) 0 clamp(24px, 3vw, 34px);
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
-.woodCards {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.6vw, 22px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.woodCard {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 18px 18px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  transition: border-color 0.25s ease;
-}
-
-.woodCard:hover {
-  border-color: rgba(178, 153, 111, 0.55);
-}
-
-/* the wood sample: a short board of the real wood, natural colour */
-.sample {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 7;
-  margin-bottom: 10px;
-  border-radius: 8px;
-  background-size: 520px auto;
-  background-position: center;
-  background-blend-mode: multiply;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 10px 24px rgba(0, 0, 0, 0.45);
-}
-
-.samplePhoto {
-  background-size: cover;
-  background-blend-mode: normal;
-}
-
-.woodName {
-  font-size: 20px;
-  font-weight: 700;
+.lumberStatement strong {
   color: #fff;
 }
 
-.woodUse {
-  font-size: 14.5px;
-  line-height: 1.5;
+.lumberStatement span {
   color: var(--muted);
-}
-
-.lumberLabel {
-  margin-top: clamp(40px, 4vw, 56px);
+  font-weight: 600;
 }
 
 .lumberStrip {
@@ -215,7 +163,6 @@
 }
 
 @media (max-width: 900px) {
-  .woodCards,
   .lumberStrip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -231,14 +178,6 @@
 }
 
 @media (max-width: 520px) {
-  .woodCard {
-    padding: 14px 14px 18px;
-  }
-
-  .woodName {
-    font-size: 17px;
-  }
-
   .lumberStrip {
     grid-template-columns: minmax(0, 1fr);
   }
