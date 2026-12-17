@@ -1,7 +1,7 @@
 ---
 title: 'Grade B Recycled Pallets: The Lowest-Cost Pallet That Still Works'
 seoTitle: 'Grade B Recycled Pallets: Uses, Quality and Cost'
-description: A buyer's guide to Grade B recycled wooden pallets, covering what Grade B means, where they save the most money, how they compare with Grade A and what to watch for.
+description: "A buyer's guide to Grade B recycled wooden pallets: what Grade B means, where they save money, how they compare with Grade A and what to watch for."
 date: '2026-05-15T06:31:22'
 updated: '2026-11-30T10:00:00'
 categorySlug: wooden-pallets-solutions

@@ -19,7 +19,7 @@ export type Exploded = {
 
 type Piece = { mesh: THREE.Mesh; home: THREE.Vector3; lift: THREE.Vector3; pull: THREE.Vector3 };
 
-export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer, onTexture?: () => void, liftScale = 1, opts: { minLift?: number; out?: number } = {}): Exploded {
+export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer, onTexture?: () => void, liftScale = 1, opts: { minLift?: number; out?: number; faces?: boolean } = {}): Exploded {
   const group = new THREE.Group();
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
@@ -76,6 +76,7 @@ export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer
   };
 
   const normals = new Map<THREE.Mesh, THREE.Vector3>();
+  const nailBoard = new Map<THREE.Mesh, number>();
   const nails = meshes.filter(isDot).map((d) => {
     const c = new THREE.Box3().setFromObject(d).getCenter(new THREE.Vector3());
     let bi = -1;
@@ -112,17 +113,72 @@ export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer
     group.remove(d);
     group.add(m);
     normals.set(m, normal);
+    nailBoard.set(m, bi);
     return m;
   });
 
   dressWood(wood, renderer, onTexture);
 
+  // crates: which face each board belongs to (its thinnest side) and how many layers of boards that face has
+  const reach = Math.max(size.x, size.z);
+  const faceInfo = new Map<THREE.Mesh, { axis: "x" | "y" | "z"; sign: number; layer: number; layers: number }>();
+  if (opts.faces) {
+    const mid = box.getCenter(new THREE.Vector3());
+    const groups = new Map<string, { m: THREE.Mesh; o: number }[]>();
+    wood.forEach((m, i) => {
+      const b = woodBoxes[i];
+      const sz = b.getSize(new THREE.Vector3());
+      const c = b.getCenter(new THREE.Vector3());
+      const axis = sz.y <= sz.x && sz.y <= sz.z ? "y" : sz.z <= sz.x ? "z" : "x";
+      const sign = Math.sign(c[axis] - mid[axis]) || 1;
+      // outward position of the board's outer face
+      const o = sign > 0 ? b.max[axis] - mid[axis] : mid[axis] - b.min[axis];
+      const key = axis + sign;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key)!.push({ m, o });
+    });
+    const gap = reach * 0.004;
+    groups.forEach((list, key) => {
+      list.sort((p, q) => q.o - p.o);
+      const layerOf: number[] = [];
+      let layer = 0;
+      list.forEach((p, i) => {
+        if (i > 0 && list[i - 1].o - p.o > gap) layer++;
+        layerOf.push(layer);
+      });
+      list.forEach((p, i) =>
+        faceInfo.set(p.m, { axis: key[0] as "x" | "y" | "z", sign: Number(key.slice(1)), layer: layerOf[i], layers: layer + 1 }),
+      );
+    });
+  }
+
   const tmp = new THREE.Vector3();
+  const bs = new THREE.Vector3();
+  const boardLift: THREE.Vector3[] = [];
   const pieces: Piece[] = [...wood, ...nails].map((m) => {
     m.castShadow = true;
     m.receiveShadow = true;
-    new THREE.Box3().setFromObject(m).getCenter(tmp);
+    const pb = new THREE.Box3().setFromObject(m);
+    pb.getCenter(tmp);
+    pb.getSize(bs);
     const lift = new THREE.Vector3(tmp.x * out, (tmp.y - box.min.y) * (spread - 1), tmp.z * out);
+    const wi = wood.indexOf(m);
+    if (opts.faces && wi < 0) {
+      // crates: a nail travels with the board it holds, so every board comes away cleanly
+      const bi = nailBoard.get(m) ?? -1;
+      if (bi >= 0 && boardLift[bi]) lift.copy(boardLift[bi]);
+    } else if (opts.faces) {
+      // crates (owner, 2026-12-18): boards that lie on top of other boards (diagonal braces, cleats over the lid) must
+      // come away on their own, so each face is split into layers and the outer layer moves furthest.
+      const f = faceInfo.get(m);
+      if (f) {
+        const k = Math.min(3, f.layers - 1 - f.layer); // 0 = innermost layer
+        if (f.axis === "y" && f.sign > 0) lift.y += H * (0.35 + 0.32 * k);
+        else if (f.axis === "y") lift.y = H * 0.16 * f.layer;
+        else lift[f.axis] += f.sign * reach * (0.08 + 0.09 * k);
+      }
+      boardLift[wi] = lift;
+    }
     const n = normals.get(m);
     const pull = n ? n.clone().multiplyScalar(Math.max(H * 0.9, nailLen * 3)) : new THREE.Vector3();
     return { mesh: m, home: m.position.clone(), lift, pull };

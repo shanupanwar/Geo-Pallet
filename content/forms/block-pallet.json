@@ -2247,14 +2247,14 @@
     {
       "id": "photos",
       "type": "fileupload",
-      "label": "Photos (optional)",
+      "label": "Product photos (optional)",
       "width": "half",
       "maxFiles": 3,
       "maxMb": 10,
       "accept": "application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg",
       "acceptLabel": "PDF, PNG or JPEG",
       "filePrefix": "Photo",
-      "description": "Photos of your pallet, product or load. We accept PDF, PNG and JPEG, up to 3 files, 10 MB each."
+      "description": "Product photos of your pallet, product or load. We accept PDF, PNG and JPEG, up to 3 files, 10 MB each."
     }
   ]
 }

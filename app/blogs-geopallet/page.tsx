@@ -5,7 +5,7 @@ import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Pallet Insights for Managers: Guides & Articles | Geo Pallet",
+  title: "Pallet Guides & Articles for Managers | Geo Pallet",
   description:
     "Practical pallet articles for operations, procurement, logistics and warehouse managers: true pallet cost, supply, automation, ISPM 15 export and heavy machinery.",
   path: "/blogs-geopallet/",
