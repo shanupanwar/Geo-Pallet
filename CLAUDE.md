@@ -770,3 +770,15 @@ information only** (no invented specs such as load capacities). About page work 
 - Hidden AI marks (owner asked, 2026-12-18): the website has none. Only the public GitHub repo has CLAUDE.md, AGENTS.md and
   "Co-Authored-By: Claude" in commit notes. Owner hasn't chosen yet: remove files from GitHub / rewrite history / private
   repo (Cloudflare Pages is free with a private repo).
+
+## Changes 2026-12-18 (owner, later)
+
+- No instruction lines under animations (owner: "you don't have to give instruction in every animation"): the Industries
+  hint line was removed; only the arrows remain under the row.
+- **Products → Our wood redesigned** (owner: "use your better approach"): header + one line "Chosen for your load, your
+  budget and where your pallets are going." → "Wood types" = four outlined cards in one row, each with a wide sample of
+  the real wood (owner's catalog photos; Douglas fir = tinted grain), name and one line → "Lumber" = one strip of four
+  with thin gold dividers and gold line icons (Mill Run, Standard graded, Kiln-dried, Heat-treated with the ISPM 15 mark).
+  2 per row on tablets, lumber stacks on phones. The wood photos are only 247 px wide: if the owner has bigger photos,
+  swap them in `public/textures/wood-*.jpg`.
+

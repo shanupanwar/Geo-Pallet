@@ -103,7 +103,6 @@ export function IndustryCards() {
         {card(true)}
       </ul>
       <div className={styles.controls}>
-        <p className={styles.hint}>{INDUSTRIES.length} industries · point at a card to stop the row, or use the arrows</p>
         <div className={styles.arrows}>
           <button type="button" className={styles.arrow} onClick={() => step(-1)} aria-label="Previous industries">
             <ChevronLeft aria-hidden="true" />

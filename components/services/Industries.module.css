@@ -61,20 +61,15 @@
   line-height: 1.55;
 }
 
-/* under the row: one quiet line on the left, arrows on the right (same arrows as the Products row) */
+/* under the row: arrows on the right (same arrows as the Products row) */
 .controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 16px;
   margin-top: 16px;
 }
 
-.hint {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-}
 
 .arrows {
   display: flex;

@@ -5,6 +5,7 @@ import JsonLd from "@/components/shared/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS, COMPANY, SITE_URL, absoluteUrl } from "@/lib/site";
+import { Flame, Layers, Ruler, Wind } from "lucide-react";
 import styles from "./products.module.css";
 
 export const metadata = pageMetadata({
@@ -387,11 +388,11 @@ const WOODS = [
   { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", photo: "wood-hardwood" },
 ];
 const LUMBER = [
-  { name: "Mill Run", text: "Ungraded boards, the lowest cost" },
-  { name: "Standard graded", text: "Even size, fewer knots" },
-  { name: "Kiln-dried", text: "Dried by our mill suppliers" },
+  { name: "Mill Run", text: "Ungraded boards, the lowest cost", icon: Layers },
+  { name: "Standard graded", text: "Even size, fewer knots", icon: Ruler },
+  { name: "Kiln-dried", text: "Dried by our mill suppliers", icon: Wind },
   // our real mark sits inside this line (owner, 2026-12-13: the separate line under the list looked out of place)
-  { name: "Heat-treated", text: `For export, with our ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency} (CFIA program)` },
+  { name: "Heat-treated", text: `For export, with our ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency} (CFIA program)`, icon: Flame },
 ];
 
 const TEXTURES = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/`;
@@ -430,45 +431,43 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* Our wood: two plain lists side by side, no boxes or bars (owner, 2026-11-30) */}
+      {/* Our wood (redesigned 2026-12-18, owner: "improve this section"): four wood sample cards in one row, each with
+          its real wood sample, then the four kinds of lumber in one strip with thin gold dividers. Outlined, no grey boxes. */}
       <section className={`section ${styles.woodSection}`} aria-labelledby="wood-title">
         <div className="container">
           <header className={`${styles.woodHead} reveal`}>
             <Eyebrow>Our wood</Eyebrow>
             <h2 id="wood-title" className={styles.h2}>The wood we build with</h2>
+            <p className={styles.woodLead}>Chosen for your load, your budget and where your pallets are going.</p>
           </header>
-          <div className={`${styles.woodCols} ${styles.withSwatch}`}>
-            <div>
-              <h3 className={styles.colLabel}>Wood types</h3>
-              <ul className={styles.woodRows}>
-                {WOODS.map((w) => (
-                  <li key={w.name} className="reveal">
-                    <span
-                      className={w.photo ? `${styles.swatch} ${styles.swatchPhoto}` : styles.swatch}
-                      style={w.photo ? { backgroundImage: `url(${TEXTURES}${w.photo}.jpg)` } : { backgroundColor: w.tint, backgroundImage: `url(${GRAIN})` }}
-                      aria-hidden="true"
-                    />
-                    <strong>{w.name}</strong>
-                    <span>{w.use}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className={styles.colLabel}>Lumber</h3>
-              <ul className={styles.woodRows}>
-                {LUMBER.map((l) => (
-                  <li key={l.name} className="reveal">
-                    <strong>{l.name}</strong>
-                    <span>{l.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+
+          <h3 className={styles.colLabel}>Wood types</h3>
+          <ul className={styles.woodCards}>
+            {WOODS.map((w) => (
+              <li key={w.name} className={`${styles.woodCard} reveal`}>
+                <span
+                  className={w.photo ? `${styles.sample} ${styles.samplePhoto}` : styles.sample}
+                  style={w.photo ? { backgroundImage: `url(${TEXTURES}${w.photo}.jpg)` } : { backgroundColor: w.tint, backgroundImage: `url(${GRAIN})` }}
+                  aria-hidden="true"
+                />
+                <strong className={styles.woodName}>{w.name}</strong>
+                <span className={styles.woodUse}>{w.use}</span>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className={`${styles.colLabel} ${styles.lumberLabel}`}>Lumber</h3>
+          <ul className={styles.lumberStrip}>
+            {LUMBER.map(({ name, text, icon: I }) => (
+              <li key={name} className="reveal">
+                <I className={styles.lumberIcon} strokeWidth={1.5} aria-hidden="true" />
+                <strong>{name}</strong>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-
 
       <Members title="Industry Association Memberships" centered />
 
