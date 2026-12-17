@@ -107,7 +107,8 @@
       "choices": [
         "Yes",
         "No"
-      ]
+      ],
+      "info": "Choose Yes if the cribbing will be exported overseas: export wood packaging needs heat-treated wood with the ISPM 15 mark. Wood used in Canada and the U.S. usually doesn't need it."
     },
     {
       "id": "21",
@@ -121,7 +122,8 @@
         "2x6",
         "2x3",
         "Custom"
-      ]
+      ],
+      "info": "The size of each cribbing piece (thickness × width), for example 2x4 or 2x6. Choose Custom for another size."
     },
     {
       "id": "82",
@@ -129,7 +131,8 @@
       "width": "half",
       "label": "Length (inches)",
       "required": true,
-      "placeholder": "Inches"
+      "placeholder": "Inches",
+      "info": "How long each cribbing piece is, in inches."
     },
     {
       "id": "73",
@@ -159,7 +162,8 @@
             "value": "Custom"
           }
         ]
-      }
+      },
+      "info": "The width of each piece, in inches."
     },
     {
       "id": "87",
@@ -178,7 +182,8 @@
             "value": "Custom"
           }
         ]
-      }
+      },
+      "info": "The thickness (height) of each piece, in inches."
     },
     {
       "id": "85",
@@ -186,7 +191,8 @@
       "width": "full",
       "label": "Cribbing Height",
       "required": true,
-      "placeholder": "Inches"
+      "placeholder": "Inches",
+      "info": "The total height you need when the cribbing is stacked, in inches."
     },
     {
       "id": "56",

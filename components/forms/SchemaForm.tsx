@@ -7,6 +7,7 @@ import { checkEmail, checkName, checkPhone, checkText, formatPhone, recordSend, 
 import { withBase } from "@/lib/site";
 import styles from "./SchemaForm.module.css";
 import Dropdown from "./Dropdown";
+import InfoTip from "./InfoTip";
 
 /**
  * One form engine for every form on the site. Each form is a data file in content/forms/*.json
@@ -29,6 +30,8 @@ export type FieldDef = {
   max?: number;
   instruction?: string;
   description?: string;
+  /** small gold "i" after the label with this explanation (long quote forms) */
+  info?: string;
   title?: string;
   collapsible?: "start" | "end";
   image?: string;
@@ -382,12 +385,22 @@ export default function SchemaForm({
           const id = fid(f.id);
           const err = errors[f.id];
           const w = styles[f.width || "full"];
-          const labelEl = f.label ? (
+          const labelOnly = f.label ? (
             <label htmlFor={f.type === "name" ? `${id}-${f.parts?.[0]?.key}` : id} className={styles.label}>
               {f.label}
               {f.required ? <span className={styles.req} aria-hidden="true"> *</span> : null}
             </label>
           ) : null;
+          // the "i" sits beside the label, not inside it, so screen readers don't read the explanation as the box's name
+          const labelEl =
+            f.label && f.info ? (
+              <div className={styles.labelRow}>
+                {labelOnly}
+                <InfoTip text={f.info} label={f.label} />
+              </div>
+            ) : (
+              labelOnly
+            );
           const common = {
             id,
             name: f.id,
@@ -463,6 +476,7 @@ export default function SchemaForm({
                   <legend className={styles.label}>
                     {f.label}
                     {f.required ? <span className={styles.req} aria-hidden="true"> *</span> : null}
+                    {f.info ? <InfoTip text={f.info} label={f.label || ""} /> : null}
                   </legend>
                   <div className={styles.choices}>
                     {(f.choices || []).map((c, i) => (

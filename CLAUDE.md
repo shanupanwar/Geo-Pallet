@@ -725,6 +725,11 @@ information only** (no invented specs such as load capacities). About page work 
   compact row that slides sideways with ← → arrows under it (same arrows as the Products row) + a line "25 industries · swipe
   or use the arrows"; 5 per row on computers, 4/3 on smaller screens, 1.6 on phones. Still no hover effects, no links.
 - Contact "Check your delivery location": Hope, Agassiz, Harrison and small Fraser Valley towns now say **yes**; postal codes
-  are read anywhere in the text, even half-typed ("V3S 1", "Surrey, BC V3S 1A1"); V0M, V4S (Mission) and Hope's V0X 1L… = yes;
-  other V0X and Squamish V8B = call to check; unknown places = "try your postal code or call us" (not "Sorry"). Hope added to
-  the Contact town list and the delivery FAQ.
+  are read anywhere in the text, even half-typed ("V3S 1", "Surrey, BC V3S 1A1"); V0M, V0X (Hope) and V4S (Mission) = yes;
+  Squamish V8B = call to check; unknown places = "try your postal code or call us" (not "Sorry"). Hope added to
+  the Contact town list and the delivery FAQ. **People type the letter O for zero** ("VOX", "vom 1a0"): accepted. V0X and V0M
+  = yes (owner: we deliver there). V0N (Sunshine Coast, Pemberton, Bowen) still = no.
+- **Long forms: small gold "i" next to confusing fields** (owner, 2026-12-17): top/bottom boards, board type, fixed/variable,
+  board/lead/middle sizes, lengths, wings, stringers, notches (4-way), block type/blocks/block stringers, cribbing sizes, heat
+  treated, load weight, racking, pallet size. Text = `"info"` on the field in `content/forms/*.json`; shown by
+  `components/forms/InfoTip.tsx` (hover on computers, tap on phones, opens under the label). Plain words, no promises.
