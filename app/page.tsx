@@ -5,7 +5,7 @@ import { CapacityLine, ReasonCards, ServiceCards, TrustStrip } from "@/component
 import { IndustryCards } from "@/components/services/Industries";
 import Icon from "@/components/shared/Icon";
 import JsonLd from "@/components/shared/JsonLd";
-import HeroLineup from "@/components/home/HeroLineup";
+import HeroShowcase from "@/components/home/HeroShowcase";
 import HeroPallet from "@/components/home/HeroPallet";
 import ProductTiles from "@/components/home/ProductTiles";
 import { breadcrumbLd, pageMetadata, yardsLd } from "@/lib/seo";
@@ -32,7 +32,7 @@ export default function HomePage() {
           <h1 id="home-title" className={styles.h1}>High-Performance Wooden Pallets in British Columbia</h1>
         </div>
         <div className={styles.lineupWrap}>
-          <HeroLineup />
+          <HeroShowcase />
         </div>
         <div className={`container ${styles.heroText} ${styles.heroBottom}`}>
           <p className={styles.tagline}>New and custom pallets, built in Surrey and Langley since {COMPANY.foundedYear}</p>

@@ -1,0 +1,133 @@
+import * as THREE from "three";
+import { nailGeometry, steelMaterial } from "./nail";
+import { dressWood } from "./wood";
+
+/**
+ * Turns a loaded pallet / crate / cribbing model into pieces that can come apart and go back together
+ * (same idea as the Products page steps): the model is scaled to 2.4 units long, centred on the floor, gets real
+ * pine grain, and its dot nails become real nails that point into the board they sit in.
+ * `set(boards, nails)`: 0 = built, 1 = fully apart. Nails have their own value so they can be driven in last.
+ */
+export type Exploded = {
+  group: THREE.Group;
+  size: THREE.Vector3;
+  counts: { boards: number; nails: number };
+  set: (boards: number, nails: number) => void;
+};
+
+type Piece = { mesh: THREE.Mesh; home: THREE.Vector3; lift: THREE.Vector3; pull: THREE.Vector3 };
+
+export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer, onTexture?: () => void): Exploded {
+  const group = new THREE.Group();
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  root.scale.multiplyScalar(2.4 / Math.max(size.x, size.z));
+  root.updateMatrixWorld(true);
+  box.setFromObject(root);
+  const center = box.getCenter(new THREE.Vector3());
+  root.position.x -= center.x;
+  root.position.z -= center.z;
+  root.position.y -= box.min.y;
+  root.updateMatrixWorld(true);
+
+  const meshes: THREE.Mesh[] = [];
+  root.traverse((o) => {
+    if (o instanceof THREE.Mesh) meshes.push(o);
+  });
+  meshes.forEach((m) => group.attach(m));
+  group.updateMatrixWorld(true);
+  box.setFromObject(group);
+  box.getSize(size);
+
+  const H = Math.max(size.y, 0.05);
+  const spread = Math.min(7, Math.max(1.2, 1.6 / H)); // how far the layers float apart
+  const isDot = (m: THREE.Mesh) => /^cylinder/i.test(m.name);
+  const wood = meshes.filter((m) => !isDot(m));
+  const woodBoxes = wood.map((m) => new THREE.Box3().setFromObject(m));
+  const nailLen = Math.max(size.x, size.z) * 0.05;
+  const nailGeo = nailGeometry();
+  const steel = steelMaterial();
+  const headGeo = new THREE.CylinderGeometry(1, 1, 1, 20);
+  const headR = Math.max(size.x, size.z) * 0.0032;
+  const headT = headR * 0.18;
+  const headMat = new THREE.MeshStandardMaterial({ color: 0x7e848b, metalness: 0.55, roughness: 0.45 });
+
+  // how far wood continues from a point in a straight direction (so a nail never pokes out the other side)
+  const woodDepth = (from: THREE.Vector3, dir: THREE.Vector3) => {
+    const ax = Math.abs(dir.x) > 0.5 ? "x" : Math.abs(dir.y) > 0.5 ? "y" : "z";
+    const sgn = dir[ax] > 0 ? 1 : -1;
+    const pt = from.clone();
+    let total = 0;
+    for (let step = 0; step < 4; step++) {
+      const b = woodBoxes.find((bx) => bx.containsPoint(pt));
+      if (!b) break;
+      const exit = sgn > 0 ? b.max[ax] - pt[ax] : pt[ax] - b.min[ax];
+      total += exit + 0.0015;
+      pt[ax] += sgn * (exit + 0.0015);
+    }
+    return total;
+  };
+
+  const normals = new Map<THREE.Mesh, THREE.Vector3>();
+  const nails = meshes.filter(isDot).map((d) => {
+    const c = new THREE.Box3().setFromObject(d).getCenter(new THREE.Vector3());
+    let bi = -1;
+    let bd = Infinity;
+    woodBoxes.forEach((b, i) => {
+      const dd = b.distanceToPoint(c);
+      if (dd < bd) {
+        bd = dd;
+        bi = i;
+      }
+    });
+    const normal = new THREE.Vector3(0, 1, 0);
+    const surface = c.clone();
+    if (bi >= 0) {
+      const b = woodBoxes[bi];
+      const bs = b.getSize(new THREE.Vector3());
+      const bc = b.getCenter(new THREE.Vector3());
+      const nearFace = c.y > box.max.y - H * 0.2 || c.y < box.min.y + H * 0.2;
+      const axis = nearFace || (bs.y <= bs.x && bs.y <= bs.z) ? "y" : bs.x <= bs.z ? "x" : "z";
+      normal.set(0, 0, 0);
+      normal[axis] = Math.sign(c[axis] - bc[axis]) || 1;
+      surface[axis] = normal[axis] > 0 ? b.max[axis] : b.min[axis];
+    }
+    const depth = woodDepth(surface.clone().addScaledVector(normal, -0.002), normal.clone().negate());
+    const len = depth > 0 ? Math.min(nailLen, depth * 0.88) : nailLen * 0.25;
+    const m = new THREE.Mesh(nailGeo, steel);
+    m.scale.setScalar(len);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
+    m.position.copy(surface).addScaledVector(normal, -len);
+    const head = new THREE.Mesh(headGeo, headMat);
+    head.scale.set(headR / len, headT / len, headR / len);
+    head.position.y = 1 + headT / 2 / len;
+    m.add(head);
+    group.remove(d);
+    group.add(m);
+    normals.set(m, normal);
+    return m;
+  });
+
+  dressWood(wood, renderer, onTexture);
+
+  const tmp = new THREE.Vector3();
+  const pieces: Piece[] = [...wood, ...nails].map((m) => {
+    m.castShadow = true;
+    m.receiveShadow = true;
+    new THREE.Box3().setFromObject(m).getCenter(tmp);
+    const lift = new THREE.Vector3(tmp.x * 0.12, (tmp.y - box.min.y) * (spread - 1), tmp.z * 0.12);
+    const n = normals.get(m);
+    const pull = n ? n.clone().multiplyScalar(Math.max(H * 0.9, nailLen * 3)) : new THREE.Vector3();
+    return { mesh: m, home: m.position.clone(), lift, pull };
+  });
+
+  const set = (boards: number, nailsK: number) => {
+    pieces.forEach((p) => {
+      p.mesh.position.copy(p.home).addScaledVector(p.lift, boards).addScaledVector(p.pull, nailsK);
+    });
+  };
+  set(0, 0);
+
+  return { group, size: size.clone(), counts: { boards: wood.length, nails: nails.length }, set };
+}

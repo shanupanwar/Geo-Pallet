@@ -751,6 +751,11 @@ information only** (no invented specs such as load capacities). About page work 
   continuous thin gold floor line, name in small capitals under each, evenly spaced; the row glides slowly and steadily
   sideways in a loop (pauses on hover, still row for reduced motion). Nothing clickable. Pictures = trimmed copies of the
   tile renders: `public/wp-content/uploads/2026/12/geo-pallet-lineup-*.png`. Pre line + H1 above, tagline/lead/CTA below.
+- **Then (owner, 2026-12-18, TEST, computer only checked):** the line-up was too close to the Explore products row, so the hero is
+  now `components/home/HeroShowcase.tsx` + `HeroShowcaseScene.tsx`: all 8 real 3D models in one row, three on screen (start:
+  2-way left, 4-way middle, block right). The middle one shows itself **by itself, no scrolling**: nails pull out, it comes
+  apart, one full turn, goes back together, nails drive in (~9.5 s), name + "N pieces of wood · N nails" under it; then the
+  row moves one place left. Pieces/nails via `components/pallet-3d/explode.ts`. No 3D → the still line-up (`HeroLineup`).
 - The 3D custom pallet story (`HeroPallet`) now comes right AFTER the hero (still on the homepage; owner to decide if it stays).
 - Hidden AI marks (owner asked, 2026-12-18): the website has none. Only the public GitHub repo has CLAUDE.md, AGENTS.md and
   "Co-Authored-By: Claude" in commit notes. Owner hasn't chosen yet: remove files from GitHub / rewrite history / private
