@@ -7,7 +7,6 @@ import JsonLd from "@/components/shared/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS, COMPANY, SITE_URL, absoluteUrl } from "@/lib/site";
-import { Flame, Layers, Ruler, Wind } from "lucide-react";
 import styles from "./products.module.css";
 
 export const metadata = pageMetadata({
@@ -388,12 +387,13 @@ const WOODS = [
   { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", board: "douglas-fir" },
   { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", board: "hardwood" },
 ];
+/** Four kinds of lumber (owner, 2026-12-18): text only, inside the wood picker under the wood names (no photos). */
 const LUMBER = [
-  { name: "Mill Run", text: "Ungraded boards, the lowest cost", icon: Layers },
-  { name: "Standard graded", text: "Even size, fewer knots", icon: Ruler },
-  { name: "Kiln-dried", text: "Dried by our mill suppliers", icon: Wind },
-  // our real mark sits inside this line (owner, 2026-12-13: the separate line under the list looked out of place)
-  { name: "Heat-treated", text: `For export, with our ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency} (CFIA program)`, icon: Flame },
+  { name: "Mill Run", text: "Ungraded, lowest cost" },
+  { name: "Standard graded", text: "Even size, fewer knots" },
+  { name: "Kiln-dried", text: "Dried by our mill suppliers" },
+  // our real mark sits inside this line (owner, 2026-12-13)
+  { name: "Heat-treated", text: `For export, ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency}` },
 ];
 
 /** Lumber grades (owner, 2026-12-18): the four grades from Geo Pallet's own 2027 calendar ("Lumber" page: #2 Better, #3
@@ -494,29 +494,7 @@ export default function ProductsPage() {
             <p className={styles.woodLead}>Chosen for your load, your budget and where your pallets are going.</p>
           </header>
 
-          <WoodPicker woods={WOODS.map((w) => ({ name: w.name, use: w.use, board: `${TEXTURES}board-${w.board}.jpg` }))} />
-
-          <p className={`${styles.lumberStatement} reveal`}>
-            <strong>Four kinds of lumber.</strong> <span>From low-cost Mill Run to heat-treated wood for export.</span>
-          </p>
-          {/* a gold scale from low cost to export-ready (owner, 2026-12-18: must look different from the grades strip) */}
-          <div className={`${styles.lumberScale} reveal`}>
-            <div className={styles.scaleEnds} aria-hidden="true">
-              <span>Lowest cost</span>
-              <span>Ready for export</span>
-            </div>
-            <ol className={styles.scale}>
-              {LUMBER.map(({ name, text, icon: I }) => (
-                <li key={name}>
-                  <span className={styles.node}>
-                    <I strokeWidth={1.5} aria-hidden="true" />
-                  </span>
-                  <strong>{name}</strong>
-                  <span className={styles.scaleText}>{text}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <WoodPicker woods={WOODS.map((w) => ({ name: w.name, use: w.use, board: `${TEXTURES}board-${w.board}.jpg` }))} lumber={LUMBER} />
 
           <p className={`${styles.lumberStatement} reveal`}>
             <strong>Lumber grades.</strong>
