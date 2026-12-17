@@ -14,7 +14,7 @@ import styles from "./services.module.css";
 export const metadata = pageMetadata({
   title: "Pallet Supplier in British Columbia | Geo Pallet Ltd.",
   description:
-    "Pallet supplier in British Columbia, Canada: new, custom and recycled pallets, repair and delivery from our Surrey and Langley yards. Stock in 1–2 days.",
+    "Pallet supplier in British Columbia, Canada: new, custom and recycled pallets, repair and delivery from our Surrey and Langley yards. New customers: 5 days.",
   path: "/pallet-supplier-british-columbia/",
   image: "/wp-content/uploads/2026/03/geo-pallet-delivery-truck.jpeg",
   imageAlt: "Pallet delivery service",
@@ -57,8 +57,8 @@ const RECYCLED = [
 /** "Pallet supply and ordering" (owner's pick, 2026-12-03: one section on this page instead of sending visitors to
  *  Products). Owner's answers from 2026-11-30. No load numbers on purpose: the owner builds to the customer's load. */
 const SUPPLY = [
-  { icon: Clock, title: "Stock pallets", text: "New wooden pallets from stock, ready in 1–2 business days." },
-  { icon: Ruler, title: "Custom builds", text: "Built to your size, from 1 × 2 ft up to 8 × 30 ft, in 1–2 weeks." },
+  { icon: Clock, title: "Stock pallets", text: "New customers: 5 business days for any pallet. Regular customers: stock pallets in 1–2 business days." },
+  { icon: Ruler, title: "Custom builds", text: "Built to your size, from 1 × 2 ft up to 8 × 30 ft. Regular customers: 1–2 weeks; new customers: 5 business days." },
   { icon: Recycle, title: "Recycled pallets", text: "Grade A and Grade B recycled pallets when budget matters most." },
   { icon: Truck, title: "Minimum order", text: "No minimum when you pick up at our yard. Delivery has a minimum order; ask us." },
   { icon: Weight, title: "Load capacity", text: "Built for your load. Tell us the weight and if you use racking, and we build to it." },
@@ -146,13 +146,13 @@ export default function ServicesPage() {
 
       <PackagingStory id="packaging" />
 
-      {/* Industries we serve (owner, 2026-12-09): five outlined cards, each with its own #industry-… link. No button. */}
+      {/* Industries we serve (owner, 2026-12-18): one compact sliding row of the main industries with ← → arrows, same as the other page */}
       <section className={`${styles.block} ${styles.industries}`} id="industries" aria-labelledby="industries-title">
         <div className="container">
           <header className={`${styles.header} reveal`}>
             <Eyebrow>Industries</Eyebrow>
             <h2 id="industries-title" className={styles.h2}>Industries we serve</h2>
-            <p className={styles.sub}>Pallets, skids and crates for the way your business ships.</p>
+            <p className={styles.sub}>Standard and custom pallets, skids, crates and cribbing, built to the size your business needs.</p>
           </header>
           <IndustryCards />
         </div>

@@ -107,7 +107,8 @@
       "choices": [
         "Yes",
         "No"
-      ]
+      ],
+      "info": "Needed only for export overseas (ISPM 15 mark)."
     },
     {
       "id": "21",
@@ -121,7 +122,8 @@
         "2x6",
         "2x3",
         "Custom"
-      ]
+      ],
+      "info": "Size of each piece, e.g. 2x4."
     },
     {
       "id": "82",
@@ -129,7 +131,8 @@
       "width": "half",
       "label": "Length (inches)",
       "required": true,
-      "placeholder": "Inches"
+      "placeholder": "Inches",
+      "info": "Length of each piece, in inches."
     },
     {
       "id": "73",
@@ -159,7 +162,8 @@
             "value": "Custom"
           }
         ]
-      }
+      },
+      "info": "Width of each piece, in inches."
     },
     {
       "id": "87",
@@ -178,7 +182,8 @@
             "value": "Custom"
           }
         ]
-      }
+      },
+      "info": "Thickness of each piece, in inches."
     },
     {
       "id": "85",
@@ -186,7 +191,8 @@
       "width": "full",
       "label": "Cribbing Height",
       "required": true,
-      "placeholder": "Inches"
+      "placeholder": "Inches",
+      "info": "Total stacked height, in inches."
     },
     {
       "id": "56",

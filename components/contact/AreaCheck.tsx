@@ -16,6 +16,13 @@ const LOWER_MAINLAND = [
   "Langley", "Langley Township", "Fort Langley", "Walnut Grove", "Murrayville", "Brookswood", "Willoughby", "Aldergrove",
   "White Rock", "New Westminster", "Coquitlam", "Port Coquitlam", "Port Moody", "Anmore", "Belcarra", "Maple Ridge",
   "Pitt Meadows", "Abbotsford", "Clearbrook", "Matsqui", "Mission", "Chilliwack", "Sardis",
+  // smaller Fraser Valley and Metro Vancouver places (owner, 2026-12-17: Hope and nearby towns must say yes)
+  "Hope", "Agassiz", "Harrison Hot Springs", "Harrison", "Harrison Mills", "Rosedale", "Yarrow", "Cultus Lake", "Lindell Beach",
+  "Vedder Crossing", "Promontory", "Ryder Lake", "Popkum", "Bridal Falls", "Laidlaw", "Deroche", "Dewdney", "Lake Errock",
+  "Hatzic", "Silverdale", "Stave Falls", "Haney", "Hammond", "Albion", "Whonnock", "Ruskin", "Bradner", "Mount Lehman",
+  "Huntingdon", "Glen Valley", "Milner", "Otter", "Crescent Beach", "Ocean Park", "Sunnyside", "Panorama Ridge",
+  "Queensborough", "Sapperton", "Burquitlam", "Maillardville", "Ioco", "Deep Cove", "Lynn Valley", "Lions Bay", "Horseshoe Bay",
+  "Sea Island", "UBC",
 ];
 // Washington border towns: we serve them, call to confirm.
 const WASHINGTON = [
@@ -24,7 +31,7 @@ const WASHINGTON = [
 ];
 const REGIONS_YES = ["Lower Mainland", "Metro Vancouver", "Greater Vancouver", "Fraser Valley"];
 // Just past the Lower Mainland: call to confirm.
-const EDGE_BC = ["Hope", "Agassiz", "Harrison Hot Springs", "Squamish"];
+const EDGE_BC = ["Squamish", "Britannia Beach", "Yale", "Sunshine Valley"];
 // Other British Columbia places: no.
 const BC_OTHER = [
   "Whistler", "Pemberton", "Lillooet", "Victoria", "Langford", "Colwood", "Saanich", "Sooke", "Sidney", "Nanaimo", "Duncan",
@@ -68,8 +75,11 @@ const OUTSIDE: [string, string[]][] = [
 ];
 
 // Canadian postal codes: Lower Mainland areas (first three characters). Other provinces start with another letter.
+// V0M = rural Fraser Valley (Agassiz, Harrison, Deroche, Dewdney); Hope is V0X 1L…, Rosedale V0X 1X… (rest of V0X is further east).
+// owner 2026-12-17: V0X (Hope area) and V0M (Agassiz, Harrison, Deroche) are areas we deliver to.
 const LM_POSTAL =
-  /^v(1m|2[prstvwxyz]|3[abceghjklmnrstvwxyz]|4[abcegklmnprwxz]|5[a-z]|6[a-z]|7[a-z])$/;
+  /^v(0m|0x|1m|2[prstvwxyz]|3[abceghjklmnrstvwxyz]|4[abcegklmnprswxz]|5[a-z]|6[a-z]|7[a-z])$/;
+const EDGE_POSTAL: Record<string, string> = { v8b: "Squamish" };
 const PROVINCE_BY_LETTER: Record<string, string> = {
   a: "Newfoundland and Labrador", b: "Nova Scotia", c: "Prince Edward Island", e: "New Brunswick", g: "Quebec", h: "Quebec",
   j: "Quebec", k: "Ontario", l: "Ontario", m: "Ontario", n: "Ontario", p: "Ontario", r: "Manitoba", s: "Saskatchewan",
@@ -104,11 +114,17 @@ function areaAnswer(input: string): Answer {
   const q = norm(input);
   if (q.length < 2) return null;
 
-  // Canadian postal code (first three characters are enough)
-  const pc = q.replace(/\s/g, "").match(/^([a-z]\d[a-z])(\d[a-z]\d)?$/);
+  // Canadian postal code anywhere in what was typed, whole or partly typed ("V3S", "V3S 1", "Surrey, BC V3S 1A1")
+  // Strict postal code pattern: letter, number, letter (number letter number). The letter O is not a zero (owner, 2026-12-18).
+  const pc = q.match(/(?:^|[^a-z0-9])([abceghj-nprstvxy]\d[abceghj-nprstv-z])\s?-?(\d(?:[abceghj-nprstv-z]\d?)?)?(?=$|[^a-z0-9])/);
   if (pc) {
     const fsa = pc[1];
-    if (LM_POSTAL.test(fsa)) return { tone: "yes", text: `Yes, ${fsa.toUpperCase()} is in the Lower Mainland and we deliver there. The delivery price depends on distance and quantity and is shown in your quote.` };
+    const YES = "The delivery price depends on distance and quantity and is shown in your quote.";
+    if (LM_POSTAL.test(fsa))
+      return { tone: "yes", text: `Yes, ${fsa.toUpperCase()} is in our delivery area (Lower Mainland and Fraser Valley). ${YES}` };
+    if (EDGE_POSTAL[fsa]) {
+      return { tone: "maybe", text: `${fsa.toUpperCase()} covers ${EDGE_POSTAL[fsa]}. Call us to check if we can deliver to your address.` };
+    }
     if (fsa[0] === "v") return { tone: "no", text: `Sorry, ${fsa.toUpperCase()} is outside the Lower Mainland, so we don't deliver there. ${SORRY_TAIL}` };
     const prov = PROVINCE_BY_LETTER[fsa[0]];
     return { tone: "no", text: `Sorry, that postal code is in ${prov ?? "another province"}. ${SORRY_TAIL}` };
@@ -120,7 +136,7 @@ function areaAnswer(input: string): Answer {
     if (town) return { tone: "maybe", text: `${town} is in the Washington border area we serve. Call us to confirm your address.` };
     return { tone: "no", text: `Sorry, that ZIP code is outside our delivery area. ${SORRY_TAIL}` };
   }
-  if (/^\d+$/.test(q)) return null; // still typing a number
+  if (/^\d+$/.test(q) || /^[a-z]\d$/.test(q)) return null; // still typing a number or the start of a postal code
 
   const parts = q.split(",").map((p) => p.trim());
   const inUS = parts.slice(1).some((p) => ["wa", "washington", "usa", "us"].includes(p)); // e.g. "Vancouver, WA" is not our Vancouver
@@ -167,10 +183,13 @@ function areaAnswer(input: string): Answer {
     return { tone: a.tone, text: `Did you mean ${near.name}? ${a.text}` };
   }
 
-  // 5. Anything else: no
+  // 5. A place we don't know in Washington: only border towns
+  if (inUS)
+    return { tone: "no", text: "Sorry, we don't deliver there. In Washington we only deliver to towns near the border, such as Blaine, Lynden and Bellingham." };
+  // 6. A place we don't know (a small town or a spelling we can't match): don't say no, ask for the postal code
   return {
-    tone: "no",
-    text: `Sorry, we don't deliver there. ${SORRY_TAIL} If you are in one of those areas, check the spelling or call us.`,
+    tone: "info",
+    text: "We couldn't find that place. Try your postal code (for example V3S 1A1), or call us and we'll check for you.",
   };
 }
 

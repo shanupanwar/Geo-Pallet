@@ -38,10 +38,27 @@
 }
 
 .field {
+  position: relative; /* holds the InfoTip explanation box */
   border: 0;
   margin: 0;
   padding: 0;
   min-width: 0;
+}
+
+/* label + small gold "i" right after its last word (InfoTip); the explanation opens just under the label */
+.labelRow {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.labelRow .label {
+  display: inline;
+  margin-bottom: 0;
+}
+
+legend.label {
+  position: relative;
+  width: 100%;
 }
 
 .label {

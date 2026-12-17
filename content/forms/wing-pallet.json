@@ -106,14 +106,16 @@
       "choices": [
         "Yes",
         "No"
-      ]
+      ],
+      "info": "Needed only for export overseas (ISPM 15 mark)."
     },
     {
       "id": "loadWeight",
       "type": "text",
       "label": "Load weight per pallet (optional)",
       "width": "half",
-      "placeholder": "e.g. 1,500 lb or 700 kg"
+      "placeholder": "e.g. 1,500 lb or 700 kg",
+      "info": "The heaviest load one pallet will carry."
     },
     {
       "id": "racking",
@@ -124,7 +126,8 @@
         "Yes",
         "No",
         "Not sure"
-      ]
+      ],
+      "info": "Pallets stored on warehouse shelf beams."
     },
     {
       "id": "21",
@@ -138,7 +141,8 @@
         "42\" x 42\" (1067 mm x 1067 mm)",
         "48\" x 48\" (1219 mm x 1219 mm)",
         "Custom Size"
-      ]
+      ],
+      "info": "Outside size, length × width, in inches."
     },
     {
       "id": "23",
@@ -157,7 +161,8 @@
             "value": "Custom Size"
           }
         ]
-      }
+      },
+      "info": "Length × width in inches, e.g. 44 × 36."
     },
     {
       "id": "79",
@@ -168,7 +173,8 @@
       "cssClass": "red-heading",
       "min": 1.0,
       "placeholder": "Add No of Top Boards e.g 5,6..",
-      "instruction": "Please enter a number greater than or equal to 1."
+      "instruction": "Please enter a number greater than or equal to 1.",
+      "info": "Boards on top that the load sits on."
     },
     {
       "id": "73",
@@ -195,7 +201,8 @@
       "choices": [
         "Mill Run",
         "Standard Lumber"
-      ]
+      ],
+      "info": "Mill Run: economical. Standard: even, graded lumber."
     },
     {
       "id": "65",
@@ -205,7 +212,8 @@
       "choices": [
         "Fixed Board Size",
         "Variable Board Size"
-      ]
+      ],
+      "info": "Fixed: all boards the same. Variable: edge boards differ."
     },
     {
       "id": "26",
@@ -231,7 +239,8 @@
             "value": "Fixed Board Size"
           }
         ]
-      }
+      },
+      "info": "Thickness × width, e.g. 1x4."
     },
     {
       "id": "28",
@@ -249,7 +258,8 @@
             "value": "Fixed Board Size"
           }
         ]
-      }
+      },
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "56",
@@ -296,7 +306,8 @@
             "value": "Fixed Board Size"
           }
         ]
-      }
+      },
+      "info": "The part of the board that sticks out past the side."
     },
     {
       "id": "88",
@@ -345,7 +356,8 @@
             "value": "Variable Board Size"
           }
         ]
-      }
+      },
+      "info": "The two outer edge boards."
     },
     {
       "id": "34",
@@ -363,7 +375,8 @@
             "value": "Variable Board Size"
           }
         ]
-      }
+      },
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "57",
@@ -411,7 +424,8 @@
             "value": "Variable Board Size"
           }
         ]
-      }
+      },
+      "info": "The part of the board that sticks out past the side."
     },
     {
       "id": "89",
@@ -460,7 +474,8 @@
             "value": "Variable Board Size"
           }
         ]
-      }
+      },
+      "info": "Boards between the two edge boards."
     },
     {
       "id": "36",
@@ -478,7 +493,8 @@
             "value": "Variable Board Size"
           }
         ]
-      }
+      },
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "58",
@@ -525,7 +541,8 @@
             "value": "Variable Board Size"
           }
         ]
-      }
+      },
+      "info": "The part of the board that sticks out past the side."
     },
     {
       "id": "90",
@@ -566,7 +583,8 @@
       "cssClass": "red-heading",
       "min": 1.0,
       "placeholder": "Add No of Bottom Boards e.g 5,6..",
-      "instruction": "Please enter a number greater than or equal to 1."
+      "instruction": "Please enter a number greater than or equal to 1.",
+      "info": "Boards on the underside, resting on the floor."
     },
     {
       "id": "96",
@@ -593,7 +611,8 @@
       "choices": [
         "Mill Run",
         "Standard Lumber"
-      ]
+      ],
+      "info": "Mill Run: economical. Standard: even, graded lumber."
     },
     {
       "id": "91",
@@ -603,7 +622,8 @@
       "choices": [
         "Fixed Board Size",
         "Variable Board Size"
-      ]
+      ],
+      "info": "Fixed: all boards the same. Variable: edge boards differ."
     },
     {
       "id": "92",
@@ -629,7 +649,8 @@
             "value": "Fixed Board Size"
           }
         ]
-      }
+      },
+      "info": "Thickness × width, e.g. 1x4."
     },
     {
       "id": "93",
@@ -647,7 +668,8 @@
             "value": "Fixed Board Size"
           }
         ]
-      }
+      },
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "94",
@@ -694,7 +716,8 @@
             "value": "Fixed Board Size"
           }
         ]
-      }
+      },
+      "info": "The part of the board that sticks out past the side."
     },
     {
       "id": "98",
@@ -743,7 +766,8 @@
             "value": "Variable Board Size"
           }
         ]
-      }
+      },
+      "info": "The two outer edge boards."
     },
     {
       "id": "100",
@@ -761,7 +785,8 @@
             "value": "Variable Board Size"
           }
         ]
-      }
+      },
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "101",
@@ -809,7 +834,8 @@
             "value": "Variable Board Size"
           }
         ]
-      }
+      },
+      "info": "The part of the board that sticks out past the side."
     },
     {
       "id": "103",
@@ -858,7 +884,8 @@
             "value": "Variable Board Size"
           }
         ]
-      }
+      },
+      "info": "Boards between the two edge boards."
     },
     {
       "id": "106",
@@ -876,7 +903,8 @@
             "value": "Variable Board Size"
           }
         ]
-      }
+      },
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "107",
@@ -923,7 +951,8 @@
             "value": "Variable Board Size"
           }
         ]
-      }
+      },
+      "info": "The part of the board that sticks out past the side."
     },
     {
       "id": "108",
@@ -966,14 +995,16 @@
         "2x4",
         "3x4",
         "4x4"
-      ]
+      ],
+      "info": "The two outer beams under the top boards."
     },
     {
       "id": "44",
       "type": "text",
       "width": "half",
       "label": "Length (inches)",
-      "required": true
+      "required": true,
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "63",
@@ -994,7 +1025,8 @@
       "required": true,
       "min": 1.0,
       "placeholder": "Add no.of Middle stringers e.g: 1, 2 , 3..",
-      "instruction": "Please enter a number greater than or equal to 1."
+      "instruction": "Please enter a number greater than or equal to 1.",
+      "info": "Beams between the two outer ones. A 48 × 40 has 1."
     },
     {
       "id": "76",
@@ -1017,14 +1049,16 @@
         "2x4",
         "3x4",
         "4x4"
-      ]
+      ],
+      "info": "Thickness × width, e.g. 2x4."
     },
     {
       "id": "47",
       "type": "text",
       "width": "half",
       "label": "Length (inches)",
-      "required": true
+      "required": true,
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "64",

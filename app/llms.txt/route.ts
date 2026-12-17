@@ -28,7 +28,7 @@ export function GET() {
 - Production: ${fmt(COMPANY.dailyCapacity)}+ pallets a day across both yards; the automated "${COMPANY.automatedLineName}" nailing line builds ${fmt(COMPANY.automatedLineCapacity)}+ a day
 - Customers: ${COMPANY.businessCustomers}+ business clients
 - Custom sizes: from ${COMPANY.smallestCustomSize} up to ${COMPANY.largestCustomSize}
-- Lead time: in-stock pallets 1–2 business days; custom pallets about 1–2 weeks
+- Lead time: new customers 5 business days for all pallet types; regular customers: in-stock pallets 1–2 business days, custom pallets about 1–2 weeks
 - Delivery area: ${COMPANY.deliveryArea} (${BUSINESS.areaServed.filter((a) => a !== "British Columbia").join(", ")} and more)
 - Heat treatment: ISPM 15 mark ${COMPANY.cfiaNumber} HT (${COMPANY.htAgency}); lumber is heat-treated by certified mills and the mark is applied after assembly
 - Memberships: ${MEMBERSHIPS.map((m) => `${m.name} (${m.short})`).join(", ")}

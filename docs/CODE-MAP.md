@@ -126,6 +126,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 | `components/shared/useScrollProgress.ts` | Scroll position for the scroll stories |
 | `components/forms/SchemaForm.tsx` | Draws any form from its JSON file, checks answers, sends it |
 | `components/forms/Dropdown.tsx` | The styled dropdown used in every form |
+| `components/forms/InfoTip.tsx` | Small gold "i" with a short explanation next to a form field (`info` in the form JSON) |
 | `components/pallet-3d/` | 3D helpers shared by the homepage, Products and Services scenes: real nails, wood grain, ISPM 15 mark, model loading |
 
 ## Forms: how a request travels

@@ -6,7 +6,7 @@ Read this first in every new chat. It sums up the decisions, preferences and sta
 chats so work can continue without asking the same questions again. Keep it up to date when
 something important changes (new decision, finished task, new preference).
 
-_Last updated: 2026-12-13._
+_Last updated: 2026-12-18._
 
 - **Homepage update pop-up** (`components/home/AnnouncementCard.tsx`, owner 2026-12-12): homepage only, slides in after 4 s, stays until ✕ or "Read the update"; closing hides it for that visit only (sessionStorage), it shows again on every new visit.
 
@@ -715,3 +715,29 @@ information only** (no invented specs such as load capacities). About page work 
 - **Google Drive: one folder per customer** (`Code.gs`, owner 2026-12-15): Website uploads / <Quote drawings and photos |
   Old pallet photos | Resumes> / "<Company> – <Name> (<email>)" / quotes split into "Engineered drawings" and "Photos".
   Owner must paste Code.gs + redeploy (New version).
+
+## Homepage wording, industries, delivery check (owner, 2026-12-17)
+
+- Homepage intro: "we pay close attention to the details" (was "obsess over"). Why choose us sub ends "across the Lower
+  Mainland, British Columbia and beyond" (owner's exact words; was Vancouver, Surrey and Langley).
+- **Industries We Serve = 10 MAIN industries** (owner, 2026-12-18: similar ones grouped, sub-industries named in the line under each title; no breweries/alcohol, no seafood/meat): Food & agriculture, Retail & distribution, Warehousing & logistics, Building materials & construction, Steel & metal fabrication, Heavy machinery & equipment, Aerospace & automotive, Manufacturing, Mining, oil & gas, Recycling & waste. (Was 25, in `content/data/industries.ts`.), on homepage AND Services. Owner: not lengthy, so ONE
+  compact row that slides sideways with ← → arrows under it (same arrows as the Products row) + a line "10 industries · swipe
+  or use the arrows"; 5 per row on computers, 4/3 on smaller screens, 1.6 on phones. Still no hover effects, no links.
+- Contact "Check your delivery location": Hope, Agassiz, Harrison and small Fraser Valley towns now say **yes**; postal codes
+  are read anywhere in the text, even half-typed ("V3S 1", "Surrey, BC V3S 1A1"); V0M, V0X (Hope) and V4S (Mission) = yes;
+  Squamish V8B = call to check; unknown places = "try your postal code or call us" (not "Sorry"). Hope added to
+  the Contact town list and the delivery FAQ. Postal codes are **strict** (owner, 2026-12-18): letter, number, letter;
+  the letter O is NOT read as zero ("VOX" = not found). V0X and V0M = yes. V0N (Sunshine Coast, Pemberton, Bowen) = no.
+- **Long forms: small gold "i" next to confusing fields** (owner, 2026-12-17): top/bottom boards, board type, fixed/variable,
+  board/lead/middle sizes, lengths, wings, stringers, notches (4-way), block type/blocks/block stringers, cribbing sizes, heat
+  treated, load weight, racking, pallet size. Text = `"info"` on the field in `content/forms/*.json`; shown by
+  `components/forms/InfoTip.tsx` (hover on computers, tap on phones, opens under the label). Plain words, no promises.
+
+## Changes 2026-12-18 (owner)
+
+- Homepage About: heading "Your Local Wooden Pallet Company in Surrey and Langley, BC"; text "With yards in Surrey and Langley…
+  across the Lower Mainland, BC and beyond". Why choose us also ends "across the Lower Mainland, BC and beyond".
+- **Lead time (owner's boss): new customers = 5 business days for all pallet types.** Regular customers keep stock 1–2 business
+  days / custom 1–2 weeks. Shown in the Products facts cards, Services #supply, Contact + Services descriptions, llms.txt,
+  the delivery FAQ ("How quickly can you deliver…", rewritten for managers) and the custom-pallets article.
+- Long-form "i" explanations cut to one short line each (owner: just enough to prevent confusion).

@@ -6,11 +6,11 @@ export const FAQ = [
   // Delivery questions merged into three (owner, 2026-12-09: several gave the same answer)
   {
     q: "Where do you deliver, and what does delivery cost?",
-    a: "We deliver across the Lower Mainland, including Surrey, Langley, Abbotsford, Delta, Richmond, Vancouver, Burnaby, New Westminster, Coquitlam, Maple Ridge, Mission, Chilliwack and White Rock. We also serve U.S. border towns in Washington such as Blaine, Lynden, Sumas and Bellingham: please call to confirm. The delivery price depends on distance and quantity, larger orders can qualify for free delivery, and the cost is always shown in your quote.",
+    a: "We deliver across the Lower Mainland, including Surrey, Langley, Abbotsford, Delta, Richmond, Vancouver, Burnaby, New Westminster, Coquitlam, Maple Ridge, Mission, Chilliwack, Hope and White Rock. We also serve U.S. border towns in Washington such as Blaine, Lynden, Sumas and Bellingham: please call to confirm. The delivery price depends on distance and quantity, larger orders can qualify for free delivery, and the cost is always shown in your quote.",
   },
   {
     q: "How quickly can you deliver, and can you deliver regularly?",
-    a: "Pallets we have in stock usually go out in 1–2 business days, and urgent orders can often go out the same or next day. Custom pallets take about 1–2 weeks, depending on size and quantity. We can also set up weekly or monthly deliveries on a schedule that suits you, so you always have pallets on hand.",
+    a: "New customers: please allow 5 business days for your first order, for any type of pallet. Regular customers: stock pallets usually ship in 1–2 business days, and custom pallets in 1–2 weeks, depending on size and quantity. Urgent orders can often ship the same or next business day. Yes, we deliver regularly: we can set up weekly or monthly deliveries on a fixed schedule, so you always have pallets on hand.",
   },
   {
     q: "Is there a minimum order, and can we pick up ourselves?",
