@@ -796,4 +796,4 @@ information only** (no invented specs such as load capacities). About page work 
 - Careers: "Yard helper / general labour" replaced by **Material preparation** (sorts and checks lumber, cuts to length,
   stacks cut pieces for the builders); job list ends with **Other** + a "Which job are you looking for?" box.
 
-- Hero: pieces never rise above a set height when apart (`MAX_TOP` in HeroShowcaseScene, `fitHeight` in explode.ts) so the custom pallet and cribbing no longer hide behind the heading (owner, 2026-12-18); cribbing spreads further sideways instead.
+- Hero: crate, cribbing and custom pallet open FULLY, up/down AND sideways (owner, 2026-12-18: a height cap that only spread them sideways was wrong). Instead of capping the lift, a product that would reach above `MAX_TOP` gently gets smaller while it is open (`shrink` in HeroShowcaseScene), and the products sit lower in the stage (lookAt y 0.62) so pieces never go behind the heading.

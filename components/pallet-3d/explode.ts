@@ -46,7 +46,7 @@ export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer
   const raw = Math.min(7, Math.max(1.2, 1.6 / H));
   // tall products (cribbing, crates) hardly opened with the usual rule: give them a clear minimum lift and spread wider
   const tall = raw < 2;
-  const spread = 1 + Math.max((raw - 1) * liftScale, opts.minLift ?? (tall ? 0.55 : 0)); // how far the layers float apart
+  const spread = 1 + Math.max((raw - 1) * liftScale, opts.minLift ?? (tall ? 0.9 : 0)); // how far the layers float apart
   const out = opts.out ?? (tall ? 0.34 : 0.12); // how far pieces move outward
   const isDot = (m: THREE.Mesh) => /^cylinder/i.test(m.name);
   const wood = meshes.filter((m) => !isDot(m));

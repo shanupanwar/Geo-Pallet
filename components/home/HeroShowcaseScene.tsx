@@ -20,10 +20,11 @@ const S1 = 0.76;
 const S2 = 0.55;
 /** The row starts with 2-way on the far left, then 4-way, block (in the middle), wing, skid (owner). */
 const START = 2;
-/** Highest point (scene units) any piece may reach when a product is apart: keeps clear of the heading. */
-const MAX_TOP = 1.15;
+/** Highest point (scene units) a product may reach when apart. Products that open higher (crate, cribbing, custom
+ *  pallet) gently get smaller while open instead, so they open fully up AND sideways and stay clear of the heading. */
+const MAX_TOP = 1.55;
 
-type Slot = { holder: THREE.Group; turn: THREE.Group; ex: Exploded };
+type Slot = { holder: THREE.Group; turn: THREE.Group; ex: Exploded; top: number };
 
 const lerp = THREE.MathUtils.lerp;
 /** Distance from the middle for a (fractional) place; past place 2 a product slides quickly out of view. */
@@ -121,7 +122,7 @@ export default function HeroShowcaseScene({
       const d = (6.5 * Math.tan(THREE.MathUtils.degToRad(15))) / Math.tan(THREE.MathUtils.degToRad(6.5)) / Math.min(1, camera.aspect / 3.1);
       const el1 = THREE.MathUtils.degToRad(20);
       camera.position.set(0, 0.5 + d * Math.sin(el1), d * Math.cos(el1));
-      camera.lookAt(0, 0.42, 0);
+      camera.lookAt(0, 0.62, 0);
       camera.updateProjectionMatrix();
     };
     place();
@@ -142,14 +143,13 @@ export default function HeroShowcaseScene({
                   if (alive) {
                     // cribbing is a stack of layers: it needs a bigger lift and spread to read as "opening" (owner, 2026-12-18)
                     const crib = /cribbing/.test(files[i]);
-                    const ex = explodeModel(g.scene, renderer, undefined, 0.6, crib ? { minLift: 0.85, out: 0.7 } : {});
+                    const ex = explodeModel(g.scene, renderer, undefined, 0.6, crib ? { minLift: 1.2, out: 0.4 } : {});
                     // long side across the screen
                     if (ex.size.z > ex.size.x) ex.group.rotation.y = Math.PI / 2;
                     // tall products (crate, cribbing) a little smaller so the row looks even, not top-heavy
                     const fit = 2.4 / Math.max(ex.size.x, ex.size.z, ex.size.y * 1.9);
-                    // never rise so high that pieces hide behind the heading (owner: custom pallet, cribbing);
-                    // measured before scaling, so the limit is given in the model's own units
-                    ex.fitHeight(MAX_TOP / fit);
+                    // how high it reaches when fully apart (scene units); used to step it back while open
+                    const top = ex.fitHeight(Infinity) * fit;
                     ex.group.scale.setScalar(fit);
                     const turn = new THREE.Group();
                     turn.add(ex.group);
@@ -164,7 +164,7 @@ export default function HeroShowcaseScene({
                     holder.add(turn);
                     holder.visible = false;
                     scene.add(holder);
-                    slots[i] = { holder, turn, ex };
+                    slots[i] = { holder, turn, ex, top };
                   }
                   done();
                 },
@@ -218,6 +218,8 @@ export default function HeroShowcaseScene({
         s.holder.scale.setScalar(sizeAt(a));
         // every product faces the same way, square to the screen, on one straight floor line
         if (i === center) {
+          const shrink = s.top > MAX_TOP ? THREE.MathUtils.lerp(1, MAX_TOP / s.top, Math.max(boards, nails)) : 1;
+          s.holder.scale.setScalar(sizeAt(a) * shrink);
           s.ex.set(boards, nails);
           s.turn.rotation.y = spin;
         } else {
