@@ -24,7 +24,7 @@ const ITEMS = [
 const FILES = ITEMS.map((i) => i.file);
 
 /**
- * Homepage hero showcase (owner, 2026-12-18, TEST): three products on screen; the middle one comes apart, turns,
+ * Homepage hero showcase (owner, 2026-12-18, TEST): five products on screen; the middle one comes apart, turns,
  * goes back together and is nailed, all by itself; then the row moves left and the next one does the same.
  * Devices without 3D get the still line-up instead.
  */

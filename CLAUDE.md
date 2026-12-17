@@ -756,7 +756,11 @@ information only** (no invented specs such as load capacities). About page work 
   2-way left, 4-way middle, block right). The middle one shows itself **by itself, no scrolling**: nails pull out, it comes
   apart, one full turn, goes back together, nails drive in (~9.5 s), name + "N pieces of wood · N nails" under it; then the
   row moves one place left. Pieces/nails via `components/pallet-3d/explode.ts`. No 3D → the still line-up (`HeroLineup`).
-- The 3D custom pallet story (`HeroPallet`) now comes right AFTER the hero (still on the homepage; owner to decide if it stays).
+- **Update (owner, 2026-12-18):** FIVE products on screen (outer ones smaller), standing on a lit floor with soft shadows
+  under each (owner: must not look like floating); tall crate/cribbing scaled down so the row looks even.
+  **The 3D custom pallet story (`HeroPallet`, "Built to your size") was removed from the homepage and deleted** (owner).
+  Hero wording without repeats (owner: location and year said too often): pre line keeps "Surrey and Langley, BC";
+  tagline "New, custom and recycled pallets, built to your load"; lead without location; the year stays only in the numbers row.
 - Hidden AI marks (owner asked, 2026-12-18): the website has none. Only the public GitHub repo has CLAUDE.md, AGENTS.md and
   "Co-Authored-By: Claude" in commit notes. Owner hasn't chosen yet: remove files from GitHub / rewrite history / private
   repo (Cloudflare Pages is free with a private repo).
