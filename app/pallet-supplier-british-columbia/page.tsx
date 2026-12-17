@@ -66,16 +66,6 @@ const SUPPLY = [
   { icon: Stamp, title: "Export pallets", text: "Built from heat-treated lumber from certified mills, with the ISPM 15 mark applied after assembly." },
 ];
 
-/** Logistics facts under the photo reel (owner's facts only: own trucks, repeat deliveries, freight partners). */
-const LOGISTICS = [
-  {
-    title: "Our own trucks",
-    text: "We deliver from our yards in Surrey and Langley across the Lower Mainland and U.S. border areas in Washington. Best for small and medium orders.",
-  },
-  { title: "Regular deliveries", text: "Need pallets every week or every month? We set up repeat deliveries on a schedule that suits you." },
-  { title: "Freight for large orders", text: "For large orders, we arrange freight pickup from our yard with logistics partners we trust." },
-];
-
 /** The numbered services list at the top (owner's pick, 2026-12-03): each row jumps to its section on this page. */
 const SERVICES = [
   { title: "Pallet supply", text: "Stock, custom and recycled pallets, and how ordering works.", href: "#supply" },
@@ -159,31 +149,11 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Logistics: pinned photo reel (owner, 2026-12-03, like the reference site), then the four truck types and the three facts */}
+      {/* Logistics: pinned photo reel (owner, 2026-12-03, like the reference site), then ONE block: trucks, facts and driver links (owner, 2026-12-18) */}
       <section id="delivery" aria-labelledby="delivery-title">
         <LogisticsReel titleId="delivery-title" />
         <div className={`container ${styles.logistics}`}>
           <TruckTypes />
-          <ol className={styles.orderList}>
-            {LOGISTICS.map((it, i) => (
-              <li key={it.title} className="reveal">
-                <span className={styles.no}>0{i + 1}</span>
-                <h3>{it.title}</h3>
-                <p>{it.text}</p>
-              </li>
-            ))}
-          </ol>
-          {/* Drivers and old pallets: the form lives on the Contact page (owner, 2026-12-04), linked here */}
-          <div className={`${styles.driverRow} reveal`}>
-            <p>
-              <strong>Drivers and old pallets</strong>
-              Book a time to pick up or drop off pallets at our yard, or ask us to pick up or buy your old pallets.
-            </p>
-            <ul>
-              <li><Link href="/contact-geo-pallet/?topic=yard-appointment">Book a yard appointment →</Link></li>
-              <li><Link href="/contact-geo-pallet/?topic=old-pallet-pickup">Request an old pallet pickup →</Link></li>
-            </ul>
-          </div>
         </div>
       </section>
 

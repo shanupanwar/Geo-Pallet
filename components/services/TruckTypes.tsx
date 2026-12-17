@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Check } from "lucide-react";
 import styles from "./TruckTypes.module.css";
 
 /**
@@ -69,13 +71,39 @@ const TRUCKS = [
   { id: "tractor", name: "Tractor-trailer", text: "High-volume and long-distance shipments." },
 ];
 
+/** What we offer around the trucks (owner's facts): kept as three short lines beside the trucks, not a separate row. */
+const FACTS = [
+  "Our own trucks across the Lower Mainland and Washington border towns",
+  "Weekly or monthly deliveries on a schedule that suits you",
+  "Freight partners we trust for large orders",
+];
+
+/**
+ * Logistics in ONE block (owner, 2026-12-18: the trucks row + three facts + drivers row looked like a pile of sections).
+ * Left: statement, three facts, driver links. Right: the four trucks in a 2 × 2 grid with thin gold lines.
+ */
 export default function TruckTypes() {
   return (
-    <div className={styles.wrap}>
-      <p className={`${styles.statement} reveal`}>
-        <strong>The right truck for every load.</strong> <span>Matched to your order size and destination.</span>
-      </p>
-      <ul className={styles.list}>
+    <div className={styles.block}>
+      <div className={`${styles.side} reveal`}>
+        <h3 className={styles.title}>
+          The right truck <span>for every load.</span>
+        </h3>
+        <ul className={styles.facts}>
+          {FACTS.map((f) => (
+            <li key={f}>
+              <Check className={styles.check} strokeWidth={2} aria-hidden="true" />
+              {f}
+            </li>
+          ))}
+        </ul>
+        <div className={styles.links}>
+          <p>Drivers and old pallets</p>
+          <Link href="/contact-geo-pallet/?topic=yard-appointment">Book a yard appointment →</Link>
+          <Link href="/contact-geo-pallet/?topic=old-pallet-pickup">Request an old pallet pickup →</Link>
+        </div>
+      </div>
+      <ul className={styles.trucks}>
         {TRUCKS.map((t) => (
           <li key={t.id} className="reveal">
             <svg className={styles.truck} viewBox="0 0 96 48" fill="none" stroke="currentColor" aria-hidden="true">
