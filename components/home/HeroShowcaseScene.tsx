@@ -18,8 +18,8 @@ const X2 = 5.9;
 const S0 = 1;
 const S1 = 0.76;
 const S2 = 0.6;
-/** The row starts with the second product (4-way) in the middle: 2-way left, block right. */
-const START = 1;
+/** The row starts with 2-way on the far left, then 4-way, block (in the middle), wing, skid (owner). */
+const START = 2;
 
 type Slot = { holder: THREE.Group; turn: THREE.Group; ex: Exploded };
 

@@ -30,7 +30,7 @@ const FILES = ITEMS.map((i) => i.file);
  */
 export default function HeroShowcase() {
   const no3d = useNo3D();
-  const [s, setS] = useState<ShowState>({ index: 1, apart: 0, shift: 0, counts: null });
+  const [s, setS] = useState<ShowState>({ index: 2, apart: 0, shift: 0, counts: null });
   const onState = useCallback((v: ShowState) => setS(v), []);
   if (no3d) return <HeroLineup />;
 

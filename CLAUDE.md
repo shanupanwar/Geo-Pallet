@@ -722,7 +722,8 @@ information only** (no invented specs such as load capacities). About page work 
   Mainland, British Columbia and beyond" (owner's exact words; was Vancouver, Surrey and Langley).
 - **Industries We Serve = 10 MAIN industries** (owner, 2026-12-18: similar ones grouped, sub-industries named in the line under each title; no breweries/alcohol, no seafood/meat): Food & agriculture, Retail & distribution, Warehousing & logistics, Building materials & construction, Steel & metal fabrication, Heavy machinery & equipment, Aerospace & automotive, Manufacturing, Mining, oil & gas, Recycling & waste. (Was 25, in `content/data/industries.ts`.), on homepage AND Services. Owner: not lengthy, so ONE
   compact row that slides sideways with ← → arrows under it (same arrows as the Products row) + a line "10 industries · swipe
-  or use the arrows"; 5 per row on computers, 4/3 on smaller screens, 1.6 on phones. Still no hover effects, no links.
+  or use the arrows"; 5 per row on computers, 4/3 on smaller screens, 1.6 on phones. Still no hover effects, no links. **Slides right to left by itself like the Products row** (owner,
+  2026-12-18): one round ~55 s, stops while the mouse is over it, list shown twice so it loops; arrows still move one card.
 - Contact "Check your delivery location": Hope, Agassiz, Harrison and small Fraser Valley towns now say **yes**; postal codes
   are read anywhere in the text, even half-typed ("V3S 1", "Surrey, BC V3S 1A1"); V0M, V0X (Hope) and V4S (Mission) = yes;
   Squamish V8B = call to check; unknown places = "try your postal code or call us" (not "Sorry"). Hope added to
@@ -762,6 +763,7 @@ information only** (no invented specs such as load capacities). About page work 
   floating); the camera uses a long lens (13°) so the side products don't bend.
   Owner, 2026-12-18 (later): no gap under the H1 (shorter stage, pieces lift less), **only the product name** under the middle
   one (no piece/nail counts), a little faster: ~7.4 s per product + 1.1 s move.
+  Row starts with 2-way on the far left, then 4-way, block in the middle (owner: never start with cribbing on the left).
   **The 3D custom pallet story (`HeroPallet`, "Built to your size") was removed from the homepage and deleted** (owner).
   Hero wording without repeats (owner: location and year said too often): pre line keeps "Surrey and Langley, BC";
   tagline "New, custom and recycled pallets, built to your load"; lead without location; the year stays only in the numbers row.
