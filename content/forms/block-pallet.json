@@ -19,7 +19,7 @@
         "Reversible Block Pallet",
         "Reversible Wing-Block Pallet"
       ],
-      "info": "Standard: the common North American block pallet. Euro: the European size (1200 × 800 mm). Reversible: both sides can be used as the top. Wing-block: the top boards stick out past the blocks."
+      "info": "Euro = 1200 × 800 mm. Reversible = both sides usable."
     },
     {
       "id": "14",
@@ -125,7 +125,7 @@
         "Yes",
         "No"
       ],
-      "info": "Choose Yes if the pallets will be exported overseas: export pallets need heat-treated wood with the ISPM 15 mark. Pallets used in Canada and the U.S. usually don't need it."
+      "info": "Needed only for export overseas (ISPM 15 mark)."
     },
     {
       "id": "loadWeight",
@@ -133,7 +133,7 @@
       "label": "Load weight per pallet (optional)",
       "width": "half",
       "placeholder": "e.g. 1,500 lb or 700 kg",
-      "info": "The heaviest weight one pallet will carry. It helps us choose the right wood and board sizes."
+      "info": "The heaviest load one pallet will carry."
     },
     {
       "id": "racking",
@@ -145,7 +145,7 @@
         "No",
         "Not sure"
       ],
-      "info": "Racking means pallets sit on warehouse shelf beams with nothing underneath. These pallets must be stronger, so this helps us build them right."
+      "info": "Pallets stored on warehouse shelf beams."
     },
     {
       "id": "21",
@@ -172,7 +172,7 @@
           }
         ]
       },
-      "info": "The outside size of the pallet, length × width, in inches. 48 × 40 is the most common size in North America. Choose Custom Size if yours is different."
+      "info": "Outside size, length × width, in inches."
     },
     {
       "id": "23",
@@ -192,7 +192,7 @@
           }
         ]
       },
-      "info": "Type the length × width in inches, for example 44 × 36. Length is the side the stringers run along."
+      "info": "Length × width in inches, e.g. 44 × 36."
     },
     {
       "id": "127",
@@ -219,7 +219,7 @@
           }
         ]
       },
-      "info": "The outside size of the pallet, length × width, in inches. 48 × 40 is the most common size in North America. Choose Custom Size if yours is different."
+      "info": "Outside size, length × width, in inches."
     },
     {
       "id": "128",
@@ -239,7 +239,7 @@
           }
         ]
       },
-      "info": "Type the length × width in inches, for example 44 × 36. Length is the side the stringers run along."
+      "info": "Length × width in inches, e.g. 44 × 36."
     },
     {
       "id": "129",
@@ -266,7 +266,7 @@
           }
         ]
       },
-      "info": "The outside size of the pallet, length × width, in inches. 48 × 40 is the most common size in North America. Choose Custom Size if yours is different."
+      "info": "Outside size, length × width, in inches."
     },
     {
       "id": "130",
@@ -286,7 +286,7 @@
           }
         ]
       },
-      "info": "Type the length × width in inches, for example 44 × 36. Length is the side the stringers run along."
+      "info": "Length × width in inches, e.g. 44 × 36."
     },
     {
       "id": "131",
@@ -313,7 +313,7 @@
           }
         ]
       },
-      "info": "The outside size of the pallet, length × width, in inches. 48 × 40 is the most common size in North America. Choose Custom Size if yours is different."
+      "info": "Outside size, length × width, in inches."
     },
     {
       "id": "134",
@@ -333,7 +333,7 @@
           }
         ]
       },
-      "info": "Type the length × width in inches, for example 44 × 36. Length is the side the stringers run along."
+      "info": "Length × width in inches, e.g. 44 × 36."
     },
     {
       "id": "133",
@@ -360,7 +360,7 @@
           }
         ]
       },
-      "info": "The outside size of the pallet, length × width, in inches. 48 × 40 is the most common size in North America. Choose Custom Size if yours is different."
+      "info": "Outside size, length × width, in inches."
     },
     {
       "id": "135",
@@ -380,7 +380,7 @@
           }
         ]
       },
-      "info": "Type the length × width in inches, for example 44 × 36. Length is the side the stringers run along."
+      "info": "Length × width in inches, e.g. 44 × 36."
     },
     {
       "id": "132",
@@ -407,7 +407,7 @@
           }
         ]
       },
-      "info": "The outside size of the pallet, length × width, in inches. 48 × 40 is the most common size in North America. Choose Custom Size if yours is different."
+      "info": "Outside size, length × width, in inches."
     },
     {
       "id": "136",
@@ -427,7 +427,7 @@
           }
         ]
       },
-      "info": "Type the length × width in inches, for example 44 × 36. Length is the side the stringers run along."
+      "info": "Length × width in inches, e.g. 44 × 36."
     },
     {
       "id": "79",
@@ -439,7 +439,7 @@
       "min": 1.0,
       "placeholder": "Add No of Top Boards e.g 5,6..",
       "instruction": "Please enter a number greater than or equal to 1.",
-      "info": "Top boards (deck boards) are the boards across the top that your load sits on. Count them from one edge to the other. A standard 48 × 40 pallet usually has 7."
+      "info": "Boards on top that the load sits on."
     },
     {
       "id": "149",
@@ -505,7 +505,7 @@
         "Mill Run",
         "Standard Lumber"
       ],
-      "info": "Mill Run is economical wood straight from the mill, so sizes can vary a little. Standard Lumber is graded, even-sized wood for a more consistent pallet."
+      "info": "Mill Run: economical. Standard: even, graded lumber."
     },
     {
       "id": "65",
@@ -553,7 +553,7 @@
           }
         ]
       },
-      "info": "Fixed: every board is the same size. Variable: the outer boards (lead boards) are a different size from the middle boards."
+      "info": "Fixed: all boards the same. Variable: edge boards differ."
     },
     {
       "id": "26",
@@ -580,7 +580,7 @@
           }
         ]
       },
-      "info": "The size of one board: thickness × width in inches, the usual lumber size (for example 1x4)."
+      "info": "Thickness × width, e.g. 1x4."
     },
     {
       "id": "28",
@@ -600,7 +600,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "56",
@@ -664,7 +664,7 @@
           }
         ]
       },
-      "info": "On a wing pallet the boards stick out past the outside stringers or blocks (the 'wings'), so straps can go underneath. Choose the size of the wing piece."
+      "info": "The part of the board that sticks out past the side."
     },
     {
       "id": "88",
@@ -730,7 +730,7 @@
           }
         ]
       },
-      "info": "Lead boards are the first and last boards on the edges of the pallet. They take the most forklift bumps, so they are often wider or thicker."
+      "info": "The two outer edge boards."
     },
     {
       "id": "34",
@@ -750,7 +750,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "57",
@@ -815,7 +815,7 @@
           }
         ]
       },
-      "info": "On a wing pallet the boards stick out past the outside stringers or blocks (the 'wings'), so straps can go underneath. Choose the size of the wing piece."
+      "info": "The part of the board that sticks out past the side."
     },
     {
       "id": "89",
@@ -881,7 +881,7 @@
           }
         ]
       },
-      "info": "The boards between the two lead boards."
+      "info": "Boards between the two edge boards."
     },
     {
       "id": "36",
@@ -901,7 +901,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "58",
@@ -965,7 +965,7 @@
           }
         ]
       },
-      "info": "On a wing pallet the boards stick out past the outside stringers or blocks (the 'wings'), so straps can go underneath. Choose the size of the wing piece."
+      "info": "The part of the board that sticks out past the side."
     },
     {
       "id": "90",
@@ -1035,7 +1035,7 @@
           }
         ]
       },
-      "info": "On a block pallet, stringer boards run across the blocks, under the top boards, and tie the blocks together. Enter how many."
+      "info": "Boards joining the blocks under the top boards."
     },
     {
       "id": "152",
@@ -1136,7 +1136,7 @@
           }
         ]
       },
-      "info": "The size of each stringer board: thickness × width, for example 1x4."
+      "info": "Thickness × width, e.g. 1x4."
     },
     {
       "id": "120",
@@ -1181,7 +1181,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "138",
@@ -1242,7 +1242,7 @@
       "min": 1.0,
       "placeholder": "Add No of Bottom Boards e.g 5,6..",
       "instruction": "Please enter a number greater than or equal to 1.",
-      "info": "Bottom boards are on the underside of the pallet and rest on the floor. More bottom boards make the pallet steadier on floors, conveyors and racking."
+      "info": "Boards on the underside, resting on the floor."
     },
     {
       "id": "154",
@@ -1308,7 +1308,7 @@
         "Mill Run",
         "Standard Lumber"
       ],
-      "info": "Mill Run is economical wood straight from the mill, so sizes can vary a little. Standard Lumber is graded, even-sized wood for a more consistent pallet."
+      "info": "Mill Run: economical. Standard: even, graded lumber."
     },
     {
       "id": "125",
@@ -1340,7 +1340,7 @@
           }
         ]
       },
-      "info": "The bottom boards on the two outer edges of the pallet."
+      "info": "The two outer bottom boards."
     },
     {
       "id": "126",
@@ -1365,7 +1365,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "139",
@@ -1426,7 +1426,7 @@
           }
         ]
       },
-      "info": "The size of one board: thickness × width in inches, the usual lumber size (for example 1x4)."
+      "info": "Thickness × width, e.g. 1x4."
     },
     {
       "id": "147",
@@ -1451,7 +1451,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "148",
@@ -1508,7 +1508,7 @@
           }
         ]
       },
-      "info": "Fixed: every board is the same size. Variable: the outer boards (lead boards) are a different size from the middle boards."
+      "info": "Fixed: all boards the same. Variable: edge boards differ."
     },
     {
       "id": "92",
@@ -1535,7 +1535,7 @@
           }
         ]
       },
-      "info": "The size of one board: thickness × width in inches, the usual lumber size (for example 1x4)."
+      "info": "Thickness × width, e.g. 1x4."
     },
     {
       "id": "93",
@@ -1555,7 +1555,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "94",
@@ -1609,7 +1609,7 @@
           }
         ]
       },
-      "info": "On a wing pallet the boards stick out past the outside stringers or blocks (the 'wings'), so straps can go underneath. Choose the size of the wing piece."
+      "info": "The part of the board that sticks out past the side."
     },
     {
       "id": "98",
@@ -1664,7 +1664,7 @@
           }
         ]
       },
-      "info": "Lead boards are the first and last boards on the edges of the pallet. They take the most forklift bumps, so they are often wider or thicker."
+      "info": "The two outer edge boards."
     },
     {
       "id": "100",
@@ -1684,7 +1684,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "101",
@@ -1739,7 +1739,7 @@
           }
         ]
       },
-      "info": "On a wing pallet the boards stick out past the outside stringers or blocks (the 'wings'), so straps can go underneath. Choose the size of the wing piece."
+      "info": "The part of the board that sticks out past the side."
     },
     {
       "id": "103",
@@ -1794,7 +1794,7 @@
           }
         ]
       },
-      "info": "The boards between the two lead boards."
+      "info": "Boards between the two edge boards."
     },
     {
       "id": "106",
@@ -1814,7 +1814,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "107",
@@ -1868,7 +1868,7 @@
           }
         ]
       },
-      "info": "On a wing pallet the boards stick out past the outside stringers or blocks (the 'wings'), so straps can go underneath. Choose the size of the wing piece."
+      "info": "The part of the board that sticks out past the side."
     },
     {
       "id": "108",
@@ -1937,7 +1937,7 @@
           }
         ]
       },
-      "info": "Stringer boards on the bottom side, under the blocks, that tie the blocks together. Enter how many."
+      "info": "Boards joining the blocks on the bottom."
     },
     {
       "id": "153",
@@ -2018,7 +2018,7 @@
           }
         ]
       },
-      "info": "The size of each stringer board: thickness × width, for example 1x4."
+      "info": "Thickness × width, e.g. 1x4."
     },
     {
       "id": "122",
@@ -2053,7 +2053,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "140",
@@ -2104,7 +2104,7 @@
       "min": 1.0,
       "placeholder": "Add No of Blocks e.g 5,6..",
       "instruction": "Please enter a number greater than or equal to 1.",
-      "info": "Blocks are the solid wood pieces between the top and bottom of the pallet; the forklift goes in between them. Most block pallets have 9 (3 rows of 3)."
+      "info": "Solid wood pieces between top and bottom. Usually 9."
     },
     {
       "id": "150",
@@ -2166,7 +2166,7 @@
         "3x4",
         "4x4"
       ],
-      "info": "The size of each block: thickness × width, in inches. Put its length in the next box."
+      "info": "Thickness × width of each block."
     },
     {
       "id": "44",
@@ -2174,7 +2174,7 @@
       "width": "half",
       "label": "Length (inches)",
       "required": true,
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "151",

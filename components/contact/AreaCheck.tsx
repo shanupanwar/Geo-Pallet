@@ -115,9 +115,8 @@ function areaAnswer(input: string): Answer {
   if (q.length < 2) return null;
 
   // Canadian postal code anywhere in what was typed, whole or partly typed ("V3S", "V3S 1", "Surrey, BC V3S 1A1")
-  // People often type the letter O for a zero ("VOX 1L0", "vom"): letters that postal codes use + O in the number spots.
-  const m = q.match(/(?:^|[^a-z0-9])([abceghj-nprstvxy][\do][abceghj-nprstv-z])\s?-?([\do](?:[abceghj-nprstv-z][\do]?)?)?(?=$|[^a-z0-9])/);
-  const pc = m && [m[0], m[1].replace(/o/g, "0"), m[2]?.replace(/o/g, "0")];
+  // Strict postal code pattern: letter, number, letter (number letter number). The letter O is not a zero (owner, 2026-12-18).
+  const pc = q.match(/(?:^|[^a-z0-9])([abceghj-nprstvxy]\d[abceghj-nprstv-z])\s?-?(\d(?:[abceghj-nprstv-z]\d?)?)?(?=$|[^a-z0-9])/);
   if (pc) {
     const fsa = pc[1];
     const YES = "The delivery price depends on distance and quantity and is shown in your quote.";
@@ -137,7 +136,7 @@ function areaAnswer(input: string): Answer {
     if (town) return { tone: "maybe", text: `${town} is in the Washington border area we serve. Call us to confirm your address.` };
     return { tone: "no", text: `Sorry, that ZIP code is outside our delivery area. ${SORRY_TAIL}` };
   }
-  if (/^\d+$/.test(q) || /^[a-z][\do]$/.test(q)) return null; // still typing a number or the start of a postal code
+  if (/^\d+$/.test(q) || /^[a-z]\d$/.test(q)) return null; // still typing a number or the start of a postal code
 
   const parts = q.split(",").map((p) => p.trim());
   const inUS = parts.slice(1).some((p) => ["wa", "washington", "usa", "us"].includes(p)); // e.g. "Vancouver, WA" is not our Vancouver

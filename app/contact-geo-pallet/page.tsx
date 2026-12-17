@@ -12,7 +12,7 @@ import styles from "./contact.module.css";
 export const metadata = pageMetadata({
   title: "Contact Geo Pallet Ltd. | Surrey and Langley Pallet Yards",
   description:
-    "Contact Geo Pallet, a wooden pallet company in Surrey and Langley, BC. Delivery across the Lower Mainland, Abbotsford to Richmond. Stock in 1–2 business days.",
+    "Contact Geo Pallet, a wooden pallet company in Surrey and Langley, BC. Delivery across the Lower Mainland, Abbotsford to Richmond. New customers in 5 business days.",
   path: "/contact-geo-pallet/",
 });
 

@@ -59,11 +59,11 @@ export default function HomePage() {
         <div className={`container ${styles.section}`}>
           <header className={`${styles.header} reveal`}>
             <Eyebrow>About Us</Eyebrow>
-            <h2 id="about-title" className={styles.h2}>Your Local Wooden Pallet Company in Surrey, BC</h2>
+            <h2 id="about-title" className={styles.h2}>Your Local Wooden Pallet Company in Surrey and Langley, BC</h2>
             <p className={styles.sub}>
               We deliver high-quality <strong>new pallets</strong> and <strong>custom wooden pallets</strong> designed to handle your
-              specific load requirements. Based in <strong>Surrey</strong>, our <strong>wooden pallet company</strong> focuses on the
-              small details to ensure your freight moves safely, across the Lower Mainland and beyond.
+              specific load requirements. With yards in <strong>Surrey</strong> and <strong>Langley</strong>, our <strong>wooden pallet
+              company</strong> focuses on the small details to ensure your freight moves safely across the Lower Mainland, BC and beyond.
             </p>
           </header>
           <Link href="/about/" className="btn btn-ghost">Our Story</Link>
@@ -115,7 +115,7 @@ export default function HomePage() {
             <h2 id="why-title" className={styles.h2}>Why Businesses Choose Geo Pallet</h2>
             <p className={styles.sub}>
               We build custom wooden pallets that give your business a competitive edge. Our clients rely on our pallet manufacturer
-              expertise for consistent quality, durable skids, and dependable support across the Lower Mainland, British Columbia and beyond.
+              expertise for consistent quality, durable skids, and dependable support across the Lower Mainland, BC and beyond.
             </p>
           </header>
           <ReasonCards />

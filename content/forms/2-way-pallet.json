@@ -108,7 +108,7 @@
         "Yes",
         "No"
       ],
-      "info": "Choose Yes if the pallets will be exported overseas: export pallets need heat-treated wood with the ISPM 15 mark. Pallets used in Canada and the U.S. usually don't need it."
+      "info": "Needed only for export overseas (ISPM 15 mark)."
     },
     {
       "id": "loadWeight",
@@ -116,7 +116,7 @@
       "label": "Load weight per pallet (optional)",
       "width": "half",
       "placeholder": "e.g. 1,500 lb or 700 kg",
-      "info": "The heaviest weight one pallet will carry. It helps us choose the right wood and board sizes."
+      "info": "The heaviest load one pallet will carry."
     },
     {
       "id": "racking",
@@ -128,7 +128,7 @@
         "No",
         "Not sure"
       ],
-      "info": "Racking means pallets sit on warehouse shelf beams with nothing underneath. These pallets must be stronger, so this helps us build them right."
+      "info": "Pallets stored on warehouse shelf beams."
     },
     {
       "id": "21",
@@ -142,7 +142,7 @@
         "48\" x 48\" (1219 mm x 1219 mm)",
         "Custom Size"
       ],
-      "info": "The outside size of the pallet, length × width, in inches. 48 × 40 is the most common size in North America. Choose Custom Size if yours is different."
+      "info": "Outside size, length × width, in inches."
     },
     {
       "id": "23",
@@ -162,7 +162,7 @@
           }
         ]
       },
-      "info": "Type the length × width in inches, for example 44 × 36. Length is the side the stringers run along."
+      "info": "Length × width in inches, e.g. 44 × 36."
     },
     {
       "id": "71",
@@ -175,7 +175,7 @@
       "max": 20.0,
       "placeholder": "Add No of Top Boards e.g 5,6..",
       "instruction": "Please enter a number from 1 to 20.",
-      "info": "Top boards (deck boards) are the boards across the top that your load sits on. Count them from one edge to the other. A standard 48 × 40 pallet usually has 7."
+      "info": "Boards on top that the load sits on."
     },
     {
       "id": "73",
@@ -203,7 +203,7 @@
         "Mill Run",
         "Standard Lumber"
       ],
-      "info": "Mill Run is economical wood straight from the mill, so sizes can vary a little. Standard Lumber is graded, even-sized wood for a more consistent pallet."
+      "info": "Mill Run: economical. Standard: even, graded lumber."
     },
     {
       "id": "65",
@@ -214,7 +214,7 @@
         "Fixed Board Size",
         "Variable Board Size"
       ],
-      "info": "Fixed: every board is the same size. Variable: the outer boards (lead boards) are a different size from the middle boards."
+      "info": "Fixed: all boards the same. Variable: edge boards differ."
     },
     {
       "id": "26",
@@ -241,7 +241,7 @@
           }
         ]
       },
-      "info": "The size of one board: thickness × width in inches, the usual lumber size (for example 1x4)."
+      "info": "Thickness × width, e.g. 1x4."
     },
     {
       "id": "28",
@@ -260,7 +260,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "56",
@@ -311,7 +311,7 @@
           }
         ]
       },
-      "info": "Lead boards are the first and last boards on the edges of the pallet. They take the most forklift bumps, so they are often wider or thicker."
+      "info": "The two outer edge boards."
     },
     {
       "id": "34",
@@ -330,7 +330,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "57",
@@ -381,7 +381,7 @@
           }
         ]
       },
-      "info": "The boards between the two lead boards."
+      "info": "Boards between the two edge boards."
     },
     {
       "id": "36",
@@ -400,7 +400,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "58",
@@ -442,7 +442,7 @@
       "min": 1.0,
       "placeholder": "Select No of Bottom Boards e.g: 5 6 7 8",
       "instruction": "Please enter a number greater than or equal to 1.",
-      "info": "Bottom boards are on the underside of the pallet and rest on the floor. More bottom boards make the pallet steadier on floors, conveyors and racking."
+      "info": "Boards on the underside, resting on the floor."
     },
     {
       "id": "74",
@@ -470,7 +470,7 @@
         "Mill Run",
         "Standard Lumber"
       ],
-      "info": "Mill Run is economical wood straight from the mill, so sizes can vary a little. Standard Lumber is graded, even-sized wood for a more consistent pallet."
+      "info": "Mill Run: economical. Standard: even, graded lumber."
     },
     {
       "id": "30",
@@ -481,7 +481,7 @@
         "Fixed Board Size",
         "Variable Board Size"
       ],
-      "info": "Fixed: every board is the same size. Variable: the outer boards (lead boards) are a different size from the middle boards."
+      "info": "Fixed: all boards the same. Variable: edge boards differ."
     },
     {
       "id": "31",
@@ -508,7 +508,7 @@
           }
         ]
       },
-      "info": "The size of one board: thickness × width in inches, the usual lumber size (for example 1x4)."
+      "info": "Thickness × width, e.g. 1x4."
     },
     {
       "id": "32",
@@ -527,7 +527,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "60",
@@ -577,7 +577,7 @@
           }
         ]
       },
-      "info": "Lead boards are the first and last boards on the edges of the pallet. They take the most forklift bumps, so they are often wider or thicker."
+      "info": "The two outer edge boards."
     },
     {
       "id": "39",
@@ -596,7 +596,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "61",
@@ -646,7 +646,7 @@
           }
         ]
       },
-      "info": "The boards between the two lead boards."
+      "info": "Boards between the two edge boards."
     },
     {
       "id": "41",
@@ -665,7 +665,7 @@
           }
         ]
       },
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "62",
@@ -710,7 +710,7 @@
         "3x4",
         "4x4"
       ],
-      "info": "Stringers are the long beams under the top boards that hold the pallet together. Edge stringers are the two on the outside edges. Size is thickness × width, for example 2x4."
+      "info": "The two outer beams under the top boards."
     },
     {
       "id": "44",
@@ -718,7 +718,7 @@
       "width": "half",
       "label": "Length (inches)",
       "required": true,
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "63",
@@ -739,7 +739,7 @@
       "min": 1.0,
       "placeholder": "Add no.of Middle stringers e.g: 1, 2 , 3..",
       "instruction": "Please enter a number greater than or equal to 1.",
-      "info": "Stringers between the two edge stringers. A standard 48 × 40 pallet has 1 middle stringer (3 in total). Heavier loads may need more."
+      "info": "Beams between the two outer ones. A 48 × 40 has 1."
     },
     {
       "id": "76",
@@ -763,7 +763,7 @@
         "3x4",
         "4x4"
       ],
-      "info": "The size of each middle stringer: thickness × width, for example 2x4."
+      "info": "Thickness × width, e.g. 2x4."
     },
     {
       "id": "47",
@@ -771,7 +771,7 @@
       "width": "half",
       "label": "Length (inches)",
       "required": true,
-      "info": "How long that piece is from end to end, in inches."
+      "info": "End-to-end length, in inches."
     },
     {
       "id": "64",

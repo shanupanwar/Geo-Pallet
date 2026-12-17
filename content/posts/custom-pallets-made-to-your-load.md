@@ -67,7 +67,7 @@ Repeat orders on the same approved drawing also keep the price and quality stead
 
 1. **Send the details** using the checklist below, plus a photo or drawing if you have one.
 2. **We suggest a design**, and a drawing for you to approve where needed.
-3. **First order**: custom pallets usually take about 1–2 weeks, depending on size and quantity.
+3. **First order**: for new customers, please allow 5 business days.
 4. **Repeat orders** use the same drawing, so every batch matches.
 
 Our guide on [how to write a pallet RFQ](/how-to-write-a-pallet-rfq/) explains what to include in more detail.
