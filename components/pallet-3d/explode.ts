@@ -119,6 +119,39 @@ export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer
 
   dressWood(wood, renderer, onTexture);
 
+  // crates: which face each board belongs to (its thinnest side) and how many layers of boards that face has
+  const reach = Math.max(size.x, size.z);
+  const faceInfo = new Map<THREE.Mesh, { axis: "x" | "y" | "z"; sign: number; layer: number; layers: number }>();
+  if (opts.faces) {
+    const mid = box.getCenter(new THREE.Vector3());
+    const groups = new Map<string, { m: THREE.Mesh; o: number }[]>();
+    wood.forEach((m, i) => {
+      const b = woodBoxes[i];
+      const sz = b.getSize(new THREE.Vector3());
+      const c = b.getCenter(new THREE.Vector3());
+      const axis = sz.y <= sz.x && sz.y <= sz.z ? "y" : sz.z <= sz.x ? "z" : "x";
+      const sign = Math.sign(c[axis] - mid[axis]) || 1;
+      // outward position of the board's outer face
+      const o = sign > 0 ? b.max[axis] - mid[axis] : mid[axis] - b.min[axis];
+      const key = axis + sign;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key)!.push({ m, o });
+    });
+    const gap = reach * 0.004;
+    groups.forEach((list, key) => {
+      list.sort((p, q) => q.o - p.o);
+      const layerOf: number[] = [];
+      let layer = 0;
+      list.forEach((p, i) => {
+        if (i > 0 && list[i - 1].o - p.o > gap) layer++;
+        layerOf.push(layer);
+      });
+      list.forEach((p, i) =>
+        faceInfo.set(p.m, { axis: key[0] as "x" | "y" | "z", sign: Number(key.slice(1)), layer: layerOf[i], layers: layer + 1 }),
+      );
+    });
+  }
+
   const tmp = new THREE.Vector3();
   const bs = new THREE.Vector3();
   const boardLift: THREE.Vector3[] = [];
@@ -135,23 +168,14 @@ export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer
       const bi = nailBoard.get(m) ?? -1;
       if (bi >= 0 && boardLift[bi]) lift.copy(boardLift[bi]);
     } else if (opts.faces) {
-      // crates (owner, 2026-12-18: the edge lid and floor boards stayed stuck to the side boards): every board also moves
-      // away along its own face. Lid boards rise, side boards move outward, the floor stays low; corner posts move out
-      // diagonally.
-      const thin = Math.min(bs.x, bs.y, bs.z);
-      const reach = Math.max(size.x, size.z);
-      if (thin === bs.y) {
-        if (tmp.y > box.min.y + H * 0.6) lift.y += H * 0.45;
-        else if (tmp.y < box.min.y + H * 0.25) lift.y *= 0.3;
-      } else if (thin === bs.z) {
-        lift.z += Math.sign(tmp.z || 1) * reach * 0.09;
-      } else {
-        lift.x += Math.sign(tmp.x || 1) * reach * 0.09;
-      }
-      if (Math.abs(bs.x - bs.z) < Math.max(bs.x, bs.z) * 0.5 && bs.y > H * 0.6) {
-        // upright corner post: out on both sides
-        lift.x += Math.sign(tmp.x || 1) * reach * 0.06;
-        lift.z += Math.sign(tmp.z || 1) * reach * 0.06;
+      // crates (owner, 2026-12-18): boards that lie on top of other boards (diagonal braces, cleats over the lid) must
+      // come away on their own, so each face is split into layers and the outer layer moves furthest.
+      const f = faceInfo.get(m);
+      if (f) {
+        const k = Math.min(3, f.layers - 1 - f.layer); // 0 = innermost layer
+        if (f.axis === "y" && f.sign > 0) lift.y += H * (0.35 + 0.32 * k);
+        else if (f.axis === "y") lift.y = H * 0.16 * f.layer;
+        else lift[f.axis] += f.sign * reach * (0.08 + 0.09 * k);
       }
       boardLift[wi] = lift;
     }
