@@ -5,6 +5,7 @@ import { CapacityLine, ReasonCards, ServiceCards, TrustStrip } from "@/component
 import { IndustryCards } from "@/components/services/Industries";
 import Icon from "@/components/shared/Icon";
 import JsonLd from "@/components/shared/JsonLd";
+import HeroLineup from "@/components/home/HeroLineup";
 import HeroPallet from "@/components/home/HeroPallet";
 import ProductTiles from "@/components/home/ProductTiles";
 import { breadcrumbLd, pageMetadata, yardsLd } from "@/lib/seo";
@@ -24,12 +25,16 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <div className={styles.home}>
-      {/* 1. 3D pallet that comes apart and goes back together (replaced the video, owner 2026-11-30) + headline */}
+      {/* 1. Hero: headline + the whole product family in one calm line-up (owner's pick A, 2026-12-18) */}
       <section className={styles.hero} aria-labelledby="home-title">
-        <HeroPallet />
-        <div className={`container ${styles.heroText}`}>
+        <div className={`container ${styles.heroText} ${styles.heroTop}`}>
           <p className={styles.pre}>Wooden pallet manufacturer in Surrey and Langley, BC</p>
           <h1 id="home-title" className={styles.h1}>High-Performance Wooden Pallets in British Columbia</h1>
+        </div>
+        <div className={`container ${styles.lineupWrap}`}>
+          <HeroLineup />
+        </div>
+        <div className={`container ${styles.heroText} ${styles.heroBottom}`}>
           <p className={styles.tagline}>New and custom pallets, built in Surrey and Langley since {COMPANY.foundedYear}</p>
           <p className={styles.heroLead}>
             Operating out of Surrey and Langley, we build new and custom solutions tailored to your needs. As a local wooden pallet
@@ -45,6 +50,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 1b. 3D custom pallet that comes apart and goes back together (was the hero 2026-11-30 → 2026-12-18) */}
+      <HeroPallet />
 
       {/* 2. Trust strip */}
       <section className={styles.trustBand} aria-label="Geo Pallet in numbers">

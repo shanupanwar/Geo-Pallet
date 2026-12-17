@@ -51,7 +51,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 ### Home — `/` — `app/page.tsx`, `app/home.module.css`
 | What you see | Files |
 |---|---|
-| 3D pallet that comes apart on scroll | `components/home/HeroPallet.tsx` + `HeroPalletScene.tsx`; model `public/models/custom-pallet.glb`; shared 3D helpers in `components/pallet-3d/` |
+| 3D pallet that comes apart on scroll | `components/home/HeroLineup.tsx` (hero: all products in one line-up), `components/home/HeroPallet.tsx` + `HeroPalletScene.tsx`; model `public/models/custom-pallet.glb`; shared 3D helpers in `components/pallet-3d/` |
 | Corner announcement card | `components/home/AnnouncementCard.tsx`, text in `content/data/announcement.ts` |
 | Numbers strip, About, Services and Why-us cards | `components/home/HomeCards.tsx`, `components/shared/YearsSince.tsx` |
 | Product tiles | `components/home/ProductTiles.tsx`, data `content/data/products.ts` |

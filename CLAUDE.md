@@ -741,3 +741,16 @@ information only** (no invented specs such as load capacities). About page work 
   days / custom 1–2 weeks. Shown in the Products facts cards, Services #supply, Contact + Services descriptions, llms.txt,
   the delivery FAQ ("How quickly can you deliver…", rewritten for managers) and the custom-pallets article.
 - Long-form "i" explanations cut to one short line each (owner: just enough to prevent confusion).
+
+## Homepage hero = family line-up (owner's pick A, 2026-12-18, TEST, not published yet)
+
+- Owner's boss wanted the hero to show ALL products without looking like a product page. After looking at award winners
+  (Forge Automotive, Awwwards Site of the Day: whole range under one headline), owner picked "A: family line-up".
+- `components/home/HeroLineup.tsx`: pre line + H1 on top, then all 8 products in one grouped scene (crate + cribbing at
+  the back in the middle, block + custom beside them, 2-way, 4-way, wing, skid in front), soft gold floor light, they rise
+  in one by one; nothing clickable, the name shows only on hover. Then tagline, lead and Get a Quote. Pictures = trimmed
+  copies of the tile renders: `public/wp-content/uploads/2026/12/geo-pallet-lineup-*.png`. Phones: taller scene, all 8 shown.
+- The 3D custom pallet story (`HeroPallet`) now comes right AFTER the hero (still on the homepage; owner to decide if it stays).
+- Hidden AI marks (owner asked, 2026-12-18): the website has none. Only the public GitHub repo has CLAUDE.md, AGENTS.md and
+  "Co-Authored-By: Claude" in commit notes. Owner hasn't chosen yet: remove files from GitHub / rewrite history / private
+  repo (Cloudflare Pages is free with a private repo).

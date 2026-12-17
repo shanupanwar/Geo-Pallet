@@ -1,0 +1,104 @@
+/* Homepage hero line-up (owner, 2026-12-18). Positions are % of the stage, so the whole scene scales with the screen. */
+.stage {
+  position: relative;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  aspect-ratio: 2.75 / 1;
+}
+
+/* soft warm light on the floor under the products (no box, no grey) */
+.glow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -2%;
+  height: 46%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(210, 181, 130, 0.16), rgba(210, 181, 130, 0) 100%);
+  pointer-events: none;
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  position: absolute;
+  margin: 0;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.55));
+}
+
+/* a grouped scene: tall crate + cribbing in the middle at the back, pallets around and in front (like a yard display) */
+.crate { left: 33%; bottom: 30%; width: 19%; z-index: 1; }
+.crib { left: 52.5%; bottom: 30%; width: 13.5%; z-index: 1; }
+.block { left: 12%; bottom: 25%; width: 22%; z-index: 2; }
+.custom { left: 66%; bottom: 25%; width: 22%; z-index: 2; }
+.twoway { left: 0; bottom: 1%; width: 23%; z-index: 3; }
+.fourway { left: 23%; bottom: -2%; width: 26%; z-index: 4; }
+.wing { left: 51%; bottom: -2%; width: 26%; z-index: 4; }
+.skid { left: 77%; bottom: 1%; width: 23%; z-index: 3; }
+
+/* the name only shows softly on hover: nothing to click, it's not a shop */
+.name {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translate(-50%, 6px);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .item:hover .name {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    animation: none;
+  }
+}
+
+/* phones: a taller scene with bigger pieces, all eight still shown */
+@media (max-width: 700px) {
+  .stage {
+    aspect-ratio: 1.45 / 1;
+  }
+  .crate { left: 26%; bottom: 67%; width: 30%; }
+  .crib { left: 56%; bottom: 67%; width: 22%; }
+  .block { left: -3%; bottom: 60%; width: 34%; }
+  .custom { left: 69%; bottom: 60%; width: 34%; }
+  .twoway { left: -4%; bottom: 28%; width: 40%; }
+  .fourway { left: 34%; bottom: 26%; width: 40%; z-index: 4; }
+  .wing { left: 4%; bottom: -1%; width: 44%; z-index: 5; }
+  .skid { left: 54%; bottom: -1%; width: 44%; z-index: 5; }
+}

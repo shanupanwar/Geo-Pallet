@@ -80,6 +80,21 @@
   text-align: center;
 }
 
+/* hero split around the product line-up (2026-12-18) */
+.heroTop {
+  padding-top: var(--hero-top);
+  padding-bottom: clamp(8px, 2vw, 24px);
+}
+
+.lineupWrap {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.heroBottom {
+  padding-top: clamp(20px, 3vw, 36px);
+}
+
 .pre {
   margin: 0 0 12px;
   font-size: 13px;
