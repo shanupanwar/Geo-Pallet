@@ -33,13 +33,13 @@
   padding-left: 1.2em;
 }
 
-/* Our wood: two plain lists side by side (Wood types | Lumber), thin row lines, no boxes */
+/* Our wood (2026-12-18): Apple-style wood picker (components/products/WoodPicker), then one lumber strip with gold dividers */
 .woodSection {
   padding-block: clamp(36px, 4vw, 56px) clamp(64px, 7vw, 100px);
 }
 
 .woodHead {
-  margin-bottom: 34px;
+  margin-bottom: clamp(28px, 3vw, 40px);
 }
 
 .woodHead :global(.eyebrow) {
@@ -50,77 +50,68 @@
   margin: 0;
 }
 
-.woodCols {
+.woodLead {
+  margin: 12px 0 0;
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.lumberStatement {
+  margin: clamp(56px, 6vw, 88px) 0 clamp(24px, 3vw, 34px);
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.lumberStatement strong {
+  color: #fff;
+}
+
+.lumberStatement span {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.lumberStrip {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 96px);
-}
-
-.colLabel {
-  margin: 0 0 6px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.woodRows {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.woodRows li {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  gap: 20px;
-  align-items: baseline;
-  padding: 18px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+.lumberStrip li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px clamp(16px, 2vw, 28px);
+  border-left: 1px solid rgba(178, 153, 111, 0.35);
 }
 
-.woodRows li:last-child {
-  border-bottom: 0;
+.lumberStrip li:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 
-.woodRows strong {
-  white-space: nowrap;
-  font-size: 19px;
+.lumberIcon {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 6px;
+  color: var(--gold);
+}
+
+.lumberStrip strong {
+  font-size: 17px;
   font-weight: 700;
   color: #fff;
 }
 
-.woodRows span {
-  font-size: 15px;
+.lumberStrip span {
+  font-size: 14.5px;
   line-height: 1.5;
   color: var(--muted);
-}
-
-/* swatch layout: a small square of real grain before each wood name */
-.withSwatch .woodRows li {
-  grid-template-columns: 170px minmax(0, 1fr);
-}
-
-.withSwatch .woodRows li:has(.swatch) {
-  grid-template-columns: 34px 122px minmax(0, 1fr);
-  align-items: center;
-}
-
-.swatch {
-  width: 34px;
-  height: 34px;
-  border-radius: 6px;
-  background-size: 200px auto;
-  background-position: center;
-  background-blend-mode: multiply;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-}
-
-/* real wood photo (owner's picks): shown whole, natural colour, no tint */
-.swatchPhoto {
-  background-size: cover;
-  background-blend-mode: normal;
 }
 
 /* Closing call to action: a contact strip, no photo, no lines */
@@ -172,26 +163,28 @@
 }
 
 @media (max-width: 900px) {
-  .woodCols {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+  .lumberStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lumberStrip {
+    gap: 24px 0;
+  }
+
+  .lumberStrip li:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
   }
 }
 
-@media (max-width: 560px) {
-  .woodRows li,
-  .withSwatch .woodRows li {
+@media (max-width: 520px) {
+  .lumberStrip {
     grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
   }
 
-  .withSwatch .woodRows li:has(.swatch) {
-    grid-template-columns: 34px minmax(0, 1fr);
-    gap: 4px 14px;
-  }
-
-  .withSwatch .woodRows li:has(.swatch) span:last-child {
-    grid-column: 2;
+  .lumberStrip li {
+    padding-left: 0;
+    border-left: 0;
   }
 }
 

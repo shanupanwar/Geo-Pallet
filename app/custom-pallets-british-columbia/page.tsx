@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Eyebrow, Members } from "@/components/shared/Blocks";
+import WoodPicker from "@/components/products/WoodPicker";
 import ProductCarousel, { type CarouselItem } from "@/components/products/ProductCarousel";
 import JsonLd from "@/components/shared/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import { BUSINESS, COMPANY, SITE_URL, absoluteUrl } from "@/lib/site";
+import { Flame, Layers, Ruler, Wind } from "lucide-react";
 import styles from "./products.module.css";
 
 export const metadata = pageMetadata({
@@ -377,25 +379,23 @@ const GUIDES: Record<string, string> = {
 };
 const CAROUSEL = ROW.map((id) => PRODUCTS.find((p) => p.id === id)!).map((p) => ({ ...p, card: p.card!, model: p.model!, sizes: p.sizes!, facts: FACTS.get(p.id), guide: GUIDES[p.id] }));
 
-/** "Our wood": the wood types and lumber we build with (owner's answers, 2026-11-30). Each name has a small square
- *  of its wood. SPF, Hem-Fir and Hardwood show real photos the owner picked from their wood catalog (2026-12-16,
- *  `public/textures/wood-*.jpg`). Douglas fir (no photo picked) keeps the grain picture tinted light rosy tan. */
+/** "Our wood": the wood types we build with (owner's answers, 2026-11-30). Boards for the picker are made from the
+ *  owner's catalog photos (SPF, Hem-Fir, Hardwood; Douglas fir from the grain photo) by scripts/make-wood-boards.mjs. */
 const WOODS = [
-  { name: "SPF", use: "Spruce-pine-fir. Light and strong, for everyday pallets", photo: "wood-spf" },
-  { name: "Hem-Fir", use: "Hemlock-fir. Stiffer, for heavier loads", photo: "wood-hem-fir" },
-  { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", tint: "#ffae78" },
-  { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", photo: "wood-hardwood" },
+  { name: "SPF", use: "Spruce-pine-fir. Light and strong, for everyday pallets", board: "spf" },
+  { name: "Hem-Fir", use: "Hemlock-fir. Stiffer, for heavier loads", board: "hem-fir" },
+  { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", board: "douglas-fir" },
+  { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", board: "hardwood" },
 ];
 const LUMBER = [
-  { name: "Mill Run", text: "Ungraded boards, the lowest cost" },
-  { name: "Standard graded", text: "Even size, fewer knots" },
-  { name: "Kiln-dried", text: "Dried by our mill suppliers" },
+  { name: "Mill Run", text: "Ungraded boards, the lowest cost", icon: Layers },
+  { name: "Standard graded", text: "Even size, fewer knots", icon: Ruler },
+  { name: "Kiln-dried", text: "Dried by our mill suppliers", icon: Wind },
   // our real mark sits inside this line (owner, 2026-12-13: the separate line under the list looked out of place)
-  { name: "Heat-treated", text: `For export, with our ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency} (CFIA program)` },
+  { name: "Heat-treated", text: `For export, with our ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency} (CFIA program)`, icon: Flame },
 ];
 
 const TEXTURES = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/`;
-const GRAIN = `${TEXTURES}pallet-wood.jpg`;
 
 export default function ProductsPage() {
   const crumbs = [{ name: "Home", path: "/" }, { name: "Products", path: "/custom-pallets-british-columbia/" }];
@@ -430,45 +430,32 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* Our wood: two plain lists side by side, no boxes or bars (owner, 2026-11-30) */}
+      {/* Our wood (2026-12-18, owner asked for an Apple-style section): wood picker like Apple's "pick your colour", then one
+          bold sentence and the four kinds of lumber in one strip with thin gold dividers. Outlined, no grey boxes. */}
       <section className={`section ${styles.woodSection}`} aria-labelledby="wood-title">
         <div className="container">
           <header className={`${styles.woodHead} reveal`}>
             <Eyebrow>Our wood</Eyebrow>
             <h2 id="wood-title" className={styles.h2}>The wood we build with</h2>
+            <p className={styles.woodLead}>Chosen for your load, your budget and where your pallets are going.</p>
           </header>
-          <div className={`${styles.woodCols} ${styles.withSwatch}`}>
-            <div>
-              <h3 className={styles.colLabel}>Wood types</h3>
-              <ul className={styles.woodRows}>
-                {WOODS.map((w) => (
-                  <li key={w.name} className="reveal">
-                    <span
-                      className={w.photo ? `${styles.swatch} ${styles.swatchPhoto}` : styles.swatch}
-                      style={w.photo ? { backgroundImage: `url(${TEXTURES}${w.photo}.jpg)` } : { backgroundColor: w.tint, backgroundImage: `url(${GRAIN})` }}
-                      aria-hidden="true"
-                    />
-                    <strong>{w.name}</strong>
-                    <span>{w.use}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className={styles.colLabel}>Lumber</h3>
-              <ul className={styles.woodRows}>
-                {LUMBER.map((l) => (
-                  <li key={l.name} className="reveal">
-                    <strong>{l.name}</strong>
-                    <span>{l.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+
+          <WoodPicker woods={WOODS.map((w) => ({ name: w.name, use: w.use, board: `${TEXTURES}board-${w.board}.jpg` }))} />
+
+          <p className={`${styles.lumberStatement} reveal`}>
+            <strong>Four kinds of lumber.</strong> <span>From low-cost Mill Run to heat-treated wood for export.</span>
+          </p>
+          <ul className={styles.lumberStrip}>
+            {LUMBER.map(({ name, text, icon: I }) => (
+              <li key={name} className="reveal">
+                <I className={styles.lumberIcon} strokeWidth={1.5} aria-hidden="true" />
+                <strong>{name}</strong>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-
 
       <Members title="Industry Association Memberships" centered />
 

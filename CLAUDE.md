@@ -722,7 +722,8 @@ information only** (no invented specs such as load capacities). About page work 
   Mainland, British Columbia and beyond" (owner's exact words; was Vancouver, Surrey and Langley).
 - **Industries We Serve = 10 MAIN industries** (owner, 2026-12-18: similar ones grouped, sub-industries named in the line under each title; no breweries/alcohol, no seafood/meat): Food & agriculture, Retail & distribution, Warehousing & logistics, Building materials & construction, Steel & metal fabrication, Heavy machinery & equipment, Aerospace & automotive, Manufacturing, Mining, oil & gas, Recycling & waste. (Was 25, in `content/data/industries.ts`.), on homepage AND Services. Owner: not lengthy, so ONE
   compact row that slides sideways with ← → arrows under it (same arrows as the Products row) + a line "10 industries · swipe
-  or use the arrows"; 5 per row on computers, 4/3 on smaller screens, 1.6 on phones. Still no hover effects, no links.
+  or use the arrows"; 5 per row on computers, 4/3 on smaller screens, 1.6 on phones. Still no hover effects, no links. **Slides right to left by itself like the Products row** (owner,
+  2026-12-18): one round ~55 s, stops while the mouse is over it, list shown twice so it loops; arrows still move one card.
 - Contact "Check your delivery location": Hope, Agassiz, Harrison and small Fraser Valley towns now say **yes**; postal codes
   are read anywhere in the text, even half-typed ("V3S 1", "Surrey, BC V3S 1A1"); V0M, V0X (Hope) and V4S (Mission) = yes;
   Squamish V8B = call to check; unknown places = "try your postal code or call us" (not "Sorry"). Hope added to
@@ -741,3 +742,45 @@ information only** (no invented specs such as load capacities). About page work 
   days / custom 1–2 weeks. Shown in the Products facts cards, Services #supply, Contact + Services descriptions, llms.txt,
   the delivery FAQ ("How quickly can you deliver…", rewritten for managers) and the custom-pallets article.
 - Long-form "i" explanations cut to one short line each (owner: just enough to prevent confusion).
+
+## Homepage hero = family line-up (owner's pick A, 2026-12-18, TEST, not published yet)
+
+- Owner's boss wanted the hero to show ALL products without looking like a product page. After looking at award winners
+  (Forge Automotive, Awwwards Site of the Day: whole range under one headline), owner picked "A: family line-up".
+- First try (products grouped like a yard display) was REJECTED (owner: "not organized, chaos, bazaar"). Current
+  `components/home/HeroLineup.tsx` = **Apple-style line-up**: all 8 products in equal slots, same size, standing on one
+  continuous thin gold floor line, name in small capitals under each, evenly spaced; the row glides slowly and steadily
+  sideways in a loop (pauses on hover, still row for reduced motion). Nothing clickable. Pictures = trimmed copies of the
+  tile renders: `public/wp-content/uploads/2026/12/geo-pallet-lineup-*.png`. Pre line + H1 above, tagline/lead/CTA below.
+- **Then (owner, 2026-12-18, TEST, computer only checked):** the line-up was too close to the Explore products row, so the hero is
+  now `components/home/HeroShowcase.tsx` + `HeroShowcaseScene.tsx`: all 8 real 3D models in one row, three on screen (start:
+  2-way left, 4-way middle, block right). The middle one shows itself **by itself, no scrolling**: nails pull out, it comes
+  apart, one full turn, goes back together, nails drive in, name under it; then the
+  row moves one place left. Pieces/nails via `components/pallet-3d/explode.ts`. No 3D → the still line-up (`HeroLineup`).
+- **Update (owner, 2026-12-18):** FIVE products on screen (outer ones smaller), standing on a lit floor with soft shadows
+  under each (owner: must not look like floating); tall crate/cribbing scaled down so the row looks even.
+  All products stand square to the screen on one straight floor line, same direction (owner: side ones looked tilted and
+  floating); the camera uses a long lens (13°) so the side products don't bend.
+  Owner, 2026-12-18 (later): no gap under the H1 (shorter stage, pieces lift less), **only the product name** under the middle
+  one (no piece/nail counts), a little faster: ~7.4 s per product + 1.1 s move.
+  Row starts with 2-way on the far left, then 4-way, block in the middle (owner: never start with cribbing on the left).
+  **The 3D custom pallet story (`HeroPallet`, "Built to your size") was removed from the homepage and deleted** (owner).
+  Hero wording without repeats (owner: location and year said too often): pre line keeps "Surrey and Langley, BC";
+  tagline "New, custom and recycled pallets, built to your load"; lead without location; the year stays only in the numbers row.
+- Hidden AI marks (owner asked, 2026-12-18): the website has none. Only the public GitHub repo has CLAUDE.md, AGENTS.md and
+  "Co-Authored-By: Claude" in commit notes. Owner hasn't chosen yet: remove files from GitHub / rewrite history / private
+  repo (Cloudflare Pages is free with a private repo).
+
+## Changes 2026-12-18 (owner, later)
+
+- No instruction lines under animations (owner: "you don't have to give instruction in every animation"): the Industries
+  hint line was removed; only the arrows remain under the row.
+- **Products → Our wood = Apple-style wood picker** (owner asked to copy Apple's best section, 2026-12-18; replaced the
+  4 sample cards from the same day): like Apple's "pick your colour": left an outlined tile with one big board of the chosen
+  wood (with its edge + shadow) and four round wood dots under it (gold ring on the chosen one); right "1 / 4" and one bold
+  sentence ("SPF. Spruce-pine-fir. Light and strong…") + the four names. Changes by itself every ~4 s until the visitor
+  clicks a dot; pauses under the mouse. `components/products/WoodPicker.tsx`. Boards = `public/textures/board-*.jpg`, made
+  by `scripts/make-wood-boards.mjs` from the owner's small catalog photos (turned and book-matched so they stay sharp;
+  Douglas fir from the grain photo, rosy tan). Then "Four kinds of lumber. From low-cost Mill Run to heat-treated wood
+  for export." + the lumber strip with gold dividers and icons. Bigger wood photos from the owner would still help.
+

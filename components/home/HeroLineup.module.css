@@ -1,0 +1,102 @@
+/* Homepage hero line-up, Apple-style (owner, 2026-12-18): equal slots, one floor line, names underneath, slow steady glide. */
+.viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  /* soft edges so products glide in and out instead of being cut off */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: glide 48s linear infinite;
+}
+
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+.row {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  flex: none;
+  width: clamp(210px, 21vw, 320px);
+  padding: 0;
+  text-align: center;
+}
+
+/* every product gets the same box and stands on its bottom edge: one straight floor line */
+.slot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(130px, 12.5vw, 200px);
+  padding: 0 clamp(16px, 1.8vw, 30px) 16px;
+  border-bottom: 1px solid rgba(210, 181, 130, 0.35);
+}
+
+.slot img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5));
+}
+
+.name {
+  display: block;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@keyframes glide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* no motion wanted: a still row the visitor can scroll sideways */
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+  }
+  .track {
+    animation: none;
+  }
+  .row[aria-hidden] {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .item {
+    width: 176px;
+  }
+  .slot {
+    height: 108px;
+    padding: 0 12px 12px;
+  }
+  .name {
+    font-size: 12px;
+  }
+  .track {
+    animation-duration: 36s;
+  }
+}

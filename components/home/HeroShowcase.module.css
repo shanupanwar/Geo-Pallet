@@ -1,0 +1,28 @@
+/* Homepage hero showcase (owner, 2026-12-18, TEST): three 3D products, the middle one shows itself. */
+.wrap {
+  position: relative;
+  width: 100%;
+}
+
+.canvas {
+  width: 100%;
+  height: clamp(280px, 36vh, 380px);
+  /* soft edges so products slide in and out instead of being cut off */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+
+.caption {
+  margin-top: -18px;
+  text-align: center;
+}
+
+.name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-light, #d2b582);
+}
+

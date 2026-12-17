@@ -1,0 +1,127 @@
+/* Products → Our wood picker (2026-12-18), Apple "pick your colour" style; dark + gold, outlined, no grey boxes */
+.picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+
+.stage {
+  padding: clamp(28px, 3.5vw, 48px) clamp(22px, 3vw, 44px) clamp(22px, 2.5vw, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  text-align: center;
+}
+
+/* the board: wood face, a darker edge underneath for its thickness, and a soft shadow on the floor */
+.boardWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 972 / 247;
+  margin: 0 auto 34px;
+  border-radius: 6px;
+  box-shadow:
+    0 14px 0 -2px rgba(70, 46, 22, 0.9),
+    0 34px 40px -12px rgba(0, 0, 0, 0.8);
+}
+
+.board {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 -10px 18px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.board.on {
+  opacity: 1;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.dot {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-size: 300% auto;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  outline-offset: 4px;
+}
+
+/* chosen wood: a thin gold ring with a little space around the dot */
+.dotOn {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25),
+    0 0 0 3px #000,
+    0 0 0 4.5px var(--gold-light);
+}
+
+.dotName {
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.count {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--gold);
+}
+
+.statement {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  min-height: 3.75em;
+}
+
+.statement strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.statement span {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 22px 0 0;
+  padding: 18px 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(178, 153, 111, 0.3);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.allOn {
+  color: var(--gold-light);
+}
+
+@media (max-width: 900px) {
+  .picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .statement {
+    min-height: 0;
+  }
+}

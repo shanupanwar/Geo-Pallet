@@ -5,10 +5,10 @@ import { CapacityLine, ReasonCards, ServiceCards, TrustStrip } from "@/component
 import { IndustryCards } from "@/components/services/Industries";
 import Icon from "@/components/shared/Icon";
 import JsonLd from "@/components/shared/JsonLd";
-import HeroPallet from "@/components/home/HeroPallet";
+import HeroShowcase from "@/components/home/HeroShowcase";
 import ProductTiles from "@/components/home/ProductTiles";
 import { breadcrumbLd, pageMetadata, yardsLd } from "@/lib/seo";
-import { BUSINESS, COMPANY } from "@/lib/site";
+import { BUSINESS } from "@/lib/site";
 import HideBarNearForm from "@/components/home/HideBarNearForm";
 import styles from "./home.module.css";
 
@@ -24,16 +24,20 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <div className={styles.home}>
-      {/* 1. 3D pallet that comes apart and goes back together (replaced the video, owner 2026-11-30) + headline */}
+      {/* 1. Hero: headline + the whole product family in one calm line-up (owner, 2026-12-18: 3D showcase, the middle product comes apart and turns) */}
       <section className={styles.hero} aria-labelledby="home-title">
-        <HeroPallet />
-        <div className={`container ${styles.heroText}`}>
+        <div className={`container ${styles.heroText} ${styles.heroTop}`}>
           <p className={styles.pre}>Wooden pallet manufacturer in Surrey and Langley, BC</p>
           <h1 id="home-title" className={styles.h1}>High-Performance Wooden Pallets in British Columbia</h1>
-          <p className={styles.tagline}>New and custom pallets, built in Surrey and Langley since {COMPANY.foundedYear}</p>
+        </div>
+        <div className={styles.lineupWrap}>
+          <HeroShowcase />
+        </div>
+        <div className={`container ${styles.heroText} ${styles.heroBottom}`}>
+          <p className={styles.tagline}>New, custom and recycled pallets, built to your load</p>
           <p className={styles.heroLead}>
-            Operating out of Surrey and Langley, we build new and custom solutions tailored to your needs. As a local wooden pallet
-            company, we pay close attention to the details so that your freight stays safe across British Columbia.
+            From standard pallets to custom sizes, skids, crates and cribbing, we pay close attention to the details so your
+            freight arrives safely.
           </p>
           <div className={styles.ctas}>
             <a href="#form" className="btn btn-gradient">
