@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Eyebrow, Members } from "@/components/shared/Blocks";
-import WoodPicker from "@/components/products/WoodPicker";
+import WoodPicker, { type Lumber } from "@/components/products/WoodPicker";
 import GradePicker, { type Grade } from "@/components/products/GradePicker";
 import ProductCarousel, { type CarouselItem } from "@/components/products/ProductCarousel";
 import JsonLd from "@/components/shared/JsonLd";
@@ -387,13 +387,12 @@ const WOODS = [
   { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", board: "douglas-fir" },
   { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", board: "hardwood" },
 ];
-/** Four kinds of lumber (owner, 2026-12-18): text only, inside the wood picker under the wood names (no photos). */
-const LUMBER = [
-  { name: "Mill Run", text: "Ungraded, lowest cost" },
-  { name: "Standard graded", text: "Even size, fewer knots" },
-  { name: "Kiln-dried", text: "Dried by our mill suppliers" },
-  // our real mark sits inside this line (owner, 2026-12-13)
-  { name: "Heat-treated", text: `For export, ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency}` },
+/** Four kinds of lumber (owner's pick A, 2026-12-18): the second step of the wood picker; the board shows each look. */
+const LUMBER: Lumber[] = [
+  { name: "Mill Run", text: "Ungraded, lowest cost", look: "mill" },
+  { name: "Standard graded", text: "Even sizes, fewer knots", look: "graded" },
+  { name: "Kiln-dried", text: "Dried by our mill suppliers", look: "kiln" },
+  { name: "Heat-treated", text: "For export, ISPM 15 mark", look: "ht" },
 ];
 
 /** Lumber grades (owner, 2026-12-18): the four grades from Geo Pallet's own 2027 calendar ("Lumber" page: #2 Better, #3
@@ -494,7 +493,7 @@ export default function ProductsPage() {
             <p className={styles.woodLead}>Chosen for your load, your budget and where your pallets are going.</p>
           </header>
 
-          <WoodPicker woods={WOODS.map((w) => ({ name: w.name, use: w.use, board: `${TEXTURES}board-${w.board}.jpg` }))} lumber={LUMBER} />
+          <WoodPicker woods={WOODS.map((w) => ({ name: w.name, use: w.use, board: `${TEXTURES}board-${w.board}.jpg` }))} lumber={LUMBER} mark={{ top: `${COMPANY.cfiaNumber} HT`, bottom: COMPANY.htAgency }} />
 
           <p className={`${styles.lumberStatement} reveal`}>
             <strong>Lumber grades.</strong>

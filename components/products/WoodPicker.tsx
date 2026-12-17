@@ -4,15 +4,27 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./WoodPicker.module.css";
 
 export type Wood = { name: string; use: string; board: string };
-export type Lumber = { name: string; text: string };
+export type LumberLook = "mill" | "graded" | "kiln" | "ht";
+export type Lumber = { name: string; text: string; look: LumberLook };
 
 /**
- * Products → Our wood (2026-12-18), in the style of Apple's "pick your colour" section: one big board of the chosen wood
- * on the left, round wood dots under it to switch, and one bold sentence on the right. It moves to the next wood by
- * itself every few seconds until the visitor picks one or points at it. Boards: scripts/make-wood-boards.mjs.
+ * Products → Our wood (2026-12-18), a two-step picker like Apple's buy pages (owner's pick A): choose the wood, then the
+ * lumber. One big board on the left shows both: the wood's grain, and how the lumber is prepared (Mill Run = rough bark
+ * edge, Standard graded = clean, Kiln-dried = lighter and drier, Heat-treated = our ISPM 15 mark stamped on it).
+ * The wood moves on by itself every few seconds until the visitor picks something or points at it.
+ * Boards: scripts/make-wood-boards.mjs.
  */
-export default function WoodPicker({ woods, lumber = [] }: { woods: Wood[]; lumber?: Lumber[] }) {
+export default function WoodPicker({
+  woods,
+  lumber,
+  mark,
+}: {
+  woods: Wood[];
+  lumber: Lumber[];
+  mark: { top: string; bottom: string };
+}) {
   const [i, setI] = useState(0);
+  const [j, setJ] = useState(1);
   const [auto, setAuto] = useState(true);
   const hover = useRef(false);
 
@@ -24,20 +36,35 @@ export default function WoodPicker({ woods, lumber = [] }: { woods: Wood[]; lumb
     return () => window.clearInterval(id);
   }, [auto, woods.length]);
 
+  const pickWood = (k: number) => {
+    setI(k);
+    setAuto(false);
+  };
+  const pickLumber = (k: number) => {
+    setJ(k);
+    setAuto(false);
+  };
+
   const w = woods[i];
+  const l = lumber[j];
   return (
-    <div className={styles.picker}>
-      <div
-        className={styles.stage}
-        onPointerEnter={(e) => {
-          if (e.pointerType === "mouse") hover.current = true;
-        }}
-        onPointerLeave={() => (hover.current = false)}
-      >
-        <div className={styles.boardWrap} aria-hidden="true">
+    <div
+      className={styles.picker}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") hover.current = true;
+      }}
+      onPointerLeave={() => (hover.current = false)}
+    >
+      <div className={styles.stage}>
+        <div className={`${styles.boardWrap} ${styles[l.look]}`} aria-hidden="true">
           {woods.map((b, k) => (
             <span key={b.name} className={`${styles.board} ${k === i ? styles.on : ""}`} style={{ backgroundImage: `url(${b.board})` }} />
           ))}
+          <span className={styles.wane} />
+          <span className={styles.stamp}>
+            <b>{mark.top}</b>
+            <i>{mark.bottom}</i>
+          </span>
         </div>
         <div className={styles.dots} role="group" aria-label="Choose a wood">
           {woods.map((b, k) => (
@@ -48,44 +75,53 @@ export default function WoodPicker({ woods, lumber = [] }: { woods: Wood[]; lumb
               style={{ backgroundImage: `url(${b.board})` }}
               aria-label={b.name}
               aria-pressed={k === i}
-              onClick={() => {
-                setI(k);
-                setAuto(false);
-              }}
+              onClick={() => pickWood(k)}
             />
           ))}
         </div>
         <p className={styles.dotName} aria-hidden="true">
-          {w.name}
+          {w.name} · {l.name}
         </p>
       </div>
-      <div className={styles.copy} aria-live="polite">
-        <p className={styles.count}>
-          {i + 1} / {woods.length}
+
+      <div className={styles.copy}>
+        <p className={styles.statement} aria-live="polite">
+          <strong>
+            {w.name}, {l.name.toLowerCase()}.
+          </strong>{" "}
+          <span>{w.use}.</span>
         </p>
-        <p className={styles.statement}>
-          <strong>{w.name}.</strong> <span>{w.use}.</span>
-        </p>
-        <ul className={styles.all}>
+
+        <p className={styles.label}>Wood</p>
+        <div className={styles.woodRow} role="group" aria-label="Choose a wood">
           {woods.map((b, k) => (
-            <li key={b.name} className={k === i ? styles.allOn : undefined}>
+            <button
+              key={b.name}
+              type="button"
+              className={k === i ? styles.woodOn : undefined}
+              aria-pressed={k === i}
+              onClick={() => pickWood(k)}
+            >
               {b.name}
-            </li>
+            </button>
           ))}
-        </ul>
-        {lumber.length > 0 && (
-          <div className={styles.lumber}>
-            <p className={styles.lumberTitle}>Four kinds of lumber</p>
-            <ol className={styles.lumberList}>
-              {lumber.map((l) => (
-                <li key={l.name}>
-                  <strong>{l.name}</strong>
-                  <span>{l.text}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
+        </div>
+
+        <p className={styles.label}>Lumber</p>
+        <div className={styles.tiles} role="group" aria-label="Choose a kind of lumber">
+          {lumber.map((x, k) => (
+            <button
+              key={x.name}
+              type="button"
+              className={`${styles.tile} ${k === j ? styles.tileOn : ""}`}
+              aria-pressed={k === j}
+              onClick={() => pickLumber(k)}
+            >
+              <strong>{x.name}</strong>
+              <span>{x.text}</span>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

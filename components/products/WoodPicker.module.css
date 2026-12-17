@@ -74,20 +74,12 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
-.count {
-  margin: 0 0 12px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  color: var(--gold);
-}
-
 .statement {
   margin: 0;
   font-size: clamp(24px, 2.4vw, 34px);
   line-height: 1.25;
   letter-spacing: -0.01em;
-  min-height: 3.75em;
+  min-height: 2.5em;
 }
 
 .statement strong {
@@ -100,29 +92,9 @@
   font-weight: 600;
 }
 
-.all {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  margin: 22px 0 0;
-  padding: 18px 0 0;
-  list-style: none;
-  border-top: 1px solid rgba(178, 153, 111, 0.3);
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.45);
-}
-
-.allOn {
-  color: var(--gold-light);
-}
-
-/* four kinds of lumber, text only, under the wood names (owner, 2026-12-18) */
-.lumber {
-  margin-top: 26px;
-}
-
-.lumberTitle {
-  margin: 0 0 12px;
+/* step labels */
+.label {
+  margin: 26px 0 10px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.4px;
@@ -130,33 +102,143 @@
   color: var(--gold);
 }
 
-.lumberList {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 22px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* wood names, the same choice as the dots */
+.woodRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
 }
 
-.lumberList li {
-  display: grid;
-  align-content: start;
-  gap: 2px;
-  padding-left: 12px;
-  border-left: 1px solid rgba(178, 153, 111, 0.45);
+.woodRow button {
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-.lumberList strong {
-  font-size: 14.5px;
-  font-weight: 700;
+.woodRow button:hover {
   color: #fff;
 }
 
-.lumberList span {
+.woodRow .woodOn {
+  color: #fff;
+  border-bottom-color: var(--gold);
+}
+
+/* lumber: four outlined choice tiles, like Apple's storage choices */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tile {
+  display: grid;
+  gap: 3px;
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.tile:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.tile strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tile span {
   font-size: 13px;
-  line-height: 1.45;
   color: var(--muted);
+}
+
+.tileOn,
+.tileOn:hover {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+/* what the board shows for each kind of lumber */
+.wane,
+.stamp {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+/* Mill Run: a rough bark edge along one side, the board a little duller */
+.wane {
+  top: -1px;
+  right: -1px;
+  width: 46%;
+  height: 34%;
+  background: linear-gradient(175deg, #3d2a18 0 38%, #6b4a2c 60%, transparent 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 86% 70%, 70% 82%, 52% 52%, 34% 60%, 16% 30%);
+  border-top-right-radius: 6px;
+}
+
+.mill .wane {
+  opacity: 1;
+}
+
+.mill .board {
+  filter: saturate(0.85) brightness(0.9);
+}
+
+/* Kiln-dried: lighter and drier */
+.kiln .board {
+  filter: brightness(1.12) saturate(0.8);
+}
+
+/* Heat-treated: our ISPM 15 mark printed on the board */
+.stamp {
+  left: 50%;
+  top: 50%;
+  display: grid;
+  gap: 1px;
+  padding: 5px 12px;
+  border: 2px solid rgba(40, 26, 14, 0.8);
+  border-radius: 3px;
+  transform: translate(-50%, -50%);
+  color: rgba(40, 26, 14, 0.85);
+  text-align: center;
+  line-height: 1.1;
+  mix-blend-mode: multiply;
+}
+
+.stamp b {
+  font-size: clamp(12px, 1.3vw, 17px);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.stamp i {
+  font-size: clamp(10px, 1vw, 13px);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ht .stamp {
+  opacity: 1;
+}
+
+.board {
+  transition: opacity 0.6s ease, filter 0.5s ease;
 }
 
 @media (max-width: 900px) {
