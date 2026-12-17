@@ -17,7 +17,7 @@ export type Exploded = {
 
 type Piece = { mesh: THREE.Mesh; home: THREE.Vector3; lift: THREE.Vector3; pull: THREE.Vector3 };
 
-export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer, onTexture?: () => void): Exploded {
+export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer, onTexture?: () => void, liftScale = 1): Exploded {
   const group = new THREE.Group();
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
@@ -41,7 +41,7 @@ export function explodeModel(root: THREE.Object3D, renderer: THREE.WebGLRenderer
   box.getSize(size);
 
   const H = Math.max(size.y, 0.05);
-  const spread = Math.min(7, Math.max(1.2, 1.6 / H)); // how far the layers float apart
+  const spread = 1 + (Math.min(7, Math.max(1.2, 1.6 / H)) - 1) * liftScale; // how far the layers float apart
   const isDot = (m: THREE.Mesh) => /^cylinder/i.test(m.name);
   const wood = meshes.filter((m) => !isDot(m));
   const woodBoxes = wood.map((m) => new THREE.Box3().setFromObject(m));

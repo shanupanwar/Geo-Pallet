@@ -83,12 +83,12 @@
 /* hero split around the product line-up (2026-12-18) */
 .heroTop {
   padding-top: var(--hero-top);
-  padding-bottom: clamp(8px, 2vw, 24px);
+  padding-bottom: 0;
 }
 
 .lineupWrap {
   max-width: 1600px;
-  margin: clamp(16px, 3vw, 40px) auto 0;
+  margin: 0 auto;
 }
 
 .heroBottom {

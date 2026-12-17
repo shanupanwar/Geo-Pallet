@@ -6,14 +6,14 @@
 
 .canvas {
   width: 100%;
-  height: clamp(360px, 48vh, 500px);
+  height: clamp(280px, 36vh, 380px);
   /* soft edges so products slide in and out instead of being cut off */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
 }
 
 .caption {
-  margin-top: -44px;
+  margin-top: -18px;
   text-align: center;
 }
 
@@ -26,9 +26,3 @@
   color: var(--gold-light, #d2b582);
 }
 
-.counts {
-  margin: 6px 0 0;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.7);
-  transition: opacity 0.3s;
-}

@@ -9,8 +9,8 @@ import { explodeModel, type Exploded } from "@/components/pallet-3d/explode";
 export type ShowState = { index: number; apart: number; shift: number; counts: { boards: number; nails: number } | null };
 
 /** Seconds a product spends in the middle showing itself, and seconds the row takes to move one place. */
-const CYCLE = 9.5;
-const SHIFT = 1.4;
+const CYCLE = 7.4;
+const SHIFT = 1.1;
 /** Where products stand: distance from the middle for place 1 and place 2 (five on screen). */
 const X1 = 3.35;
 const X2 = 5.9;
@@ -119,7 +119,7 @@ export default function HeroShowcaseScene({
       const d = (7.9 * Math.tan(THREE.MathUtils.degToRad(15))) / Math.tan(THREE.MathUtils.degToRad(6.5)) / Math.min(1, camera.aspect / 3.1);
       const el1 = THREE.MathUtils.degToRad(20);
       camera.position.set(0, 0.5 + d * Math.sin(el1), d * Math.cos(el1));
-      camera.lookAt(0, 0.62, 0);
+      camera.lookAt(0, 0.42, 0);
       camera.updateProjectionMatrix();
     };
     place();
@@ -138,7 +138,7 @@ export default function HeroShowcaseScene({
                 `${base}${files[i]}`,
                 (g) => {
                   if (alive) {
-                    const ex = explodeModel(g.scene, renderer);
+                    const ex = explodeModel(g.scene, renderer, undefined, 0.6);
                     // long side across the screen
                     if (ex.size.z > ex.size.x) ex.group.rotation.y = Math.PI / 2;
                     // tall products (crate, cribbing) a little smaller so the row looks even, not top-heavy
@@ -193,10 +193,10 @@ export default function HeroShowcaseScene({
       const center = (START + k) % N;
       const shift = local > CYCLE ? smooth((local - CYCLE) / SHIFT) : 0;
       const t = Math.min(local, CYCLE);
-      // .7–2.5 s comes apart (nails first) · 1.8–6.6 one full turn · 5.8–7.4 boards close · 7.3–8.5 nails drive in
-      const boards = range(t, 0.9, 2.5) * (1 - range(t, 5.8, 7.4));
-      const nails = range(t, 0.6, 2.0) * (1 - range(t, 7.3, 8.5));
-      const spin = Math.PI * 2 * range(t, 1.8, 6.6);
+      // .5–1.6 s nails pull out · .7–2 s comes apart · 1.4–5.2 one full turn · 4.6–5.8 boards close · 5.7–6.6 nails drive in
+      const boards = range(t, 0.7, 2.0) * (1 - range(t, 4.6, 5.8));
+      const nails = range(t, 0.5, 1.6) * (1 - range(t, 5.7, 6.6));
+      const spin = Math.PI * 2 * range(t, 1.4, 5.2);
 
       slots.forEach((s, i) => {
         if (!s) return;

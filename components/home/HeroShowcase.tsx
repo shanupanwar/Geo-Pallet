@@ -37,7 +37,6 @@ export default function HeroShowcase() {
   const leaving = s.shift > 0 && s.shift < 0.5;
   const nameIndex = s.shift >= 0.5 ? (s.index + 1) % ITEMS.length : s.index;
   const nameOpacity = s.shift === 0 ? 1 : leaving ? 1 - s.shift * 2 : (s.shift - 0.5) * 2;
-  const c = s.counts;
 
   return (
     <div className={styles.wrap}>
@@ -50,9 +49,6 @@ export default function HeroShowcase() {
       <div className={styles.caption} aria-hidden="true">
         <p className={styles.name} style={{ opacity: nameOpacity }}>
           {ITEMS[nameIndex].name}
-        </p>
-        <p className={styles.counts} style={{ opacity: c ? s.apart : 0 }}>
-          {c ? `${c.boards} pieces of wood${c.nails ? ` · ${c.nails} nails` : ""}` : " "}
         </p>
       </div>
     </div>

@@ -754,12 +754,14 @@ information only** (no invented specs such as load capacities). About page work 
 - **Then (owner, 2026-12-18, TEST, computer only checked):** the line-up was too close to the Explore products row, so the hero is
   now `components/home/HeroShowcase.tsx` + `HeroShowcaseScene.tsx`: all 8 real 3D models in one row, three on screen (start:
   2-way left, 4-way middle, block right). The middle one shows itself **by itself, no scrolling**: nails pull out, it comes
-  apart, one full turn, goes back together, nails drive in (~9.5 s), name + "N pieces of wood · N nails" under it; then the
+  apart, one full turn, goes back together, nails drive in, name under it; then the
   row moves one place left. Pieces/nails via `components/pallet-3d/explode.ts`. No 3D → the still line-up (`HeroLineup`).
 - **Update (owner, 2026-12-18):** FIVE products on screen (outer ones smaller), standing on a lit floor with soft shadows
   under each (owner: must not look like floating); tall crate/cribbing scaled down so the row looks even.
   All products stand square to the screen on one straight floor line, same direction (owner: side ones looked tilted and
   floating); the camera uses a long lens (13°) so the side products don't bend.
+  Owner, 2026-12-18 (later): no gap under the H1 (shorter stage, pieces lift less), **only the product name** under the middle
+  one (no piece/nail counts), a little faster: ~7.4 s per product + 1.1 s move.
   **The 3D custom pallet story (`HeroPallet`, "Built to your size") was removed from the homepage and deleted** (owner).
   Hero wording without repeats (owner: location and year said too often): pre line keeps "Surrey and Langley, BC";
   tagline "New, custom and recycled pallets, built to your load"; lead without location; the year stays only in the numbers row.
