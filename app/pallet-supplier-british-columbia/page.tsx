@@ -6,6 +6,7 @@ import JsonLd from "@/components/shared/JsonLd";
 import CfiaLine from "@/components/shared/CfiaLine";
 import { IndustryCards } from "@/components/services/Industries";
 import LogisticsReel from "@/components/services/LogisticsReel";
+import TruckTypes from "@/components/services/TruckTypes";
 import PackagingStory from "@/components/services/PackagingStory";
 import YardGallery, { type GalleryPhoto } from "@/components/services/YardGallery";
 import { breadcrumbLd, pageMetadata, serviceLd } from "@/lib/seo";
@@ -158,10 +159,11 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Logistics: pinned photo reel (owner, 2026-12-03, like the reference site), then the three facts */}
+      {/* Logistics: pinned photo reel (owner, 2026-12-03, like the reference site), then the four truck types and the three facts */}
       <section id="delivery" aria-labelledby="delivery-title">
         <LogisticsReel titleId="delivery-title" />
         <div className={`container ${styles.logistics}`}>
+          <TruckTypes />
           <ol className={styles.orderList}>
             {LOGISTICS.map((it, i) => (
               <li key={it.title} className="reveal">

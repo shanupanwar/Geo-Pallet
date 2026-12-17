@@ -78,7 +78,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 |---|---|
 | Wood packaging 3D (pallet → skid → crate) | `components/services/PackagingStory.tsx` + `PackagingScene.tsx`, `SceneStory.module.css` |
 | Industries cards | `components/services/Industries.tsx`, data `content/data/industries.ts` |
-| Logistics photo reel | `components/services/LogisticsReel.tsx` |
+| Logistics photo reel | `components/services/LogisticsReel.tsx`, `components/services/TruckTypes.tsx` |
 | Yard photo gallery | `components/services/YardGallery.tsx` |
 
 ### Contact — `/contact-geo-pallet/` — `app/contact-geo-pallet/`
