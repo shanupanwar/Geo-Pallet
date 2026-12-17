@@ -395,6 +395,16 @@ const LUMBER = [
   { name: "Heat-treated", text: `For export, with our ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency} (CFIA program)`, icon: Flame },
 ];
 
+/** Lumber grades and what natural wood can show in each (owner, 2026-12-18: be open about knots, bark, cracks and stain).
+ *  General descriptions from the Canadian (NLGA) grading rules, best grade first. No percentages until the owner gives
+ *  Geo Pallet's own numbers. */
+const GRADES = [
+  { name: "No. 3", knots: "Larger knots, mostly tight", bark: "Some on the edges", cracks: "Short splits at the ends", stain: "Stain allowed, no rot" },
+  { name: "Standard", knots: "Tight knots", bark: "A little on the edges", cracks: "Small surface checks", stain: "Light stain, no rot" },
+  { name: "Utility", knots: "Bigger and some loose knots", bark: "More on the edges", cracks: "Longer checks and splits", stain: "Stain allowed" },
+  { name: "Economy", knots: "Large knots and knot holes", bark: "Heavy on the edges", cracks: "Splits and cracks", stain: "Stain and some soft spots" },
+];
+
 const TEXTURES = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/textures/`;
 
 export default function ProductsPage() {
@@ -454,6 +464,36 @@ export default function ProductsPage() {
               </li>
             ))}
           </ul>
+
+          <p className={`${styles.lumberStatement} reveal`}>
+            <strong>Honest about the wood.</strong>{" "}
+            <span>Lumber is natural, so every grade can show knots, bark on the edges, cracks and stain. Here is what to expect.</span>
+          </p>
+          <div className={`${styles.gradeWrap} reveal`}>
+            <table className={styles.grades}>
+              <thead>
+                <tr>
+                  <th scope="col">Grade</th>
+                  <th scope="col">Knots</th>
+                  <th scope="col">Bark (wane)</th>
+                  <th scope="col">Cracks</th>
+                  <th scope="col">Stain and fungus</th>
+                </tr>
+              </thead>
+              <tbody>
+                {GRADES.map((g) => (
+                  <tr key={g.name}>
+                    <th scope="row">{g.name}</th>
+                    <td>{g.knots}</td>
+                    <td>{g.bark}</td>
+                    <td>{g.cracks}</td>
+                    <td>{g.stain}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className={styles.gradeNote}>Best grade first. Ask us which grade suits your load and budget.</p>
         </div>
       </section>
 

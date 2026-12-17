@@ -6,7 +6,7 @@
 
 .canvas {
   width: 100%;
-  height: clamp(280px, 36vh, 380px);
+  height: clamp(320px, 42vh, 460px);
   /* soft edges so products slide in and out instead of being cut off */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);

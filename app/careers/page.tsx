@@ -10,7 +10,7 @@ import styles from "./careers.module.css";
 export const metadata = pageMetadata({
   title: "Careers: Pallet Jobs in Surrey and Langley | Geo Pallet",
   description:
-    "Pallet builder, forklift, pallet repair and yard jobs at Geo Pallet Ltd. in Surrey and Langley, BC. Apply online with your resume.",
+    "Pallet builder, forklift, pallet repair and material preparation jobs at Geo Pallet Ltd. in Surrey and Langley, BC. Apply online with your resume.",
   path: "/careers/",
 });
 
@@ -23,7 +23,7 @@ const JOBS = [
   { icon: Hammer, name: "Pallet builder / nailer", text: "Builds new wooden pallets, by hand and on our nailing line." },
   { icon: Forklift, name: "Forklift operator", text: "Moves lumber and finished pallets around the yard and loads trucks." },
   { icon: Wrench, name: "Pallet repair and sorting", text: "Sorts used pallets, repairs broken boards and grades them for reuse." },
-  { icon: Package, name: "Yard helper / general labour", text: "Stacks pallets, keeps the yard clean and helps wherever the work is." },
+  { icon: Package, name: "Material preparation", text: "Gets lumber ready for production: sorts and checks boards, cuts them to length on the saws, and stacks the cut pieces for the pallet builders." },
 ];
 
 export default function CareersPage() {

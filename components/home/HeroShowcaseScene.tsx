@@ -12,12 +12,12 @@ export type ShowState = { index: number; apart: number; shift: number; counts: {
 const CYCLE = 7.4;
 const SHIFT = 1.1;
 /** Where products stand: distance from the middle for place 1 and place 2 (five on screen). */
-const X1 = 3.35;
-const X2 = 5.9;
+const X1 = 3.2;
+const X2 = 5.45;
 /** Size in each place: middle, next to it, outer. */
 const S0 = 1;
 const S1 = 0.76;
-const S2 = 0.6;
+const S2 = 0.55;
 /** The row starts with 2-way on the far left, then 4-way, block (in the middle), wing, skid (owner). */
 const START = 2;
 
@@ -116,7 +116,7 @@ export default function HeroShowcaseScene({
       // a long lens (narrow view, far away) so the products at the sides look exactly as straight as the middle one,
       // with no wide-angle bending at the edges
       camera.fov = 13;
-      const d = (7.9 * Math.tan(THREE.MathUtils.degToRad(15))) / Math.tan(THREE.MathUtils.degToRad(6.5)) / Math.min(1, camera.aspect / 3.1);
+      const d = (6.5 * Math.tan(THREE.MathUtils.degToRad(15))) / Math.tan(THREE.MathUtils.degToRad(6.5)) / Math.min(1, camera.aspect / 3.1);
       const el1 = THREE.MathUtils.degToRad(20);
       camera.position.set(0, 0.5 + d * Math.sin(el1), d * Math.cos(el1));
       camera.lookAt(0, 0.42, 0);
@@ -138,7 +138,9 @@ export default function HeroShowcaseScene({
                 `${base}${files[i]}`,
                 (g) => {
                   if (alive) {
-                    const ex = explodeModel(g.scene, renderer, undefined, 0.6);
+                    // cribbing is a stack of layers: it needs a bigger lift and spread to read as "opening" (owner, 2026-12-18)
+                    const crib = /cribbing/.test(files[i]);
+                    const ex = explodeModel(g.scene, renderer, undefined, 0.6, crib ? { minLift: 0.85, out: 0.5 } : {});
                     // long side across the screen
                     if (ex.size.z > ex.size.x) ex.group.rotation.y = Math.PI / 2;
                     // tall products (crate, cribbing) a little smaller so the row looks even, not top-heavy

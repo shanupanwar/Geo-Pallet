@@ -39,8 +39,28 @@
         "Pallet builder / nailer",
         "Forklift operator",
         "Pallet repair and sorting",
-        "Yard helper / general labour"
+        "Material preparation",
+        "Other"
       ]
+    },
+    {
+      "id": "jobOther",
+      "type": "text",
+      "label": "Which job are you looking for?",
+      "required": true,
+      "width": "half",
+      "placeholder": "Type the job you would like",
+      "logic": {
+        "actionType": "show",
+        "logicType": "all",
+        "rules": [
+          {
+            "fieldId": "job",
+            "operator": "is",
+            "value": "Other"
+          }
+        ]
+      }
     },
     {
       "id": "yard",

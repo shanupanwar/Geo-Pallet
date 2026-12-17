@@ -783,4 +783,16 @@ information only** (no invented specs such as load capacities). About page work 
   by `scripts/make-wood-boards.mjs` from the owner's small catalog photos (turned and book-matched so they stay sharp;
   Douglas fir from the grain photo, rosy tan). Then "Four kinds of lumber. From low-cost Mill Run to heat-treated wood
   for export." + the lumber strip with gold dividers and icons. Bigger wood photos from the owner would still help.
+- Hero products bigger (owner): camera closer, stage 42vh. Tall products open wider; **cribbing** gets its own bigger opening
+  (`explodeModel(..., { minLift, out })`) so its layers clearly separate (owner: it hardly looked like it opened).
+- **Lumber grades on Products → Our wood** (owner): under the lumber strip, "Honest about the wood." + one small table
+  (No. 3, Standard, Utility, Economy × knots, bark/wane, cracks, stain/fungus) in plain words from the general NLGA rules.
+  The owner asked for percentages per defect, but no Geo Pallet numbers were found (old site, Word files, LinkedIn): add
+  them to `GRADES` in the Products page when the owner sends them. Owner mentioned a fifth grade (sounded like
+  "expandable"): not added until confirmed.
+- **Why 5 days for new customers** (owner): after the quote is final, an operations engineer visits the client's facility to
+  see how they handle, store and ship pallets. In the delivery FAQ and Services "Stock pallets". **Live tracking** (owner):
+  "We track every order live, from production to delivery… keep emergency orders to a minimum" in the delivery FAQ.
+- Careers: "Yard helper / general labour" replaced by **Material preparation** (sorts and checks lumber, cuts to length,
+  stacks cut pieces for the builders); job list ends with **Other** + a "Which job are you looking for?" box.
 

@@ -10,7 +10,7 @@ export const FAQ = [
   },
   {
     q: "How quickly can you deliver, and can you deliver regularly?",
-    a: "New customers: please allow 5 business days for your first order, for any type of pallet. Regular customers: stock pallets usually ship in 1–2 business days, and custom pallets in 1–2 weeks, depending on size and quantity. Urgent orders can often ship the same or next business day. Yes, we deliver regularly: we can set up weekly or monthly deliveries on a fixed schedule, so you always have pallets on hand.",
+    a: "New customers: please allow 5 business days for your first order, for any type of pallet. Once your quote is final, one of our operations engineers visits your facility to see how you handle, store and ship pallets, so we build exactly what your operation needs. Regular customers: stock pallets usually ship in 1–2 business days, and custom pallets in 1–2 weeks, depending on size and quantity. Urgent orders can often ship the same or next business day. Yes, we deliver regularly: we can set up weekly or monthly deliveries on a fixed schedule, so you always have pallets on hand. We track every order live, from production to delivery, so we can plan ahead with you and keep emergency orders to a minimum.",
   },
   {
     q: "Is there a minimum order, and can we pick up ourselves?",

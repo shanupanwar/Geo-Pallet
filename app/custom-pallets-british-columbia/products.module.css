@@ -114,6 +114,58 @@
   color: var(--muted);
 }
 
+/* Lumber grades: one plain table with thin lines, no boxes (owner, 2026-12-18: minimal, just to be open about the wood) */
+.gradeWrap {
+  overflow-x: auto;
+}
+
+.grades {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.grades th,
+.grades td {
+  padding: 12px 16px 12px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.grades thead th {
+  padding-top: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom-color: rgba(178, 153, 111, 0.35);
+}
+
+.grades tbody th {
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.grades td {
+  color: var(--muted);
+}
+
+.grades tbody tr:last-child th,
+.grades tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.gradeNote {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
 /* Closing call to action: a contact strip, no photo, no lines */
 .ctaBlock {
   padding-block: clamp(48px, 6vw, 88px) clamp(56px, 6vw, 96px);
