@@ -51,7 +51,7 @@ export default function ContactPage() {
         <div className={`container ${styles.topGrid}`}>
           <div className={styles.info}>
             <Eyebrow>Contact Us</Eyebrow>
-            <h1 className="h-xl">Get in Touch</h1>
+            <h1 className="h-xl">Contact Our Surrey and Langley Pallet Yards</h1>
             <p className={styles.intro}>Call or email us during office hours, visit our Surrey or Langley yard, or send us a request.</p>
             <ul className={styles.list}>
               <li>

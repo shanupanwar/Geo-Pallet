@@ -811,5 +811,7 @@ information only** (no invented specs such as load capacities). About page work 
   files carried over), Contact (all 3 topics, photos), Careers (photo resume refused, PDF accepted), newsletter.
   Upload label "Product photos (optional)" in the short + long forms (`filePrefix` stays "Photo": Code.gs sorts by it).
   Careers send-limit message no longer gives the sales phone.
-- SEO trims: blog index title, logo story seoTitle, Grade B + skids descriptions shortened. Contact H1 "Get in Touch" could be
-  more descriptive (owner not asked yet).
+- SEO trims: blog index title, logo story seoTitle, Grade B + skids descriptions shortened. Contact H1 is now "Contact Our Surrey and
+  Langley Pallet Yards" (owner, 2026-12-18; was "Get in Touch").
+- Real end-to-end test (owner OK, 2026-12-18): one of each form sent from the site to the test Gmail/Sheet with made-up
+  @geopallet-test.ca addresses (quote Q-1218-463 + its 4-way long form, Contact x3 topics, Careers, newsletter): all "ok".
