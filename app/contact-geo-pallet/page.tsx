@@ -40,7 +40,7 @@ const YARDS: Yard[] = [
 /** Towns under the map (all on the Lower Mainland "yes" list in components/contact/AreaCheck.tsx). */
 const DELIVERY_TOWNS = [
   "Surrey", "Langley", "Abbotsford", "Delta", "Richmond", "Vancouver", "Burnaby", "New Westminster", "Coquitlam",
-  "Maple Ridge", "Mission", "Chilliwack", "White Rock",
+  "Maple Ridge", "Mission", "Chilliwack", "Hope", "White Rock",
 ];
 
 export default function ContactPage() {

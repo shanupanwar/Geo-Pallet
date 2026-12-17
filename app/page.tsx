@@ -33,7 +33,7 @@ export default function HomePage() {
           <p className={styles.tagline}>New and custom pallets, built in Surrey and Langley since {COMPANY.foundedYear}</p>
           <p className={styles.heroLead}>
             Operating out of Surrey and Langley, we build new and custom solutions tailored to your needs. As a local wooden pallet
-            company, we obsess over the details so that your freight stays safe across British Columbia.
+            company, we pay close attention to the details so that your freight stays safe across British Columbia.
           </p>
           <div className={styles.ctas}>
             <a href="#form" className="btn btn-gradient">
@@ -95,13 +95,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5b. Industries we serve (owner, 2026-12-09): the same five cards as on the Services page */}
+      {/* Industries we serve (owner, 2026-12-17): one compact sliding row of all industries with ← → arrows, same as the other page */}
       <section className={styles.block} aria-labelledby="industries-title">
         <div className={`container ${styles.section}`}>
           <header className={`${styles.header} reveal`}>
             <Eyebrow>Industries</Eyebrow>
             <h2 id="industries-title" className={styles.h2}>Industries We Serve</h2>
-            <p className={styles.sub}>Pallets, skids and crates for the way your business ships.</p>
+            <p className={styles.sub}>Standard and custom pallets, skids, crates and cribbing, built to the size your business needs.</p>
           </header>
           <IndustryCards />
         </div>
@@ -115,7 +115,7 @@ export default function HomePage() {
             <h2 id="why-title" className={styles.h2}>Why Businesses Choose Geo Pallet</h2>
             <p className={styles.sub}>
               We build custom wooden pallets that give your business a competitive edge. Our clients rely on our pallet manufacturer
-              expertise for consistent quality, durable skids, and dependable support across Vancouver, Surrey and Langley.
+              expertise for consistent quality, durable skids, and dependable support across the Lower Mainland, British Columbia and beyond.
             </p>
           </header>
           <ReasonCards />

@@ -6,7 +6,7 @@ export const FAQ = [
   // Delivery questions merged into three (owner, 2026-12-09: several gave the same answer)
   {
     q: "Where do you deliver, and what does delivery cost?",
-    a: "We deliver across the Lower Mainland, including Surrey, Langley, Abbotsford, Delta, Richmond, Vancouver, Burnaby, New Westminster, Coquitlam, Maple Ridge, Mission, Chilliwack and White Rock. We also serve U.S. border towns in Washington such as Blaine, Lynden, Sumas and Bellingham: please call to confirm. The delivery price depends on distance and quantity, larger orders can qualify for free delivery, and the cost is always shown in your quote.",
+    a: "We deliver across the Lower Mainland, including Surrey, Langley, Abbotsford, Delta, Richmond, Vancouver, Burnaby, New Westminster, Coquitlam, Maple Ridge, Mission, Chilliwack, Hope and White Rock. We also serve U.S. border towns in Washington such as Blaine, Lynden, Sumas and Bellingham: please call to confirm. The delivery price depends on distance and quantity, larger orders can qualify for free delivery, and the cost is always shown in your quote.",
   },
   {
     q: "How quickly can you deliver, and can you deliver regularly?",

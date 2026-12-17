@@ -146,13 +146,13 @@ export default function ServicesPage() {
 
       <PackagingStory id="packaging" />
 
-      {/* Industries we serve (owner, 2026-12-09): five outlined cards, each with its own #industry-… link. No button. */}
+      {/* Industries we serve (owner, 2026-12-17): one compact sliding row of all industries with ← → arrows, same as the other page */}
       <section className={`${styles.block} ${styles.industries}`} id="industries" aria-labelledby="industries-title">
         <div className="container">
           <header className={`${styles.header} reveal`}>
             <Eyebrow>Industries</Eyebrow>
             <h2 id="industries-title" className={styles.h2}>Industries we serve</h2>
-            <p className={styles.sub}>Pallets, skids and crates for the way your business ships.</p>
+            <p className={styles.sub}>Standard and custom pallets, skids, crates and cribbing, built to the size your business needs.</p>
           </header>
           <IndustryCards />
         </div>

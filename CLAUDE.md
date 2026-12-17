@@ -6,7 +6,7 @@ Read this first in every new chat. It sums up the decisions, preferences and sta
 chats so work can continue without asking the same questions again. Keep it up to date when
 something important changes (new decision, finished task, new preference).
 
-_Last updated: 2026-12-13._
+_Last updated: 2026-12-18._
 
 - **Homepage update pop-up** (`components/home/AnnouncementCard.tsx`, owner 2026-12-12): homepage only, slides in after 4 s, stays until ✕ or "Read the update"; closing hides it for that visit only (sessionStorage), it shows again on every new visit.
 
@@ -715,3 +715,16 @@ information only** (no invented specs such as load capacities). About page work 
 - **Google Drive: one folder per customer** (`Code.gs`, owner 2026-12-15): Website uploads / <Quote drawings and photos |
   Old pallet photos | Resumes> / "<Company> – <Name> (<email>)" / quotes split into "Engineered drawings" and "Photos".
   Owner must paste Code.gs + redeploy (New version).
+
+## Homepage wording, industries, delivery check (owner, 2026-12-17)
+
+- Homepage intro: "we pay close attention to the details" (was "obsess over"). Why choose us sub ends "across the Lower
+  Mainland, British Columbia and beyond" (owner's exact words; was Vancouver, Surrey and Langley).
+- **Industries We Serve = 25 industries** (`content/data/industries.ts`: steel, concrete/precast, aerospace (aircraft, jets,
+  helicopters), heavy machinery, automotive, mining/oil & gas, etc.), on homepage AND Services. Owner: not lengthy, so ONE
+  compact row that slides sideways with ← → arrows under it (same arrows as the Products row) + a line "25 industries · swipe
+  or use the arrows"; 5 per row on computers, 4/3 on smaller screens, 1.6 on phones. Still no hover effects, no links.
+- Contact "Check your delivery location": Hope, Agassiz, Harrison and small Fraser Valley towns now say **yes**; postal codes
+  are read anywhere in the text, even half-typed ("V3S 1", "Surrey, BC V3S 1A1"); V0M, V4S (Mission) and Hope's V0X 1L… = yes;
+  other V0X and Squamish V8B = call to check; unknown places = "try your postal code or call us" (not "Sorry"). Hope added to
+  the Contact town list and the delivery FAQ.
