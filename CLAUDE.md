@@ -720,9 +720,8 @@ information only** (no invented specs such as load capacities). About page work 
 
 - Homepage intro: "we pay close attention to the details" (was "obsess over"). Why choose us sub ends "across the Lower
   Mainland, British Columbia and beyond" (owner's exact words; was Vancouver, Surrey and Langley).
-- **Industries We Serve = 25 industries** (`content/data/industries.ts`: steel, concrete/precast, aerospace (aircraft, jets,
-  helicopters), heavy machinery, automotive, mining/oil & gas, etc.), on homepage AND Services. Owner: not lengthy, so ONE
-  compact row that slides sideways with ← → arrows under it (same arrows as the Products row) + a line "25 industries · swipe
+- **Industries We Serve = 10 MAIN industries** (owner, 2026-12-18: similar ones grouped, sub-industries named in the line under each title; no breweries/alcohol, no seafood/meat): Food & agriculture, Retail & distribution, Warehousing & logistics, Building materials & construction, Steel & metal fabrication, Heavy machinery & equipment, Aerospace & automotive, Manufacturing, Mining, oil & gas, Recycling & waste. (Was 25, in `content/data/industries.ts`.), on homepage AND Services. Owner: not lengthy, so ONE
+  compact row that slides sideways with ← → arrows under it (same arrows as the Products row) + a line "10 industries · swipe
   or use the arrows"; 5 per row on computers, 4/3 on smaller screens, 1.6 on phones. Still no hover effects, no links.
 - Contact "Check your delivery location": Hope, Agassiz, Harrison and small Fraser Valley towns now say **yes**; postal codes
   are read anywhere in the text, even half-typed ("V3S 1", "Surrey, BC V3S 1A1"); V0M, V0X (Hope) and V4S (Mission) = yes;

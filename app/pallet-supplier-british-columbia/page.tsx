@@ -146,7 +146,7 @@ export default function ServicesPage() {
 
       <PackagingStory id="packaging" />
 
-      {/* Industries we serve (owner, 2026-12-17): one compact sliding row of all industries with ← → arrows, same as the other page */}
+      {/* Industries we serve (owner, 2026-12-18): one compact sliding row of the main industries with ← → arrows, same as the other page */}
       <section className={`${styles.block} ${styles.industries}`} id="industries" aria-labelledby="industries-title">
         <div className="container">
           <header className={`${styles.header} reveal`}>
