@@ -387,12 +387,12 @@ const WOODS = [
   { name: "Douglas fir", use: "Very strong, for heavy-duty pallets, skids and cribbing", board: "douglas-fir" },
   { name: "Hardwood", use: "Dense, for the heaviest loads and cribbing", board: "hardwood" },
 ];
-/** Four kinds of lumber (owner's pick A, 2026-12-18): the second step of the wood picker; the board shows each look. */
+/** Four kinds of lumber (owner, 2026-12-18): plain details under the wood names in the wood picker, NOT linked to the board. */
 const LUMBER: Lumber[] = [
-  { name: "Mill Run", text: "Ungraded, lowest cost", look: "mill" },
-  { name: "Standard graded", text: "Even sizes, fewer knots", look: "graded" },
-  { name: "Kiln-dried", text: "Dried by our mill suppliers", look: "kiln" },
-  { name: "Heat-treated", text: "For export, ISPM 15 mark", look: "ht" },
+  { name: "Mill Run", text: "Ungraded, lowest cost" },
+  { name: "Standard graded", text: "Even sizes, fewer knots" },
+  { name: "Kiln-dried", text: "Dried by our mill suppliers" },
+  { name: "Heat-treated", text: `For export, ISPM 15 mark ${COMPANY.cfiaNumber} HT · ${COMPANY.htAgency}` },
 ];
 
 /** Lumber grades (owner, 2026-12-18): the four grades from Geo Pallet's own 2027 calendar ("Lumber" page: #2 Better, #3
@@ -493,7 +493,7 @@ export default function ProductsPage() {
             <p className={styles.woodLead}>Chosen for your load, your budget and where your pallets are going.</p>
           </header>
 
-          <WoodPicker woods={WOODS.map((w) => ({ name: w.name, use: w.use, board: `${TEXTURES}board-${w.board}.jpg` }))} lumber={LUMBER} mark={{ top: `${COMPANY.cfiaNumber} HT`, bottom: COMPANY.htAgency }} />
+          <WoodPicker woods={WOODS.map((w) => ({ name: w.name, use: w.use, board: `${TEXTURES}board-${w.board}.jpg` }))} lumber={LUMBER} />
 
           <p className={`${styles.lumberStatement} reveal`}>
             <strong>Lumber grades.</strong>
