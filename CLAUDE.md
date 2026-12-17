@@ -758,6 +758,8 @@ information only** (no invented specs such as load capacities). About page work 
   row moves one place left. Pieces/nails via `components/pallet-3d/explode.ts`. No 3D → the still line-up (`HeroLineup`).
 - **Update (owner, 2026-12-18):** FIVE products on screen (outer ones smaller), standing on a lit floor with soft shadows
   under each (owner: must not look like floating); tall crate/cribbing scaled down so the row looks even.
+  All products stand square to the screen on one straight floor line, same direction (owner: side ones looked tilted and
+  floating); the camera uses a long lens (13°) so the side products don't bend.
   **The 3D custom pallet story (`HeroPallet`, "Built to your size") was removed from the homepage and deleted** (owner).
   Hero wording without repeats (owner: location and year said too often): pre line keeps "Surrey and Langley, BC";
   tagline "New, custom and recycled pallets, built to your load"; lead without location; the year stays only in the numbers row.

@@ -16,8 +16,8 @@ const X1 = 3.35;
 const X2 = 5.9;
 /** Size in each place: middle, next to it, outer. */
 const S0 = 1;
-const S1 = 0.7;
-const S2 = 0.52;
+const S1 = 0.76;
+const S2 = 0.6;
 /** The row starts with the second product (4-way) in the middle: 2-way left, block right. */
 const START = 1;
 
@@ -113,8 +113,11 @@ export default function HeroShowcaseScene({
     const place = () => {
       resize();
       // keep the five products in view on narrower windows
-      const d = 7.9 / Math.min(1, camera.aspect / 3.1);
-      const el1 = THREE.MathUtils.degToRad(19);
+      // a long lens (narrow view, far away) so the products at the sides look exactly as straight as the middle one,
+      // with no wide-angle bending at the edges
+      camera.fov = 13;
+      const d = (7.9 * Math.tan(THREE.MathUtils.degToRad(15))) / Math.tan(THREE.MathUtils.degToRad(6.5)) / Math.min(1, camera.aspect / 3.1);
+      const el1 = THREE.MathUtils.degToRad(20);
       camera.position.set(0, 0.5 + d * Math.sin(el1), d * Math.cos(el1));
       camera.lookAt(0, 0.62, 0);
       camera.updateProjectionMatrix();
@@ -204,16 +207,15 @@ export default function HeroShowcaseScene({
         // five on screen; past the outer places a product slides quickly out of view
         s.holder.visible = a < 2.9;
         if (!s.holder.visible) return;
-        s.holder.position.set(Math.sign(pos) * xAt(a), 0, -Math.min(a, 2) * 0.7);
+        s.holder.position.set(Math.sign(pos) * xAt(a), 0, 0);
         s.holder.scale.setScalar(sizeAt(a));
-        // the side products face a little towards the middle
-        const lean = -Math.max(-1, Math.min(1, pos)) * 0.38;
+        // every product faces the same way, square to the screen, on one straight floor line
         if (i === center) {
           s.ex.set(boards, nails);
-          s.turn.rotation.y = spin + lean;
+          s.turn.rotation.y = spin;
         } else {
           s.ex.set(0, 0);
-          s.turn.rotation.y = lean;
+          s.turn.rotation.y = 0;
         }
       });
       renderer.render(scene, camera);
