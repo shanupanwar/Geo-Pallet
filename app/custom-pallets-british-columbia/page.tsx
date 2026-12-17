@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Eyebrow, Members } from "@/components/shared/Blocks";
 import WoodPicker from "@/components/products/WoodPicker";
+import GradePicker, { type Grade } from "@/components/products/GradePicker";
 import ProductCarousel, { type CarouselItem } from "@/components/products/ProductCarousel";
 import JsonLd from "@/components/shared/JsonLd";
 import { PRODUCT_STEPS, type Steps } from "@/content/data/product-steps";
@@ -398,58 +399,52 @@ const LUMBER = [
 /** Lumber grades (owner, 2026-12-18): the four grades from Geo Pallet's own 2027 calendar ("Lumber" page: #2 Better, #3
  *  Utility, Economy and Expendable), best first. Limits are the Canadian NLGA grading rules (paras 122d, 122e, 124c) worked
  *  out for a 2 × 4 board. Expendable is not an NLGA grade: no official limits, so none are invented. */
-type GradeCell = { pct?: number; value: string; note?: string };
-const GRADE_NAMES = [
-  { name: "#2 & Better", tag: "Strongest grade" },
-  { name: "#3 / Utility", tag: "Wood packaging" },
-  { name: "Economy", tag: "Last usable grade" },
-  { name: "Expendable", tag: "Lowest cost" },
-];
-/** Shown like Apple's "compare models": one row per defect, a big number and a gold bar for how much each grade allows. */
-const GRADE_ROWS: { label: string; cells: GradeCell[] }[] = [
+/** Lumber grades from Geo Pallet's 2027 calendar, best first; limits from the NLGA rules for a 2 × 4. Shown compactly by
+ *  GradePicker (owner, 2026-12-18: minimum information, minimum space). Expendable has no official limits. */
+const GRADE_DEFECTS = ["Knots", "Bark (wane)", "Splits", "Decay, fungus", "Stain"];
+const GRADES: Grade[] = [
   {
-    label: "Knots",
-    cells: [
-      { pct: 36, value: "36%", note: "of the width at the edge, 57% in the middle" },
-      { pct: 71, value: "71%", note: "of the width" },
-      { pct: 75, value: "75%", note: "of the cross section, holes too" },
-      { value: "—", note: "No set limit" },
+    name: "#2 & Better",
+    tag: "Strongest grade",
+    limits: [
+      { value: "36%", unit: "of width", pct: 36 },
+      { value: "33%", unit: "of width", pct: 33 },
+      { value: "1½×", unit: "width", pct: 6 },
+      { value: "0%", unit: "tiny spots", pct: 0 },
+      { value: "Light", unit: "sapwood", pct: 20 },
     ],
   },
   {
-    label: "Bark (wane)",
-    cells: [
-      { pct: 33, value: "33%", note: "of the thickness and width" },
-      { pct: 50, value: "50%", note: "of the thickness and width" },
-      { pct: 75, value: "75%", note: "of the width" },
-      { value: "—", note: "No set limit" },
+    name: "#3 / Utility",
+    tag: "Wood packaging",
+    limits: [
+      { value: "71%", unit: "of width", pct: 71 },
+      { value: "50%", unit: "of width", pct: 50 },
+      { value: "17%", unit: "of length", pct: 17 },
+      { value: "33%", unit: "of section", pct: 33 },
+      { value: "Any", pct: 100 },
     ],
   },
   {
-    label: "Splits",
-    cells: [
-      { value: "1½×", note: "the board width" },
-      { pct: 17, value: "17%", note: "of the length" },
-      { pct: 33, value: "33%", note: "of the length" },
-      { value: "—", note: "No set limit" },
+    name: "Economy",
+    tag: "Last usable grade",
+    limits: [
+      { value: "75%", unit: "of section", pct: 75 },
+      { value: "75%", unit: "of width", pct: 75 },
+      { value: "33%", unit: "of length", pct: 33 },
+      { value: "75%", unit: "of section", pct: 75 },
+      { value: "Any", pct: 100 },
     ],
   },
   {
-    label: "Decay and fungus",
-    cells: [
-      { pct: 0, value: "0%", note: "only tiny spots" },
-      { pct: 33, value: "33%", note: "of the cross section" },
-      { pct: 75, value: "75%", note: "of the cross section" },
-      { value: "—", note: "No set limit" },
-    ],
-  },
-  {
-    label: "Stain",
-    cells: [
-      { value: "Light", note: "stained sapwood only" },
-      { value: "Any", note: "not limited" },
-      { value: "Any", note: "not limited" },
-      { value: "Any", note: "not limited" },
+    name: "Expendable",
+    tag: "Lowest cost",
+    limits: [
+      { value: "No limit" },
+      { value: "No limit" },
+      { value: "No limit" },
+      { value: "No limit" },
+      { value: "Any", pct: 100 },
     ],
   },
 ];
@@ -517,38 +512,10 @@ export default function ProductsPage() {
           <p className={`${styles.lumberStatement} reveal`}>
             <strong>Lumber grades.</strong>
           </p>
-          <div className={`${styles.compare} reveal`} role="table" aria-label="Lumber grades: the most each grade allows">
-            <div className={styles.compareHead} role="row">
-              {GRADE_NAMES.map((g) => (
-                <div key={g.name} role="columnheader">
-                  <span className={styles.compareTag}>{g.tag}</span>
-                  <strong className={styles.compareName}>{g.name}</strong>
-                </div>
-              ))}
-            </div>
-            {GRADE_ROWS.map((row) => (
-              <div key={row.label} className={styles.compareGroup} role="rowgroup">
-                <p className={styles.compareLabel} role="row">
-                  <span role="rowheader">{row.label}</span>
-                </p>
-                <div className={styles.compareRow} role="row">
-                  {row.cells.map((c, i) => (
-                    <div key={i} className={styles.compareCell} role="cell">
-                      <span className={styles.compareGrade}>{GRADE_NAMES[i].name}</span>
-                      <strong className={styles.compareValue}>{c.value}</strong>
-                      {c.pct !== undefined && (
-                        <span className={styles.compareBar} aria-hidden="true">
-                          <span style={{ width: `${Math.max(c.pct, 1.5)}%` }} />
-                        </span>
-                      )}
-                      {c.note && <span className={styles.compareNote}>{c.note}</span>}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
+          <div className="reveal">
+            <GradePicker grades={GRADES} defects={GRADE_DEFECTS} />
           </div>
-          <p className={styles.gradeNote}>The most each grade allows, from the Canadian NLGA grading rules, for a 2 × 4 board.</p>
+          <p className={styles.gradeNote}>Most each grade allows, per the Canadian NLGA grading rules, on a 2 × 4.</p>
         </div>
       </section>
 
