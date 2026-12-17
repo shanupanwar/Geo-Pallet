@@ -57,14 +57,23 @@ export default function WoodPicker({
     >
       <div className={styles.stage}>
         <div className={`${styles.boardWrap} ${styles[l.look]}`} aria-hidden="true">
-          {woods.map((b, k) => (
-            <span key={b.name} className={`${styles.board} ${k === i ? styles.on : ""}`} style={{ backgroundImage: `url(${b.board})` }} />
-          ))}
-          <span className={styles.wane} />
-          <span className={styles.stamp}>
-            <b>{mark.top}</b>
-            <i>{mark.bottom}</i>
-          </span>
+          <div className={styles.face}>
+            {woods.map((b, k) => (
+              <span key={b.name} className={`${styles.board} ${k === i ? styles.on : ""}`} style={{ backgroundImage: `url(${b.board})` }} />
+            ))}
+            <span className={styles.saw} />
+            <span className={styles.wane} />
+            <span className={styles.kd}>KD</span>
+            <span className={styles.stamp}>
+              <b>{mark.top}</b>
+              <i>{mark.bottom}</i>
+            </span>
+          </div>
+          <div className={styles.edge}>
+            {woods.map((b, k) => (
+              <span key={b.name} className={k === i ? styles.on : undefined} style={{ backgroundImage: `url(${b.board})` }} />
+            ))}
+          </div>
         </div>
         <div className={styles.dots} role="group" aria-label="Choose a wood">
           {woods.map((b, k) => (
@@ -80,7 +89,7 @@ export default function WoodPicker({
           ))}
         </div>
         <p className={styles.dotName} aria-hidden="true">
-          {w.name} · {l.name}
+          {w.name}
         </p>
       </div>
 
