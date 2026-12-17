@@ -292,7 +292,13 @@ export default function SchemaForm({
       return;
     }
     if (tooManyRecent()) {
-      setStatus({ kind: "error", msg: "You've sent several requests in the last hour. Please call 604 584 4368 or email sales@geopalletltd.com." });
+      // job applicants are never sent to the sales phone/email (owner): they just wait an hour
+      setStatus({
+        kind: "error",
+        msg: schema.label === "Job application"
+          ? "You've sent several forms in the last hour. Please try again in an hour."
+          : "You've sent several requests in the last hour. Please call 604 584 4368 or email sales@geopalletltd.com.",
+      });
       return;
     }
     // Reasons a submission looks suspicious (sent along; never shown to the visitor).

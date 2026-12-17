@@ -123,7 +123,7 @@ export default function HeroShowcaseScene({
       // the stage is ROOM times taller than the products need, so tall products (crate, cribbing, custom pallet) can
       // open fully upward at full size; the wider view keeps the products exactly as big as before (owner, 2026-12-18)
       camera.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(6.5)) * ROOM));
-      const d = (6.5 * Math.tan(THREE.MathUtils.degToRad(15))) / Math.tan(THREE.MathUtils.degToRad(6.5)) / Math.min(1, (camera.aspect * ROOM) / 3.1);
+      const d = (6.5 * Math.tan(THREE.MathUtils.degToRad(15))) / Math.tan(THREE.MathUtils.degToRad(6.5)) / Math.min(1, (camera.aspect * ROOM) / (camera.aspect < 1.3 ? 2 : 3.1)); // phones: the middle product fills the width
       const el1 = THREE.MathUtils.degToRad(20);
       camera.position.set(0, 0.5 + d * Math.sin(el1), d * Math.cos(el1));
       camera.lookAt(0, LOOK_Y, 0);

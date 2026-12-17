@@ -801,3 +801,15 @@ information only** (no invented specs such as load capacities). About page work 
 - Hero: crate, cribbing and custom pallet open FULLY, up/down AND sideways, at FULL size (owner, 2026-12-18: never hold pieces down and never make a product smaller to open it). The stage is 1.5× taller (`ROOM` in HeroShowcaseScene, canvas height in HeroShowcase.module.css) with a wider view so products keep their size, and the products stand low (`LOOK_Y`) with the room above them. **Crate** (owner, 2026-12-18: edge lid and floor boards stayed stuck to the side boards): `explodeModel(..., { faces: true })` moves every board away along its own side too and splits each face into layers, so boards lying on other boards (diagonal braces, the two strips over the lid) come away furthest; floor stays low; nails travel with their board.
 - **Services → Logistics = ONE block under the photo reel** (owner, 2026-12-18: separate rows for trucks, facts and drivers looked like "a bunch of sections"): left = "The right truck / for every load." + three gold-check facts (own trucks across the Lower Mainland and Washington border towns, weekly or monthly deliveries, freight partners for large orders) + "Drivers and old pallets" links; right = the four trucks 2 × 2 with gold line drawings and a thin gold cross: Straight truck, Flatbed, Dry van, Tractor-trailer. Source: Geo Pallet's own YouTube video vVBUBcZe_5U (= `~/Downloads/Trucks02.mp4`). `components/services/TruckTypes.tsx`; the old LOGISTICS list and driver row were removed from the page.
 - Products → Our wood picker is back to the **original** (owner, 2026-12-18: no lumber effects or animation on the board; don't link the lumber kinds to the board picture). Right side: headline, gold label "Wood" + the four names, gold label "Lumber" + four plain outlined tiles (Mill Run, Standard graded, Kiln-dried, Heat-treated with the ISPM 15 mark), not clickable. No "1 / 4" counter. No photos for the lumber info (owner rejected photo panels, a gold icon scale, squeezed lists and a two-step picker). `LUMBER` in the Products page → `WoodPicker lumber`.
+
+## Whole-site check (2026-12-18)
+
+- All 32 pages tested at 320–1920 px and while resizing the window live: no sideways scroll, broken images or H1 problems.
+  Phones (≤700 px): the hero stage is shorter (`.canvas` media rule) and the camera fits the middle product to the width
+  (`HeroShowcaseScene`, aspect < 1.3), so there is no empty black band above small products.
+- Forms tested with the sending blocked (nothing reached the Sheet): quote → long form (reference, contact details and
+  files carried over), Contact (all 3 topics, photos), Careers (photo resume refused, PDF accepted), newsletter.
+  Upload label "Product photos (optional)" in the short + long forms (`filePrefix` stays "Photo": Code.gs sorts by it).
+  Careers send-limit message no longer gives the sales phone.
+- SEO trims: blog index title, logo story seoTitle, Grade B + skids descriptions shortened. Contact H1 "Get in Touch" could be
+  more descriptive (owner not asked yet).

@@ -1,7 +1,7 @@
 ---
 title: 'Wooden Skids: The Simple Choice for Heavy Machinery'
 seoTitle: Wooden Skids for Heavy Machinery and Industrial Loads
-description: A buyer's guide to wooden skids, covering how they differ from pallets, why they suit heavy machinery and equipment, and what to tell your supplier before ordering.
+description: "A buyer's guide to wooden skids: how they differ from pallets, why they suit heavy machinery and what to tell your supplier before ordering."
 date: '2026-05-15T02:36:24'
 updated: '2026-11-30T10:00:00'
 categorySlug: wooden-pallets-solutions
