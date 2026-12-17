@@ -499,15 +499,24 @@ export default function ProductsPage() {
           <p className={`${styles.lumberStatement} reveal`}>
             <strong>Four kinds of lumber.</strong> <span>From low-cost Mill Run to heat-treated wood for export.</span>
           </p>
-          <ul className={styles.lumberStrip}>
-            {LUMBER.map(({ name, text, icon: I }) => (
-              <li key={name} className="reveal">
-                <I className={styles.lumberIcon} strokeWidth={1.5} aria-hidden="true" />
-                <strong>{name}</strong>
-                <span>{text}</span>
-              </li>
-            ))}
-          </ul>
+          {/* a gold scale from low cost to export-ready (owner, 2026-12-18: must look different from the grades strip) */}
+          <div className={`${styles.lumberScale} reveal`}>
+            <div className={styles.scaleEnds} aria-hidden="true">
+              <span>Lowest cost</span>
+              <span>Ready for export</span>
+            </div>
+            <ol className={styles.scale}>
+              {LUMBER.map(({ name, text, icon: I }) => (
+                <li key={name}>
+                  <span className={styles.node}>
+                    <I strokeWidth={1.5} aria-hidden="true" />
+                  </span>
+                  <strong>{name}</strong>
+                  <span className={styles.scaleText}>{text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
 
           <p className={`${styles.lumberStatement} reveal`}>
             <strong>Lumber grades.</strong>
