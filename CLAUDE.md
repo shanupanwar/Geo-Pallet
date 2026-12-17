@@ -796,4 +796,4 @@ information only** (no invented specs such as load capacities). About page work 
 - Careers: "Yard helper / general labour" replaced by **Material preparation** (sorts and checks lumber, cuts to length,
   stacks cut pieces for the builders); job list ends with **Other** + a "Which job are you looking for?" box.
 
-- Hero: crate, cribbing and custom pallet open FULLY, up/down AND sideways (owner, 2026-12-18: a height cap that only spread them sideways was wrong). Instead of capping the lift, a product that would reach above `MAX_TOP` gently gets smaller while it is open (`shrink` in HeroShowcaseScene), and the products sit lower in the stage (lookAt y 0.62) so pieces never go behind the heading.
+- Hero: crate, cribbing and custom pallet open FULLY, up/down AND sideways, at FULL size (owner, 2026-12-18: never hold pieces down and never make a product smaller to open it). The stage is 1.5× taller (`ROOM` in HeroShowcaseScene, canvas height in HeroShowcase.module.css) with a wider view so products keep their size, and the products stand low (`LOOK_Y`) with the room above them.

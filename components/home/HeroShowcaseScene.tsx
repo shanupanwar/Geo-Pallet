@@ -20,11 +20,13 @@ const S1 = 0.76;
 const S2 = 0.55;
 /** The row starts with 2-way on the far left, then 4-way, block (in the middle), wing, skid (owner). */
 const START = 2;
-/** Highest point (scene units) a product may reach when apart. Products that open higher (crate, cribbing, custom
- *  pallet) gently get smaller while open instead, so they open fully up AND sideways and stay clear of the heading. */
-const MAX_TOP = 1.55;
+/** How much taller the stage is than the closed products need: the extra room above lets tall products open fully
+ *  upward at full size (owner: never make them smaller to open). Must match the canvas height in the CSS. */
+const ROOM = 1.5;
+/** Where the camera aims: higher than the products so they stand low in the stage, with the room above them. */
+const LOOK_Y = 1.25;
 
-type Slot = { holder: THREE.Group; turn: THREE.Group; ex: Exploded; top: number };
+type Slot = { holder: THREE.Group; turn: THREE.Group; ex: Exploded };
 
 const lerp = THREE.MathUtils.lerp;
 /** Distance from the middle for a (fractional) place; past place 2 a product slides quickly out of view. */
@@ -118,11 +120,13 @@ export default function HeroShowcaseScene({
       // keep the five products in view on narrower windows
       // a long lens (narrow view, far away) so the products at the sides look exactly as straight as the middle one,
       // with no wide-angle bending at the edges
-      camera.fov = 13;
-      const d = (6.5 * Math.tan(THREE.MathUtils.degToRad(15))) / Math.tan(THREE.MathUtils.degToRad(6.5)) / Math.min(1, camera.aspect / 3.1);
+      // the stage is ROOM times taller than the products need, so tall products (crate, cribbing, custom pallet) can
+      // open fully upward at full size; the wider view keeps the products exactly as big as before (owner, 2026-12-18)
+      camera.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(6.5)) * ROOM));
+      const d = (6.5 * Math.tan(THREE.MathUtils.degToRad(15))) / Math.tan(THREE.MathUtils.degToRad(6.5)) / Math.min(1, (camera.aspect * ROOM) / 3.1);
       const el1 = THREE.MathUtils.degToRad(20);
       camera.position.set(0, 0.5 + d * Math.sin(el1), d * Math.cos(el1));
-      camera.lookAt(0, 0.62, 0);
+      camera.lookAt(0, LOOK_Y, 0);
       camera.updateProjectionMatrix();
     };
     place();
@@ -148,8 +152,6 @@ export default function HeroShowcaseScene({
                     if (ex.size.z > ex.size.x) ex.group.rotation.y = Math.PI / 2;
                     // tall products (crate, cribbing) a little smaller so the row looks even, not top-heavy
                     const fit = 2.4 / Math.max(ex.size.x, ex.size.z, ex.size.y * 1.9);
-                    // how high it reaches when fully apart (scene units); used to step it back while open
-                    const top = ex.fitHeight(Infinity) * fit;
                     ex.group.scale.setScalar(fit);
                     const turn = new THREE.Group();
                     turn.add(ex.group);
@@ -164,7 +166,7 @@ export default function HeroShowcaseScene({
                     holder.add(turn);
                     holder.visible = false;
                     scene.add(holder);
-                    slots[i] = { holder, turn, ex, top };
+                    slots[i] = { holder, turn, ex };
                   }
                   done();
                 },
@@ -218,8 +220,6 @@ export default function HeroShowcaseScene({
         s.holder.scale.setScalar(sizeAt(a));
         // every product faces the same way, square to the screen, on one straight floor line
         if (i === center) {
-          const shrink = s.top > MAX_TOP ? THREE.MathUtils.lerp(1, MAX_TOP / s.top, Math.max(boards, nails)) : 1;
-          s.holder.scale.setScalar(sizeAt(a) * shrink);
           s.ex.set(boards, nails);
           s.turn.rotation.y = spin;
         } else {
