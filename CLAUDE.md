@@ -849,4 +849,5 @@ information only** (no invented specs such as load capacities). About page work 
   (`docs/guides/`) and `scripts/build-guide-pdf.mjs` were deleted (git history). Thank-you = message + reference number +
   "Add exact specifications" (unchanged).
 - Homepage line under the numbers: "Our automated Woodpecker nailing line · Custom builds from 1 × 2 ft to 8 × 30 ft"
-  (owner removed "1,200+ a day"). The figure still shows on About (numbers row), the Woodpecker announcement and llms.txt.
+  (owner removed "1,200+ a day"). **No per-day figure for the Woodpecker line anywhere** (owner, 2026-12-19): removed from
+  About (numbers row now 3: 4,000+, 8 × 30 ft, 250+; stacked on phones), the announcement, llms.txt and `COMPANY`.

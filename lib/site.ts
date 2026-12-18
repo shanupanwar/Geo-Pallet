@@ -99,8 +99,6 @@ export const COMPANY = {
   /** shown as "4,000+" (owner, 2026-12-15; was 3,000) */
   dailyCapacity: 4000,
   automatedLineName: "Woodpecker",
-  /** pallets a day on the automated nailing line */
-  automatedLineCapacity: 1200,
   /** shown as "250+" */
   businessCustomers: 250,
   smallestCustomSize: "1 × 2 ft",
