@@ -10,7 +10,7 @@ const LEAF: [number, number][] = [
 
 /**
  * Our real ISPM 15 heat-treatment mark, as printed on our pallets (owner's stamp photo, 2026-12-09):
- * [wheat-ear IPPC symbol] | CA-01102 over HT | maple leaf, CMSA, 385. Every text is measured and fitted inside its own
+ * [IPPC wheat-ear symbol with the letters IPPC] | CA-01102 over HT | maple leaf, CMSA, 385. Every text is measured and fitted inside its own
  * box, so nothing ever touches the frame or the dividing lines. Numbers come from COMPANY in lib/site.ts.
  */
 export function stampTexture() {
@@ -43,26 +43,36 @@ export function stampTexture() {
     g.stroke();
   }
 
-  // 1. IPPC symbol: a wheat ear (stem + pairs of grains up the stem)
-  const cx = (inner + s1) / 2;
-  const top = 92;
-  const bottom = H - 92;
-  g.lineWidth = 11;
+  // 1. IPPC symbol, drawn like the official mark (owner's reference picture, 2026-12-19): a straight stem, the ear on its
+  //    left as a ladder of grains sloping down into the stem, a short tail at the foot, and I P P C down its right side
+  const stemX = 138;
+  const earX = 80;
+  const stemTop = 92;
+  const stemBottom = 440;
+  const earTop = 132;
+  const step = 46;
+  const rungs = 6;
+  const drop = 30;
+  const earBottom = earTop + step * (rungs - 1);
+  g.lineWidth = 14;
   g.beginPath();
-  g.moveTo(cx, bottom);
-  g.lineTo(cx, top);
-  g.stroke();
-  g.lineWidth = 9;
-  const n = 6;
-  for (let i = 0; i < n; i++) {
-    const y = top + 22 + i * ((bottom - top - 120) / (n - 1));
-    for (const dir of [-1, 1]) {
-      g.beginPath();
-      g.ellipse(cx + dir * 24, y + 10, 10, 26, dir * -0.55, 0, Math.PI * 2);
-      g.fill();
-    }
+  g.moveTo(stemX, stemTop);
+  g.lineTo(stemX, stemBottom);
+  g.moveTo(earX, earTop);
+  g.lineTo(earX, earBottom);
+  for (let i = 0; i < rungs; i++) {
+    const y = earTop + i * step;
+    g.moveTo(earX, y);
+    g.lineTo(stemX, y + drop);
   }
-  // (the curved line from the stem to the side was removed, owner 2026-12-15)
+  // tail at the foot of the stem, rising to the right under the C
+  g.moveTo(stemX, earBottom + drop + 26);
+  g.lineTo(206, earBottom + drop - 8);
+  g.stroke();
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.font = "800 66px Arial, Helvetica, sans-serif";
+  ["I", "P", "P", "C"].forEach((ch, i) => g.fillText(ch, 180 + i * 3, 124 + i * 72));
 
   g.textAlign = "center";
   g.textBaseline = "middle";

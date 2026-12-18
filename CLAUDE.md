@@ -856,3 +856,11 @@ information only** (no invented specs such as load capacities). About page work 
 
 - Header menu: Home · About · Products · Services · Blogs · **Careers** · Contact (also in the phone menu, from `NAV` in
   `lib/site.ts`). The footer bottom bar now has only "Announcements & Updates". Checked fitting at 1025, 1280 and 1920 px.
+
+## Woodpecker line wording + IPPC symbol (owner, 2026-12-19)
+
+- Homepage line under the numbers: "We use an automated Woodpecker nailing line · Custom builds from 1 × 2 ft to 8 × 30 ft"
+  (owner: simple words only, no claims like "helps our nailers build more"). Still no per-day number.
+- ISPM 15 mark on Products step 05 (`components/pallet-3d/stamp.ts`): left box now drawn like the official IPPC symbol
+  (owner's reference picture): straight stem, the ear on its left as a ladder of grains sloping down into the stem, a short
+  tail at the foot, and the letters I P P C down the right side. Middle (CA-01102 HT) and right (maple leaf, CMSA 385) unchanged.
