@@ -51,7 +51,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 ### Home — `/` — `app/page.tsx`, `app/home.module.css`
 | What you see | Files |
 |---|---|
-| Homepage hero (3D products) | `components/home/HeroShowcase.tsx` + `HeroShowcaseScene.tsx` (five 3D products, the middle one comes apart and turns by itself), `components/home/HeroLineup.tsx` (still line-up when no 3D), `components/pallet-3d/explode.ts`; models `public/models/*.glb`; shared 3D helpers in `components/pallet-3d/` |
+| Homepage hero (3D products) | `components/home/HeroShowcase.tsx` + `HeroShowcaseScene.tsx` (five 3D products, the middle one comes apart and turns by itself), still picture first (`public/wp-content/uploads/2026/12/geo-pallet-products-row-wide.png` / `-phone.png`, the scene's own first frame), `components/pallet-3d/explode.ts`; models `public/models/*.glb`; shared 3D helpers in `components/pallet-3d/` |
 | Corner announcement card | `components/home/AnnouncementCard.tsx`, text in `content/data/announcement.ts` |
 | Numbers strip, About, Services and Why-us cards | `components/home/HomeCards.tsx`, `components/shared/YearsSince.tsx` |
 | Product tiles | `components/home/ProductTiles.tsx`, data `content/data/products.ts` |
@@ -163,6 +163,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 | Step | Where |
 |---|---|
 | Shrink pictures to WebP (runs before every build) | `scripts/optimize-images.mjs` → `public/_img/` + `lib/image-manifest.json`, used by `lib/image-loader.ts` |
+| Make 3D model files small (removes the unused wood pictures inside them; run by hand after every Blender export) | `node scripts/strip-glb-textures.mjs` (skips the recycled Grade A/B models, which use their own pictures) |
 | Checks on every pull request: lint, types, build, SEO | `.github/workflows/ci.yml`, SEO rules in `scripts/seo-check.mjs` |
 | Publish to GitHub Pages after merging into `main` | `.github/workflows/deploy.yml` |
 | Go-live switches | GitHub repository variables `SITE_URL`, `INDEXABLE` (`true` only at go-live), `FORM_ENDPOINT` |
