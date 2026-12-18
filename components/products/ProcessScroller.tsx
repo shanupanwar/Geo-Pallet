@@ -12,7 +12,7 @@ const ProcessScene = dynamic(() => import("./ProcessScene"), { ssr: false });
 export type Sizes = { a: string; b: string; c?: string; note: string };
 
 /** Change this whenever the files in public/models are re-exported, so browsers fetch the new ones. */
-const MODEL_VERSION = "2026-11-30d";
+const MODEL_VERSION = "2026-12-18a";
 
 /** Share of the scroll each step gets: step 05 (the ISPM 15 mark) stays on screen longer (owner, 2026-12-03). */
 const WEIGHTS = [1, 1, 1, 1, 1.8, 1];

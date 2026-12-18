@@ -757,7 +757,7 @@ information only** (no invented specs such as load capacities). About page work 
   now `components/home/HeroShowcase.tsx` + `HeroShowcaseScene.tsx`: all 8 real 3D models in one row, three on screen (start:
   2-way left, 4-way middle, block right). The middle one shows itself **by itself, no scrolling**: nails pull out, it comes
   apart, one full turn, goes back together, nails drive in, name under it; then the
-  row moves one place left. Pieces/nails via `components/pallet-3d/explode.ts`. No 3D → the still line-up (`HeroLineup`).
+  row moves one place left. Pieces/nails via `components/pallet-3d/explode.ts`. (The still line-up `HeroLineup` was removed 2026-12-18: the still picture below replaces it.)
 - **Update (owner, 2026-12-18):** FIVE products on screen (outer ones smaller), standing on a lit floor with soft shadows
   under each (owner: must not look like floating); tall crate/cribbing scaled down so the row looks even.
   All products stand square to the screen on one straight floor line, same direction (owner: side ones looked tilted and
@@ -815,3 +815,19 @@ information only** (no invented specs such as load capacities). About page work 
   Langley Pallet Yards" (owner, 2026-12-18; was "Get in Touch").
 - Real end-to-end test (owner OK, 2026-12-18): one of each form sent from the site to the test Gmail/Sheet with made-up
   @geopallet-test.ca addresses (quote Q-1218-463 + its 4-way long form, Contact x3 topics, Careers, newsletter): all "ok".
+
+## Homepage speed: "Picture first" (owner's pick, 2026-12-18)
+
+- PageSpeed (desktop 44, phone "page stopped responding") was almost all the 3D hero. Fix:
+  1. A **still picture** of the products shows at once, in a box of fixed height (no page jump): the 3D scene's own first
+     frame, `uploads/2026/12/geo-pallet-products-row-wide.png` (3200 × 1260) and `-phone.png` (800 × 800, phones under 572 px).
+     The CSS sizes it the same way the 3D camera frames the scene, so the 3D fades in exactly on top. **Retake both pictures
+     after any change to the hero camera, floor, START order or product sizes** (they would no longer line up).
+  2. The 3D starts only after the page has loaded and the browser is idle, and **not at all** when: reduced motion, data saver,
+     ≤ 2 GB memory, or no real graphics chip (software WebGL: SwiftShader/llvmpipe; Google's test is like this). Then the 3D
+     code and models are never downloaded.
+  3. If the 3D draws too slowly in its first second (most frames over 50 ms) it stops and the picture stays.
+  4. Model files: the unused wood pictures inside them were removed (`scripts/strip-glb-textures.mjs`, run after every Blender
+     export; skips the recycled Grade A/B models). 8 models ≈ 2.4 MB → ≈ 0.2 MB to download. `MODEL_VERSION` / `V` = "2026-12-18a".
+- SEO 66 on the test site = "blocked from indexing" on purpose until go-live. Cache time (10 min) is fixed by GitHub Pages;
+  Cloudflare Pages (free) could set longer at go-live.

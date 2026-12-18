@@ -74,16 +74,26 @@ export default function HeroShowcaseScene({
   files,
   className,
   onState,
+  onReady,
+  onSlow,
 }: {
   files: string[];
   className?: string;
   onState?: (s: ShowState) => void;
+  /** called once the middle product is drawn, so the page can fade the 3D in over the still picture */
+  onReady?: () => void;
+  /** called if the device draws too slowly; the page then removes the 3D and keeps the still picture */
+  onSlow?: () => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const cb = useRef(onState);
+  const readyCb = useRef(onReady);
+  const slowCb = useRef(onSlow);
   useEffect(() => {
     cb.current = onState;
-  }, [onState]);
+    readyCb.current = onReady;
+    slowCb.current = onSlow;
+  }, [onState, onReady, onSlow]);
 
   useEffect(() => {
     const el = host.current;
@@ -189,15 +199,37 @@ export default function HeroShowcaseScene({
     let last = performance.now();
     let raf = 0;
     let sent = "";
+    // speed check: after the 3D appears, time its frames; if most take over 50 ms (under 20 a second) it would
+    // stutter and slow the whole page, so it stops and the still picture stays
+    let readyAt = 0;
+    const frames: number[] = [];
+    let wasVisible = false;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      const dt = Math.min(0.1, (now - last) / 1000);
+      const raw = now - last;
+      const dt = Math.min(0.1, raw / 1000);
       last = now;
-      if (!visible) return;
-      // wait for the middle product before the show starts
+      if (!visible) {
+        wasVisible = false;
+        return;
+      }
+      if (readyAt && wasVisible && frames.length < 60 && now - readyAt > 300) {
+        frames.push(raw);
+        if (frames.length === 60) {
+          const median = [...frames].sort((a, b) => a - b)[30];
+          if (median > 50) {
+            alive = false;
+            cancelAnimationFrame(raf);
+            slowCb.current?.();
+            return;
+          }
+        }
+      }
+      wasVisible = true;
+      // wait for the middle product before the show starts, and give the fade-in time before it moves
       const per = CYCLE + SHIFT;
       const k0 = Math.floor(clock / per);
-      if (slots[(START + k0) % N] && !still) clock += dt;
+      if (slots[(START + k0) % N] && !still && readyAt && now - readyAt > 900) clock += dt;
       const k = Math.floor(clock / per);
       const local = clock - k * per;
       const center = (START + k) % N;
@@ -229,6 +261,10 @@ export default function HeroShowcaseScene({
         }
       });
       renderer.render(scene, camera);
+      if (!readyAt && slots[START]) {
+        readyAt = now;
+        readyCb.current?.();
+      }
 
       const c = slots[center];
       const state: ShowState = {

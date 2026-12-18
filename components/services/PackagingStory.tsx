@@ -9,7 +9,7 @@ import styles from "./SceneStory.module.css";
 
 const PackagingScene = dynamic(() => import("./PackagingScene"), { ssr: false });
 
-const V = "?v=2026-11-30d";
+const V = "?v=2026-12-18a";
 const PALLET = `/models/four-way-pallet.glb${V}`;
 const SKID = `/models/wooden-skid.glb${V}`;
 

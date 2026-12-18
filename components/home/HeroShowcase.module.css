@@ -1,15 +1,48 @@
-/* Homepage hero showcase (owner, 2026-12-18, TEST): three 3D products, the middle one shows itself. */
+/* Homepage hero showcase (owner, 2026-12-18): still picture first, then the 3D products fade in over it. */
 .wrap {
   position: relative;
   width: 100%;
 }
 
 .canvas {
+  position: relative;
+  container-type: size; /* lets the picture size itself to this box (cqw / cqh) */
+  overflow: hidden;
   width: 100%;
   height: clamp(480px, 63vh, 690px); /* 1.5 × the old 320px/42vh/460px: room to open upward (ROOM in the scene) */
   /* soft edges so products slide in and out instead of being cut off */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+
+/* the still picture, shown first. Sized exactly like the 3D camera frames the scene (HeroShowcaseScene, place()):
+   on wide stages the products keep their size by height; on narrower ones the five products fit the width. The wide
+   picture was taken at 3200 × 1260 (2.54 : 1); the 3D switches between the two ways at 3.1 / 1.5 = 2.07 : 1. */
+.poster {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(253.97cqh, 122.89cqw);
+  max-width: none;
+  height: auto;
+  transition: opacity 0.4s ease 0.7s; /* goes only once the 3D has faded in over it */
+}
+
+/* the 3D, faded in over the picture once its first product is drawn */
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.shown {
+  opacity: 1;
+}
+
+.hidden {
+  opacity: 0;
 }
 
 .caption {
@@ -30,5 +63,12 @@
 @media (max-width: 700px) {
   .canvas {
     height: clamp(300px, 100vw, 440px);
+  }
+}
+
+/* narrow phones: the 3D zooms on the middle product and always fits the width; the phone picture was taken square */
+@media (max-width: 571px) {
+  .poster {
+    width: 100cqw;
   }
 }
