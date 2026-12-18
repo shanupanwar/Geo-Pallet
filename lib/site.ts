@@ -153,5 +153,7 @@ export const NAV: NavItem[] = [
   },
   { label: "Services", href: "/pallet-supplier-british-columbia/" },
   { label: "Blogs", href: "/blogs-geopallet/" },
+  // moved up from the footer (owner, 2026-12-19)
+  { label: "Careers", href: "/careers/" },
   { label: "Contact", href: "/contact-geo-pallet/" },
 ];
