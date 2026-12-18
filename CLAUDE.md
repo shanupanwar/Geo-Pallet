@@ -831,3 +831,14 @@ information only** (no invented specs such as load capacities). About page work 
      export; skips the recycled Grade A/B models). 8 models ≈ 2.4 MB → ≈ 0.2 MB to download. `MODEL_VERSION` / `V` = "2026-12-18a".
 - SEO 66 on the test site = "blocked from indexing" on purpose until go-live. Cache time (10 min) is fixed by GitHub Pages;
   Cloudflare Pages (free) could set longer at go-live.
+
+## Contact + Careers changes (owner, 2026-12-19)
+
+- Contact → Our Yards = **two Google maps side by side** (one per yard, plain Google embed, no API key, load when scrolled
+  near; stacked on phones), only "Surrey yard" / "Langley yard" under each: `components/contact/YardMaps.tsx`. Replaces our
+  own drawn SVG map (`YardsMap`, deleted). Google maps set Google cookies once shown.
+- Removed (owner): the "We deliver to …" towns line + Washington note under the map, and the **"Check your delivery location"
+  postal-code check** (`AreaCheck`, deleted; in git history).
+- Old pallet pickup note: "We pick up standard size 40 × 48 in pallets: block pallets or stringer pallets." Same wording in
+  the FAQ answer and llms.txt.
+- Careers: removed "Can you work legally in Canada?" and the line "Please apply with this form only… not for jobs."

@@ -76,10 +76,6 @@ export default function CareersPage() {
                 </li>
               ))}
             </ul>
-
-            <p className={styles.note}>
-              Please apply with this form only. Our phone number and email are for sales and orders, not for jobs.
-            </p>
           </div>
 
           <div className={styles.formWrap} id="apply">

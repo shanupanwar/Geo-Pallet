@@ -85,8 +85,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 | What you see | Files |
 |---|---|
 | "How can we help?" form: General question / Yard appointment (which day? + time window) / Old pallet pickup (up to 5 photos) | `components/contact/ContactForms.tsx`, questions `content/forms/contact.json` |
-| Delivery location check | `components/contact/AreaCheck.tsx` |
-| Our own yards map | `components/contact/YardsMap.tsx` |
+| Google map of each yard | `components/contact/YardMaps.tsx` |
 | FAQs | `content/data/faq.ts` |
 
 ### Detailed quote forms — `/pallet-inquiry-forms/?selected=…` — `app/pallet-inquiry-forms/`

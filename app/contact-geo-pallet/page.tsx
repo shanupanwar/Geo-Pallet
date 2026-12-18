@@ -1,8 +1,7 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Eyebrow } from "@/components/shared/Blocks";
-import YardsMap, { type Yard } from "@/components/contact/YardsMap";
+import YardMaps, { type Yard } from "@/components/contact/YardMaps";
 import JsonLd from "@/components/shared/JsonLd";
-import AreaCheck from "@/components/contact/AreaCheck";
 import ContactForms from "@/components/contact/ContactForms";
 import { FAQ } from "@/content/data/faq";
 import { breadcrumbLd, pageMetadata, yardsLd } from "@/lib/seo";
@@ -24,23 +23,16 @@ const YARDS: Yard[] = [
     id: "surrey",
     name: "Surrey",
     address: `${SURREY.street}, ${SURREY.city}, BC ${SURREY.postalCode}`,
-    at: [49.207, -122.89],
-    label: "left",
+    query: `Geo Pallet Ltd, ${SURREY.street}, Surrey, BC ${SURREY.postalCode}`,
     directions: directions(`Geo Pallet Ltd, ${SURREY.street}, Surrey, BC ${SURREY.postalCode}`),
   },
   {
     id: "langley",
     name: "Langley",
     address: `${LANGLEY.street}, ${LANGLEY.city}, BC ${LANGLEY.postalCode}`,
-    at: [49.162, -122.51],
+    query: `Geo Pallet Ltd, ${LANGLEY.street}, ${LANGLEY.city}, BC ${LANGLEY.postalCode}`,
     directions: directions(`Geo Pallet Ltd, ${LANGLEY.street}, ${LANGLEY.city}, BC ${LANGLEY.postalCode}`),
   },
-];
-
-/** Towns under the map (all on the Lower Mainland "yes" list in components/contact/AreaCheck.tsx). */
-const DELIVERY_TOWNS = [
-  "Surrey", "Langley", "Abbotsford", "Delta", "Richmond", "Vancouver", "Burnaby", "New Westminster", "Coquitlam",
-  "Maple Ridge", "Mission", "Chilliwack", "Hope", "White Rock",
 ];
 
 export default function ContactPage() {
@@ -88,7 +80,6 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
-            <AreaCheck />
           </div>
           <div className={styles.formWrap}>
             <h2 className={styles.formTitle}>How can we help?</h2>
@@ -98,17 +89,12 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Map only: the yard list and delivery check sit in the left column above (owner's pick A, 2026-12-07) */}
+      {/* Google map of each yard (owner, 2026-12-19); the yard list sits in the left column above */}
       <section className={styles.yards} id="yards" aria-labelledby="yards-title">
         <div className={`container ${styles.mapWrap}`}>
           <h2 id="yards-title" className={styles.yardsTitle}>Our Yards</h2>
           <p className={styles.yardsIntro}>Pick up from either yard, or we deliver across the Lower Mainland and to U.S. border areas.</p>
-          <YardsMap yards={YARDS} />
-          {/* Delivery towns (owner, 2026-12-09: here with the map and the delivery check, not on Services) */}
-          <p className={styles.towns}>
-            <strong>We deliver to</strong> {DELIVERY_TOWNS.join(" · ")}
-          </p>
-          <p className={styles.townsNote}>U.S. border towns in Washington: call us to confirm. Not sure? Use the delivery check above.</p>
+          <YardMaps yards={YARDS} />
         </div>
       </section>
 

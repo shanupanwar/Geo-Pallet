@@ -56,7 +56,7 @@ export function GET() {
 - [Wood packaging](${absoluteUrl("/pallet-supplier-british-columbia/#packaging")})
 - [Pallet delivery and logistics](${absoluteUrl("/pallet-supplier-british-columbia/#delivery")})
 - [Pallet repair and recycled pallets](${absoluteUrl("/pallet-supplier-british-columbia/#repair")})
-- Used pallet pickup and buy-back of standard 48 × 40 in pallets
+- Used pallet pickup and buy-back of standard size 40 × 48 in pallets (block or stringer pallets)
 
 ## Pages
 
