@@ -842,3 +842,11 @@ information only** (no invented specs such as load capacities). About page work 
 - Old pallet pickup note: "We pick up standard size 40 × 48 in pallets: block pallets or stringer pallets." Same wording in
   the FAQ answer and llms.txt.
 - Careers: removed "Can you work legally in Canada?" and the line "Please apply with this form only… not for jobs."
+
+## Quote thank-you + Woodpecker line (owner, 2026-12-19)
+
+- **Pallet Buyer's Toolkit PDF removed completely**: no download box in the short-form thank-you; the PDF, its HTML source
+  (`docs/guides/`) and `scripts/build-guide-pdf.mjs` were deleted (git history). Thank-you = message + reference number +
+  "Add exact specifications" (unchanged).
+- Homepage line under the numbers: "Our automated Woodpecker nailing line · Custom builds from 1 × 2 ft to 8 × 30 ft"
+  (owner removed "1,200+ a day"). The figure still shows on About (numbers row), the Woodpecker announcement and llms.txt.
