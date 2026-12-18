@@ -133,7 +133,7 @@
   list-style: none;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .numbers li {
@@ -361,17 +361,21 @@
     margin-top: 0;
   }
 
-  .numbers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 24px;
-  }
-
-  .numbers li:nth-child(3) {
-    border-left: 0;
-  }
 }
 
 @media (max-width: 600px) {
+  /* phones: the three numbers one under another, so "8 × 30 ft" stays on one line */
+  .numbers {
+    grid-template-columns: 1fr;
+    row-gap: 18px;
+  }
+
+  .numbers li + li {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 18px;
+  }
+
   .topPhoto {
     min-height: 260px;
   }

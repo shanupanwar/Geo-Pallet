@@ -13,7 +13,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 | `content/` | Words and data: blog articles (`posts/`), forms (`forms/`), lists such as FAQs and reviews (`data/`). |
 | `lib/` | Site-wide settings and helpers (business details, SEO, forms, spam checks). |
 | `public/` | Pictures, 3D models, PDFs. Old WordPress picture addresses are kept under `public/wp-content/`. |
-| `scripts/` | Tools run at build time (image shrinking, SEO check) or by hand (Blender export, checklist PDF). |
+| `scripts/` | Tools run at build time (image shrinking, SEO check) or by hand (Blender export, model shrinking). |
 | `google-apps-script/` | The form receiver that runs in Geo Pallet's Google account (emails, Google Sheet, uploads). |
 | `docs/` | Setup guides (forms, Google reviews) and this map. |
 
@@ -85,8 +85,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 | What you see | Files |
 |---|---|
 | "How can we help?" form: General question / Yard appointment (which day? + time window) / Old pallet pickup (up to 5 photos) | `components/contact/ContactForms.tsx`, questions `content/forms/contact.json` |
-| Delivery location check | `components/contact/AreaCheck.tsx` |
-| Our own yards map | `components/contact/YardsMap.tsx` |
+| Google map of each yard | `components/contact/YardMaps.tsx` |
 | FAQs | `content/data/faq.ts` |
 
 ### Detailed quote forms — `/pallet-inquiry-forms/?selected=…` — `app/pallet-inquiry-forms/`

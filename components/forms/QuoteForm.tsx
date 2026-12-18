@@ -1,11 +1,10 @@
 "use client";
 
-import { Download, FileDown } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import quoteSchema from "@/content/forms/quote.json";
 import { carryFiles, detailedFormHref, newQuoteRef, savePrefill, saveReturn } from "@/lib/prefill";
-import { BASE_PATH, withBase } from "@/lib/site";
+import { BASE_PATH } from "@/lib/site";
 import Icon from "@/components/shared/Icon";
 import SchemaForm, { type FormSchema } from "./SchemaForm";
 
@@ -15,9 +14,8 @@ const sitePath = () => window.location.pathname.slice(BASE_PATH.length) || "/";
 /**
  * The short quote form. After sending, it offers the detailed pallet form for the chosen
  * pallet type, with the visitor's name, email and phone already filled in.
- * With `freeGuide` (homepage), the thank-you also offers the free Pallet Buyer's Checklist PDF as a small link.
+ * (The free toolkit PDF in the thank-you was removed by the owner, 2026-12-19.)
  */
-export const GUIDE_PDF = "/guides/geo-pallet-pallet-buyers-checklist.pdf";
 
 declare global {
   interface Window {
@@ -26,21 +24,8 @@ declare global {
   }
 }
 
-/** After sending: the reference number, the offer to add exact specifications (always) and the free toolkit PDF. */
-export function QuoteNext({ v, freeGuide, from, quoteRef, pending = false }: { v: Record<string, string | undefined>; freeGuide: boolean; from: string; quoteRef?: string; pending?: boolean }) {
-  // thank-you gift: a clear framed row with the free checklist (a link, not a second button: one main action)
-  const gift = (
-    <a className="quote-gift" href={withBase(GUIDE_PDF)} download aria-label="Download the free Pallet Buyer's Toolkit (PDF)">
-      <FileDown className="quote-gift-icon" aria-hidden="true" strokeWidth={1.6} />
-      <span>
-        <span className="quote-gift-kicker">A thank-you from us</span>
-        <strong>Pallet Buyer&rsquo;s Toolkit</strong>
-        <span className="quote-gift-text">Free PDF: spec sheet, receiving checklist, cost worksheet and export guide.</span>
-      </span>
-      {/* download icon only, no word, no button (owner, 2026-12-13); the whole box downloads */}
-      <Download className="quote-gift-dl" strokeWidth={1.8} aria-hidden="true" />
-    </a>
-  );
+/** After sending: the reference number and the offer to add exact specifications (always). */
+export function QuoteNext({ v, from, quoteRef, pending = false }: { v: Record<string, string | undefined>; from: string; quoteRef?: string; pending?: boolean }) {
   const refLine = quoteRef ? (
     <p className="quote-ref">
       Your reference number: <strong>{quoteRef}</strong>
@@ -74,7 +59,6 @@ export function QuoteNext({ v, freeGuide, from, quoteRef, pending = false }: { v
       >
         Add exact specifications <span className="btn-dot"><Icon name="arrowRight" /></span>
       </Link>
-      {freeGuide ? gift : null}
     </div>
   );
 }
@@ -82,11 +66,9 @@ export function QuoteNext({ v, freeGuide, from, quoteRef, pending = false }: { v
 export default function QuoteForm({
   idPrefix = "quote",
   compact = false,
-  freeGuide = false,
 }: {
   idPrefix?: string;
   compact?: boolean;
-  freeGuide?: boolean;
 }) {
   const schema = quoteSchema as FormSchema;
   const s = compact ? { ...schema, fields: schema.fields.map((f) => ({ ...f, width: "full" as const })) } : schema;
@@ -108,7 +90,7 @@ export default function QuoteForm({
       // the thank-you, reference number and the offer to add exact specifications show right here (owner, 2026-12-12)
       instant
       linkRef={quoteRef}
-      next={(v, ref, pending) => <QuoteNext v={v} freeGuide={freeGuide} from={`${sitePath()}#form`} quoteRef={ref} pending={pending} />}
+      next={(v, ref, pending) => <QuoteNext v={v} from={`${sitePath()}#form`} quoteRef={ref} pending={pending} />}
       onSent={(_v, _ref, files) => {
         // drawings and photos go along to the detailed form if the visitor adds exact specifications
         carryFiles(files || {});

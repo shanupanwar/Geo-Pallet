@@ -831,3 +831,28 @@ information only** (no invented specs such as load capacities). About page work 
      export; skips the recycled Grade A/B models). 8 models ≈ 2.4 MB → ≈ 0.2 MB to download. `MODEL_VERSION` / `V` = "2026-12-18a".
 - SEO 66 on the test site = "blocked from indexing" on purpose until go-live. Cache time (10 min) is fixed by GitHub Pages;
   Cloudflare Pages (free) could set longer at go-live.
+
+## Contact + Careers changes (owner, 2026-12-19)
+
+- Contact → Our Yards = **two Google maps side by side** (one per yard, plain Google embed, no API key, load when scrolled
+  near; stacked on phones), only "Surrey yard" / "Langley yard" under each: `components/contact/YardMaps.tsx`. Replaces our
+  own drawn SVG map (`YardsMap`, deleted). Google maps set Google cookies once shown.
+- Removed (owner): the "We deliver to …" towns line + Washington note under the map, and the **"Check your delivery location"
+  postal-code check** (`AreaCheck`, deleted; in git history).
+- Old pallet pickup note: "We pick up standard size 40 × 48 in pallets: block pallets or stringer pallets." Same wording in
+  the FAQ answer and llms.txt.
+- Careers: removed "Can you work legally in Canada?" and the line "Please apply with this form only… not for jobs."
+
+## Quote thank-you + Woodpecker line (owner, 2026-12-19)
+
+- **Pallet Buyer's Toolkit PDF removed completely**: no download box in the short-form thank-you; the PDF, its HTML source
+  (`docs/guides/`) and `scripts/build-guide-pdf.mjs` were deleted (git history). Thank-you = message + reference number +
+  "Add exact specifications" (unchanged).
+- Homepage line under the numbers: "Our automated Woodpecker nailing line · Custom builds from 1 × 2 ft to 8 × 30 ft"
+  (owner removed "1,200+ a day"). **No per-day figure for the Woodpecker line anywhere** (owner, 2026-12-19): removed from
+  About (numbers row now 3: 4,000+, 8 × 30 ft, 250+; stacked on phones), the announcement, llms.txt and `COMPANY`.
+
+## Careers in the header (owner, 2026-12-19)
+
+- Header menu: Home · About · Products · Services · Blogs · **Careers** · Contact (also in the phone menu, from `NAV` in
+  `lib/site.ts`). The footer bottom bar now has only "Announcements & Updates". Checked fitting at 1025, 1280 and 1920 px.

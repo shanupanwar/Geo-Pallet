@@ -34,7 +34,7 @@ export const FAQ = [
   },
   {
     q: "Will you pick up or buy our old pallets?",
-    a: "Yes. We pick up old pallets from your site and buy back standard 48 × 40 pallets, which clears space in your warehouse.",
+    a: "Yes. We pick up old pallets from your site and buy back standard size 40 × 48 pallets (block or stringer pallets), which clears space in your warehouse.",
   },
   {
     q: "What do you need from us for a quote?",

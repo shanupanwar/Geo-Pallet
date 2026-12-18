@@ -1,0 +1,33 @@
+/* Contact → Our Yards: two Google maps side by side, stacked on phones */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  text-align: left;
+}
+
+.card {
+  margin: 0;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 12px;
+  background: #e9e5dc;
+}
+
+.caption {
+  margin-top: 12px;
+  text-align: center;
+  font-weight: 700;
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

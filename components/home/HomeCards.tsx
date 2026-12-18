@@ -90,13 +90,13 @@ export function ReasonCards() {
   );
 }
 
-/** One quiet line under the numbers (owner, 2026-12-09): the Woodpecker line and the custom size range (the daily
- *  capacity is already in the numbers row, so it isn't repeated here). */
+/** One quiet line under the numbers (owner, 2026-12-09): the Woodpecker line and the custom size range. No per-day figure
+ *  for the Woodpecker line (owner, 2026-12-19). */
 export function CapacityLine() {
   return (
     <p className={styles.capacity}>
       <span>
-        {fmt(COMPANY.automatedLineCapacity)}+ a day on our{" "}
+        Our{" "}
         <Link href="/announcements/#automated-nailing-line-2026">automated {COMPANY.automatedLineName} nailing line</Link>
       </span>
       <span>
