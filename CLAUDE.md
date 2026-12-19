@@ -868,7 +868,7 @@ information only** (no invented specs such as load capacities). About page work 
 ## Fulfilment capacity, lead times, office/sales emails (owner, 2026-12-19)
 
 - Homepage numbers row: "4,000+ · Daily fulfilment capacity" (was "Pallets a day, both yards"). llms.txt says "fulfilment capacity" too.
-- **Lead time everywhere = "New customers: 5 business days · regular customers: 1–2 business days"** (no more "1–2 weeks custom",
+- **Lead time everywhere = "New customers: 5 business days" and "Regular customers: 1–2 business days" (capital R; on Products shown as two gold-dot points, one per line)** (no more "1–2 weeks custom",
   also for crates and cribbing): Products facts cards, Services, delivery FAQ, llms.txt, draft article.
 - **Form emails (go-live plan):** the script runs in the office@geopalletltd.com Google account (owner chose @geopalletltd.com, not
   @geopallet.ltd.com). Script property `SALES_EMAIL` = sales@geopalletltd.com gets ONLY the sales forms (short quote + detailed
