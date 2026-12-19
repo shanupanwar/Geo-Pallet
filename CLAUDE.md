@@ -883,3 +883,8 @@ information only** (no invented specs such as load capacities). About page work 
   long form fills the SAME row; a long form sent directly goes to tab **"Long detailed submission"** (was "Long spec form").
 - Uploads: one Drive folder per customer **named after the company** (company "Clara" → folder "Clara"; no company → person's
   name), with "Engineered drawings" and "Photos" inside. Owner must paste Code.gs + redeploy in the office account.
+
+## ISPM 15 mark = two boxes (owner, 2026-12-19, from their "HT Stamp.pdf")
+
+- `components/pallet-3d/stamp.ts`: box 1 = IPPC symbol | CA-01102 over HT (one dividing line), a small gap, then box 2 =
+  maple leaf, CMSA, 385. Shown on every product in Products step 05.
