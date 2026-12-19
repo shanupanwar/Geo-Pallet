@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { nailGeometry, steelMaterial } from "@/components/pallet-3d/nail";
 import { stampTexture } from "@/components/pallet-3d/stamp";
-import { dressWood } from "@/components/pallet-3d/wood";
+import { dressRecycled, dressWood } from "@/components/pallet-3d/wood";
 
 /**
  * The six steps for one product as a real 3D sequence, driven by `t` (0 → 6 while the visitor
@@ -376,8 +376,9 @@ export default function ProcessScene({
         return m;
       });
 
-      // real pine grain on every board (recycled grades keep their own worn look from the model)
+      // real pine grain on every board; recycled grades keep their own worn photo, laid along each board
       if (!/recycled/i.test(model)) dressWood(woodMeshes, renderer, () => alive && render(latest.current));
+      else dressRecycled(woodMeshes, renderer);
 
       [...woodMeshes, ...nailMeshes].forEach((m) => {
         const nail = nailNormal.has(m);

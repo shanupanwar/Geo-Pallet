@@ -893,3 +893,6 @@ information only** (no invented specs such as load capacities). About page work 
   until the whole mark is visible (`ProcessScene`, tested from the camera's real position). Don't move the mark to another side.
 - Wood (`components/pallet-3d/wood.ts`): each board sits inside ONE copy of the wood picture, so no straight join line shows
   across a board or block (owner saw one on the block pallet).
+- Recycled Grade A / B (owner, 2026-12-19: blurry, smeared wood where the mark sits): `dressRecycled` in `wood.ts` keeps the
+  models' own weathered grey wood photo but lays it along each board (same mapping as new pallets). Grade B's stock picture
+  (had a watermark) is replaced by the same weathered photo.

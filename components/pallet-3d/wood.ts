@@ -28,13 +28,48 @@ export function dressWood(meshes: THREE.Mesh[], renderer: THREE.WebGLRenderer, o
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
+  return meshes.map((m, i) => {
+    boxUV(m, i);
+    const shade = new THREE.Color(PINE[Math.floor(rand(i + 3) * PINE.length)]).multiplyScalar(0.94 + rand(i + 5) * 0.1);
+    const mat = new THREE.MeshStandardMaterial({ map: tex, color: shade, roughness: 0.85, metalness: 0, bumpMap: tex, bumpScale: 0.5 });
+    m.material = mat;
+    return mat;
+  });
+}
+
+/**
+ * Recycled Grade A / B models (owner, 2026-12-19: the wood where the ISPM 15 mark sits looked blurry and smeared): keep the
+ * model's own weathered grey wood photo (its material "A"), but lay it along each board like the new pallets instead of
+ * stretched across the long side boards. Parts that used another picture (Grade B had a stock image with a watermark) get the
+ * same weathered photo.
+ */
+export function dressRecycled(meshes: THREE.Mesh[], renderer: THREE.WebGLRenderer) {
+  const mats = meshes.flatMap((m) => (Array.isArray(m.material) ? m.material : [m.material])) as THREE.MeshStandardMaterial[];
+  const worn = (mats.find((x) => x.name === "A" && x.map) || mats.find((x) => x.map))?.map;
+  if (!worn) return;
+  const tex = worn.clone();
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  tex.needsUpdate = true;
+  meshes.forEach((m, i) => {
+    const own = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.MeshStandardMaterial;
+    if (!own?.map) return; // dark parts without a picture stay as they are
+    boxUV(m, i);
+    const mat = own.clone();
+    mat.map = tex;
+    m.material = mat;
+  });
+}
+
+/** Grain along the board, each board inside one copy of the picture (so no join line), own start spot per board. */
+function boxUV(m: THREE.Mesh, i: number) {
   const p = new THREE.Vector3();
   const n = new THREE.Vector3();
   const size = new THREE.Vector3();
   const axes = ["x", "y", "z"] as const;
   type Ax = (typeof axes)[number];
-
-  return meshes.map((m, i) => {
+  {
     m.updateMatrixWorld(true);
     const g = m.geometry.clone();
     if (!g.attributes.normal) g.computeVertexNormals();
@@ -66,9 +101,5 @@ export function dressWood(meshes: THREE.Mesh[], renderer: THREE.WebGLRenderer, o
     }
     g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
     m.geometry = g;
-    const shade = new THREE.Color(PINE[Math.floor(rand(i + 3) * PINE.length)]).multiplyScalar(0.94 + rand(i + 5) * 0.1);
-    const mat = new THREE.MeshStandardMaterial({ map: tex, color: shade, roughness: 0.85, metalness: 0, bumpMap: tex, bumpScale: 0.5 });
-    m.material = mat;
-    return mat;
-  });
+  }
 }
