@@ -142,7 +142,7 @@ The site is **Next.js 16** (App Router), exported as plain static files to GitHu
 |---|---|---|---|
 | Short quote form (homepage, Products "Order Now" for custom/crate/recycled) | Quotes Sheet → "Quote request" | – | office + customer confirmation |
 | Detailed form after a quote (`/pallet-inquiry-forms/`) | Quotes Sheet → same "Quote request" row, extra columns | "Quote drawings and photos" | office + customer |
-| Detailed form sent directly | Quotes Sheet → "Long spec form" | "Quote drawings and photos" | office + customer |
+| Detailed form sent directly | Quotes Sheet → "Long detailed submission" | "Quote drawings and photos" | office + customer |
 | How can we help? (Contact page) | "Geo Pallet – How can we help (Contact page)" → one tab per topic | "Old pallet photos" | office (topic in the subject) + customer |
 | Newsletter (footer) | "Geo Pallet – Newsletter subscribers" → "Subscribers" | – | – |
 | Job application (`/careers/`) | "Geo Pallet – Job applications" → "Applications" | "Resumes" | office with the resume attached (job in the subject) |

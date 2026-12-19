@@ -14,7 +14,7 @@
  * specifications in a detailed pallet form, that form sends the same number and its details are added to the
  * SAME row in the "Quote request" tab, in extra columns to the right (no second row, no link, contact details
  * not repeated). A detailed form sent on its own (e.g. from "Order Now" on the Products page) goes to one tab
- * called "Long spec form", with its full details and a "Pallet type" column.
+ * called "Long detailed submission", with its full details and a "Pallet type" column.
  *
  * NO SECRETS IN THIS FILE. Private settings live in Project Settings → Script properties:
  *   NOTIFY_EMAIL      (required) who receives the requests, e.g. office@geopalletltd.com
@@ -51,7 +51,7 @@ const DETAILED_FORMS = ["2 Way Pallet", "4 Way Pallet", "Block Pallet", "Skid Pa
 const FIRST_REF = 1001; // only used if the website sends no reference: Q-1001, Q-1002, …
 const CONTACT_LABEL = /name|phone|e-?mail|company|individual/i; // contact questions, already in the quote row
 const JOB_FORM = "Job application"; // email with the resume attached + its own Sheet (owner, 2026-12-13)
-const LONG_TAB = "Long spec form";
+const LONG_TAB = "Long detailed submission"; // owner, 2026-12-19 (was "Long spec form")
 const CONTACT_FORM = "Contact page";
 const NEWSLETTER_FORM = "Newsletter sign-up";
 // Sales forms (owner, 2026-12-19): only these are emailed to SALES_EMAIL
@@ -226,7 +226,7 @@ function setup() {
       "<p>Sales forms (short quote form + detailed pallet forms) are emailed to <b>" + esc_(sales) + "</b>.<br>" +
       "Everything else (contact page, careers, newsletter) is emailed to <b>" + esc_(to) + "</b>.</p>" +
       "<p><b>Your four Google Sheets</b><br>" +
-      link(book_().getUrl(), "Sales (Quote request + Long spec form)") + "<br>" +
+      link(book_().getUrl(), "Sales (Quote request + Long detailed submission)") + "<br>" +
       link(contact.getUrl(), "How can we help (General question, Yard appointment, Old pallet pickup)") + "<br>" +
       link(newsletter.getUrl(), "Newsletter subscribers") + "<br>" +
       link(jobs.getUrl(), "Careers (one tab per job)") + "</p>" +
@@ -348,11 +348,14 @@ function subFolder_(name) {
  * "<Company> – <Name> (<email>)", or "<Name> (<email>)" without a company. The email keeps a customer's later
  * sends in the same folder.
  */
+/**
+ * One Drive folder per customer, named after the COMPANY (owner, 2026-12-19: company "Clara" → folder "Clara"), so every
+ * drawing and photo from that company lands together. No company given → the person's name; neither → the email.
+ */
 function clientFolderName_(fields, email) {
   const company = findValue_(fields, /^company( name)?$/i);
-  const name = customerName_(fields);
-  const who = [company, name].filter(String).join(" – ") || "Unknown";
-  return (who + " (" + email + ")").replace(/[\\/:*?"<>|]/g, "_").slice(0, 150);
+  const who = company || customerName_(fields) || email || "Unknown";
+  return String(who).replace(/[\\/:*?"<>|]/g, "_").trim().slice(0, 150) || "Unknown";
 }
 
 /** A sub-folder inside `parent`, made when first needed. */
@@ -603,7 +606,7 @@ function findQuoteRow_(ref, email) {
  * Adds a detailed form's answers to the customer's row in "Quote request" (owner, 2026-12-13: one row per
  * customer, extra columns to the right, no link). Contact details are already in the row and are skipped; so are
  * heat treatment / quantity / how often when the answer is the same as in the quote. If the row already has a
- * detailed form (a second pallet type), returns false and the caller writes it to the "Long spec form" tab.
+ * detailed form (a second pallet type), returns false and the caller writes it to the "Long detailed submission" tab.
  */
 function addToQuoteRow_(quote, form, fields, files) {
   const lock = LockService.getScriptLock();

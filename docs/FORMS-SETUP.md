@@ -92,7 +92,7 @@ Separate Google Sheets, nothing mixed:
    - **Quote request:** one row per customer. If they then fill in the long specification form ("Add exact
      specifications"), its answers are added to the SAME row, in extra columns to the right ("Detailed form", sizes,
      notes, files). Name, phone, email and company are not repeated. Only when both were sent with the same email.
-   - **Long spec form:** long forms sent without a short quote first (e.g. "Order Now" on the Products page).
+   - **Long detailed submission:** long forms sent without a short quote first (e.g. "Order Now" on the Products page).
 2. **Geo Pallet – How can we help (Contact page)**: one tab per topic: General question, Yard appointment,
    Old pallet pickup.
 3. **Geo Pallet – Newsletter subscribers**: tab "Subscribers", one email per row.
@@ -105,7 +105,7 @@ when you run **setup** (it emails you the links to all of them).
 **Job applications:** also emailed to you with the resume attached.
 
 **Uploads** go into the private Drive folder "Geo Pallet – Website uploads", each kind in its own folder:
-"Quote drawings and photos", "Old pallet photos", "Resumes". Each file name starts with the date and the customer's email.
+"Quote drawings and photos", "Old pallet photos", "Resumes". Inside each, one folder per customer named after the company (e.g. "Clara"; no company → the person's name), with "Engineered drawings" and "Photos" inside it. Each file name starts with the date.
 
 Starting fresh after testing: delete the test rows; tabs come back by themselves. In the Quotes Sheet, the old tabs
 (Contact page, Newsletter sign-up, Job application, 2 Way Pallet, 4 Way Pallet, …) are no longer used and can be deleted.

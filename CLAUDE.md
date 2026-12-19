@@ -875,3 +875,11 @@ information only** (no invented specs such as load capacities). About page work 
   pallet forms); `NOTIFY_EMAIL` = office@geopalletltd.com gets Contact, Careers, newsletter. Sheets: Sales (Quote request + Long
   spec form), How can we help (tab per topic), Careers (tab per job), Newsletter. Steps in `docs/FORMS-SETUP.md` ("Moving to the
   office account"). Still on the test Gmail until the owner sets it up and gives the new /exec address for `FORM_ENDPOINT`.
+
+## Sales forms setup (owner, 2026-12-19)
+
+- Sales forms = homepage short quote form + detailed (long) pallet forms. Data stored in the **office@geopalletltd.com** Google
+  account; each send emailed to **sales@geopalletltd.com** (`SALES_EMAIL`). Short form = one row in "Quote request"; continuing to the
+  long form fills the SAME row; a long form sent directly goes to tab **"Long detailed submission"** (was "Long spec form").
+- Uploads: one Drive folder per customer **named after the company** (company "Clara" → folder "Clara"; no company → person's
+  name), with "Engineered drawings" and "Photos" inside. Owner must paste Code.gs + redeploy in the office account.
