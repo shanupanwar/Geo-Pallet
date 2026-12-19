@@ -896,3 +896,8 @@ information only** (no invented specs such as load capacities). About page work 
 - Recycled Grade A / B (owner, 2026-12-19: blurry, smeared wood where the mark sits): `dressRecycled` in `wood.ts` keeps the
   models' own weathered grey wood photo but lays it along each board (same mapping as new pallets). Grade B's stock picture
   (had a watermark) is replaced by the same weathered photo.
+
+## Header Products menu closes on click (owner, 2026-12-19)
+
+- Clicking any product in the header drop-down closes it at once (`components/layout/MenuCloser.tsx` + `.closed` in
+  Header.module.css); it opens again on the next hover after the mouse has left the menu.
