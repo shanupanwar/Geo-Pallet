@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { nailGeometry, steelMaterial } from "@/components/pallet-3d/nail";
 import { stampTexture } from "@/components/pallet-3d/stamp";
-import { dressWood } from "@/components/pallet-3d/wood";
+import { dressRecycled, dressWood } from "@/components/pallet-3d/wood";
 
 /**
  * The six steps for one product as a real 3D sequence, driven by `t` (0 → 6 while the visitor
@@ -376,8 +376,9 @@ export default function ProcessScene({
         return m;
       });
 
-      // real pine grain on every board (recycled grades keep their own worn look from the model)
+      // real pine grain on every board; recycled grades keep their own worn photo, laid along each board
       if (!/recycled/i.test(model)) dressWood(woodMeshes, renderer, () => alive && render(latest.current));
+      else dressRecycled(woodMeshes, renderer);
 
       [...woodMeshes, ...nailMeshes].forEach((m) => {
         const nail = nailNormal.has(m);
@@ -576,6 +577,41 @@ export default function ProcessScene({
       }
       stampSize = stampW;
       scene.add(decal);
+      // camera angle for the close-up: start at the usual height, and go lower until nothing covers any part of the mark,
+      // tested from the camera's real position (owner, 2026-12-19: the wing pallet's overhanging top boards hid the top of
+      // the mark; the mark stays where it is, only the angle changes)
+      if (best > 0) {
+        const out = side === "x" ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
+        const along = side === "x" ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+        const r = new THREE.Raycaster();
+        const clear = (deg: number) => {
+          const elr = THREE.MathUtils.degToRad(deg);
+          const cam = decalPoint.clone()
+            .addScaledVector(out, stampW * 4.6 * Math.cos(elr))
+            .add(new THREE.Vector3(0, stampW * 4.6 * Math.sin(elr), 0));
+          for (let iu = 0; iu <= 6; iu++) {
+            for (let iv = 0; iv <= 3; iv++) {
+              const p = decalPoint.clone()
+                .addScaledVector(along, (iu / 6 - 0.5) * stampW * 0.96)
+                .add(new THREE.Vector3(0, (iv / 3 - 0.5) * stampW * 0.48, 0))
+                .addScaledVector(out, 0.004);
+              const dir = p.clone().sub(cam);
+              const len = dir.length();
+              r.set(cam, dir.normalize());
+              r.far = len - 0.002;
+              if (r.intersectObjects(wood, false).length) return false;
+            }
+          }
+          return true;
+        };
+        for (const deg of [stampEl, 18, 12, 6, 0, -4]) {
+          if (deg > stampEl) continue;
+          if (clear(deg)) {
+            stampEl = deg;
+            break;
+          }
+        }
+      }
 
       // quality control sheet and outline, sized to the pallet
       const pad = 0.12;

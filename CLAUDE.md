@@ -883,3 +883,21 @@ information only** (no invented specs such as load capacities). About page work 
   long form fills the SAME row; a long form sent directly goes to tab **"Long detailed submission"** (was "Long spec form").
 - Uploads: one Drive folder per customer **named after the company** (company "Clara" → folder "Clara"; no company → person's
   name), with "Engineered drawings" and "Photos" inside. Owner must paste Code.gs + redeploy in the office account.
+
+## ISPM 15 mark = two boxes (owner, 2026-12-19, from their "HT Stamp.pdf")
+
+- `components/pallet-3d/stamp.ts`: box 1 = IPPC symbol | CA-01102 over HT (one dividing line), a small gap, then box 2 =
+  maple leaf, CMSA, 385. Shown on every product in Products step 05.
+- (later, owner) Leaf box a little wider, leaf much bigger and right above CMSA. The mark stays on its usual spot on every
+  product; when boards above cover part of it (wing pallet, skid), only the close-up camera angle goes lower (24° → down to 0°)
+  until the whole mark is visible (`ProcessScene`, tested from the camera's real position). Don't move the mark to another side.
+- Wood (`components/pallet-3d/wood.ts`): each board sits inside ONE copy of the wood picture, so no straight join line shows
+  across a board or block (owner saw one on the block pallet).
+- Recycled Grade A / B (owner, 2026-12-19: blurry, smeared wood where the mark sits): `dressRecycled` in `wood.ts` keeps the
+  models' own weathered grey wood photo but lays it along each board (same mapping as new pallets). Grade B's stock picture
+  (had a watermark) is replaced by the same weathered photo.
+
+## Header Products menu closes on click (owner, 2026-12-19)
+
+- Clicking any product in the header drop-down closes it at once (`components/layout/MenuCloser.tsx` + `.closed` in
+  Header.module.css); it opens again on the next hover after the mouse has left the menu.

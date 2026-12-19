@@ -168,6 +168,14 @@
   visibility: visible;
 }
 
+/* shut right after a product is clicked, until the mouse leaves (MenuCloser) */
+.hasSub.closed > .sub,
+.hasSub.closed .subsub {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
 .group {
   position: relative;
 }

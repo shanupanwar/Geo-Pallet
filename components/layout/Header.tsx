@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BUSINESS, NAV } from "@/lib/site";
 import Icon from "@/components/shared/Icon";
 import HeaderScroll from "./HeaderScroll";
+import MenuCloser from "./MenuCloser";
 import MobileMenu from "./MobileMenu";
 import NavLink from "./NavLink";
 import styles from "./Header.module.css";
@@ -69,6 +70,7 @@ export default function Header() {
         <MobileMenu nav={NAV} phone={BUSINESS.phones[0]} />
       </div>
       <HeaderScroll />
+      <MenuCloser itemClass={styles.hasSub} closedClass={styles.closed} />
     </header>
   );
 }

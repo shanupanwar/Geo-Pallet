@@ -10,7 +10,7 @@ const LEAF: [number, number][] = [
 
 /**
  * Our real ISPM 15 heat-treatment mark, as printed on our pallets (owner's stamp photo, 2026-12-09):
- * [IPPC wheat-ear symbol with the letters IPPC] | CA-01102 over HT | maple leaf, CMSA, 385. Every text is measured and fitted inside its own
+ * one box [IPPC wheat-ear symbol | CA-01102 over HT], then a second box [maple leaf, CMSA, 385]. Every text is measured and fitted inside its own
  * box, so nothing ever touches the frame or the dividing lines. Numbers come from COMPANY in lib/site.ts.
  */
 export function stampTexture() {
@@ -28,20 +28,23 @@ export function stampTexture() {
   const pad = 22; // frame inset
   const line = 16; // frame thickness
   const inner = pad + line / 2;
+  // two separate boxes with a gap between them, like the real stamp (owner's HT Stamp.pdf, 2026-12-19):
+  // [IPPC symbol | CA-01102 over HT]   [maple leaf, CMSA, 385]
+  const s1 = 230; // dividing line inside the first box
+  const s2 = 720; // middle of the gap between the boxes (leaf box a little wider, so the leaf and CMSA can be big)
+  const boxGap = 44;
+  const aRight = s2 - boxGap / 2;
+  const bLeft = s2 + boxGap / 2;
   g.lineWidth = line;
   g.beginPath();
-  g.roundRect(pad, pad, W - pad * 2, H - pad * 2, 14);
+  g.roundRect(pad, pad, aRight - pad, H - pad * 2, 8);
+  g.roundRect(bLeft, pad, W - pad - bLeft, H - pad * 2, 8);
   g.stroke();
-  // three boxes: symbol | number + HT | agency
-  const s1 = 230;
-  const s2 = 760;
   g.lineWidth = 12;
-  for (const x of [s1, s2]) {
-    g.beginPath();
-    g.moveTo(x, pad);
-    g.lineTo(x, H - pad);
-    g.stroke();
-  }
+  g.beginPath();
+  g.moveTo(s1, pad);
+  g.lineTo(s1, H - pad);
+  g.stroke();
 
   // 1. IPPC symbol, drawn like the official mark (owner's reference picture, 2026-12-19): a straight stem, the ear on its
   //    left as a ladder of grains sloping down into the stem, a short tail at the foot, and I P P C down its right side
@@ -89,24 +92,26 @@ export function stampTexture() {
   const gap = 30; // clear space between text and any line
 
   // 2. facility number over HT
-  const mx = (s1 + s2) / 2;
-  const mw = s2 - s1 - gap * 2;
+  const mx = (s1 + aRight - line / 2) / 2;
+  const mw = aRight - line / 2 - s1 - gap * 2;
   fit(COMPANY.cfiaNumber || "CA", mx, H * 0.33, mw, H * 0.3, 140);
   fit("HT", mx, H * 0.68, mw, H * 0.34, 190);
 
   // 3. agency: maple leaf, then CMSA and the agency number
-  const rx = (s2 + W - inner) / 2;
-  const rw = W - inner - s2 - gap * 2;
+  const rx = (bLeft + line / 2 + W - inner) / 2;
+  const rw = W - inner - bLeft - line / 2 - gap * 2;
   const [agency = "", agencyNo = ""] = (COMPANY.htAgency || "").split(" ");
-  const lw = 130;
+  // leaf as wide as the box allows, sitting right above CMSA (owner, 2026-12-19: bigger, no big gap)
+  const lw = Math.min(210, rw + gap * 2 - 24);
   const lx = rx - lw / 2;
-  const ly = 62;
+  const ly = 52;
   g.beginPath();
   LEAF.forEach(([x, y], i) => (i ? g.lineTo(lx + x * lw, ly + y * lw) : g.moveTo(lx + x * lw, ly + y * lw)));
   g.closePath();
   g.fill();
-  if (agency) fit(agency, rx, H * 0.6, rw, 70, 78);
-  if (agencyNo) fit(agencyNo, rx, H * 0.8, rw, 80, 90);
+  const leafBottom = ly + lw * 0.86;
+  if (agency) fit(agency, rx, leafBottom + 50, rw + 30, 74, 84);
+  if (agencyNo) fit(agencyNo, rx, leafBottom + 150, rw, 90, 100);
 
   // light scorch texture so it reads as printed into the wood, without eating the letters
   g.globalCompositeOperation = "destination-out";
