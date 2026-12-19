@@ -44,8 +44,14 @@ export function dressWood(meshes: THREE.Mesh[], renderer: THREE.WebGLRenderer, o
     const nm = new THREE.Matrix3().getNormalMatrix(mw);
     new THREE.Box3().setFromObject(m).getSize(size);
     const long: Ax = size.x >= size.y && size.x >= size.z ? "x" : size.z >= size.y ? "z" : "y";
-    const offU = rand(i + 1) * 5;
-    const offV = rand(i + 7) * 5;
+    // each board sits inside ONE copy of the wood picture, so the join between two copies never shows as a straight line
+    // across a board (owner, 2026-12-19: "this line in the texture looks unreal" on the block pallet)
+    const bmin = new THREE.Box3().setFromObject(m).min;
+    const spanFor = (a: Ax, unit: number) => Math.max(unit, size[a] * 1.02);
+    const startFor = (a: Ax, unit: number, seed: number) => {
+      const span = spanFor(a, unit);
+      return Math.floor(rand(seed) * 5) + rand(seed + 11) * Math.max(0, 1 - size[a] / span);
+    };
     const uv = new Float32Array(pos.count * 2);
     for (let k = 0; k < pos.count; k++) {
       p.fromBufferAttribute(pos, k).applyMatrix4(mw);
@@ -55,8 +61,8 @@ export function dressWood(meshes: THREE.Mesh[], renderer: THREE.WebGLRenderer, o
       let uAx: Ax = long;
       if (uAx === ax) uAx = axes.filter((a) => a !== ax).sort((a, b) => size[b] - size[a])[0];
       const vAx = axes.find((a) => a !== ax && a !== uAx)!;
-      uv[k * 2] = p[uAx] / ALONG + offU;
-      uv[k * 2 + 1] = p[vAx] / ACROSS + offV;
+      uv[k * 2] = (p[uAx] - bmin[uAx]) / spanFor(uAx, ALONG) + startFor(uAx, ALONG, i + 1);
+      uv[k * 2 + 1] = (p[vAx] - bmin[vAx]) / spanFor(vAx, ACROSS) + startFor(vAx, ACROSS, i + 7);
     }
     g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
     m.geometry = g;

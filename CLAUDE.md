@@ -888,3 +888,8 @@ information only** (no invented specs such as load capacities). About page work 
 
 - `components/pallet-3d/stamp.ts`: box 1 = IPPC symbol | CA-01102 over HT (one dividing line), a small gap, then box 2 =
   maple leaf, CMSA, 385. Shown on every product in Products step 05.
+- (later, owner) Leaf box a little wider, leaf much bigger and right above CMSA. The mark stays on its usual spot on every
+  product; when boards above cover part of it (wing pallet, skid), only the close-up camera angle goes lower (24° → down to 0°)
+  until the whole mark is visible (`ProcessScene`, tested from the camera's real position). Don't move the mark to another side.
+- Wood (`components/pallet-3d/wood.ts`): each board sits inside ONE copy of the wood picture, so no straight join line shows
+  across a board or block (owner saw one on the block pallet).
