@@ -24,7 +24,7 @@ faq:
   - q: Why does packaging so often delay shipments?
     a: Because it is usually ordered at the end, after the product is built. Custom skids and crates still need time to design and build, so the finished product waits.
   - q: How far ahead should we order custom crates?
-    a: Order them when the production date is set, based on the supplier's lead time. Custom pallets usually take about 1–2 weeks; crates for large machines may need more planning.
+    a: Order them when the production date is set, based on the supplier's lead time. At Geo Pallet, new customers: 5 business days; Regular customers: 1–2 business days. Crates for large machines may need more planning.
   - q: Are rush packaging orders more expensive?
     a: Often, yes. Rush work disrupts production schedules and can need overtime or special deliveries. Recurring rush orders are usually a planning problem, not bad luck.
   - q: How can a supplier help us plan packaging?

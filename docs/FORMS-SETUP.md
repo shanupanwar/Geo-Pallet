@@ -13,9 +13,20 @@ Time needed: about 10 minutes.
 
 ---
 
+## Moving to the office account (before go-live, owner 2026-12-19)
+
+The test setup runs in the test Gmail. For go-live, do steps 1–5 again **signed in as office@geopalletltd.com**, so the
+Sheets and uploaded files are kept in the office Google Drive:
+
+- In step 3 add **two** properties: `NOTIFY_EMAIL` = `office@geopalletltd.com` and `SALES_EMAIL` = `sales@geopalletltd.com`.
+- **Sales forms** (homepage short quote form + the detailed pallet forms) are emailed to **sales@**.
+  **Everything else** (Contact page, Careers, newsletter) is emailed to **office@**.
+- After step 5, send Claude the new Web app address (ends in `/exec`); Claude changes the website setting `FORM_ENDPOINT`
+  to it. Until then the website keeps sending to the test Gmail.
+
 ## 1. Create the Google Sheet
 
-1. Sign in to the Gmail account that should run the forms (for testing, any Gmail).
+1. Sign in to the Google account that should run the forms (office@geopalletltd.com; for testing, any Gmail).
 2. Go to https://sheets.google.com → **Blank spreadsheet**.
 3. Rename it (top-left) to **Geo Pallet – Website requests**.
 
@@ -34,8 +45,10 @@ Time needed: about 10 minutes.
 2. Scroll to **Script properties** → **Add script property**.
 3. Property: `NOTIFY_EMAIL` · Value: the email that should receive the requests
    (for testing, your test Gmail; later office@geopalletltd.com).
-4. Optional: `NOTIFY_CC` = more addresses to copy, separated by commas.
-5. Click **Save script properties**.
+4. Recommended: `SALES_EMAIL` = the email for sales forms only (short quote + detailed pallet forms), e.g.
+   sales@geopalletltd.com. Without it, sales forms also go to `NOTIFY_EMAIL`.
+5. Optional: `NOTIFY_CC` = more addresses to copy, separated by commas.
+6. Click **Save script properties**.
 
 ## 4. Run "setup" once (gives the script permission)
 
@@ -73,25 +86,26 @@ Paste the new code → Save → **Deploy → Manage deployments** → ✏️ edi
 
 ## How the Sheets and folders are organised (owner, 2026-12-13)
 
-Four separate Google Sheets, nothing mixed:
+Separate Google Sheets, nothing mixed:
 
-1. **Quotes** (the Sheet this script belongs to; rename it "Geo Pallet – Quotes" if you like)
+1. **Sales** (the Sheet this script belongs to; name it "Geo Pallet – Sales (Quotes)")
    - **Quote request:** one row per customer. If they then fill in the long specification form ("Add exact
      specifications"), its answers are added to the SAME row, in extra columns to the right ("Detailed form", sizes,
      notes, files). Name, phone, email and company are not repeated. Only when both were sent with the same email.
-   - **Long spec form:** long forms sent without a short quote first (e.g. "Order Now" on the Products page).
+   - **Long detailed submission:** long forms sent without a short quote first (e.g. "Order Now" on the Products page).
 2. **Geo Pallet – How can we help (Contact page)**: one tab per topic: General question, Yard appointment,
    Old pallet pickup.
 3. **Geo Pallet – Newsletter subscribers**: tab "Subscribers", one email per row.
-4. **Geo Pallet – Job applications**: tab "Applications", one applicant per row with a link to the resume.
+4. **Geo Pallet – Careers (Job applications)**: one tab per job: Pallet builder & nailer, Forklift operator,
+   Pallet repair and sorting, Material preparation, Other. One applicant per row with a link to the resume.
 
 Sheets 2, 3 and 4 are made automatically (next to the Quotes Sheet in Drive) the first time they are needed, or at once
-when you run **setup** (it emails you the links to all four).
+when you run **setup** (it emails you the links to all of them).
 
 **Job applications:** also emailed to you with the resume attached.
 
 **Uploads** go into the private Drive folder "Geo Pallet – Website uploads", each kind in its own folder:
-"Quote drawings and photos", "Old pallet photos", "Resumes". Each file name starts with the date and the customer's email.
+"Quote drawings and photos", "Old pallet photos", "Resumes". Inside each, one folder per customer named after the company (e.g. "Clara"; no company → the person's name), with "Engineered drawings" and "Photos" inside it. Each file name starts with the date.
 
 Starting fresh after testing: delete the test rows; tabs come back by themselves. In the Quotes Sheet, the old tabs
 (Contact page, Newsletter sign-up, Job application, 2 Way Pallet, 4 Way Pallet, …) are no longer used and can be deleted.

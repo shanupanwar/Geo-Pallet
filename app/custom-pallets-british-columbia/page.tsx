@@ -343,23 +343,23 @@ const GLANCE: { group: string; rows: FactRow[] }[] = [
   {
     group: "Pallets",
     rows: [
-      { id: "twoway", name: "2-way pallet", size: "48 × 40 in or custom", entry: "2 sides", best: "One-direction product flow", export: "On request", lead: "New customers: 5 business days · regular customers: 1–2 business days in stock, 1–2 weeks custom" },
-      { id: "4way", name: "4-way pallet", size: "48 × 40 in or custom", entry: "4 sides", best: "Busy warehouses", export: "On request", lead: "New customers: 5 business days · regular customers: 1–2 business days in stock, 1–2 weeks custom" },
-      { id: "block", name: "Block pallet", size: "48 × 40 in or custom", entry: "4 sides", best: "Heavy loads and racking", export: "On request", lead: "New customers: 5 business days · regular customers: 1–2 business days in stock, 1–2 weeks custom" },
-      { id: "wing", name: "Wing pallet", size: "48 × 40 in or custom", entry: "2 sides, 4 if notched", best: "Wide or uneven loads", export: "On request", lead: "New customers: 5 business days · regular customers: 1–2 business days in stock, 1–2 weeks custom" },
-      { id: "skid", name: "Wooden skid", size: "Sized to your equipment", entry: "2 sides", best: "Heavy machinery", export: "On request", lead: "New customers: 5 business days · regular customers: 1–2 business days in stock, 1–2 weeks custom" },
-      { id: "custom", name: "Custom pallet", size: `${COMPANY.smallestCustomSize} to ${COMPANY.largestCustomSize}`, entry: "2 or 4 sides", best: "Non-standard loads", export: "On request", lead: "New customers: 5 business days · regular customers: about 1–2 weeks" },
-      { id: "grade1", name: "Grade A recycled", size: "48 × 40 in", entry: "Varies", best: "Food, pharma, retail", export: "On request", lead: "New customers: 5 business days · regular customers: 1–2 business days" },
-      { id: "grade2", name: "Grade B recycled", size: "48 × 40 in", entry: "Varies", best: "Warehouses on a budget", export: "On request", lead: "New customers: 5 business days · regular customers: 1–2 business days" },
+      { id: "twoway", name: "2-way pallet", size: "48 × 40 in or custom", entry: "2 sides", best: "One-direction product flow", export: "On request", lead: "New customers: 5 business days · Regular customers: 1–2 business days" },
+      { id: "4way", name: "4-way pallet", size: "48 × 40 in or custom", entry: "4 sides", best: "Busy warehouses", export: "On request", lead: "New customers: 5 business days · Regular customers: 1–2 business days" },
+      { id: "block", name: "Block pallet", size: "48 × 40 in or custom", entry: "4 sides", best: "Heavy loads and racking", export: "On request", lead: "New customers: 5 business days · Regular customers: 1–2 business days" },
+      { id: "wing", name: "Wing pallet", size: "48 × 40 in or custom", entry: "2 sides, 4 if notched", best: "Wide or uneven loads", export: "On request", lead: "New customers: 5 business days · Regular customers: 1–2 business days" },
+      { id: "skid", name: "Wooden skid", size: "Sized to your equipment", entry: "2 sides", best: "Heavy machinery", export: "On request", lead: "New customers: 5 business days · Regular customers: 1–2 business days" },
+      { id: "custom", name: "Custom pallet", size: `${COMPANY.smallestCustomSize} to ${COMPANY.largestCustomSize}`, entry: "2 or 4 sides", best: "Non-standard loads", export: "On request", lead: "New customers: 5 business days · Regular customers: 1–2 business days" },
+      { id: "grade1", name: "Grade A recycled", size: "48 × 40 in", entry: "Varies", best: "Food, pharma, retail", export: "On request", lead: "New customers: 5 business days · Regular customers: 1–2 business days" },
+      { id: "grade2", name: "Grade B recycled", size: "48 × 40 in", entry: "Varies", best: "Warehouses on a budget", export: "On request", lead: "New customers: 5 business days · Regular customers: 1–2 business days" },
     ],
   },
   {
     group: "Cribbing",
-    rows: [{ id: "crib", name: "Wood cribbing", size: "Timbers sized to your job", entry: "Not a pallet", best: "Lifting, rigging, machinery support", export: "On request", lead: "Cut to order: about 1–2 weeks" }],
+    rows: [{ id: "crib", name: "Wood cribbing", size: "Timbers sized to your job", entry: "Not a pallet", best: "Lifting, rigging, machinery support", export: "On request", lead: "New customers: 5 business days · Regular customers: 1–2 business days" }],
   },
   {
     group: "Crates",
-    rows: [{ id: "Crates", name: "Wooden crate", size: "Standard or your L × W × H", entry: "Built to suit", best: "Fragile or high-value items, machinery", export: "Included", lead: "Built to order: about 1–2 weeks" }],
+    rows: [{ id: "Crates", name: "Wooden crate", size: "Standard or your L × W × H", entry: "Built to suit", best: "Fragile or high-value items, machinery", export: "Included", lead: "New customers: 5 business days · Regular customers: 1–2 business days" }],
   },
 ];
 

@@ -291,7 +291,14 @@ export default function ProductCarousel({ items }: { items: CarouselItem[] }) {
                           {p.facts.lead ? (
                             <div>
                               <dt>Lead time</dt>
-                              <dd>{p.facts.lead}</dd>
+                              <dd>
+                                {/* one point per customer type (owner, 2026-12-19) */}
+                                <ul className={styles.leadList}>
+                                  {p.facts.lead.split(" · ").map((line) => (
+                                    <li key={line}>{line}</li>
+                                  ))}
+                                </ul>
+                              </dd>
                             </div>
                           ) : null}
                           <div>
