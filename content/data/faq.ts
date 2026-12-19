@@ -10,7 +10,7 @@ export const FAQ = [
   },
   {
     q: "How quickly can you deliver, and can you deliver regularly?",
-    a: "New customers: 5 business days, as our operations engineer first visits your facility to understand how you operate. Regular customers: stock pallets in 1–2 business days, custom pallets in 1–2 weeks, and urgent orders often the same or next business day. We offer scheduled weekly or monthly deliveries and track every order in real time, helping you avoid emergency orders.",
+    a: "New customers: 5 business days, as our operations engineer first visits your facility to understand how you operate. Regular customers: 1–2 business days, and urgent orders often the same or next business day. We offer scheduled weekly or monthly deliveries and track every order in real time, helping you avoid emergency orders.",
   },
   {
     q: "Is there a minimum order, and can we pick up ourselves?",

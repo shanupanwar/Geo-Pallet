@@ -18,6 +18,9 @@
  *
  * NO SECRETS IN THIS FILE. Private settings live in Project Settings → Script properties:
  *   NOTIFY_EMAIL      (required) who receives the requests, e.g. office@geopalletltd.com
+ *   SALES_EMAIL       (recommended) who receives the SALES forms only (short quote form + detailed pallet forms),
+ *                     e.g. sales@geopalletltd.com. Everything else (contact, careers, newsletter) goes to NOTIFY_EMAIL.
+ *                     If empty, sales forms also go to NOTIFY_EMAIL. (owner, 2026-12-19)
  *   NOTIFY_CC         (optional) extra people to copy, comma-separated
  *   TURNSTILE_SECRET  (optional for testing, required before go-live) Cloudflare Turnstile secret key
  *   AUTO_REPLY        (optional) "off" to stop the customer confirmation email (default: on)
@@ -51,12 +54,16 @@ const JOB_FORM = "Job application"; // email with the resume attached + its own 
 const LONG_TAB = "Long spec form";
 const CONTACT_FORM = "Contact page";
 const NEWSLETTER_FORM = "Newsletter sign-up";
+// Sales forms (owner, 2026-12-19): only these are emailed to SALES_EMAIL
+const SALES_FORMS = [QUOTE_FORM].concat(DETAILED_FORMS);
+// Careers Sheet: one tab per job (owner, 2026-12-19); the same names as "Which job?" on the website
+const JOB_TABS = ["Pallet builder / nailer", "Forklift operator", "Pallet repair and sorting", "Material preparation", "Other"];
 // Four separate Google Sheets (owner, 2026-12-13): quotes = the Sheet this script belongs to; the other three are made
 // automatically the first time they are needed, next to it in Drive.
 const OTHER_BOOKS = {
   contact: { prop: "SHEET_CONTACT_ID", name: "Geo Pallet – How can we help (Contact page)" },
   newsletter: { prop: "SHEET_NEWSLETTER_ID", name: "Geo Pallet – Newsletter subscribers" },
-  jobs: { prop: "SHEET_JOBS_ID", name: "Geo Pallet – Job applications" },
+  jobs: { prop: "SHEET_JOBS_ID", name: "Geo Pallet – Careers (Job applications)" },
 };
 // Uploads go into their own sub-folder inside "Geo Pallet – Website uploads" (owner, 2026-12-13: nothing mixed)
 const QUOTE_FILES = "Quote drawings and photos";
@@ -171,7 +178,11 @@ function doPost(e) {
         const topic = findValue_(clean, /what is it about/i) || "Other";
         logRow_(otherBook_("contact"), topic, clean.filter(function (f) { return !/what is it about/i.test(f.label); }), files.saved, flags, page);
       } else if (form === NEWSLETTER_FORM) logRow_(otherBook_("newsletter"), "Subscribers", clean, files.saved, flags, page);
-      else if (form === JOB_FORM) logRow_(otherBook_("jobs"), "Applications", clean, files.saved, flags, page);
+      else if (form === JOB_FORM) {
+        // Careers Sheet: one tab per job (the tab name says the job, so no job column)
+        const job = findValue_(clean, /^which job\?/i) || "Other";
+        logRow_(otherBook_("jobs"), tabName_(job), clean.filter(function (f) { return !/^which job\?/i.test(f.label); }), files.saved, flags, page);
+      }
       else logRow_(book_(), form, clean, files.saved, flags, page);
     }
     if (!suspicious && props.getProperty("AUTO_REPLY") !== "off") confirmCustomer_(form, clean, email);
@@ -203,17 +214,22 @@ function setup() {
   });
   const newsletter = otherBook_("newsletter");
   const jobs = otherBook_("jobs");
+  JOB_TABS.forEach(function (t) {
+    if (!jobs.getSheetByName(tabName_(t))) jobs.insertSheet(tabName_(t));
+  });
+  const sales = props.getProperty("SALES_EMAIL") || to;
   const link = function (url, text) { return '<a href="' + url + '">' + esc_(text) + "</a>"; };
   MailApp.sendEmail({
     to: to,
     subject: "Geo Pallet website forms are set up ✔",
     htmlBody:
-      "<p>This Google account will now email website form requests to <b>" + esc_(to) + "</b>.</p>" +
+      "<p>Sales forms (short quote form + detailed pallet forms) are emailed to <b>" + esc_(sales) + "</b>.<br>" +
+      "Everything else (contact page, careers, newsletter) is emailed to <b>" + esc_(to) + "</b>.</p>" +
       "<p><b>Your four Google Sheets</b><br>" +
-      link(book_().getUrl(), "Quotes (Quote request + Long spec form)") + "<br>" +
+      link(book_().getUrl(), "Sales (Quote request + Long spec form)") + "<br>" +
       link(contact.getUrl(), "How can we help (General question, Yard appointment, Old pallet pickup)") + "<br>" +
       link(newsletter.getUrl(), "Newsletter subscribers") + "<br>" +
-      link(jobs.getUrl(), "Job applications") + "</p>" +
+      link(jobs.getUrl(), "Careers (one tab per job)") + "</p>" +
       "<p><b>Uploads</b>: " + link(folder.getUrl(), UPLOAD_FOLDER_NAME) + " (folders: " + QUOTE_FILES + ", " + PICKUP_FILES + ", " + RESUME_FILES + ")</p>" +
       "<p>Next step: Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone).</p>" +
       "<p>Emails you can still send today: " + MailApp.getRemainingDailyQuota() + "</p>",
@@ -430,8 +446,10 @@ function notifyOwner_(props, form, fields, files, flags, page, email, quote) {
     (files.length ? "\n\nFiles:\n" + files.map(function (f) { return f.name + " " + f.url; }).join("\n") : "");
 
   const totalMb = files.reduce(function (s, f) { return s + f.mb; }, 0);
+  // sales forms go to the sales inbox, everything else to the office (owner, 2026-12-19)
+  const salesTo = SALES_FORMS.indexOf(form) !== -1 ? props.getProperty("SALES_EMAIL") : "";
   const msg = {
-    to: props.getProperty("NOTIFY_EMAIL"),
+    to: salesTo || props.getProperty("NOTIFY_EMAIL"),
     subject: subject.slice(0, 240),
     htmlBody: html,
     body: text,
@@ -535,8 +553,13 @@ function otherBook_(kind) {
     // stays in My Drive
   }
   const first = book.getSheets()[0];
-  first.setName(kind === "newsletter" ? "Subscribers" : kind === "jobs" ? "Applications" : "General question");
+  first.setName(kind === "newsletter" ? "Subscribers" : kind === "jobs" ? tabName_(JOB_TABS[0]) : "General question");
   return book;
+}
+
+/** A safe Sheet tab name: "Pallet builder / nailer" → "Pallet builder & nailer" (no slashes or other odd marks). */
+function tabName_(s) {
+  return String(s).replace(/\s*\/\s*/g, " & ").replace(/[\\?*\[\]:]/g, " ").replace(/\s+/g, " ").trim().slice(0, 90) || "Other";
 }
 
 /** The quotes Sheet (the one this script belongs to). */

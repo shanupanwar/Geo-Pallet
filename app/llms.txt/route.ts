@@ -25,10 +25,10 @@ export function GET() {
 - Type of business: wooden pallet manufacturer, pallet supplier and pallet recycler (B2B)
 - Location: British Columbia, Canada. Yards in Surrey (${surrey.street}, ${surrey.city}, ${surrey.region} ${surrey.postalCode}) and Langley (${langley.street}, ${langley.city}, ${langley.region} ${langley.postalCode})
 - Founded: ${COMPANY.foundedYear}
-- Production: ${fmt(COMPANY.dailyCapacity)}+ pallets a day across both yards, including an automated "${COMPANY.automatedLineName}" nailing line
+- Production: ${fmt(COMPANY.dailyCapacity)}+ pallets a day fulfilment capacity, including an automated "${COMPANY.automatedLineName}" nailing line
 - Customers: ${COMPANY.businessCustomers}+ business clients
 - Custom sizes: from ${COMPANY.smallestCustomSize} up to ${COMPANY.largestCustomSize}
-- Lead time: new customers 5 business days for all pallet types; regular customers: in-stock pallets 1–2 business days, custom pallets about 1–2 weeks
+- Lead time: new customers 5 business days; regular customers 1–2 business days
 - Delivery area: ${COMPANY.deliveryArea} (${BUSINESS.areaServed.filter((a) => a !== "British Columbia").join(", ")} and more)
 - Heat treatment: ISPM 15 mark ${COMPANY.cfiaNumber} HT (${COMPANY.htAgency}); lumber is heat-treated by certified mills and the mark is applied after assembly
 - Memberships: ${MEMBERSHIPS.map((m) => `${m.name} (${m.short})`).join(", ")}
